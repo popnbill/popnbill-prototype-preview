@@ -2494,6 +2494,17 @@ html:root .cp-app .rs-opp-n { display: flex; align-items: baseline; gap: 8px; ma
 html:root .cp-app .rs-opp-n .micro { color: var(--pt-text-2); }
 html:root .cp-app .rs-gm b { color: var(--pt-text); }
 
+html:root .cp-app .rs-gl { gap: 2px; }
+html:root .cp-app .rs-gl b { white-space: nowrap; }
+html:root .cp-app .rs-gl i { font-style: normal; color: var(--pt-text-2); }
+html:root .cp-app .rs-gl em { font-style: normal; color: var(--pt-text-2); }
+html:root .cp-app .rs-gl em.up { color: var(--pt-win); }
+html:root .cp-app .rs-gl em.down { color: var(--pt-loss); }
+
+html:root .cp-app .rs-likely { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; color: var(--pt-text); }
+html:root .cp-app .rs-likely b { font-weight: 600; }
+html:root .cp-app .rs-likely .cp-info { flex: none; }
+
 
 html:root .cp-app .wk-gl { display: flex; flex-direction: column; gap: 2px; }
 html:root .cp-app .wk-gl .micro { color: var(--pt-text-2); }
@@ -3036,7 +3047,20 @@ html:root .cp-app .cp-push-t > span:last-child { font: 400 13px/17px var(--type-
   html:root .cp-app .cp-push { transition: none; }
   html:root .cp-app .trk-dot { animation: none; }
 }
+
+
+html:root .cp-app .fa-saved { display: inline-flex; align-self: center; align-items: center; gap: 6px; color: var(--pt-text-2); white-space: nowrap; }
+html:root .cp-app .fa-saved > span:first-child { color: var(--pt-text); font-weight: 600; }
+
+html:root .cp-app .fa-saved .btn.link { display: inline-flex; align-items: center; min-height: 44px; }
+
+html:root .cp-app .fa-mark { margin: 0 0 0 8px; vertical-align: 3px; }
+
+
+
 html:root .cp-app { text-wrap: pretty; }
+
+
 html:root .cp-app :is(.hm-head h1, .cp-sheet h3, .cp-sheet .lead, .vs-v b, .rs-col b, .fa-sim-b .now, .wk-gl b) {
   font-family: var(--type-display); font-weight: 400; font-style: normal;
   font-size: 34px; line-height: 38px; letter-spacing: .01em;
@@ -3050,11 +3074,17 @@ html:root .cp-app :is(.lt-tag b, .vs-nm, .vs-pic, .rs-nm b, .pick-n b, .cp-coach
   font-family: var(--type-display); font-weight: 400; font-style: normal;
   font-size: 18px; line-height: 22px; letter-spacing: .02em; text-transform: none;
 }
+
 html:root .cp-app :is(.vs-n, .bug-b b) { font-size: 66px; line-height: 70px; }
 html:root .cp-app[data-coach="pts"] :is(.vs-n, .bug-b b) { font-size: 44px; line-height: 70px; }
+
 html:root .cp-app .rs-row.empty .rs-nm b {
   font-family: var(--type-text); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0;
 }
+
+
+
+
 html:root .cp-app :is(.hm-h, .cp-band > p, .cp-sheet .sub, .fa-need, .rs-days-t b, .rs-active b) {
   font-family: var(--type-text); font-size: 16px; line-height: 24px;
 }
@@ -3063,40 +3093,54 @@ html:root .cp-app :is(.btn, .btn.link) { font-size: 16px; line-height: 22px; }
 html:root .cp-app .fa-seg-b {
   font: 700 16px/22px var(--type-text); letter-spacing: 0; text-transform: none;
 }
+
 html:root .cp-app :is(.lt-body p, .hm-b, .fa-sim-p > p, .fa-body > p, .msg .bub, .cp-composer .in,
   .recap-r .v, .ip-list, .tz-r .c, .pick p, .vs-more, .trk-on, .cp-tip, .cp-tip p,
   .trk-news, .rs-moving span, .fact b, .wl-mode button, .cp-clipboard .sub, .pc-links .btn, .pc-done, .pc-more-n,
-  .pc-pw-net, .al-t, .rs-days-t span) {
+  .pc-pw-net, .al-t, .rs-days-t span, .rs-likely) {
   font-family: var(--type-text); font-size: 14px; line-height: 20px; letter-spacing: 0;
 }
+
 html:root .cp-app .as-prompts .slab.panel {
   font: 500 14px/20px var(--type-text); letter-spacing: 0; text-transform: none; padding: 6px 10px;
 }
+
 html:root .cp-app .cp-push-t > span:last-child { font-size: 14px; line-height: 20px; }
+
 html:root .cp-app :is(.rs-nm span, .rs-when, .wk-d .n, .cp-sheet .hint, .cp-sheet .guard, .foot,
   .wk-legend span, .lane .l, .cp-toast span, .cp-coach-btn span, .draft-banner span, .tm b, .pc-pw-s b, .pc-pw-arw, .al-m, .rs-active span) {
   font-family: var(--type-text); font-size: 12px; line-height: 16px;
 }
+
 html:root .cp-app .rs-main .rs-nm > span { font-size: 14px; line-height: 20px; }
+
 html:root .cp-app :is(.cp-tab-l, .rs-slot span, .rs-elig, .rs-g, .rs-f, .rs-c, .tm span, .fa-seg-n, .cp-bell-n, .rs-day-c) {
   font-family: var(--type-text); font-size: 11px; line-height: 14px;
 }
+
 html:root .cp-app .wk-d .t { font-family: var(--type-text); font-size: 11px; line-height: 14px; letter-spacing: -.03em; }
+
 html:root .cp-app .wk-d .t sup { font-size: 11px; line-height: 14px; }
+
+
 html:root .cp-app :is(.cp-status, .slab, .micro, .hm-kicker, .sec-title p, .bug-h, .bug-l, .vs-rec, .vs-cap,
   .lt-tag span, .hm-kick, .hm-when, .hm-act, .rs-pos, .rs-cat i, .rs-cat b, .rs-vs b, .rs-scoring,
   .fact span, .wk-cat, .wk-cat .st, .wk-cat .v > i, .wk-saved, .lane .v, .fa-meta, .fa-imp i, .recap-r .l,
-  .tz-r .o, .back, .cp-toast b, .pick-n span, .wk-saved-r span i, .cs-slab, .fa-cat span, .rs-day-d) {
+  .tz-r .o, .back, .cp-toast b, .pick-n span, .wk-saved-r span i, .cs-slab, .fa-cat span, .rs-day-d, .hm-count) {
   font-family: var(--type-label); font-style: normal; font-weight: 500;
   font-size: 12px; line-height: 16px;
 }
 html:root .cp-app .wk-d .d { font-family: var(--type-label); font-weight: 500; font-size: 12px; line-height: 16px; }
+
 html:root .cp-app :is(.rs-tag, .wk-d .tag, .trk-st, .cp-demo, .wk-nums span, .pc-pw-s i, .pc-pw-s em) {
   font-family: var(--type-label); font-style: normal; font-weight: 500;
   font-size: 10px; line-height: 12px; letter-spacing: .06em; text-transform: uppercase;
 }
 html:root .cp-app .trk-st { line-height: 16px; }
+
 html:root .cp-app .rs-vs em { font: 500 10px/14px var(--type-label); font-style: normal; letter-spacing: .02em; }
+
+
 html:root .cp-app .cp-info { font: 700 14px/1 var(--type-text); font-style: normal; }
 
 
@@ -3289,6 +3333,46 @@ html:root .cp-app .al-dot { width: 8px; height: 8px; margin-top: 7px; border-rad
 html:root .cp-app .al-row.read .al-t { font-weight: 400; }
 html:root .cp-app .al-row.read :is(.al-ic, .al-tx) { opacity: .55; }
 html:root .cp-app .al-none { padding: 16px 0; }
+
+
+html:root .cp-app .hm-hot { display: flex; flex-direction: column; gap: 8px; }
+html:root .cp-app .hm-hot > .sec-title { margin: 0; }
+html:root .cp-app .hm-car {
+  position: relative; display: flex; gap: 8px;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; scrollbar-width: none;
+}
+html:root .cp-app .hm-car::-webkit-scrollbar { display: none; }
+html:root .cp-app .hm-slide { flex: 0 0 calc(100% - 44px); display: flex; scroll-snap-align: center; scroll-snap-stop: always; }
+html:root .cp-app .hm-slide:first-child { scroll-snap-align: start; }
+html:root .cp-app .hm-slide:last-child { scroll-snap-align: end; }
+html:root .cp-app .hm-slide > .lt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+html:root .cp-app .hm-slide .lt-body { flex: 1; }
+html:root .cp-app .hm-slide .lt-body > .rs { margin-top: auto; }
+html:root .cp-app .hm-nav { display: flex; align-items: center; gap: 8px; }
+html:root .cp-app .hm-dots { flex: 1; display: flex; align-items: center; gap: 0; }
+
+html:root .cp-app .hm-dot {
+  display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0;
+  background: transparent; cursor: pointer;
+}
+html:root .cp-app .hm-dot::before {
+  content: ''; width: 8px; height: 8px; border-radius: 4px;
+  background: var(--pt-text-2); opacity: .45;
+  transition: width .18s ease, opacity .18s ease;
+}
+html:root .cp-app[data-theme="light"] .hm-dot::before { opacity: .6; }
+html:root .cp-app .hm-dot.on::before { width: 22px; opacity: 1; background: var(--pt-text); }
+html:root .cp-app .hm-count { color: var(--pt-text); white-space: nowrap; }
+html:root .cp-app .hm-arw {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--pt-text); background: transparent; color: var(--pt-text); cursor: pointer;
+}
+html:root .cp-app .hm-arw:disabled { border-color: var(--pt-line); color: var(--pt-text-2); opacity: .5; cursor: default; }
+html:root .cp-app .hm-arw:focus-visible, html:root .cp-app .hm-dot:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html:root .cp-app .hm-dot::before { transition: none; }
+}
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -4634,10 +4718,12 @@ function project(d, st) {
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const games = (n) => `${n} game${n === 1 ? '' : 's'}`;
+const WEEK_TAB = false;
+const reach = (s) => (s === 'week' && !WEEK_TAB ? 'home' : s);
 function initialState(opts) {
     return {
         coach: opts.coach || 'pop',
-        screen: opts.screen || 'home',
+        screen: reach(opts.screen || 'home'),
         openPath: null,
         spCat: null,
         alertKind: 'all',
@@ -4659,6 +4745,7 @@ function initialState(opts) {
         tip: null,
         weekView: 'total',
         savedOpen: false,
+        hotIdx: 0,
         drafted: false,
         ran: {},
         saved: {},
@@ -4735,7 +4822,7 @@ function mount(root, opts = {}) {
             screen('draft', draftScreen(d, st)),
             screen('home', homeScreen(d, st)),
             screen('roster', rosterScreen(d, st)),
-            screen('week', weekScreen(d, st)),
+            WEEK_TAB ? screen('week', weekScreen(d, st)) : '',
             screen('market', marketScreen(d, st)),
             screen('coach', coachScreen(d, st))
         ].join('');
@@ -4744,6 +4831,7 @@ function mount(root, opts = {}) {
         $('.cp-composer').style.display = st.screen === 'coach' ? 'flex' : 'none';
         $('.cp-top').style.display = st.screen === 'draft' ? '' : 'none';
         body().scrollTop = y;
+        setHot(st.hotIdx, 'auto', false);
         resetBar(entering || !keep);
         restoreFocus();
     }
@@ -4858,7 +4946,7 @@ function mount(root, opts = {}) {
     function showScreen(s) {
         if (s !== 'roster')
             st.rsDay = null;
-        st.screen = s;
+        st.screen = reach(s);
     }
     function openAlert(id) {
         const d = DATA[st.coach];
@@ -4917,11 +5005,85 @@ function mount(root, opts = {}) {
         (c.sel ? $('.cp-sheet-b').querySelector(c.sel) : null)?.focus({ preventScroll: true });
         return true;
     };
+    function hotEls() {
+        const car = root.querySelector('.cp-screen.on [data-hotcar]');
+        return car ? { car, slides: [...car.querySelectorAll('[data-hotslide]')] } : null;
+    }
+    function hotLeft(car, s) {
+        return Math.max(0, Math.min(car.scrollWidth - car.clientWidth, s.offsetLeft - (car.clientWidth - s.offsetWidth) / 2));
+    }
+    function setHot(i, scroll, announce = true) {
+        const h = hotEls();
+        if (!h || !h.slides.length)
+            return;
+        const n = h.slides.length;
+        const k = Math.min(Math.max(i, 0), n - 1);
+        const changed = k !== st.hotIdx;
+        st.hotIdx = k;
+        if (scroll)
+            h.car.scrollTo({ left: hotLeft(h.car, h.slides[k]), behavior: scroll });
+        const sec = h.car.closest('.hm-hot');
+        if (!sec)
+            return;
+        sec.querySelectorAll('.hm-dot').forEach((x, j) => x.classList.toggle('on', j === k));
+        const vis = sec.querySelector('.hm-count > [aria-hidden]');
+        if (vis)
+            vis.textContent = `${k + 1} / ${n}`;
+        const sr = sec.querySelector('.hm-count > .sr-only');
+        if (sr && changed && announce)
+            sr.textContent = `Card ${k + 1} of ${n}: ${h.slides[k].getAttribute('aria-label')?.split(': ')[1] ?? ''}`;
+        const prev = sec.querySelector('[data-hotgo="prev"]');
+        const next = sec.querySelector('[data-hotgo="next"]');
+        const lost = document.activeElement;
+        if (prev)
+            prev.disabled = k === 0;
+        if (next)
+            next.disabled = k === n - 1;
+        if (lost === prev && prev?.disabled)
+            next?.focus({ preventScroll: true });
+        if (lost === next && next?.disabled)
+            prev?.focus({ preventScroll: true });
+    }
+    function focusHot() {
+        const q = (s) => root.querySelector(`.cp-screen.on ${s}`);
+        (q(`[data-hotslide="${st.hotIdx}"] button:not([disabled])`) ?? q('.hm-hot button:not([disabled])') ?? q('.hm-hot'))?.focus({ preventScroll: true });
+    }
+    const hotMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    let hotT = 0;
+    root.addEventListener('scroll', (e) => {
+        const car = e.target;
+        if (!(car instanceof HTMLElement) || !car.matches('[data-hotcar]'))
+            return;
+        clearTimeout(hotT);
+        hotT = window.setTimeout(() => {
+            const h = hotEls();
+            if (!h || h.car !== car)
+                return;
+            let best = 0, gap = Infinity;
+            h.slides.forEach((s, j) => { const g = Math.abs(hotLeft(car, s) - car.scrollLeft); if (g < gap) {
+                gap = g;
+                best = j;
+            } });
+            if (best !== st.hotIdx)
+                setHot(best, null);
+        }, 90);
+    }, { capture: true, signal: ac.signal });
+    root.addEventListener('focusin', (e) => {
+        const s = e.target?.closest?.('[data-hotslide]');
+        if (s && Number(s.dataset.hotslide) !== st.hotIdx)
+            setHot(Number(s.dataset.hotslide), hotMotion());
+    }, { signal: ac.signal });
     root.addEventListener('click', (e) => {
         const t = e.target;
         if (!t || typeof t.closest !== 'function')
             return;
         lastTap = t.closest('button, [href], summary') ?? lastTap;
+        const hg = t.closest('[data-hotgo]');
+        if (hg) {
+            const w = hg.dataset.hotgo;
+            setHot(w === 'prev' ? st.hotIdx - 1 : w === 'next' ? st.hotIdx + 1 : Number(w), hotMotion());
+            return;
+        }
         const info = t.closest('[data-info]');
         if (info) {
             const id = info.dataset.info;
@@ -4943,6 +5105,11 @@ function mount(root, opts = {}) {
                 st.spCat = g.dataset.cat;
             if (g.dataset.view)
                 st.weekView = g.dataset.view;
+            if (g.dataset.trkview !== undefined) {
+                st.faView = 'tracker';
+                st.trkSeen = true;
+                st.trk = null;
+            }
             st.moving = null;
             if (shown !== st.screen && !$('.cp-push').hidden)
                 hidePush();
@@ -5041,7 +5208,11 @@ function mount(root, opts = {}) {
         if (t.closest('[data-rsactive]')) {
             startActive();
             render(true);
-            root.querySelector('.cp-screen.on [data-rsactive]')?.focus({ preventScroll: true });
+            const rsa = root.querySelector('.cp-screen.on [data-rsactive]');
+            if (rsa)
+                rsa.focus({ preventScroll: true });
+            else
+                focusHot();
             return;
         }
         if (t.closest('[data-rsundo]')) {
@@ -5099,6 +5270,8 @@ function mount(root, opts = {}) {
             st.tip = null;
             refreshPlayer();
             render(true);
+            if (pws.closest('.hm-hot'))
+                focusHot();
             return;
         }
         const pwu = t.closest('[data-pwundo]');
@@ -5286,12 +5459,16 @@ function mount(root, opts = {}) {
             toast('Saved to your plan.', 'It counts as one of your moves until you run it or undo it.');
             refreshPlayer();
             render(true);
+            if (save.closest('.hm-hot'))
+                focusHot();
             return;
         }
         const uns = t.closest('[data-unsave]');
         if (uns) {
-            delete st.saved[uns.dataset.unsave];
+            const id = uns.dataset.unsave;
+            delete st.saved[id];
             render(true);
+            root.querySelector(`.cp-screen.on [data-save="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
             return;
         }
         if (t.closest('[data-coachpick]')) {
@@ -6067,7 +6244,7 @@ const tabs = (st) => {
     const items = [
         ['home', 'Home'], ['roster', 'Roster'], ['coach', 'Assistant'], ['week', 'My Week'], ['market', 'FA Market'],
     ];
-    return items.map(([k, l]) => `
+    return items.filter(([k]) => k !== 'week' || WEEK_TAB).map(([k, l]) => `
     <button type="button" role="tab" aria-selected="${st.screen === k}" class="cp-tab ${st.screen === k ? 'on' : ''}" data-go="${k}"><span class="cp-tab-i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TAB_ICON[k]}</svg></span><span class="cp-tab-l">${TAB_SHORT[k]}</span></button>`).join('');
 };
 const GEAR = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>';
@@ -6103,6 +6280,7 @@ const lowerThird = (o) => `
     <div class="lt-body${o.info ? ' has-info' : ''}">
       ${o.info || ''}
       <h2>${o.title}</h2>
+      ${o.body || ''}
       ${o.line ? `<p>${o.line}</p>` : ''}
       ${o.tip || ''}
       ${o.actions ? `<div class="rs">${o.actions}</div>` : ''}
@@ -6112,6 +6290,11 @@ const moveTitle = (t) => t.replace(/^(.+?[,·]) /, '$1<br>');
 const saveBtn = (st, id) => st.saved[id]
     ? `<button type="button" class="btn sec" disabled>Saved</button>`
     : `<button type="button" class="btn sec" data-save="${esc(id)}">Save it</button>`;
+const faSaveBtn = (st, name) => savedUndo(st, `fa-${name}`, name);
+const savedUndo = (st, id, what) => st.saved[id]
+    ? `<span class="fa-saved"><span>Saved</span><span aria-hidden="true">·</span><button type="button" class="btn link" data-unsave="${esc(id)}" aria-label="Undo saving ${esc(what)}">Undo</button></span>`
+    : saveBtn(st, id);
+const faSavedMark = (st, name) => st.saved[`fa-${name}`] ? ' <span class="trk-st fa-mark">Saved</span>' : '';
 const saveLink = (st, id) => st.saved[id]
     ? `<button type="button" class="btn link" disabled>Saved</button>`
     : `<button type="button" class="btn link" data-save="${esc(id)}">Save it</button>`;
@@ -6487,6 +6670,142 @@ function alertRow(a, st) {
       ${read ? '' : '<i class="al-dot" aria-hidden="true"></i>'}
     </button></li>`;
 }
+function activePreview(d, st) {
+    const slots = slotsOf(d);
+    const on = (seats) => new Set(seats.filter((n, i) => !!n && isStartSlot(slots[i])));
+    const ins = (a, b) => { const was = on(a); return [...on(b)].filter((n) => !was.has(n)).length; };
+    const sim = { ...st, tmrw: { ...st.tmrw } };
+    const days = [];
+    const cur = seatsOf(d, sim);
+    const want = activeSeats(boardOf(d, sim), TODAY, cur);
+    const nT = ins(cur, want);
+    if (nT) {
+        sim.seats = want;
+        days.push({ date: TODAY, n: nT });
+    }
+    for (const date of WEEK.filter((x) => x > TODAY)) {
+        const before = daySeats(boardOf(d, sim), date);
+        const after = activeSeats(boardOf(d, sim), date, before);
+        const n = ins(before, after);
+        if (!n)
+            continue;
+        for (const k of Object.keys(sim.tmrw))
+            if (k.startsWith(`${d.id}:${date}:`))
+                delete sim.tmrw[k];
+        for (const t of placementsFor(boardOf(d, sim), date, after))
+            sim.tmrw[`${d.id}:${date}:${t.name}`] = t;
+        days.push({ date, n });
+    }
+    return days;
+}
+function hotCards(d, st, next, movesLeft) {
+    const cards = [];
+    const q = next.kind === 'hot' ? next.q : undefined;
+    const basket = d.queue.some((x) => x.fa);
+    const b = basket ? boardOf(d, st) : null;
+    if (next.kind === 'plan')
+        cards.push({ type: 'Move', html: lowerThird({
+                cls: 'hot', tag: 'Move', right: esc(movesWord(next.p.moves)), title: moveTitle(esc(planRun(d, next.p).title)),
+                line: esc(planLine(d, next.p)),
+                actions: planActs(d, st, next.p),
+            }) });
+    else if (q)
+        cards.push({ type: 'Move', html: lowerThird({
+                cls: q.urgency === 'now' ? 'hot' : '',
+                tag: 'Move', right: esc(q.impact), title: moveTitle(esc(q.title)), line: esc(q.gain || q.why),
+                ...(q.gain ? { info: infoBtn(st, 'move-home', 'Why this move'), tip: tipBox(st, 'move-home', q.why) } : {}),
+                actions: `
+      <button type="button" class="btn pri move" data-run="${esc(q.id)}" data-label="${esc(q.title)}"
+              data-meta="${moveMeta(q.cost, q.impact)}" data-team="${esc(q.team || '')}">Run it</button>
+      ${savedUndo(st, q.id, q.title)}`,
+            }) });
+    const tr = d.tracker;
+    const tp = tr?.alert && tr.players.find((p) => p.name === tr.alert.name);
+    const claimed = (n) => !!st.ran[`fa-${n}`] || (!!q && q.fa === n && !!st.ran[q.id]) || d.queue.some((x) => x.fa === n && st.ran[x.id]);
+    if (tp && tp.status !== 'rostered' && !claimed(tp.name) && !faHold(d, st)(tp.name)) {
+        const verb = tp.status === 'waivers' ? 'Claim' : 'Add';
+        cards.push({ type: 'Move', html: lowerThird({
+                cls: 'hot', tag: 'Move', right: tp.status === 'waivers' ? 'Waivers' : 'Free agent',
+                title: `${verb} ${esc(tp.name)}`, line: esc([tp.worth, tp.cost].filter(Boolean).join(' · ')),
+                info: infoBtn(st, 'hot-claim', `Why ${tp.name}`), tip: tipBox(st, 'hot-claim', tp.news),
+                actions: `
+        <button type="button" class="btn pri move" data-run="fa-${esc(tp.name)}" data-label="${verb} ${esc(tp.name)}"
+                data-meta="${moveMeta(tp.cost || '1 waiver claim', tp.worth || 'depth')}" data-team="${esc(tp.team)}">Run it</button>
+        ${faSaveBtn(st, tp.name)}`,
+            }) });
+    }
+    const spot = d.queue.find((x) => x.fa)?.title.match(/drop (.+)$/)?.[1];
+    if (b && spot && !b.plans.some((p) => p.spot === spot)) {
+        const list = pathways(b, spot, dayWord);
+        const p = list[0];
+        if (p && p.steps.length > 1) {
+            const why = [...p.steps.map((s) => s.why),
+                d.board === 'pace' ? 'Points at each player’s average a game.' : 'Field goals and free throws aren’t priced.',
+                `Counted on your week as it stands, with your saved moves. ${p.moves ? `${movesWord(p.moves)} of the ${b.movesLeft} you have left.` : 'No waiver move.'}`];
+            const { label, meta, team } = planRun(d, p);
+            cards.push({ type: 'Pathway', html: lowerThird({
+                    cls: 'pw', tag: 'Pathway', right: `${list.length > 1 ? 'Best · ' : ''}${esc(movesWord(p.moves))}`,
+                    title: `${esc(spot)}’s spot`,
+                    body: `<ol class="pc-pw-steps" aria-label="${esc(p.steps.map(stepWords).join(', then '))}">
+            ${p.steps.map(stepChip).join('<li class="pc-pw-arw" aria-hidden="true">→</li>')}
+          </ol>
+          <p class="pc-pw-net">${planNet(d, p)}</p>`,
+                    info: infoBtn(st, 'hot-pw', 'Why this pathway'),
+                    tip: tipHtml(st, 'hot-pw', why.map((w) => `<p>${esc(w)}</p>`).join('')),
+                    actions: `${p.moves
+                        ? `<button type="button" class="btn pri move" data-run="pw:${esc(p.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}">Run it</button>`
+                        : `<button type="button" class="btn pri move" data-pwrun="${esc(p.id)}">Run it</button>`}
+          <button type="button" class="btn sec" data-pwsave="${esc(p.id)}">Save it</button>`,
+                }) });
+        }
+    }
+    if (b) {
+        const days = activePreview(d, st);
+        const n = days.reduce((s, x) => s + x.n, 0);
+        if (n)
+            cards.push({ type: 'Recommendation', html: lowerThird({
+                    tag: 'Recommendation', right: `${n} start${n === 1 ? '' : 's'}`, title: 'Start active players',
+                    line: esc(`${n} start${n === 1 ? '' : 's'} this week: ${days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${x.n}`).join(', ')}. Everyone who plays starts, every day left.`),
+                    actions: `<button type="button" class="btn pri move" data-rsactive>Start them</button>`,
+                }) });
+    }
+    for (const need of tr?.needs ?? []) {
+        const fillers = tr.players.filter((p) => p.elig.includes(need.pos)).map((p) => p.name);
+        if (fillers.some((n) => claimed(n) || st.saved[`fa-${n}`] || b?.added.has(n)))
+            continue;
+        const [head, ...rest] = need.why.split(': ');
+        cards.push({ type: 'Recommendation', html: lowerThird({
+                tag: 'Recommendation', right: 'Tracker', title: esc(head), line: esc(rest.join(': ')),
+                actions: `<button type="button" class="btn sec" data-go="market" data-trkview>See who fits</button>`,
+            }) });
+    }
+    if (next.kind === 'done' && (!cards.length || next.why === 'out'))
+        cards.unshift({ type: 'Done', html: lowerThird({ cls: 'done', tag: 'Done', right: movesLeft, ...doneWords(d, st, next.why) }) });
+    return cards;
+}
+function hotMoves(d, st, next, movesLeft) {
+    const cards = hotCards(d, st, next, movesLeft);
+    if (!cards.length)
+        return '';
+    const n = cards.length;
+    const i = Math.min(Math.max(st.hotIdx, 0), n - 1);
+    const title = secTitle('Hot moves', esc(movesLeft));
+    if (n === 1)
+        return `<section class="hm-hot" aria-label="Hot moves" tabindex="-1">${title}${cards[0].html}</section>`;
+    return `
+    <section class="hm-hot" aria-roledescription="carousel" aria-label="Hot moves" tabindex="-1">
+      ${title}
+      <div class="hm-car" data-hotcar>
+        ${cards.map((c, k) => `<div class="hm-slide" role="group" aria-roledescription="card" aria-label="${k + 1} of ${n}: ${esc(c.type)}" data-hotslide="${k}">${c.html}</div>`).join('')}
+      </div>
+      <div class="hm-nav">
+        <div class="hm-dots" aria-hidden="true">${cards.map((_, k) => `<button type="button" class="hm-dot${k === i ? ' on' : ''}" tabindex="-1" data-hotgo="${k}"></button>`).join('')}</div>
+        <span class="hm-count" aria-live="polite"><span aria-hidden="true">${i + 1} / ${n}</span><span class="sr-only">Card ${i + 1} of ${n}: ${esc(cards[i].type)}</span></span>
+        <button type="button" class="hm-arw" data-hotgo="prev" aria-label="Previous card"${i === 0 ? ' disabled' : ''}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+        <button type="button" class="hm-arw" data-hotgo="next" aria-label="Next card"${i === n - 1 ? ' disabled' : ''}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>`;
+}
 function homeScreen(d, st) {
     const dr = d.draft;
     const draftBanner = (dr && dr.live && !st.drafted) ? `
@@ -6498,33 +6817,12 @@ function homeScreen(d, st) {
       <span class="clk" aria-label="${esc(dr.clock)} left on the clock">${esc(dr.clock)}</span>
     </button>` : '';
     const pace = d.board === 'pace' ? d.pace : undefined;
-    const seeWeek = `<button type="button" class="vs-more" data-go="week">See the whole week →</button>`;
+    const seeWeek = WEEK_TAB ? `<button type="button" class="vs-more" data-go="week">See the whole week →</button>` : '';
     const { left, next } = nextMove(d, st);
-    const q = next.kind === 'hot' ? next.q : undefined;
-    const badge = !q ? 'Clear'
-        : q.urgency === 'now' ? 'Hot move'
-            : q.urgency === 'watch' || q.urgency === 'plan' ? 'Watching'
-                : 'Later this week';
     const movesLeft = movesLeftWord(left);
-    const move = next.kind === 'done'
-        ? lowerThird({ cls: 'done', tag: 'Done', right: movesLeft, ...doneWords(d, st, next.why) })
-        : next.kind === 'plan'
-            ? lowerThird({
-                cls: 'hot', tag: 'Next move', right: movesLeft, title: moveTitle(esc(planRun(d, next.p).title)),
-                line: esc(planLine(d, next.p)),
-                actions: planActs(d, st, next.p),
-            })
-            : !q ? '' : lowerThird({
-                cls: q.urgency === 'now' ? 'hot' : '',
-                tag: badge, right: movesLeft, title: moveTitle(esc(q.title)), line: esc(q.gain || q.why),
-                ...(q.gain ? { info: infoBtn(st, 'move-home', 'Why this move'), tip: tipBox(st, 'move-home', q.why) } : {}),
-                actions: `
-          <button type="button" class="btn pri move" data-run="${esc(q.id)}" data-label="${esc(q.title)}"
-                  data-meta="${moveMeta(q.cost, q.impact)}" data-team="${esc(q.team || '')}">Run it</button>
-          ${saveBtn(st, q.id)}`,
-            });
+    const move = hotMoves(d, st, next, movesLeft);
     {
-        const score = pace ? scoreCard(d, seeWeek) : detailBlock(d, st, project(d, st), { reset: false, foot: seeWeek });
+        const score = pace ? scoreCard(d, seeWeek) : detailBlock(d, st, project(d, st), { reset: false, foot: seeWeek, likely: true });
         const list = inboxOf(d);
         const rows = list.slice(0, 3).map((a) => alertRow(a, st)).join('');
         const unread = unreadOf(d, st);
@@ -6706,21 +7004,38 @@ const projRow = (d, pr, reset) => {
         ${reset && pr.touched ? `<button type="button" class="slab panel rs-reset" data-resetlineup>Reset</button>` : ''}
       </div>`;
 };
+function likelyLine(st, pr) {
+    const settled = pr.rows.filter((c) => c.lock >= .8);
+    const list = (s) => settled.filter((c) => c.state === s).map((c) => esc(c.k)).join(', ') || 'none for now';
+    const left = daysLeft(SAMPLE_NOW, SAMPLE_WEEK.end);
+    return `
+      <p class="rs-likely"><span><b>Likely won:</b> ${list('w')} · <b>Likely lost:</b> ${list('l')}</span>${infoBtn(st, 'likely', 'What Likely won means')}</p>
+      ${tipBox(st, 'likely', `Likely won or lost: the gap is too wide to close in the ${left} days left, barring a surprise. Leading, trailing and toss-up can still swing. Nothing is final until the week ends.`)}`;
+}
 function detailBlock(d, st, pr, o) {
     const pace = d.board === 'pace' ? d.pace : undefined;
+    const theirsAll = d.week.gpTheirsAll;
+    const mineAll = rosterGp(d, st);
+    const edge = theirsAll == null ? 0 : mineAll - theirsAll;
+    const sign = edge > 0 ? '+' : edge < 0 ? '−' : '';
+    const gamesLeft = theirsAll == null ? `
+        <div class="rs-two">
+          <div class="rs-col rs-gm"><div class="micro">My games left</div><b>${pr.gp}</b></div>
+          <div class="rs-col rs-gm"><div class="micro">Their games left</div><b>${d.week.gpTheirs}</b></div>
+        </div>` : `
+        <div class="rs-col rs-gm rs-gl">
+          <div class="micro">Games left</div>
+          <b>${mineAll} <i>vs</i> ${theirsAll} <em class="${edge > 0 ? 'up' : edge < 0 ? 'down' : ''}">(${sign}${Math.abs(edge)})</em></b>
+        </div>`;
     return `
     <section class="rs-top">
       ${projRow(d, pr, o.reset)}
       <div class="rs-opp">
-        <p class="rs-opp-n"><span class="micro">vs</span>${esc(d.opponent.name)}</p>
-        <div class="rs-two">
-          <div class="rs-col rs-gm"><div class="micro">My games left</div><b>${pr.gp}</b></div>
-          <div class="rs-col rs-gm"><div class="micro">Their games left</div><b>${d.week.gpTheirs}</b></div>
-        </div>
+        <p class="rs-opp-n"><span class="micro">vs</span>${esc(d.opponent.name)}</p>${gamesLeft}
       </div>
       ${pace
         ? `<p class="rs-scoring">${esc(d.scoring || '')}</p>`
-        : `<div class="rs-cats">${catCells(pr)}</div>`}
+        : `<div class="rs-cats">${catCells(pr)}</div>${o.likely ? likelyLine(st, pr) : ''}`}
       ${o.foot ? `<div class="hg-score-f"><span></span>${o.foot}</div>` : ''}
     </section>`;
 }
@@ -6916,7 +7231,7 @@ function trackerView(d, st) {
                     : `<div class="rs">
           <button type="button" class="btn pri grow move" data-run="fa-${esc(p.name)}" data-label="${p.status === 'waivers' ? 'Claim' : 'Add'} ${esc(p.name)}"
                   data-meta="${moveMeta(p.cost || '1 waiver claim', p.worth || 'depth')}" data-team="${esc(p.team)}">Run it</button>
-          ${saveBtn(st, `fa-${p.name}`)}
+          ${faSaveBtn(st, p.name)}
         </div>`;
         const open = st.trk === p.name;
         return `
@@ -6924,7 +7239,7 @@ function trackerView(d, st) {
         <div class="fa-top">
           <button type="button" class="fa-head" data-trk="${esc(p.name)}" aria-expanded="${open}">
             <span class="rs-nm">
-              <b>${esc(p.name)}${elig}</b>
+              <b>${esc(p.name)}${elig}${faSavedMark(st, p.name)}</b>
               <span>${esc(p.team)} · ${esc(p.line)}</span>
               <span>${esc(gamesShort(p.team))}</span>
             </span>
@@ -7066,7 +7381,7 @@ function marketScreen(d, st) {
           <div class="fa-top">
             <button type="button" class="fa-head" data-fa="${esc(o.name)}" aria-expanded="${open}">
               <span class="rs-nm">
-                <b>${esc(o.name)}</b>
+                <b>${esc(o.name)}${faSavedMark(st, o.name)}</b>
                 <span><em class="v1">${esc(o.stat)}</em> · ${esc(o.own)} · ${esc(o.team ? gamesShort(o.team) : o.gp)}</span>
               </span>
               <span class="fa-imp ${n.startsWith('+') ? 'up' : ''}${n === '+1' && u === 'cat' ? ' flip' : ''}">${esc(n)}<i>${esc(u)}</i></span>
@@ -7083,7 +7398,7 @@ function marketScreen(d, st) {
               <div class="rs">
                 <button type="button" class="btn pri grow move" data-run="fa-${esc(o.name)}" data-label="Add ${esc(o.name)}"
                         data-meta="${moveMeta(o.cost, worth(r))}" data-team="${esc(o.team || '')}">Run it</button>
-                ${saveBtn(st, `fa-${o.name}`)}
+                ${faSaveBtn(st, o.name)}
               </div>`}
             </div>` : ''}
         </div>`;
@@ -7316,7 +7631,7 @@ function coachScreen(d, st) {
         if (next.kind === 'done' && next.why === 'out')
             return lowerThird({
                 cls: 'done', tag: 'No moves left', title: moveTitle(esc(title)),
-                line: `You’ve used all ${d.league.moves} of your moves, run or saved. Undo a saved one in My week to get it back.`,
+                line: `You’ve used all ${d.league.moves} of your moves, run or saved. Undo a saved claim on its Free agents row, or a saved move on its player’s card, to get it back.`,
             });
         return lowerThird({ cls: 'done', tag: 'Done', title: moveTitle(esc(title)), line: 'Your pathway already makes this add or drop, so it isn’t offered twice.' })
             + (next.kind === 'plan' ? lowerThird({
