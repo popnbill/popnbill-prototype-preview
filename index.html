@@ -3139,6 +3139,27 @@ html:root .cp-app .fa-st .fa-mark { margin: 0 0 8px; }
 html:root .cp-app .fa-saved .btn.link { min-width: 44px; justify-content: center; }
 html:root .cp-app .fa-none { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 html:root .cp-app .fa-none .btn.link { min-height: 44px; display: inline-flex; align-items: center; }
+html:root .cp-app .fa-scn { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+html:root .cp-app .fa-scn p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; }
+html:root .cp-app .fa-scn .btn.link { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+html:root .cp-app .scn-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+html:root .cp-app .cp-sheet[data-kind="scenario"] .lt { margin-top: 12px; }
+html:root .cp-app .cp-sheet[data-kind="scenario"] .pc-pw-clip { margin-top: 16px; }
+html:root .cp-app .fa-watch {
+  display: flex; flex-direction: column; gap: 12px;
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--pt-line);
+}
+html:root .cp-app .fa-watch > .sec-title { padding-top: 0; }
+html:root .cp-app .trk-sub { padding-top: 4px; }
+html:root .cp-app .trk-sub h3 { margin: 0; color: var(--pt-text); }
+html:root .cp-app .fa-watch h2:focus { outline: none; }
+html:root .cp-app .fa-watch h2:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+html:root .cp-app .fa-tr:has(.rs-clip) .fa-nm { padding-right: 20px; max-width: 204px; }
+html:root .cp-app .fa-pl .rs-clip { right: 8px; top: 22px; bottom: auto; transform: translateY(-50%); }
+html:root .cp-app .fa-tr:has(.fa-st) .fa-pl .rs-clip { top: 17px; }
+html:root .cp-app .pc-news .pc-pw-top { flex-wrap: wrap; gap: 8px; }
+html:root .cp-app .pc-news .pc-pw-top .slab { margin-left: auto; }
+html:root .cp-app .pc-news-f { margin: 2px 0 0; color: var(--pt-text-2); }
 html:root .cp-app .fa-sh-h { display: flex; align-items: center; gap: 12px; }
 html:root .cp-app .fa-sh-h h3 { flex: 1 1 auto; min-width: 0; margin: 0; }
 html:root .cp-app .fa-sh-l { margin: 8px 0 0; }
@@ -3161,7 +3182,7 @@ html:root .cp-app :is(.sec-title h2, .lt-body h2, .fa-sim-b .was, .fa-sim-b .arw
   font-family: var(--type-display); font-weight: 400; font-style: normal;
   font-size: 26px; line-height: 28px; letter-spacing: .01em;
 }
-html:root .cp-app :is(.lt-tag b, .vs-nm, .vs-pic, .rs-nm b, .pick-n b, .cp-coach-btn b, .draft-banner b, .wk-nums b, .fa-nm) {
+html:root .cp-app :is(.lt-tag b, .vs-nm, .vs-pic, .rs-nm b, .pick-n b, .cp-coach-btn b, .draft-banner b, .wk-nums b, .fa-nm, .trk-sub h3) {
   font-family: var(--type-display); font-weight: 400; font-style: normal;
   font-size: 18px; line-height: 22px; letter-spacing: .02em; text-transform: none;
 }
@@ -3201,7 +3222,7 @@ html:root .cp-app .as-prompts .slab.panel {
 html:root .cp-app .cp-push-t > span:last-child { font-size: 14px; line-height: 20px; }
 
 html:root .cp-app :is(.rs-nm span, .rs-when, .wk-d .n, .cp-sheet .hint, .cp-sheet .guard, .foot,
-  .wk-legend span, .lane .l, .cp-toast span, .cp-coach-btn span, .draft-banner span, .tm b, .pc-pw-s b, .pc-pw-arw, .al-m, .rs-active span) {
+  .wk-legend span, .lane .l, .cp-toast span, .cp-coach-btn span, .draft-banner span, .tm b, .pc-pw-s b, .pc-pw-arw, .al-m, .rs-active span, .pc-news-f) {
   font-family: var(--type-text); font-size: 12px; line-height: 16px;
 }
 
@@ -3843,8 +3864,8 @@ const DATA = {
             { id: 'pop-3', kind: 'schedule', at: '2027-01-06T21:00:00-05:00', read: false,
                 text: 'S. Curry has a back-to-back: New York tonight, Detroit on Thursday.',
                 player: 'S. Curry', team: 'GSW', target: { to: 'lineup' } },
-            { id: 'pop-4', kind: 'injury', at: '2027-01-06T20:40:00-05:00', read: false,
-                text: 'Example: when a starter is ruled out, you get one alert with his replacement already picked.',
+            { id: 'pop-4', kind: 'injury', at: '2027-01-06T21:39:00-05:00', read: false,
+                text: 'Scenario: a starter is ruled out, and his replacement is a free agent in your league. Fictional players.',
                 player: 'Example player', target: { to: 'player', name: 'Example player' } },
             { id: 'pop-5', kind: 'schedule', at: '2027-01-06T18:40:00-05:00', read: true,
                 text: 'D. Garland has no game tonight, and nobody on your bench plays either, so your lineup stays as it is.',
@@ -3860,7 +3881,7 @@ const DATA = {
                 player: 'J. Suggs', team: 'ORL', target: { to: 'lineup' } },
         ],
         alerts: [
-            { at: '2027-01-06T21:38:00-05:00', sev: 'ok', head: 'M. Bagley III was just dropped', body: 'He plays center Saturday, the one night you have none. He’s on waivers, so a claim puts you in line. He’s in your Tracker under Free agents.', act: '', kind: 'wire', pin: true },
+            { at: '2027-01-06T21:38:00-05:00', sev: 'ok', head: 'M. Bagley III was just dropped', body: 'He plays center Saturday, the one night you have none. He’s on waivers, so a claim puts you in line. He’s in My watch under Free agents.', act: '', kind: 'wire', pin: true },
             { at: '2027-01-06T21:26:00-05:00', sev: 'warn', head: 'Rookie Get Cookie’s top scorer plays 2 more games this week', body: 'Their scoring slows after Friday. Your +14 lead in PTS should hold without a move.', act: '', kind: 'star' },
             { at: '2027-01-06T21:00:00-05:00', sev: 'warn', head: 'M. Bridges plays tonight', body: 'The Knicks are at Golden State, the last tip-off of the night. He’s already in your lineup, so there’s nothing to do.', act: '', kind: 'star', pin: true },
             { at: '2027-01-06T20:40:00-05:00', sev: 'auto', head: 'Example: how an injury alert reads', body: 'When a starter is ruled out, you get one alert with the replacement already picked, and only if it changes your week. Nobody on this sample roster is injured.', act: '', kind: 'injury' },
@@ -3997,8 +4018,8 @@ const DATA = {
             { id: 'pts-2', kind: 'schedule', at: '2027-01-06T21:00:00-05:00', read: false,
                 text: 'S. Curry has a back-to-back: New York tonight, Detroit on Thursday.',
                 player: 'S. Curry', team: 'GSW', target: { to: 'lineup' } },
-            { id: 'pts-3', kind: 'injury', at: '2027-01-06T20:40:00-05:00', read: false,
-                text: 'Example: when a starter is ruled out, you get one alert with a replacement who plays that night.',
+            { id: 'pts-3', kind: 'injury', at: '2027-01-06T21:39:00-05:00', read: false,
+                text: 'Scenario: a starter is ruled out, and his replacement is a free agent in your league. Fictional players.',
                 player: 'Example player', target: { to: 'player', name: 'Example player' } },
             { id: 'pts-4', kind: 'schedule', at: '2027-01-06T18:40:00-05:00', read: true,
                 text: 'D. Garland has no game tonight, and nobody on your bench plays either, so your lineup stays as it is.',
@@ -4366,9 +4387,9 @@ const FREE_AGENTS = {
 const DEFAULT_SORT = { pop: 'helps', pts: 'fpts' };
 function weakCats(id) {
     const d = DATA[id];
-    const fromTracker = d.tracker?.cats.map((c) => c.cat) ?? [];
-    if (fromTracker.length)
-        return fromTracker;
+    const fromWatch = d.tracker?.cats.map((c) => c.cat) ?? [];
+    if (fromWatch.length)
+        return fromWatch;
     return (d.cats ?? []).filter((c) => c.play && c.state !== 'w' && c.dir > 0 && !c.k.endsWith('%')).map((c) => c.k);
 }
 const STAT = { PTS: 'pts', REB: 'reb', AST: 'ast', STL: 'stl', BLK: 'blk', '3PM': 'tpm' };
@@ -4386,6 +4407,7 @@ const POSITIONS = ['PG', 'SG', 'SF', 'PF', 'C'];
 function filterFreeAgents(list, f) {
     return list.filter((p) => (!f.pos || p.elig.includes(f.pos)) && p.gp >= (f.minGames ?? 0));
 }
+
 
 
 
@@ -4457,13 +4479,26 @@ function pool(d) {
     }
     return [...out.values()].filter((w) => w.how !== 'contested' && w.team);
 }
+function listWho(d, name) {
+    const p = (d.id === 'pop' || d.id === 'pts' ? FREE_AGENTS[d.id] : []).find((x) => x.name === name);
+    if (!p)
+        return undefined;
+    const line = d.board === 'pace' ? { FP: p.fpts ?? 0 }
+        : { PTS: p.pts, REB: p.reb, AST: p.ast, STL: p.stl, BLK: p.blk, '3PM': p.tpm };
+    return { name: p.name, team: p.team, elig: p.elig, line, fa: true, from: p.status === 'waivers' ? DAYS[2] ?? TOMORROW : TOMORROW, how: p.status };
+}
+function poolAll(d) {
+    const own = pool(d);
+    const ids = d.id === 'pop' || d.id === 'pts' ? FREE_AGENTS[d.id] : [];
+    return [...own, ...ids.filter((p) => !own.some((w) => w.name === p.name)).map((p) => listWho(d, p.name)).filter(Boolean)];
+}
 const rosterWho = (r, pts) => ({ name: r.name, team: r.team, elig: r.elig, line: pts ? parseLine(r.tag) : parseLine(r.line, r.tag) });
 const isPts = (b) => b.d.board === 'pace';
 const lineOf = (b, name) => {
     const r = b.d.roster.find((x) => x.name === name);
     if (r)
         return rosterWho(r, isPts(b)).line;
-    return pool(b.d).find((w) => w.name === name)?.line ?? {};
+    return poolAll(b.d).find((w) => w.name === name)?.line ?? {};
 };
 function fills(b) {
     return [
@@ -4765,18 +4800,19 @@ function pathways(b, name, word) {
     const sig = new Set();
     list = list.filter((p) => { const k = pts ? `${p.moves}` : `${p.catGain}|${p.games}|${p.moves}`; if (sig.has(k))
         return false; sig.add(k); return true; });
-    const beats = (q, p) => {
-        if (q === p || q.moves > p.moves)
-            return false;
-        if (pts)
-            return (q.line.FP ?? 0) >= (p.line.FP ?? 0);
-        if (q.moves === p.moves)
-            return q.catGain >= p.catGain && q.games >= p.games && q.value >= p.value;
-        return q.catGain >= p.catGain && p.games - q.games < p.moves - q.moves;
-    };
+    const beats = beatsBy(pts);
     list = list.filter((p) => !list.some((q) => beats(q, p)));
     return list.slice(0, 3);
 }
+const beatsBy = (pts) => (q, p) => {
+    if (q === p || q.moves > p.moves)
+        return false;
+    if (pts)
+        return (q.line.FP ?? 0) >= (p.line.FP ?? 0);
+    if (q.moves === p.moves)
+        return q.catGain >= p.catGain && q.games >= p.games && q.value >= p.value;
+    return q.catGain >= p.catGain && p.games - q.games < p.moves - q.moves;
+};
 const worth = (p, pts) => pts ? (p.line.FP ?? 0) > 0.05
     : p.catGain > 0 || (p.catGain === 0 && p.games > 0 && !p.cats.some((c) => c.to !== c.from));
 const rank = (pts) => (a, c) => pts
@@ -4789,11 +4825,32 @@ function bestMove(b, word) {
     return benchOf(b).flatMap((r) => pathways(b, r.name, word).filter((p) => p.moves > 0).slice(0, 1))
         .sort((a, c) => better(c, a))[0] ?? null;
 }
+function faPlans(b, name, word) {
+    if (b.added.has(name) || b.movesLeft <= 0)
+        return [];
+    const who = poolAll(b.d).find((w) => w.name === name);
+    if (!who)
+        return [];
+    const pts = isPts(b);
+    const out = [];
+    const beats = beatsBy(pts);
+    for (const spot of benchOf(b)) {
+        if (b.plans.some((p) => p.spot === spot.name))
+            continue;
+        const stay = evaluate(b, spot, [{ who: rosterWho(spot, pts), from: TODAY }], word);
+        for (const date of DAYS.filter((x) => x > TODAY && x >= (who.from ?? TOMORROW))) {
+            const p = evaluate(b, spot, [{ who: rosterWho(spot, pts), from: TODAY }, { who, from: date }], word);
+            if (p && worth(p, pts) && !(stay && beats(stay, p)))
+                out.push(p);
+        }
+    }
+    return out.sort((a, c) => rank(pts)(c, a));
+}
 function planOf(b, name, chain, word) {
     const spot = b.d.roster.find((r) => r.name === name);
     if (!spot)
         return null;
-    const fas = pool(b.d);
+    const fas = poolAll(b.d);
     const segs = [{ who: rosterWho(spot, isPts(b)), from: TODAY }];
     for (const c of chain) {
         const w = fas.find((f) => f.name === c.name);
@@ -4908,7 +4965,6 @@ function initialState(opts) {
         faPos: null,
         faMin: 0,
         faDay: null,
-        faView: 'adds',
         stars: {},
         needs: null,
         needCats: null,
@@ -5136,20 +5192,36 @@ function mount(root, opts = {}) {
                 root.querySelector(`.cp-screen.on [data-alert="${CSS.escape(a.id)}"]`)?.focus({ preventScroll: true });
             if (d.roster.some((r) => r.name === tg.name))
                 openPlayer(tg.name);
+            else if (a.kind === 'injury')
+                openScenario();
             else
                 openExample(a);
             return;
         }
         closeSheet();
         if (tg.to === 'tracker' && d.tracker) {
-            showScreen('market');
-            st.faView = 'tracker';
-            st.trkSeen = true;
-            st.trk = tg.name && d.tracker.players.some((p) => p.name === tg.name) ? tg.name : null;
+            toWatch(tg.name && d.tracker.players.some((p) => p.name === tg.name) ? tg.name : null);
+            return;
         }
-        else
-            st.screen = 'roster';
+        st.screen = 'roster';
         render();
+    }
+    function toWatch(name) {
+        closeSheet();
+        showScreen('market');
+        st.trkSeen = true;
+        st.trk = name;
+        render();
+        const el = root.querySelector(name ? `.cp-screen.on [data-trk="${CSS.escape(name)}"]` : '.cp-screen.on #fa-watch')
+            ?? root.querySelector('.cp-screen.on #fa-watch');
+        if (!el)
+            return;
+        const top = el.getBoundingClientRect().top - body().getBoundingClientRect().top + body().scrollTop;
+        body().scrollTop = Math.max(0, top - 12 - (parseFloat(getComputedStyle(root).getPropertyValue('--cp-hdr-h')) || 0));
+        (name ? el : el.querySelector('h2'))?.focus({ preventScroll: true });
+    }
+    function openScenario() {
+        openSheet(scenarioHtml(DATA[st.coach], st), 'scenario');
     }
     function openExample(a) {
         openSheet(`
@@ -5165,9 +5237,11 @@ function mount(root, opts = {}) {
     let cardBack = null;
     const fromCard = () => {
         const sh = $('.cp-sheet');
-        if (cardOf && sh.classList.contains('on') && sh.dataset.kind === 'player') {
+        const kind = sh.dataset.kind;
+        const name = kind === 'player' ? cardOf : kind === 'fa' ? faOf : null;
+        if (name && sh.classList.contains('on')) {
             const a = lastTap ? [...lastTap.attributes].find((x) => x.name.startsWith('data-')) : undefined;
-            cardBack = { name: cardOf, sel: a ? `[${a.name}="${CSS.escape(a.value)}"]` : '' };
+            cardBack = { kind: kind, name, sel: a ? `[${a.name}="${CSS.escape(a.value)}"]` : '' };
         }
         return !!cardBack;
     };
@@ -5176,8 +5250,11 @@ function mount(root, opts = {}) {
         if (!c)
             return false;
         cardBack = null;
-        openPlayer(c.name);
-        (c.sel ? $('.cp-sheet-b').querySelector(c.sel) : null)?.focus({ preventScroll: true });
+        if (c.kind === 'fa')
+            openFa(c.name);
+        else
+            openPlayer(c.name);
+        (c.sel ? $('.cp-sheet-b').querySelector(c.sel) : null)?.focus();
         return true;
     };
     function hotEls() {
@@ -5277,16 +5354,19 @@ function mount(root, opts = {}) {
         const go = t.closest('[data-go]');
         if (go) {
             const g = go;
+            if (g.dataset.trkview !== undefined) {
+                st.moving = null;
+                if (shown !== 'market' && !$('.cp-push').hidden)
+                    hidePush();
+                toWatch(null);
+                arrivePush();
+                return;
+            }
             showScreen(g.dataset.go);
             if (g.dataset.cat)
                 st.spCat = g.dataset.cat;
             if (g.dataset.view)
                 st.weekView = g.dataset.view;
-            if (g.dataset.trkview !== undefined) {
-                st.faView = 'tracker';
-                st.trkSeen = true;
-                st.trk = null;
-            }
             st.moving = null;
             if (shown !== st.screen && !$('.cp-push').hidden)
                 hidePush();
@@ -5444,11 +5524,16 @@ function mount(root, opts = {}) {
             const p = commitPlan((pws.dataset.pwrun ?? pws.dataset.pwsave), run);
             if (p)
                 toast(run ? 'Done, in the prototype.' : 'Saved to your plan.', run ? 'The first step is set; the rest wait for their days.' : 'Each step waits for its day. Undo it from his card.');
+            const hot = !!pws.closest('.hm-hot');
+            const inFa = !!pws.closest('.cp-sheet') && $('.cp-sheet').dataset.kind === 'fa';
             st.tip = null;
             refreshPlayer();
             render(true);
-            if (pws.closest('.hm-hot'))
+            refreshFa();
+            if (hot)
                 focusHot();
+            else if (inFa)
+                $('.cp-sheet-b').querySelector('[data-pwundo]')?.focus({ preventScroll: true });
             return;
         }
         const pwu = t.closest('[data-pwundo]');
@@ -5467,9 +5552,13 @@ function mount(root, opts = {}) {
                     if (q.fa && q.title.endsWith(`drop ${pwu.dataset.pwundo}`))
                         delete st.saved[q.id];
             }
+            const inFa = !!pwu.closest('.cp-sheet') && $('.cp-sheet').dataset.kind === 'fa';
             st.tip = null;
             refreshPlayer();
             render(true);
+            refreshFa();
+            if (inFa)
+                $('.cp-sheet-b').querySelector('[data-pwsave]')?.focus({ preventScroll: true });
             return;
         }
         const inplay = t.closest('[data-inplay]');
@@ -5490,28 +5579,7 @@ function mount(root, opts = {}) {
         }
         const fs = t.closest('[data-fasort]');
         if (fs) {
-            const k = fs.dataset.fasort;
-            const cur = faSortOf(DATA[st.coach], st).key;
-            if (k === cur && k !== 'helps')
-                st.faRev = !st.faRev;
-            else {
-                st.faSort = k;
-                st.faRev = false;
-            }
-            st.tip = null;
-            faRedraw(`[data-fasort="${k}"]`);
-            const w = root.querySelector('.cp-screen.on .fa-wrap');
-            const h = w?.querySelector('th.on');
-            const pin = w?.querySelector('thead .fa-pl');
-            if (w && h && pin) {
-                const wr = w.getBoundingClientRect(), hr = h.getBoundingClientRect();
-                const k = wr.width / w.offsetWidth || 1;
-                const left = pin.getBoundingClientRect().right, right = wr.left + k * (w.clientLeft + w.clientWidth);
-                if (hr.left < left)
-                    w.scrollLeft -= Math.ceil((left - hr.left) / k);
-                else if (hr.right > right)
-                    w.scrollLeft += Math.ceil((hr.right - right) / k);
-            }
+            faSortBy(fs.dataset.fasort, `[data-fasort="${fs.dataset.fasort}"]`);
             return;
         }
         const fp = t.closest('[data-fapos]');
@@ -5544,15 +5612,6 @@ function mount(root, opts = {}) {
             faSay();
             return;
         }
-        const fv = t.closest('[data-faview]');
-        if (fv) {
-            st.faView = fv.dataset.faview;
-            if (st.faView === 'tracker')
-                st.trkSeen = true;
-            st.trk = null;
-            render(true);
-            return;
-        }
         const star = t.closest('[data-star]');
         if (star) {
             const n = star.dataset.star;
@@ -5567,6 +5626,7 @@ function mount(root, opts = {}) {
         if (trk) {
             const n = trk.dataset.trk;
             st.trk = st.trk === n ? null : n;
+            st.trkSeen = true;
             render(true);
             return;
         }
@@ -5617,13 +5677,8 @@ function mount(root, opts = {}) {
                 return;
             }
             if (a) {
-                closeSheet();
-                showScreen('market');
-                st.faView = 'tracker';
-                st.trk = a.name;
                 st.pushed = true;
-                st.trkSeen = true;
-                render();
+                toWatch(a.name);
             }
             return;
         }
@@ -5665,10 +5720,19 @@ function mount(root, opts = {}) {
             openAlert(al.dataset.alert);
             return;
         }
+        if (t.closest('[data-scenario]')) {
+            openScenario();
+            return;
+        }
         const sp = t.closest('[data-sp]');
         if (sp) {
-            st.spCat = sp.dataset.sp;
-            render(true);
+            const k = sp.dataset.sp;
+            st.spCat = k;
+            const col = spSort(DATA[st.coach], k);
+            if (col)
+                faSortBy(col, `[data-sp="${k}"]`);
+            else
+                faRedraw(`[data-sp="${k}"]`);
             return;
         }
         const run = t.closest('[data-run]');
@@ -5735,7 +5799,6 @@ function mount(root, opts = {}) {
             st.faPos = null;
             st.faMin = 0;
             st.faDay = null;
-            st.faView = 'adds';
             st.trk = null;
             st.seats = null;
             st.moving = null;
@@ -5910,7 +5973,7 @@ function mount(root, opts = {}) {
     document.addEventListener('keydown', onKey, { signal: ac.signal });
     let opener = null;
     let refocus = null;
-    const TWIN_ATTRS = ['data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fapos', 'data-famin', 'data-faday', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-faview', 'data-needs', 'data-trk', 'data-info'];
+    const TWIN_ATTRS = ['data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fapos', 'data-famin', 'data-faday', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-trk', 'data-info'];
     const twinOf = (el) => {
         const a = TWIN_ATTRS.find((n) => el.hasAttribute(n));
         return a ? `[${a}="${CSS.escape(el.getAttribute(a) || '')}"]` : '';
@@ -5936,7 +5999,17 @@ function mount(root, opts = {}) {
         }
         $('.cp-sheet-b').innerHTML = html;
         $('.cp-sheet').dataset.kind = kind;
-        $('.cp-sheet').setAttribute('aria-label', $('.cp-sheet-b h3')?.textContent?.trim() || 'Time zone');
+        $('.cp-sheet').scrollTop = 0;
+        $('.cp-sheet-b').scrollTop = 0;
+        const h3 = $('.cp-sheet-b').querySelector('h3');
+        $('.cp-sheet').setAttribute('aria-label', h3?.dataset.name || h3?.textContent?.trim() || 'Time zone');
+        const lead = $('.cp-sheet-b').querySelector('.scn-lead');
+        if (lead) {
+            lead.id = 'cp-sheet-lead';
+            $('.cp-sheet').setAttribute('aria-describedby', lead.id);
+        }
+        else
+            $('.cp-sheet').removeAttribute('aria-describedby');
         $('.cp-sheet').removeAttribute('inert');
         $('.cp-sheet').classList.add('on');
         $('.cp-scrim').classList.add('on');
@@ -6062,6 +6135,29 @@ function mount(root, opts = {}) {
             w.scrollLeft = x;
         sels.some(focusOn);
     }
+    function faSortBy(k, focus) {
+        const cur = faSortOf(DATA[st.coach], st).key;
+        if (k === cur && k !== 'helps')
+            st.faRev = !st.faRev;
+        else {
+            st.faSort = k;
+            st.faRev = false;
+        }
+        st.tip = null;
+        faRedraw(focus);
+        const w = root.querySelector('.cp-screen.on .fa-wrap');
+        const h = w?.querySelector('th.on');
+        const pin = w?.querySelector('thead .fa-pl');
+        if (w && h && pin) {
+            const wr = w.getBoundingClientRect(), hr = h.getBoundingClientRect();
+            const s = wr.width / w.offsetWidth || 1;
+            const left = pin.getBoundingClientRect().right, right = wr.left + s * (w.clientLeft + w.clientWidth);
+            if (hr.left < left)
+                w.scrollLeft -= Math.ceil((left - hr.left) / s);
+            else if (hr.right > right)
+                w.scrollLeft += Math.ceil((hr.right - right) / s);
+        }
+    }
     function faSay() {
         const el = root.querySelector('.cp-screen.on [data-falive]');
         if (el)
@@ -6087,7 +6183,7 @@ function mount(root, opts = {}) {
       <p class="sub">${esc(`${where} · ${r.line} · ${r.tag}`)}</p>
       ${call.html}
       ${dc.html}
-      ${pw.html}
+      ${pw.html || rosterNews(d, r)}
       <details class="pc-more">
         <summary><span class="micro">His week</span><span class="pc-more-n">${esc(games(r.gp))} left</span></summary>
         <div class="recap">
@@ -6148,7 +6244,9 @@ function mount(root, opts = {}) {
         const d = DATA[st.coach];
         const spot = id.split('|')[0];
         const b = boardOf(d, st);
-        const p = pathways(b, spot, dayWord).find((x) => x.id === id);
+        const fa = id.split('>')[1]?.replace(/@[^@]*$/, '');
+        const p = pathways(b, spot, dayWord).find((x) => x.id === id)
+            ?? (fa ? faPlans(b, fa, dayWord).find((x) => x.id === id) : undefined);
         if (!p)
             return null;
         p.steps.forEach((s, i) => { s.status = run && i === 0 ? 'done' : 'saved'; });
@@ -6350,7 +6448,7 @@ function mount(root, opts = {}) {
         <b>${esc(a.head)}</b>
         <span>${esc(a.body)}</span>
       </span>`;
-        el.setAttribute('aria-label', `Alert: ${a.head}. ${a.body} Open it in the ${to === 'coach' ? 'Assistant' : 'Tracker'}.`);
+        el.setAttribute('aria-label', `Alert: ${a.head}. ${a.body} Open it in ${to === 'coach' ? 'the Assistant' : 'My watch'}.`);
         pd = null;
         el.classList.remove('drag');
         el.style.transform = '';
@@ -6680,7 +6778,7 @@ function boardOf(d, st) {
     const b = {
         d, slots, week: st.seats ?? lu.platform, tonight: seatsOf(d, st),
         cats: project(d, st).rows.map((c) => ({ k: c.k, mine: numOf(c.mineNow), theirs: numOf(c.theirs), dir: c.dir, state: c.state, pct: isPct(c) })),
-        tmrw: mine(st.tmrw), plans: mine(st.paths), added: new Set(), movesLeft: d.league.moves,
+        tmrw: mine(st.tmrw), plans: mine(st.paths), added: new Set(), movesLeft: movesOf(d),
     };
     for (const q of d.queue) {
         const drop = q.fa ? /drop (.+)$/.exec(q.title)?.[1] : undefined;
@@ -6702,9 +6800,11 @@ function boardOf(d, st) {
             added.add(q.fa);
     }
     b.added = added;
-    b.movesLeft = Math.max(0, d.league.moves - added.size);
+    b.movesLeft = Math.max(0, movesOf(d) - added.size);
     return b;
 }
+const UNLIMITED_MOVES = true;
+const movesOf = (d) => (UNLIMITED_MOVES ? Infinity : d.league.moves);
 function overtaken(d, st, q) {
     if (!q.fa || st.ran[q.id])
         return false;
@@ -6770,7 +6870,7 @@ function whoOn(d, name) {
     const r = d.roster.find((x) => x.name === name);
     if (r)
         return r;
-    const w = pool(d).find((x) => x.name === name);
+    const w = poolAll(d).find((x) => x.name === name);
     return w ? { pos: 'BN', name: w.name, line: '', tag: '', gp: 0, status: 'fa', team: w.team, elig: w.elig } : undefined;
 }
 function moveTargets(d, st, name) {
@@ -6819,6 +6919,189 @@ const MINI_CLIP = `<span class="rs-clip" role="img" aria-label="Has a recommenda
   <path d="M4.6 1.4h4.8" stroke="#FFFFFF" stroke-width=".5" stroke-linecap="round" opacity=".9"/>
   <rect x="5.2" y="2.5" width="3.6" height="2.5" rx=".8" fill="#16181B"/>
 </svg></span>`;
+const clipBoard = (inner, label = '', cls = '') => `
+        <figure class="pt-clipboard cp-clipboard cp-pclip${cls ? ` ${cls}` : ''}"${label ? ` aria-label="${esc(label)}"` : ''}>
+          <div class="pt-clipboard__board">${CLIP_HTML}
+            <div class="pt-clipboard__sheet">${inner}
+            </div>
+          </div>
+        </figure>`;
+const clipNote = (shown, said, tick = true) => `<li class="pt-clipboard__note${tick ? ' pt-clipboard__note--check' : ''}"><span aria-hidden="true">${esc(shown)}</span><span class="sr-only">${esc(said)}</span></li>`;
+const ord = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
+const gamesLeftLine = (team) => {
+    const g = team ? gamesLeft(team) : [];
+    return g.length ? `${games(g.length)} left · ${g.map((x) => weekday(ymd(x.tip, ET))).join(', ')}` : 'No games left this week';
+};
+const rankIn = (v, all) => 1 + all.filter((x) => x > v + 1e-9).length;
+function newsClip(notes) {
+    if (!notes.length)
+        return '';
+    return `
+      <div class="pc-pw-p pc-pw-clip pc-news">
+        ${clipBoard(`
+              <div class="pc-pw-top"><span class="micro">News summary</span><span class="slab">Sample · not real news</span></div>
+              <ol class="pt-clipboard__notes">
+                ${notes.map(([shown, said]) => clipNote(shown, said, false)).join('')}
+              </ol>
+              <p class="pc-news-f">Written from our sample numbers, not from real reports.</p>`, 'News summary, sample, not real news', 'pc-news-b')}
+      </div>`;
+}
+const FA_STATS = [
+    { k: 'stl', code: 'STL' }, { k: 'blk', code: 'BLK' }, { k: 'tpm', code: '3PM' },
+    { k: 'reb', code: 'REB' }, { k: 'ast', code: 'AST' }, { k: 'pts', code: 'PTS' },
+];
+function faNews(d, p) {
+    const all = faPool(d) ?? [];
+    const n = all.length;
+    if (d.board === 'pace') {
+        const r = rankIn(p.fpts ?? 0, all.map((x) => x.fpts ?? 0));
+        return newsClip([
+            [`${(p.fpts ?? 0).toFixed(1)} fantasy points a game`, `${(p.fpts ?? 0).toFixed(1)} fantasy points a game`],
+            [`${ord(r)} of ${n} free agents`, `${ord(r)} of ${n} free agents in fantasy points`],
+            [gamesLeftLine(p.team), gamesLeftLine(p.team)],
+            [`${p.mpg} minutes a game`, `${p.mpg} minutes a game`],
+        ]);
+    }
+    const best = FA_STATS.map((s) => ({ ...s, r: rankIn(p[s.k], all.map((x) => x[s.k])) }))
+        .sort((a, b) => a.r - b.r)[0];
+    const line = `${p.pts.toFixed(1)} pts · ${p.reb.toFixed(1)} reb · ${p.ast.toFixed(1)} ast`;
+    return newsClip([
+        [line, `${p.pts.toFixed(1)} points, ${p.reb.toFixed(1)} rebounds and ${p.ast.toFixed(1)} assists a game`],
+        ...(best && best.r <= 10 ? [[`${ord(best.r)} of ${n} free agents in ${catName(best.code).toLowerCase()} (${p[best.k].toFixed(1)})`,
+                `${ord(best.r)} of ${n} free agents in ${catName(best.code).toLowerCase()}, ${p[best.k].toFixed(1)} a game`]] : []),
+        [gamesLeftLine(p.team), gamesLeftLine(p.team)],
+        [`${p.mpg} minutes a game`, `${p.mpg} minutes a game`],
+    ]);
+}
+function rosterNews(d, r) {
+    const pts = d.board === 'pace';
+    const me = pts ? parseLine(r.tag) : parseLine(r.line, r.tag);
+    const lines = d.roster.filter((x) => x.team).map((x) => (pts ? parseLine(x.tag) : parseLine(x.line, x.tag)));
+    if (!r.team || (pts ? me.FP === undefined : me.PTS === undefined))
+        return '';
+    if (pts) {
+        const k = rankIn(me.FP ?? 0, lines.map((l) => l.FP ?? 0));
+        return newsClip([
+            [`${(me.FP ?? 0).toFixed(1)} fantasy points a game`, `${(me.FP ?? 0).toFixed(1)} fantasy points a game`],
+            [k === 1 ? 'The most on your roster' : `${ord(k)} on your roster`, k === 1 ? 'The most on your roster' : `${ord(k)} on your roster in fantasy points`],
+            [gamesLeftLine(r.team), gamesLeftLine(r.team)],
+        ]);
+    }
+    const keys = ['STL', 'BLK', '3PM', 'REB', 'AST', 'PTS'].filter((k) => me[k] !== undefined);
+    const best = keys.map((k) => ({ k, r: rankIn(me[k] ?? 0, lines.map((l) => l[k] ?? 0)) })).sort((a, b) => a.r - b.r)[0];
+    const said = (k) => catName(k).toLowerCase();
+    return newsClip([
+        [`${(me.PTS ?? 0).toFixed(1)} pts · ${(me.REB ?? 0).toFixed(1)} reb · ${(me.AST ?? 0).toFixed(1)} ast`,
+            `${(me.PTS ?? 0).toFixed(1)} points, ${(me.REB ?? 0).toFixed(1)} rebounds and ${(me.AST ?? 0).toFixed(1)} assists a game`],
+        ...(best && best.r <= 3 ? [[best.r === 1 ? `The most ${said(best.k)} on your roster (${(me[best.k] ?? 0).toFixed(1)})` : `${ord(best.r)} on your roster in ${said(best.k)} (${(me[best.k] ?? 0).toFixed(1)})`,
+                best.r === 1 ? `The most ${said(best.k)} on your roster, ${(me[best.k] ?? 0).toFixed(1)} a game` : `${ord(best.r)} on your roster in ${said(best.k)}, ${(me[best.k] ?? 0).toFixed(1)} a game`]] : []),
+        [gamesLeftLine(r.team), gamesLeftLine(r.team)],
+    ]);
+}
+function faClip(d, st, p, own, name) {
+    const b = boardOf(d, st);
+    const pts = d.board === 'pace';
+    const tip = `fapw-${name}`;
+    if (!p.steps.some((s) => s.kind === 'add'))
+        return '';
+    const { label, meta, team } = planRun(d, p);
+    const why = [...p.steps.map((s) => s.why),
+        pts ? 'Points at each player’s average a game.' : 'Field goals and free throws aren’t priced.',
+        `Counted on your week as it stands, with your saved moves. ${movesOfLeft(p.moves, b.movesLeft + (own ? p.moves : 0))}`];
+    const notes = p.steps.flatMap((s) => s.kind === 'start'
+        ? [clipNote(`${stepDays(s)} — Play ${p.spot}`, `${p.spot} plays ${dayWord(s.date)}`)]
+        : [clipNote(`${dayWord(s.date)} — Drop ${s.drop}`, `Drop ${s.drop} ${dayWord(s.date)}`),
+            clipNote(stepNote(s), `Add ${s.name}, who plays ${s.fills.map((f) => dayWord(f.date)).join(', ')}${s.status ? `, ${stepState(s)}` : ''}`)]);
+    const acts = own
+        ? (p.steps.some((s) => s.status === 'saved' || (s.status === 'done' && s.kind === 'start'))
+            ? `<button type="button" class="btn sec" data-pwundo="${esc(p.spot)}">${p.steps.some((s) => s.status === 'done' && s.kind === 'add') ? 'Undo the rest' : 'Undo'}</button>` : '')
+        : `<button type="button" class="btn pri grow move" data-run="pw:${esc(p.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}">Run it</button>
+       <button type="button" class="btn sec" data-pwsave="${esc(p.id)}">Save it</button>`;
+    return `
+      <div class="pc-pw-p pc-pw-clip">
+        ${clipBoard(`
+              <div class="pc-pw-top">
+                <span class="micro">${own ? 'Your pathway' : 'Pick-up plan'}</span>
+                <span class="micro">${esc(movesWord(p.moves))}</span>
+                ${infoBtn(st, tip, 'Why this pick-up plan')}
+              </div>
+              <ol class="pt-clipboard__notes">${notes.join('')}</ol>
+              <p class="pc-pw-net">${planNet(d, p)}</p>
+              ${tipHtml(st, tip, why.map((w) => `<p>${esc(w)}</p>`).join(''))}`, own ? 'Your pathway' : 'Pick-up plan')}
+        ${acts ? `<div class="rs">${acts}</div>` : ''}
+      </div>`;
+}
+const INJURY_SCENARIO = {
+    out: 'Example Starter', pos: 'small forward', weeks: 'about two weeks',
+    sub: 'Example Backup',
+    line: { PTS: 14.8, REB: 5.2, AST: 2.1, STL: 1.6, BLK: 0.4, '3PM': 1.8 }, fp: 29.6, mins: 30,
+    days: ['Thu', 'Sat', 'Sun'],
+};
+function scenarioHtml(d, st) {
+    const s = INJURY_SCENARIO;
+    const n = s.days.length;
+    const pts = d.board === 'pace';
+    const b = boardOf(d, st);
+    const drop = d.roster.find((r) => r.pos === 'BN' && !b.plans.some((p) => p.spot === r.name))?.name;
+    const stl = pts ? null : faSim(project(d, st), `${s.line.STL} STL/g`, n);
+    const flip = stl && stl.gain >= 1 ? ' flips' : stl && stl.gain > 0 ? ' levels' : '';
+    const net = pts
+        ? `<b>+${n} games</b> · +${(s.fp * n).toFixed(1)} pts`
+        : `<b>+${n} games</b> · <span class="${flip ? 'won' : ''}">STL +${(s.line.STL * n).toFixed(1)}${flip}</span>`;
+    const days = s.days.join(' · ');
+    const stats = pts
+        ? `${s.fp.toFixed(1)} fantasy points · ${s.mins} minutes a game`
+        : `${s.line.PTS} pts · ${s.line.REB} reb · ${s.line.STL} stl · ${s.mins} minutes a game`;
+    return `
+    <h3 data-name="Scenario: Starter out">Starter out</h3>
+    <p class="sub scn-lead"><span class="slab">Scenario</span><span>Fictional players, sample numbers. Nobody real is hurt.</span></p>
+    <section class="lt pc-call" aria-label="Who is out">
+      <div class="lt-tag"><b>Out</b><span>${esc(s.weeks[0].toUpperCase() + s.weeks.slice(1))}</span></div>
+      <div class="lt-body"><p>${esc(s.out)}, the starting ${esc(s.pos)} of an example team, is ruled out for ${esc(s.weeks)}.</p></div>
+    </section>
+    <section class="lt pc-call" aria-label="Who replaces him">
+      <div class="lt-tag"><b>Replaces him</b><span>Free agent</span></div>
+      <div class="lt-body">
+        <h2>${esc(s.sub)}</h2>
+        <p>Moves into the starting five. In his starts this season: ${esc(stats)}.</p>
+        <p>${n} games left · ${esc(s.days.join(', '))}</p>
+      </div>
+    </section>
+    ${drop ? `
+    <div class="pc-pw-p pc-pw-clip">
+      ${clipBoard(`
+            <div class="pc-pw-top"><span class="micro">The move</span><span class="micro">1 move</span></div>
+            <ol class="pt-clipboard__notes">
+              ${clipNote(`Thu — Drop ${drop}`, `Drop ${drop} Thursday`)}
+              ${clipNote(`${days} — Add ${s.sub}`, `Add ${s.sub}, who plays ${s.days.join(', ')}`)}
+            </ol>
+            <p class="pc-pw-net">${net}</p>`, 'The move')}
+    </div>` : `<p class="guard">No bench spot is free for him: every one is in a pathway already.</p>`}
+    <p class="guard">A demo of how the alert reads: nothing here runs in your sample league.</p>
+    <div class="rs"><button type="button" class="btn sec" data-closesheet>Close</button></div>`;
+}
+const scenarioBand = (d) => faPool(d) ? `
+    <div class="cp-band fa-scn">
+      <p><span class="slab">Scenario</span><span><b>A starter is out.</b> His replacement is a free agent.</span></p>
+      <button type="button" class="btn link" data-scenario aria-label="See the scenario: a starter is out, his replacement is a free agent">See it</button>
+    </div>` : '';
+function faReco(d, st, name) {
+    const b = boardOf(d, st);
+    const own = b.plans.find((x) => x.steps.some((s) => s.kind === 'add' && s.name === name));
+    if (own)
+        return { p: own, own: true };
+    const p = faPlans(b, name, dayWord)[0];
+    if (p)
+        return { p, own: false };
+    if (!faRecoNames(d, st).has(name))
+        return null;
+    for (const r of d.roster) {
+        const pw = pathways(b, r.name, dayWord).find((x) => x.moves > 0);
+        if (pw?.steps.some((s) => s.kind === 'add' && s.name === name))
+            return { p: pw, own: false };
+    }
+    return null;
+}
 const stepDays = (s) => (s.kind === 'add' ? s.fills.map((f) => dayWord(f.date)).join(' · ') : dayWord(s.date));
 const stepWhat = (s) => (s.kind === 'add' ? `Add ${s.name}` : 'Play');
 const stepState = (s) => (s.status === 'done' ? (s.kind === 'add' ? 'Done' : `Set for ${dayWord(s.date)}`)
@@ -6844,7 +7127,7 @@ function planNet(d, p) {
 function pathwaySection(d, st, r, viewOnly = false) {
     const b = boardOf(d, st);
     const own = b.plans.find((p) => p.spot === r.name);
-    const list = own ? [own] : pathways(b, r.name, dayWord);
+    const list = own ? [own] : pathways(b, r.name, dayWord).filter((p) => p.moves > 0);
     if (!list.length)
         return NO_CALL;
     const pts = d.board === 'pace';
@@ -6853,7 +7136,7 @@ function pathwaySection(d, st, r, viewOnly = false) {
         const { label, meta, team } = planRun(d, p);
         const why = [...p.steps.map((s) => s.why),
             pts ? 'Points at each player’s average a game.' : 'Field goals and free throws aren’t priced.',
-            `Counted on your week as it stands, with your saved moves. ${p.moves ? `${movesWord(p.moves)} of the ${b.movesLeft + (own ? p.moves : 0)} you have left.` : 'No waiver move.'}`];
+            `Counted on your week as it stands, with your saved moves. ${p.moves ? movesOfLeft(p.moves, b.movesLeft + (own ? p.moves : 0)) : 'No waiver move.'}`];
         const acts = own
             ? (p.steps.some((s) => s.status === 'saved' || (s.status === 'done' && s.kind === 'start'))
                 ? `<button type="button" class="btn sec" data-pwundo="${esc(r.name)}">${p.steps.some((s) => s.status === 'done' && s.kind === 'add') ? 'Undo the rest' : 'Undo'}</button>` : '')
@@ -6873,17 +7156,12 @@ function pathwaySection(d, st, r, viewOnly = false) {
         if (i === 0)
             return `
       <div class="pc-pw-p pc-pw-clip">
-        <figure class="pt-clipboard cp-clipboard cp-pclip">
-          <div class="pt-clipboard__board">${CLIP_HTML}
-            <div class="pt-clipboard__sheet">
+        ${clipBoard(`
               ${top}
               <ol class="pt-clipboard__notes">
-                ${p.steps.map((s) => `<li class="pt-clipboard__note pt-clipboard__note--check"><span aria-hidden="true">${esc(stepNote(s))}</span><span class="sr-only">${esc(stepWords(s))}${s.status ? `, ${esc(stepState(s))}` : ''}</span></li>`).join('')}
+                ${p.steps.map((s) => clipNote(stepNote(s), `${stepWords(s)}${s.status ? `, ${stepState(s)}` : ''}`)).join('')}
               </ol>
-              ${net}
-            </div>
-          </div>
-        </figure>
+              ${net}`)}
         ${rs}
       </div>`;
         return `
@@ -6914,11 +7192,14 @@ function planRun(d, p) {
     const title = add ? `Add ${add.name}, drop ${add.drop}` : label;
     return { label, meta, team, title, plain };
 }
-const movesLeftWord = (n) => (n ? `${n} move${n === 1 ? '' : 's'} left` : 'No moves left');
+const movesLeftWord = (n) => (!Number.isFinite(n) ? 'Unlimited moves' : n ? `${n} move${n === 1 ? '' : 's'} left` : 'No moves left');
+const movesOfLeft = (moves, left) => Number.isFinite(left)
+    ? `${movesWord(moves)} of the ${left} you have left.`
+    : `${movesWord(moves)}; moves are unlimited in the prototype.`;
 function nextMove(d, st) {
     const q = d.queue[0];
     const b = q?.fa ? boardOf(d, st) : null;
-    const left = b ? b.movesLeft : d.league.moves;
+    const left = b ? b.movesLeft : movesOf(d);
     if (!q)
         return { left, next: { kind: 'done', why: 'clear' } };
     if (st.ran[q.id])
@@ -6953,7 +7234,7 @@ function faHold(d, st) {
         : b.added.has(name) ? '<span class="slab">In your plan</span>'
             : b.movesLeft <= 0 ? '<span class="slab">No moves left</span>' : '';
 }
-const pool9Team = (d, name) => d.specialist.options.find((o) => o.name === name)?.team ?? d.tracker?.players.find((p) => p.name === name)?.team;
+const pool9Team = (d, name) => d.specialist.options.find((o) => o.name === name)?.team ?? d.tracker?.players.find((p) => p.name === name)?.team ?? poolAll(d).find((w) => w.name === name)?.team;
 const moveMeta = (cost, worth) => `Costs~${esc(cost)}|Worth~${esc(worth)}`;
 const initials = (name) => name.split(/[\s-]+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 const AL_KINDS = [['all', 'All'], ['injury', 'Injuries'], ['hot', 'Hot moves'], ['schedule', 'Schedule']];
@@ -7052,7 +7333,7 @@ function hotCards(d, st, next, movesLeft) {
         if (p && p.steps.length > 1) {
             const why = [...p.steps.map((s) => s.why),
                 d.board === 'pace' ? 'Points at each player’s average a game.' : 'Field goals and free throws aren’t priced.',
-                `Counted on your week as it stands, with your saved moves. ${p.moves ? `${movesWord(p.moves)} of the ${b.movesLeft} you have left.` : 'No waiver move.'}`];
+                `Counted on your week as it stands, with your saved moves. ${p.moves ? movesOfLeft(p.moves, b.movesLeft) : 'No waiver move.'}`];
             const { label, meta, team } = planRun(d, p);
             cards.push({ type: 'Pathway', html: lowerThird({
                     cls: 'pw', tag: 'Pathway', right: `${list.length > 1 ? 'Best · ' : ''}${esc(movesWord(p.moves))}`,
@@ -7086,7 +7367,7 @@ function hotCards(d, st, next, movesLeft) {
             continue;
         const [head, ...rest] = need.why.split(': ');
         cards.push({ type: 'Recommendation', html: lowerThird({
-                tag: 'Recommendation', right: 'Tracker', title: esc(head), line: esc(rest.join(': ')),
+                tag: 'Recommendation', right: 'My watch', title: esc(head), line: esc(rest.join(': ')),
                 actions: `<button type="button" class="btn sec" data-go="market" data-trkview>See who fits</button>`,
             }) });
     }
@@ -7566,11 +7847,11 @@ function trackerView(d, st) {
     const tracking = needs.length + cats.length;
     return `
     <div class="cp-band trk-live">
-      <p class="trk-on"><i class="trk-dot" aria-hidden="true"></i>Watching your league around the clock ${infoBtn(st, 'watch', 'How the tracker works')}</p>
-      ${tipBox(st, 'watch', `Last check ${ago(tr.checked, SAMPLE_NOW, st.tz)}. You get an alert when a player on your watchlist is dropped, put on waivers or claimed, and when a free agent fills one of your needs, a position or a category. Tap a player’s star, here or in Best adds, to add him to your watchlist; tap it again to stop his alerts.`)}
+      <p class="trk-on"><i class="trk-dot" aria-hidden="true"></i>Watching your league around the clock ${infoBtn(st, 'watch', 'How My watch works')}</p>
+      ${tipBox(st, 'watch', `Last check ${ago(tr.checked, SAMPLE_NOW, st.tz)}. You get an alert when a player on your watchlist is dropped, put on waivers or claimed, and when a free agent fills one of your needs, a position or a category. Tap a player’s star, here or in ${FA_MAIN}, to add him to your watchlist; tap it again to stop his alerts.`)}
     </div>
 
-    ${secTitle(`Your needs ${infoBtn(st, 'needs', 'Why these needs')}`, tracking ? `${tracking} tracked` : 'None set')}
+    ${subTitle(`Your needs ${infoBtn(st, 'needs', 'Why these needs')}`, tracking ? `${tracking} tracked` : 'None set')}
     ${tipBox(st, 'needs', [...whys, 'The positions and categories you’re short of. You get an alert when a free agent who plays one of those positions, or helps one of those categories, is dropped or comes off waivers.'].join(' '))}
     <div class="slabs trk-needs">
       ${needs.map((p) => `<span class="slab">${esc(p)}</span>`).join('')}
@@ -7580,15 +7861,26 @@ function trackerView(d, st) {
     </div>
 
     ${fits.length ? `
-    ${secTitle('Fits your needs', 'Free agents and waivers')}
+    ${subTitle('Fits your needs', 'Free agents and waivers')}
     <div class="fa-list">${fits.map(row).join('')}</div>` : ''}
 
     ${starred.length ? `
-    ${secTitle('Watchlist', `${starred.length} player${starred.length === 1 ? '' : 's'}`)}
+    ${subTitle('Watchlist', `${starred.length} player${starred.length === 1 ? '' : 's'}`)}
     <div class="fa-list">${starred.map(row).join('')}</div>` : ''}
 
 
     <div class="trk-foot"><button type="button" class="btn sec" data-pushdemo>See what an alert looks like</button></div>`;
+}
+const subTitle = (h, p) => `<div class="sec-title trk-sub"><h3>${h}</h3><p>${p}</p></div>`;
+const FA_MAIN = 'Your picks';
+function watchSection(d, st) {
+    if (!d.tracker)
+        return '';
+    return `
+    <section class="fa-watch" id="fa-watch" aria-labelledby="fa-watch-h">
+      <div class="sec-title"><h2 id="fa-watch-h" tabindex="-1">My watch</h2><p>${st.trkSeen ? '' : '<span class="slab">1 new</span>'}</p></div>
+      ${trackerView(d, st)}
+    </section>`;
 }
 const segBtn = (attr, on, icon, label, badge = '') => `
       <button type="button" class="fa-seg-b${on ? ' on' : ''}" ${attr} aria-pressed="${on}">
@@ -7599,14 +7891,12 @@ const segGroup = (label, buttons) => `
     <div class="fa-seg" role="group" aria-label="${esc(label)}">${buttons}
     </div>`;
 function marketScreen(d, st) {
-    const views = d.tracker ? segGroup('Free agents view', segBtn('data-faview="adds"', st.faView === 'adds', '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>', 'Best adds')
-        + segBtn('data-faview="tracker"', st.faView === 'tracker', '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 12l5.6-5.6"/>', 'Tracker', st.trkSeen ? '' : '<i class="fa-seg-n" aria-label="1 new alert">1</i>')) : '';
-    const legend = d.tracker && st.faView === 'tracker' ? '' : faLegend(d);
-    const header = `${headQuiet(`${esc(d.league.platform)} waivers · ${movesLeftWord(nextMove(d, st).left)}`, 'Free agents', legend)}${views}`;
-    if (d.tracker && st.faView === 'tracker')
-        return header + trackerView(d, st);
+    const header = headQuiet(`${esc(d.league.platform)} waivers · ${movesLeftWord(nextMove(d, st).left)}`, 'Free agents', faLegend(d));
     const sp = d.specialist;
-    const cat = st.spCat || sp.picked;
+    const sorting = !!spSort(d, sp.chips[0]?.k ?? '');
+    const sortKey = faSortOf(d, st).key;
+    const cat = (sorting ? sp.chips.find((c) => spSort(d, c.k) === sortKey)?.k : null) ?? st.spCat ?? sp.picked;
+    const pressed = (k) => (sorting ? spSort(d, k) === sortKey : k === cat);
     const pr = project(d, st);
     const sim = (o) => faSim(pr, o.stat, o.team ? gamesLeft(o.team).length : numOf(o.gp));
     const ranked = sp.options.map((o) => ({ o, s: sim(o) }))
@@ -7642,6 +7932,10 @@ function marketScreen(d, st) {
     return `
     ${header}
 
+    ${scenarioBand(d)}
+
+    ${faPool(d) ? secTitle(FA_MAIN, '') : ''}
+
     ${top && strip ? `
     <section class="fa-sim">
       <div class="bug-h"><span>If you add ${esc(top.o.name)}</span></div>
@@ -7659,11 +7953,15 @@ function marketScreen(d, st) {
     </section>` : ''}
 
     ${d.board === 'pace' ? '' : secTitle('In play', '')}
-    <div class="fa-cats" role="group" aria-label="${d.board === 'pace' ? 'What to shop for' : 'Categories in play: pick one to shop for'}">
-      ${sp.chips.map((c) => `
-        <button type="button" class="fa-cat${c.k === cat ? ' on' : ''}" data-sp="${esc(c.k)}" aria-pressed="${c.k === cat}">
+    <div class="fa-cats" role="group" aria-label="${d.board === 'pace' ? 'What to shop for' : sorting ? 'Categories in play: pick one to sort the free agents by it' : 'Categories in play: pick one to shop for'}">
+      ${sp.chips.map((c) => {
+        const on = pressed(c.k);
+        const said = sorting ? `${c.k}, ${catName(c.k).toLowerCase()}, ${c.need}. ${on ? `Sorted ${faDesc(sortKey, st.faRev) ? 'high to low' : 'low to high'}. ` : ''}Sort the free agents by it` : '';
+        return `
+        <button type="button" class="fa-cat${on ? ' on' : ''}" data-sp="${esc(c.k)}" aria-pressed="${on}"${said ? ` aria-label="${esc(said)}"` : ''}>
           <b>${esc(c.k)}</b><span>${esc(c.need)}</span>
-        </button>`).join('')}
+        </button>`;
+    }).join('')}
     </div>
     <div class="cp-band fa-need">
       <p>${esc(chip?.verdict || sp.intro)} ${shown.length ? infoBtn(st, 'fa-key', 'Why this category, and how to read the list') : ''}</p>
@@ -7703,10 +8001,20 @@ function marketScreen(d, st) {
             </div>` : ''}
         </div>`;
     }).join('')}
-    </div>` : ''}`;
+    </div>` : ''}
+
+    ${watchSection(d, st)}`;
 }
 const faPool = (d) => d.id === 'pop' || d.id === 'pts' ? FREE_AGENTS[d.id] : null;
 const faId = (d) => (d.id === 'pts' ? 'pts' : 'pop');
+const SP_COL = { PTS: 'pts', REB: 'reb', AST: 'ast', STL: 'stl', BLK: 'blk', '3PM': 'tpm', 'FG%': 'fgp', 'FT%': 'ftp', TO: 'to' };
+function spSort(d, k) {
+    const pool = faPool(d);
+    if (!pool)
+        return null;
+    const cols = FA_COLS[faId(d)].map((c) => c.k);
+    return d.specialist.chips.every((c) => cols.includes(SP_COL[c.k])) ? SP_COL[k] ?? null : null;
+}
 const FA_COLS = {
     pts: [
         { k: 'fpts', h: 'FPTS/G', said: 'Fantasy points a game' },
@@ -7801,6 +8109,7 @@ function faList(d, st) {
     const cols = FA_COLS[id];
     const held = faHold(d, st);
     const top = faTop(d);
+    const recos = faRecoNames(d, st);
     const chip = (attr, v, on, label, said = '') => `<button type="button" class="slab${on ? '' : ' panel'}" ${attr}="${v}" aria-pressed="${on}"${said ? ` aria-label="${esc(said)}"` : ''}>${label}</button>`;
     const weak = weakCats(id);
     const helps = id === 'pop' && weak.length;
@@ -7821,7 +8130,7 @@ function faList(d, st) {
         return `
       <tr class="fa-tr${p.name === top ? ' top' : ''}" data-farow="${esc(p.name)}">
         <th scope="row" class="fa-pl">
-          <button type="button" class="fa-nm" data-fa="${esc(p.name)}" aria-haspopup="dialog" title="${esc(p.full)}">${esc(p.name)}${p.name === top ? '<span class="sr-only">, Top claim</span>' : ''}</button>
+          <button type="button" class="fa-nm" data-fa="${esc(p.name)}" aria-haspopup="dialog" title="${esc(p.full)}">${esc(p.name)}${p.name === top ? '<span class="sr-only">, Top claim</span>' : ''}</button>${recos.has(p.name) ? MINI_CLIP : ''}
           ${status ? `<span class="fa-st">${status}</span>` : ''}
         </th>
         <td class="fa-pos">${esc(p.elig.join('/'))}</td>
@@ -7863,6 +8172,31 @@ function faList(d, st) {
       <button type="button" class="btn link" data-faclear>Show everyone</button>
     </div>`}`;
 }
+const RECOS = new Map();
+function faRecoNames(d, st) {
+    if (!faPool(d))
+        return new Set();
+    const on = (o) => Object.keys(o).filter((k) => o[k]).sort();
+    const paths = Object.entries(st.paths).map(([k, p]) => `${k}:${p.id}:${p.steps.map((s) => s.status ?? '').join(',')}`).sort();
+    const key = JSON.stringify([d.id, st.seats, on(st.ran), on(st.saved), paths, Object.entries(st.tmrw).map(([k, t]) => `${k}:${t.slot}`).sort()]);
+    const hit = RECOS.get(key);
+    if (hit)
+        return hit;
+    const out = new Set();
+    const b = boardOf(d, st);
+    for (const r of d.roster) {
+        const p = pathways(b, r.name, dayWord).find((x) => x.moves > 0);
+        p?.steps.forEach((s) => { if (s.kind === 'add')
+            out.add(s.name); });
+    }
+    const q = d.queue[0];
+    if (q?.fa && !st.ran[q.id] && !overtaken(d, st, q) && !b.added.has(q.fa))
+        out.add(q.fa);
+    if (RECOS.size > 50)
+        RECOS.clear();
+    RECOS.set(key, out);
+    return out;
+}
 function faSheetHtml(d, st, name) {
     const p = faPool(d)?.find((x) => x.name === name);
     if (!p)
@@ -7870,6 +8204,8 @@ function faSheetHtml(d, st, name) {
     const c = faCard(d, st, p);
     const held = faHold(d, st)(p.name);
     const tipId = `fas-${p.name}`;
+    const reco = faReco(d, st, p.name);
+    const board = reco ? faClip(d, st, reco.p, reco.own, p.name) : faNews(d, p);
     return `
     <div class="fa-sh-h">
       <h3>${esc(p.name)}</h3>
@@ -7880,7 +8216,8 @@ function faSheetHtml(d, st, name) {
     <p class="sub fa-sh-l"><b>${esc(c.o?.stat ?? c.rate)}</b> · ${p.own}% rostered · ${esc(gamesShort(p.team))}</p>
     <p class="fa-meta">${esc(p.elig.join('/'))} · ${esc(p.team)}${p.status === 'waivers' ? ' · Waivers' : ''}</p>
     ${tipHtml(st, tipId, c.why)}
-    ${faClaimed(d, st, p.name) ? `
+    ${board}
+    ${reco ? '' : faClaimed(d, st, p.name) ? `
     <div class="rs"><span class="slab">Claimed</span></div>` : held ? `
     <div class="rs">${held}</div>` : `
     <div class="rs">
