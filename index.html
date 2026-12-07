@@ -2698,7 +2698,7 @@ html:root .cp-app .cp-toast.act {
 }
 html:root .cp-app .cp-toast.act > :not(.cp-toast-act) { grid-column: 1; }
 html:root .cp-app .cp-toast-act {
-  grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 4px;
+  grid-column: 2; grid-row: 1 / span 2; min-height: 44px; min-width: 44px; padding: 0 4px;
   color: var(--pt-on-slab); pointer-events: none;
 }
 html:root .cp-app .cp-toast.on .cp-toast-act { pointer-events: auto; }
@@ -3055,44 +3055,60 @@ html:root .cp-app .fa-saved > span:first-child { color: var(--pt-text); font-wei
 html:root .cp-app .fa-saved .btn.link { display: inline-flex; align-items: center; min-height: 44px; }
 
 html:root .cp-app .fa-mark { margin: 0 0 0 8px; vertical-align: 3px; }
+
+
 html:root .cp-app { --fa-blue: var(--pt-move); --fa-label: var(--pt-text-2); }
 html:root .cp-app[data-theme="light"] { --fa-blue: #0B63C4; }
+
+
 html:root .cp-app .fa-legend { display: inline-flex; align-items: center; gap: 6px; color: var(--pt-text-2); white-space: nowrap; }
 html:root .cp-app .fa-legend i { width: 3px; height: 16px; background: var(--pt-move); }
+
+
 html:root .cp-app .fa-days .rs-days-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 html:root .cp-app .fa-days .rs-day { min-height: 60px; }
+
+
 html:root .cp-app .fa-flt { display: flex; flex-direction: column; gap: 4px; }
 html:root .cp-app .fa-chips { gap: 6px; flex-wrap: nowrap; }
 html:root .cp-app .fa-chips .slab {
   position: relative; cursor: pointer; border: 0; min-width: 40px; height: 30px; margin: 7px 0;
   justify-content: center; padding: 0 10px;
 }
+
 html:root .cp-app .fa-chips .slab::before { content: ''; position: absolute; inset: -7px 0; }
 html:root .cp-app .fa-chips .slab.panel { box-shadow: inset 0 0 0 1px var(--pt-line); }
 html:root .cp-app .fa-chips .slab:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
 html:root .cp-app .fa-flt-r { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+
 html:root .cp-app .fa-flt-r .fa-chips { padding-right: 2px; }
 html:root .cp-app .fa-flt-l { color: var(--pt-text-2); white-space: nowrap; }
 html:root .cp-app .fa-sortrow .fa-count { margin-left: auto; color: var(--pt-text-2); white-space: nowrap; }
 html:root .cp-app .fa-sortrow .slab { position: relative; cursor: pointer; border: 0; height: 30px; padding: 0 10px; }
 html:root .cp-app .fa-sortrow .slab::before { content: ''; position: absolute; inset: -7px 0; }
 html:root .cp-app .fa-sortrow .slab.panel { box-shadow: inset 0 0 0 1px var(--pt-line); }
+
 html:root .cp-app .fa-sortrow .cp-info::after { inset: -12px; }
+
+
 html:root .cp-app .fa-wrap {
   overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin;
   background: var(--pt-panel); border: 1px solid var(--pt-line);
 }
 html:root .cp-app .fa-wrap:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+
 html:root .cp-app .fa-tbl {
   border-collapse: separate; border-spacing: 0; table-layout: auto;
   width: max-content; min-width: 100%;
 }
 html:root .cp-app .fa-tbl .fa-pos { width: 54px; }
 html:root .cp-app .fa-tbl .fa-tm { width: 44px; }
+
 html:root .cp-app .fa-tbl.fa-pts .fa-n { width: 64px; }
 html:root .cp-app .fa-tbl.fa-pts .fa-n:nth-last-child(2) { width: 44px; }
 html:root .cp-app .fa-tbl.fa-pts .fa-n:last-child { width: 46px; }
 html:root .cp-app .fa-tbl.fa-pop .fa-n { width: 50px; }
+
 html:root .cp-app .fa-tbl :is(th, td) {
   height: 44px; padding: 0 4px; border-bottom: 1px solid var(--pt-line);
   text-align: left; vertical-align: middle; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -3102,6 +3118,8 @@ html:root .cp-app .fa-tbl tbody tr:last-child :is(th, td) { border-bottom: 0; }
 html:root .cp-app .fa-tbl .fa-n { text-align: right; font-variant-numeric: tabular-nums; }
 html:root .cp-app .fa-tbl :is(.fa-pos, .fa-tm) { color: var(--pt-text-2); }
 html:root .cp-app .fa-tbl td.fa-n.on { font-weight: 700; background: color-mix(in srgb, var(--pt-move) 9%, transparent); }
+
+
 html:root .cp-app .fa-tbl thead th {
   color: var(--fa-label); border-bottom: 1px solid var(--pt-text); text-transform: uppercase; letter-spacing: .04em;
 }
@@ -3114,37 +3132,53 @@ html:root .cp-app .fa-th {
 html:root .cp-app .fa-th:hover { color: var(--pt-text); }
 html:root .cp-app .fa-th:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
 html:root .cp-app .fa-tbl thead th.on { color: var(--fa-blue); }
-html:root .cp-app .fa-th i { font-style: normal; font-size: 9px; }
+
+html:root .cp-app .fa-th i { font-style: normal; font-size: 9px; display: inline-block; width: 12px; text-align: center; flex: none; }
+
+html:root .cp-app .fa-th i.fa-srt { opacity: .6; }
+
+
 html:root .cp-app .fa-tbl .fa-pl {
   position: sticky; left: 0; z-index: 1; background: var(--pt-panel);
   box-shadow: inset -1px 0 0 var(--pt-line), -1px 0 0 var(--pt-panel);
 }
 html:root .cp-app .fa-tbl thead .fa-pl { z-index: 2; }
+
 html:root .cp-app .fa-tr.top .fa-pl { box-shadow: inset 3px 0 0 var(--pt-move), inset -1px 0 0 var(--pt-line), -1px 0 0 var(--pt-panel); }
 html:root .cp-app .fa-nm {
   display: block; width: max-content; min-width: 100%; min-height: 44px; padding: 0; text-align: left;
   background: none; border: 0; color: var(--pt-text); cursor: pointer;
   white-space: nowrap;
+
   max-width: 184px; overflow: hidden; text-overflow: ellipsis;
 }
 html:root .cp-app .fa-tr:hover .fa-nm { text-decoration: underline; text-underline-offset: 3px; }
 html:root .cp-app .fa-nm:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
 html:root .cp-app .fa-tr { cursor: pointer; }
+
 html:root .cp-app .fa-tr:has(.fa-st) .fa-nm { min-height: 28px; padding-top: 6px; }
+
 html:root .cp-app .fa-tr:has(.fa-st) .fa-nm:focus-visible { outline: 0; }
 html:root .cp-app .fa-tbl th.fa-pl:has(> .fa-nm:focus-visible) { outline: 2px solid var(--pt-text); outline-offset: -2px; }
 html:root .cp-app .fa-st { display: flex; align-items: center; min-height: 0; margin-top: -4px; }
 html:root .cp-app .fa-st .fa-saved { align-self: auto; }
 html:root .cp-app .fa-st .fa-mark { margin: 0 0 8px; }
+
 html:root .cp-app .fa-saved .btn.link { min-width: 44px; justify-content: center; }
+
+
 html:root .cp-app .fa-none { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 html:root .cp-app .fa-none .btn.link { min-height: 44px; display: inline-flex; align-items: center; }
+
+
 html:root .cp-app .fa-scn { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 html:root .cp-app .fa-scn p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; }
 html:root .cp-app .fa-scn .btn.link { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 html:root .cp-app .scn-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 html:root .cp-app .cp-sheet[data-kind="scenario"] .lt { margin-top: 12px; }
 html:root .cp-app .cp-sheet[data-kind="scenario"] .pc-pw-clip { margin-top: 16px; }
+
+
 html:root .cp-app .fa-watch {
   display: flex; flex-direction: column; gap: 12px;
   margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--pt-line);
@@ -3154,12 +3188,18 @@ html:root .cp-app .trk-sub { padding-top: 4px; }
 html:root .cp-app .trk-sub h3 { margin: 0; color: var(--pt-text); }
 html:root .cp-app .fa-watch h2:focus { outline: none; }
 html:root .cp-app .fa-watch h2:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+
+
 html:root .cp-app .fa-tr:has(.rs-clip) .fa-nm { padding-right: 20px; max-width: 204px; }
 html:root .cp-app .fa-pl .rs-clip { right: 8px; top: 22px; bottom: auto; transform: translateY(-50%); }
 html:root .cp-app .fa-tr:has(.fa-st) .fa-pl .rs-clip { top: 17px; }
+
+
 html:root .cp-app .pc-news .pc-pw-top { flex-wrap: wrap; gap: 8px; }
 html:root .cp-app .pc-news .pc-pw-top .slab { margin-left: auto; }
 html:root .cp-app .pc-news-f { margin: 2px 0 0; color: var(--pt-text-2); }
+
+
 html:root .cp-app .fa-sh-h { display: flex; align-items: center; gap: 12px; }
 html:root .cp-app .fa-sh-h h3 { flex: 1 1 auto; min-width: 0; margin: 0; }
 html:root .cp-app .fa-sh-l { margin: 8px 0 0; }
@@ -3647,7 +3687,7 @@ function fits(r, slot) {
     if (!r || slot === 'BN' || slot === 'UT')
         return true;
     if (slot === 'IL')
-        return r.gp === 0;
+        return false;
     const e = r.elig ?? [r.pos];
     if (slot === 'G')
         return e.some((p) => p === 'PG' || p === 'SG' || p === 'G');
@@ -3703,9 +3743,8 @@ const ELIG = {
     'P. Pritchard': ['PG', 'SG'],
     'C. Braun': ['SG', 'SF'],
     'O. Okongwu': ['PF', 'C'],
-    'G. Oden': ['C'],
 };
-const SAMPLE_SLOTS = ['PG', 'SG', 'G', 'SF', 'PF', 'F', 'C', 'UT', 'BN', 'BN', 'BN', 'BN', 'IL'];
+const SAMPLE_SLOTS = ['PG', 'SG', 'G', 'SF', 'PF', 'F', 'C', 'UT', 'BN', 'BN', 'BN', 'BN'];
 const player = (pos, name, team, line, tag, status = '') => ({ pos, name, team, line, tag, gp: gamesLeft(team).length, status, elig: ELIG[name] });
 const SLOTS = 8;
 function weekDays(roster, slots) {
@@ -3791,7 +3830,6 @@ const DATA = {
             player('BN', 'P. Pritchard', 'BOS', '14.1p / 3.8r / 3.6a', '2.6 3PM'),
             player('BN', 'C. Braun', 'DEN', '15.3p / 5.9r / 2.4a', '.551 FG%'),
             player('BN', 'O. Okongwu', 'ATL', '13.2p / 8.4r / 2.3a', '1.2 BLK'),
-            player('IL', 'G. Oden', '', 'Retired', 'example')
         ],
         pathways: [],
         week: {
@@ -3979,7 +4017,6 @@ const DATA = {
             player('BN', 'P. Pritchard', 'BOS', '14.1p / 3.8r / 3.6a', '24.7 FP'),
             player('BN', 'C. Braun', 'DEN', '15.3p / 5.9r / 2.4a', '26.1 FP'),
             player('BN', 'O. Okongwu', 'ATL', '13.2p / 8.4r / 2.3a', '27.3 FP'),
-            player('IL', 'G. Oden', '', 'Retired', 'example')
         ],
         pathways: [],
         week: {
@@ -4013,7 +4050,7 @@ const DATA = {
         },
         inbox: [
             { id: 'pts-1', kind: 'hot', at: '2027-01-06T21:30:00-05:00', read: false,
-                text: 'Drop A. Gordon for M. Thybulle: two more games this week, about 43 points.',
+                text: 'Drop A. Gordon for G. Bitadze: three more games this week, about 55 points.',
                 player: 'A. Gordon', team: 'DEN', target: { to: 'player', name: 'A. Gordon' } },
             { id: 'pts-2', kind: 'schedule', at: '2027-01-06T21:00:00-05:00', read: false,
                 text: 'S. Curry has a back-to-back: New York tonight, Detroit on Thursday.',
@@ -4047,280 +4084,6 @@ const DATA = {
             { who: 'me', text: 'is thybulle really worth my top claim? he’s not that good' },
             { who: 'pop', text: 'In a points league, you’re not buying his talent, you’re buying his schedule. He plays Thursday and Friday, and you have an open slot both nights. That’s two games for one claim.' },
             { who: 'pop', text: 'Gordon is on your bench, so his games don’t count for you and dropping him costs nothing. Keep your second move for the weekend: Saturday has five open slots, Sunday four.', card: { title: 'Add M. Thybulle, drop A. Gordon', meta: '+2 GP · 1 claim' } }
-        ]
-    },
-    bill: {
-        id: 'bill',
-        coachId: 'bill',
-        leagueLabel: '0.5 PPR',
-        board: 'cats',
-        name: 'Bill',
-        sport: 'Football',
-        sportShort: 'NFL',
-        tagline: 'Football specialist',
-        blurb: 'Snap counts, target share, and the bye-week trap you walk into three weeks early. Bill hates surprises.',
-        accent: 'bill',
-        league: { name: 'Gridiron Society', format: 'H2H · 0.5 PPR · 10 team', platform: 'Sleeper', week: 'Week 11', record: '6–4', rank: '5th', moves: 2 },
-        opponent: { name: 'Fourth & Long', record: '7–3', rank: '2nd' },
-        clock: 'Wed 21:40 · Sunday 18:00 lock',
-        score: { mine: 0, theirs: 0, ties: 0 },
-        projected: { mine: '112.3', theirs: '111.5', edge: '+0.8', win: 52 },
-        cats: [
-            { k: 'QB', mine: '19.8', theirs: '22.4', gap: '−2.6', state: 'l', dir: 1, lock: .40 },
-            { k: 'RB1', mine: '15.2', theirs: '13.1', gap: '+2.1', state: 'w', dir: 1, lock: .62 },
-            { k: 'RB2', mine: '9.4', theirs: '11.8', gap: '−2.4', state: 'l', dir: 1, lock: .44 },
-            { k: 'WR1', mine: '17.6', theirs: '15.9', gap: '+1.7', state: 'w', dir: 1, lock: .58 },
-            { k: 'WR2', mine: '12.1', theirs: '10.4', gap: '+1.7', state: 'w', dir: 1, lock: .55 },
-            { k: 'TE', mine: '8.8', theirs: '12.2', gap: '−3.4', state: 'l', dir: 1, lock: .33 },
-            { k: 'FLEX', mine: '11.9', theirs: '9.6', gap: '+2.3', state: 'w', dir: 1, lock: .51 },
-            { k: 'K', mine: '8.1', theirs: '8.1', gap: 'even', state: 't', dir: 1, lock: .50 },
-            { k: 'DST', mine: '9.4', theirs: '8.0', gap: '+1.4', state: 'w', dir: 1, lock: .47 }
-        ],
-        read: {
-            head: 'The whole matchup is one slot: tight end.',
-            body: 'You are 0.8 points ahead overall and 3.4 behind at tight end, so every other slot is already doing its job. Their TE draws a defense that has given up the most yards to the position this year; yours draws the least. Two starting tight ends were dropped on Monday.',
-            bullets: [
-                ['TE', '−3.4 · two starters on waivers', 'go'],
-                ['RB2', '−2.4 · your back is in a timeshare', 'watch'],
-                ['QB', '−2.6 · do not chase, variance is 9 pts', 'hold'],
-                ['BYES', 'Week 13 · you lose 3 starters at once', 'plan']
-            ]
-        },
-        queue: [
-            { id: 'q1', urgency: 'now', title: 'Add R. Castille (TE), drop your K', why: 'Closes the 3.4-pt TE hole. Re-add a kicker Sunday morning off waivers.', cost: 'No claim', impact: '+3.4 pts', conf: 74 },
-            { id: 'q2', urgency: 'thu', title: 'Start P. Danvers over your RB2', why: 'Opponent defense is bottom-3 against receiving backs. Ivory runs 61% of routes.', cost: 'Start/sit', impact: '+2.1 pts', conf: 66 },
-            { id: 'q3', urgency: 'plan', title: 'Week 13 bye pathway · start now', why: 'Three starters are on bye together. Bill moves now, while the replacements are still unclaimed.', cost: '3 waiver claims', impact: 'saves the week', conf: 81 }
-        ],
-        roster: [
-            { pos: 'QB', name: 'J. Rademaker', line: '254 yds / 1.8 TD', tag: '18.4 avg', gp: 1, status: '' },
-            { pos: 'RB', name: 'P. Danvers', line: '14.2 att / 4.1 rec', tag: '61% routes', gp: 1, status: '' },
-            { pos: 'RB', name: 'D. Salgado', line: '9.8 att / 1.2 rec', tag: 'timeshare', gp: 1, status: 'q' },
-            { pos: 'WR', name: 'T. Ferreira', line: '8.9 tgt / 71 yds', tag: '27% share', gp: 1, status: '' },
-            { pos: 'WR', name: 'N. Adigwe', line: '6.4 tgt / 58 yds', tag: 'deep role', gp: 1, status: '' },
-            { pos: 'TE', name: 'B. Halloran', line: '3.8 tgt / 31 yds', tag: 'blocking TE', gp: 1, status: 'drop' },
-            { pos: 'FLX', name: 'C. Whitcombe', line: '7.1 tgt / 62 yds', tag: 'slot', gp: 1, status: '' },
-            { pos: 'K', name: 'A. Lindqvist', line: '8.1 avg', tag: 'dome', gp: 1, status: '' },
-            { pos: 'DST', name: 'Harbor City', line: '9.4 avg', tag: 'vs rookie QB', gp: 1, status: '' },
-            { pos: 'IR', name: 'M. Delacroix', line: '–', tag: 'out · hamstring', gp: 0, status: 'out' }
-        ],
-        pathways: [
-            {
-                id: 'b1', kind: 'Matchup', name: 'Close the TE hole', risk: 'Aggressive',
-                result: '115.3 pts', conf: 74, cost: '2 waiver claims', moves: 2,
-                impact: [['TE', '+3.4', 'w'], ['K', '−0.4', 'n']],
-                summary: 'Drop the kicker Wednesday, take the best available tight end, re-add a kicker Sunday morning. Costs nothing but nerve.',
-                steps: [
-                    { day: 'Tonight · 23:00', act: 'ADD', a: 'R. Castille (TE)', b: 'drop A. Lindqvist (K)', note: 'Castille runs 78% of routes since the trade. Draws the worst TE defense in the league.', cost: 'waiver claim' },
-                    { day: 'Sun · 11:00', act: 'ADD', a: 'Any kicker', b: 'drop B. Halloran (TE)', note: 'Kickers are fungible. Bill will pick the one in a dome with the highest team total.', cost: 'waiver claim' }
-                ],
-                guard: 'If someone claims Castille ahead of you, Bill switches to the second tight end on the list and tells you before the lineup locks.'
-            },
-            {
-                id: 'b2', kind: 'Planning', name: 'Week 13 bye pathway', risk: 'Balanced',
-                result: 'W13 safe', conf: 81, cost: '3 waiver claims', moves: 3,
-                impact: [['W13', 'covered', 'w'], ['Waivers', '3 used', 'n']],
-                summary: 'You lose a QB, a WR and your defense to byes in the same week. Everyone else notices in two weeks. Bill takes the replacements now, while they are still unclaimed.',
-                steps: [
-                    { day: 'This week', act: 'ADD', a: 'Backup QB with a Week 13 game', b: 'drop your DST', note: 'Defenses are always there. A startable Week 13 quarterback will not be.', cost: 'waiver claim' },
-                    { day: 'Next week', act: 'ADD', a: 'WR3 with a soft Week 13 draw', b: 'drop the Week 12 streamer', note: 'Bill has three names ranked and will re-rank after Sunday.', cost: 'waiver claim' },
-                    { day: 'Week 13', act: 'SET', a: 'Lineup auto-set', b: '', note: 'No scramble, no Sunday panic.', cost: '' }
-                ],
-                guard: 'Bill will not use more than three claims on this without asking, so you still have moves left for the playoff run.'
-            },
-            {
-                id: 'b3', kind: 'Hold', name: 'Run it back', risk: 'Safe',
-                result: '112.3 pts', conf: 52, cost: 'No claims', moves: 0,
-                impact: [['Waivers', 'all kept', 'w']],
-                summary: 'No moves. You are a 52% favourite as rostered. If you believe your tight end finally gets used, this is defensible.',
-                steps: [
-                    { day: 'Sun · 18:00', act: 'SET', a: 'Lineup as-is', b: '', note: 'Bill still runs the emergency add if an inactive drops Sunday morning.', cost: '' }
-                ],
-                guard: 'Bill will push you at 11:00 Sunday if inactives change the math.'
-            }
-        ],
-        week: {
-            days: [
-                { d: 'THU', n: '20', games: 1, mine: 0, slots: 0, note: '' },
-                { d: 'FRI', n: '21', games: 0, mine: 0, slots: 0, note: '' },
-                { d: 'SAT', n: '22', games: 0, mine: 0, slots: 0, note: '' },
-                { d: 'SUN', n: '23', games: 11, mine: 7, slots: 1, note: 'lock 18:00' },
-                { d: 'SUN', n: '23', games: 2, mine: 1, slots: 0, note: 'late' },
-                { d: 'SUN', n: '23', games: 1, mine: 1, slots: 0, note: 'night' },
-                { d: 'MON', n: '24', games: 1, mine: 0, slots: 0, note: 'MNF' }
-            ],
-            gpMine: 9, gpTheirs: 8,
-            lanes: [
-                { label: 'Players locking at 18:00', value: '7 of 9', tone: 'n' },
-                { label: 'Late-window leverage', value: '1 slot open', tone: 'go' },
-                { label: 'Monday-night sweat', value: 'None · good', tone: 'go' }
-            ],
-            note: 'Football weeks are not about volume, they are about windows. Bill holds your FLEX open until the 18:00 lock so a Sunday-morning inactive on the other side becomes your points, not your problem.'
-        },
-        specialist: {
-            intro: 'Pick the hole you want closed. Bill weighs each one before you use a move on it.',
-            chips: [
-                { k: 'TE', need: '+3.4 pts', verdict: 'Two starters sitting on waivers', tone: 'go' },
-                { k: 'RB2', need: '+2.4 pts', verdict: 'Fixable by a start/sit, not an add', tone: 'hold' },
-                { k: 'QB', need: '+2.6 pts', verdict: 'Variance is 9 points, do not chase', tone: 'no' },
-                { k: 'DST', need: '+0 pts', verdict: 'Already winning it, leave it alone', tone: 'hold' }
-            ],
-            picked: 'TE',
-            headline: 'You need 3.4 points from the tight end slot.',
-            sub: 'That is one waiver claim. Your kicker is the easiest thing on the roster to give up for it.',
-            options: [
-                { name: 'R. Castille', stat: '78% route rate', mins: '6.9 tgt/g', gp: 'vs worst TE D', own: '22% rostered', cost: 'Uncontested', conf: 74, why: 'Route share jumped from 41% to 78% after the trade deadline. Draws the defense that has given up the most yards to tight ends this season. Still unclaimed, because nobody has updated their rankings yet.', best: true },
-                { name: 'E. Vanterpool', stat: '64% route rate', mins: '5.2 tgt/g', gp: 'vs mid TE D', own: '38% rostered', cost: 'Contested', conf: 59, why: 'Safer floor, lower ceiling. Uses a claim you want for the Week 13 bye pathway.' },
-                { name: 'S. Mbeki', stat: '52% route rate', mins: '4.4 tgt/g', gp: 'vs soft D', own: '5% rostered', cost: 'Uncontested', conf: 47, why: 'Touchdown-or-nothing. Only if both names above are claimed ahead of you.' }
-            ],
-            compare: 'Chasing quarterback points instead would need +2.6 with a 9-point weekly swing. That is a coin flip, not a plan. The tight end hole is the only one on this board where the fix is deterministic.'
-        },
-        alerts: [
-            { t: '22 min ago', sev: 'warn', head: 'D. Salgado · limited in practice (knee)', body: 'Second straight limited session. Bill reads this as a timeshare becoming a committee. Your RB2 projection drops 2.1 if he is listed questionable Friday.', act: 'Review contingency' },
-            { t: '2 h ago', sev: 'auto', head: 'Emergency add fired: M. Delacroix to IR', body: 'Moved to IR and replaced with C. Whitcombe before the roster deadline. No slot was wasted and nothing was needed from you.', act: 'See what changed' },
-            { t: '5 h ago', sev: 'info', head: 'Opponent started a player on bye', body: 'They have not set their lineup since Sunday. Bill will not tell them. Your win probability moved from 52% to 61%.', act: '' },
-            { t: 'Monday', sev: 'ok', head: 'Waiver claim processed: R. Castille available', body: 'Nobody claimed him. He is still there. Bill flagged him 40 hours before anyone else moved.', act: '' }
-        ],
-        chat: [
-            { who: 'me', text: 'is it insane to drop my kicker on a wednesday' },
-            { who: 'bill', text: 'It is the single most profitable thing you can do in a fantasy football week and almost nobody does it. A kicker scores 8 points. A starting tight end scores 12. You are trading a Sunday-morning inconvenience for four points a week.' },
-            { who: 'bill', text: 'The only real risk is a run on kickers in a 10-team league, which has happened twice in this league in three seasons. I will re-add one for you at 11:00 Sunday. If the wire is empty, I will tell you Saturday night and we abort.', card: { title: 'Add R. Castille, drop A. Lindqvist', meta: '+3.4 proj pts · 74% confidence' } }
-        ]
-    },
-    ppr: {
-        id: 'ppr',
-        coachId: 'bill',
-        leagueLabel: 'Full PPR',
-        board: 'cats',
-        name: 'Bill',
-        sport: 'Football',
-        sportShort: 'NFL',
-        tagline: 'Full PPR',
-        blurb: 'At a point a catch, volume beats upside. Bill counts targets before he counts yards, and most of your lineup is already wrong.',
-        accent: 'bill',
-        league: { name: 'Iron Down League', format: 'H2H · Full PPR · 12 team', platform: 'ESPN', week: 'Week 11', record: '7–3', rank: '3rd', moves: 3 },
-        opponent: { name: 'Rush Hour', record: '8–2', rank: '1st' },
-        clock: 'Wed 21:40 · Sunday 18:00 lock',
-        score: { mine: 0, theirs: 0, ties: 0 },
-        projected: { mine: '128.4', theirs: '134.1', edge: '−5.7', win: 41 },
-        cats: [
-            { k: 'QB', mine: '20.4', theirs: '21.1', gap: '−0.7', state: 'l', dir: 1, lock: .48 },
-            { k: 'RB1', mine: '18.9', theirs: '16.2', gap: '+2.7', state: 'w', dir: 1, lock: .64 },
-            { k: 'RB2', mine: '8.6', theirs: '15.4', gap: '−6.8', state: 'l', dir: 1, lock: .26 },
-            { k: 'WR1', mine: '19.7', theirs: '18.3', gap: '+1.4', state: 'w', dir: 1, lock: .56 },
-            { k: 'WR2', mine: '9.2', theirs: '16.6', gap: '−7.4', state: 'l', dir: 1, lock: .22 },
-            { k: 'TE', mine: '13.4', theirs: '11.8', gap: '+1.6', state: 'w', dir: 1, lock: .57 },
-            { k: 'FLEX', mine: '14.8', theirs: '13.9', gap: '+0.9', state: 'w', dir: 1, lock: .53 },
-            { k: 'K', mine: '8.0', theirs: '8.0', gap: 'even', state: 't', dir: 1, lock: .50 },
-            { k: 'DST', mine: '8.9', theirs: '12.8', gap: '−3.9', state: 'l', dir: 1, lock: .38 }
-        ],
-        read: {
-            head: 'You are losing this on the bench, not on the wire.',
-            body: 'Two of your three worst slots are filled by players you are starting for the wrong league. In half-PPR the deep threat and the early-down back are defensible. At a point a catch they are the two lowest-floor players you own, and the replacements are already on your roster. This costs no waiver claims at all.',
-            bullets: [
-                ['WR2', '−7.4 · your starter catches 3 balls a game', 'go'],
-                ['RB2', '−6.8 · the pass-catcher is on your bench', 'go'],
-                ['DST', '−3.9 · streamable, one claim', 'watch'],
-                ['BYES', 'Week 13 · covered, two deep everywhere', 'hold']
-            ]
-        },
-        queue: [
-            { id: 'p1', urgency: 'now', title: 'Start K. Oyelowo (WR) over N. Adigwe', why: 'Adigwe averages 3.1 catches on a 16-yard route tree. Oyelowo runs 82% of his routes from the slot and catches 6.4. In full PPR that gap is 4.8 points before a single yard.', cost: 'Start/sit', impact: '+4.8 pts', conf: 79 },
-            { id: 'p2', urgency: 'now', title: 'Start W. Achterberg (RB) over D. Salgado', why: 'Salgado is the goal-line back on a team that does not reach the goal line. Achterberg runs 54% of the routes out of the backfield and has 5+ targets in six straight.', cost: 'Start/sit', impact: '+5.1 pts', conf: 71 },
-            { id: 'p3', urgency: 'thu', title: 'Stream the defense', why: 'Yours draws the league leader in points. One claim buys back 3.9 and you are carrying three.', cost: '1 waiver claim', impact: '+3.9 pts', conf: 63 }
-        ],
-        roster: [
-            { pos: 'QB', name: 'J. Rademaker', line: '254 yds / 1.8 TD', tag: '18.4 avg', gp: 1, status: '' },
-            { pos: 'RB', name: 'P. Danvers', line: '14.2 att / 4.1 rec', tag: '61% routes', gp: 1, status: '' },
-            { pos: 'RB', name: 'D. Salgado', line: '9.8 att / 0.6 rec', tag: 'no pass work', gp: 1, status: 'sit' },
-            { pos: 'WR', name: 'T. Ferreira', line: '8.9 tgt / 71 yds', tag: '27% share', gp: 1, status: '' },
-            { pos: 'WR', name: 'N. Adigwe', line: '4.8 tgt / 58 yds', tag: 'deep only', gp: 1, status: 'sit' },
-            { pos: 'TE', name: 'R. Castille', line: '6.9 tgt / 54 yds', tag: '78% routes', gp: 1, status: '' },
-            { pos: 'FLX', name: 'C. Whitcombe', line: '7.1 tgt / 62 yds', tag: 'slot', gp: 1, status: '' },
-            { pos: 'BN', name: 'K. Oyelowo', line: '9.2 tgt / 64 yds', tag: '82% slot', gp: 1, status: 'start' },
-            { pos: 'BN', name: 'W. Achterberg', line: '6.1 att / 5.2 rec', tag: '54% routes', gp: 1, status: 'start' },
-            { pos: 'K', name: 'A. Lindqvist', line: '8.0 avg', tag: 'dome', gp: 1, status: '' },
-            { pos: 'DST', name: 'Harbor City', line: '8.9 avg', tag: 'vs #1 offense', gp: 1, status: 'drop' }
-        ],
-        pathways: [
-            {
-                id: 'r1', kind: 'Lineup', name: 'Play the scoring, not the names', risk: 'Balanced',
-                result: '138.3 pts', conf: 79, cost: 'No claims', moves: 0,
-                impact: [['WR2', '+4.8', 'w'], ['RB2', '+5.1', 'w']],
-                summary: 'Two swaps, both from your own bench, both free. It turns a 41% week into a 63% one without touching the wire. The only thing it costs you is starting two players whose names you recognise less.',
-                steps: [
-                    { day: 'Now', act: 'SET', a: 'K. Oyelowo in at WR2', b: 'N. Adigwe to the bench', note: 'Six catches a game against three. In this league that is 3 points before either of them gains a yard.', cost: '' },
-                    { day: 'Now', act: 'SET', a: 'W. Achterberg in at RB2', b: 'D. Salgado to the bench', note: 'Receiving back against an early-down back, in a format that pays for receptions. Salgado needs a touchdown to break even.', cost: '' }
-                ],
-                guard: 'If Achterberg is downgraded Friday, Bill reverses this one automatically and tells you. Oyelowo is a full participant and is not at risk.'
-            },
-            {
-                id: 'r2', kind: 'Matchup', name: 'Swaps plus a defense', risk: 'Aggressive',
-                result: '142.2 pts', conf: 68, cost: '1 waiver claim', moves: 1,
-                impact: [['WR2', '+4.8', 'w'], ['RB2', '+5.1', 'w'], ['DST', '+3.9', 'w']],
-                summary: 'The two lineup swaps, and one claim spent streaming off a defense that is drawing the best offense in the league. You are carrying three claims and there is nothing better to spend one on this week.',
-                steps: [
-                    { day: 'Now', act: 'SET', a: 'Both bench swaps above', b: '', note: 'Free. Do these regardless of what you decide about the defense.', cost: '' },
-                    { day: 'Thu · 09:00', act: 'ADD', a: 'Best DST facing a backup QB', b: 'drop Harbor City', note: 'Bill re-ranks Thursday morning once the inactive designations are in.', cost: 'waiver claim' }
-                ],
-                guard: 'Bill keeps two claims in reserve for the playoff run and will not go past one here without asking.'
-            },
-            {
-                id: 'r3', kind: 'Hold', name: 'Run it back', risk: 'Safe',
-                result: '128.4 pts', conf: 41, cost: 'No claims', moves: 0,
-                impact: [['Waivers', 'all kept', 'w']],
-                summary: 'No changes. You are a 41% underdog as rostered. This is only defensible if you think Adigwe finally catches the deep ball, which is a 4-point swing you cannot plan around.',
-                steps: [
-                    { day: 'Sun · 18:00', act: 'SET', a: 'Lineup as-is', b: '', note: 'Bill still runs the emergency add if a starter is ruled out Sunday morning.', cost: '' }
-                ],
-                guard: 'Bill will push you at 11:00 Sunday if inactives change the math.'
-            }
-        ],
-        week: {
-            days: [
-                { d: 'THU', n: '20', games: 1, mine: 0, slots: 0, note: '' },
-                { d: 'FRI', n: '21', games: 0, mine: 0, slots: 0, note: '' },
-                { d: 'SAT', n: '22', games: 0, mine: 0, slots: 0, note: '' },
-                { d: 'SUN', n: '23', games: 11, mine: 8, slots: 0, note: 'lock 18:00' },
-                { d: 'SUN', n: '23', games: 2, mine: 1, slots: 0, note: 'late' },
-                { d: 'SUN', n: '23', games: 1, mine: 0, slots: 0, note: 'night' },
-                { d: 'MON', n: '24', games: 1, mine: 1, slots: 0, note: 'MNF' }
-            ],
-            gpMine: 10, gpTheirs: 9,
-            lanes: [
-                { label: 'Players locking at 18:00', value: '8 of 10', tone: 'n' },
-                { label: 'Late-window leverage', value: 'None open', tone: 'n' },
-                { label: 'Monday-night sweat', value: '1 starter', tone: 'warn' }
-            ],
-            note: 'You have a Monday-night starter and your opponent does not, which means the week does not end when it looks like it ends. Bill plays the Sunday lineup for floor rather than ceiling, because a full-PPR roster that catches the ball nine times does not need Monday to be a miracle.'
-        },
-        specialist: {
-            intro: 'Pick the hole you want closed. In this league two of them close for free.',
-            chips: [
-                { k: 'WR2', need: '+7.4 pts', verdict: 'Fixed from your own bench, no claim', tone: 'go' },
-                { k: 'RB2', need: '+6.8 pts', verdict: 'Fixed from your own bench, no claim', tone: 'go' },
-                { k: 'DST', need: '+3.9 pts', verdict: 'One claim, worth spending this week', tone: 'watch' },
-                { k: 'QB', need: '+0.7 pts', verdict: 'Inside the noise, leave it alone', tone: 'hold' }
-            ],
-            picked: 'WR2',
-            headline: 'Your WR2 slot is 7.4 points light, and the fix is already on your roster.',
-            sub: 'N. Adigwe is a standard-league starter in a full-PPR league. The difference between three catches and six is three points before anyone gains a yard.',
-            options: [
-                { name: 'K. Oyelowo', stat: '82% slot rate', mins: '9.2 tgt/g', gp: '6.4 rec/g', own: 'on your bench', cost: 'No claim', conf: 79, why: 'Nine targets a game from the slot, and the slot is where receptions live. His yards per catch is the worst on your roster and it does not matter — in this format he is scoring 6.4 points before the ball moves. He has been on your bench for four weeks.', best: true },
-                { name: 'C. Whitcombe', stat: 'Slot · already starting', mins: '7.1 tgt/g', gp: '5.1 rec/g', own: 'in your FLEX', cost: 'No claim', conf: 64, why: 'Moving him to WR2 solves nothing: it opens the same hole one slot over. Start both instead.' },
-                { name: 'H. Marchetti', stat: '71% route rate', mins: '7.8 tgt/g', gp: '5.5 rec/g', own: '14% rostered', cost: '1 waiver claim', conf: 58, why: 'A real upgrade in most leagues and a waste of a claim in this one, because Oyelowo is already yours and grades out ahead of him.' }
-            ],
-            compare: 'The tight end hole that decides the half-PPR league next door does not exist here — Castille is yours and he is winning the slot by 1.6. That is the same coach, the same week, and a different scoring line producing a different answer.'
-        },
-        alerts: [
-            { t: '31 min ago', sev: 'warn', head: 'N. Adigwe · still in the WR2 slot', body: 'Bill has flagged this lineup four weeks running. Adigwe has cleared 10 full-PPR points once this season. Oyelowo has cleared it six times, from your bench. This is the largest recurring loss on the roster.', act: 'Fix the lineup' },
-            { t: '3 h ago', sev: 'info', head: 'W. Achterberg · 7 targets Sunday', body: 'Season high, and the third straight week his route share has climbed. The early-down back saw four carries in the second half. The backfield has already changed hands.', act: 'See the swap' },
-            { t: '6 h ago', sev: 'auto', head: 'Emergency add armed for Sunday 11:00', body: 'Nothing fired this week. Bill is holding one claim in case a starter is ruled out in the early window, which is what the claim is for.', act: '' },
-            { t: 'Monday', sev: 'ok', head: 'Week 13 byes: already covered', body: 'You are two deep at every position that goes on bye. No pathway needed, no claims spent. Bill checked so you would not have to.', act: '' }
-        ],
-        chat: [
-            { who: 'me', text: 'adigwe is the better player though. why would i bench him' },
-            { who: 'bill', text: 'He is the better player. He is not the better play in this league. You get a point for every catch, and he catches three balls a game on a route tree built for two big weeks and eight quiet ones.' },
-            { who: 'bill', text: 'Oyelowo will never win you a week. He also cannot lose you one. In full PPR that is worth more, and you are a 41% underdog, which is exactly the week to stop hoping.', card: { title: 'Start K. Oyelowo · bench N. Adigwe', meta: '+4.8 proj pts · no claim · 79% confidence' } }
         ]
     }
 };
@@ -4384,7 +4147,7 @@ const FREE_AGENTS = {
     pop: POOL.map((p) => ({ ...p })),
     pts: POOL.map((p) => ({ ...p, status: 'fa', fpts: fptsOf(p) })),
 };
-const DEFAULT_SORT = { pop: 'helps', pts: 'fpts' };
+const DEFAULT_SORT = { pop: 'stl', pts: 'fpts' };
 function weakCats(id) {
     const d = DATA[id];
     const fromWatch = d.tracker?.cats.map((c) => c.cat) ?? [];
@@ -4398,9 +4161,12 @@ function sortFreeAgents(list, key, id, reverse = false) {
     const cats = weakCats(id);
     const val = (p) => key === 'helps' ? helpScore(p, cats) : p[key] ?? 0;
     const dir = (key === 'to' ? 1 : -1) * (reverse ? -1 : 1);
-    return [...list].sort((a, b) => (val(a) - val(b)) * dir
-        || (key === 'helps' ? a.to - b.to : 0)
-        || b.own - a.own
+    const known = (p) => Number(Number.isFinite(val(p)));
+    const or0 = (n) => (Number.isFinite(n) ? n : 0);
+    return [...list].sort((a, b) => known(b) - known(a)
+        || (known(a) ? (val(a) - val(b)) * dir : 0)
+        || (key === 'helps' ? or0(a.to) - or0(b.to) : 0)
+        || or0(b.own) - or0(a.own)
         || a.name.localeCompare(b.name));
 }
 const POSITIONS = ['PG', 'SG', 'SF', 'PF', 'C'];
@@ -4477,7 +4243,8 @@ function pool(d) {
         }
         put(p.name, p.team, p.elig, p.line, from, p.status, p.cost);
     }
-    return [...out.values()].filter((w) => w.how !== 'contested' && w.team);
+    return [...out.values()].filter((w) => w.how !== 'contested' && w.team)
+        .map((w) => ({ ...w, line: { ...(listWho(d, w.name)?.line ?? {}), ...w.line } }));
 }
 function listWho(d, name) {
     const p = (d.id === 'pop' || d.id === 'pts' ? FREE_AGENTS[d.id] : []).find((x) => x.name === name);
@@ -4485,6 +4252,9 @@ function listWho(d, name) {
         return undefined;
     const line = d.board === 'pace' ? { FP: p.fpts ?? 0 }
         : { PTS: p.pts, REB: p.reb, AST: p.ast, STL: p.stl, BLK: p.blk, '3PM': p.tpm };
+    for (const k of Object.keys(line))
+        if (!Number.isFinite(line[k]))
+            delete line[k];
     return { name: p.name, team: p.team, elig: p.elig, line, fa: true, from: p.status === 'waivers' ? DAYS[2] ?? TOMORROW : TOMORROW, how: p.status };
 }
 function poolAll(d) {
@@ -4565,7 +4335,9 @@ const place = (seats, name, slot) => {
 function dayHeld(b, date) {
     const names = new Set(), slots = new Set();
     for (const p of b.plans) {
-        names.add(p.spot);
+        const drop = p.steps.find((s) => s.kind === 'add')?.date;
+        if (!drop || date >= drop)
+            names.add(p.spot);
         for (const s of p.steps) {
             if (s.kind === 'add' && s.fills.some((f) => f.date === date))
                 names.add(s.name);
@@ -4694,48 +4466,46 @@ function activeSeats(b, date, seats) {
     }
     return want;
 }
+const landsOn = (w, date) => w.how !== 'waivers' || date === (w.from ?? TOMORROW);
 const days = (fs) => fs.map((f) => f.date);
-function evaluate(b, spot, segs, word) {
+function evaluate(b, spot, segs, word, strict = true) {
     const pts = isPts(b);
     const steps = [];
     const dates = DAYS;
-    for (let s = 0; s < segs.length; s++) {
+    if (segs.length < 2)
+        return null;
+    for (let s = 1; s < segs.length; s++) {
         const { who, from } = segs[s];
         const to = segs[s + 1]?.from ?? '9999';
+        const waiver = who.how === 'waivers';
         const mine = [];
         for (const date of dates) {
-            if (date < from || date >= to || !gameOn(who.team, date))
+            if (date < from || date >= to || date === TODAY || !gameOn(who.team, date))
                 continue;
-            if (date === TODAY && (s > 0 || !b.tonight.some((n, i) => n === who.name && isStartSlot(b.slots[i]))))
-                continue;
-            const slot = date === TODAY ? b.tonight.indexOf(who.name) : pickSlot(b, who, date, freeSlots(b, date, spot.name));
+            const slot = pickSlot(b, who, date, freeSlots(b, date, spot.name));
             if (slot !== undefined && slot >= 0)
                 mine.push({ date, name: who.name, slot, spot: spot.name });
         }
         const line = {};
         for (const k of Object.keys(who.line))
             line[k] = (who.line[k] ?? 0) * mine.length;
-        if (s === 0) {
-            for (const f of mine)
-                steps.push({ kind: 'start', date: f.date, name: who.name, fills: [f], games: 1, line: { ...who.line },
-                    why: `${who.name} plays ${word(f.date)}${gameOn(who.team, f.date)?.home ? ' vs ' : ' @ '}${gameOn(who.team, f.date)?.opp}, in ${b.slots[f.slot] === 'UT' ? 'UTIL' : b.slots[f.slot]}: its starter has no game.` });
-        }
-        else {
-            if (!mine.length)
-                return null;
-            const prev = segs[s - 1].who.name;
-            const later = s === 1 ? dates.filter((x) => x >= from && gameOn(spot.team, x)) : [];
-            const savedLost = later.filter((x) => b.tmrw.some((t) => t.name === prev && t.date === x)).map(word);
-            const benchLost = later.filter((x) => !b.tmrw.some((t) => t.name === prev && t.date === x)).map(word);
-            const gave = s !== 1 ? '' : (savedLost.length ? ` Dropping ${prev} gives up his saved start ${savedLost.join(' and ')}.` : '')
-                + (benchLost.length ? ` ${savedLost.length ? 'His other games' : `${prev}’s games from then`} (${benchLost.join(', ')}) are bench games, which your week doesn’t count.` : '')
-                + (!later.length ? ` ${prev} has no game left after that.` : '');
-            steps.push({ kind: 'add', date: from, name: who.name, drop: prev, fills: mine, games: mine.length, line,
-                why: `${who.name} (${who.team}) plays ${days(mine).map(word).join(' and ')}, with ${[...new Set(mine.map((f) => b.slots[f.slot] === 'UT' ? 'UTIL' : b.slots[f.slot]))].join(' / ')} open.`
-                    + gave });
-        }
+        if (!mine.length)
+            return null;
+        if (strict && !waiver && mine[0].date !== from)
+            return null;
+        const prev = segs[s - 1].who.name;
+        const later = s === 1 ? dates.filter((x) => x >= from && gameOn(spot.team, x)) : [];
+        const savedLost = later.filter((x) => b.tmrw.some((t) => t.name === prev && t.date === x)).map(word);
+        const benchLost = later.filter((x) => !b.tmrw.some((t) => t.name === prev && t.date === x)).map(word);
+        const gave = s !== 1 ? '' : (savedLost.length ? ` Dropping ${prev} gives up his saved start ${savedLost.join(' and ')}.` : '')
+            + (benchLost.length ? ` ${savedLost.length ? 'His other games' : `${prev}’s games from then`} (${benchLost.join(', ')}) are bench games, which your week doesn’t count.` : '')
+            + (!later.length ? ` ${prev} has no game left after that.` : '');
+        steps.push({ kind: 'add', date: from, name: who.name, drop: prev, fills: mine, games: mine.length, line, ...(waiver ? { waiver: true } : {}),
+            why: (waiver ? `${who.name} is on waivers: the claim goes in now, and ${prev} is dropped when it clears. ` : '')
+                + `${who.name} (${who.team}) plays ${days(mine).map(word).join(' and ')}, with ${[...new Set(mine.map((f) => b.slots[f.slot] === 'UT' ? 'UTIL' : b.slots[f.slot]))].join(' / ')} open.`
+                + gave });
     }
-    const own = b.tmrw.filter((t) => t.name === spot.name);
+    const own = b.tmrw.filter((t) => t.name === spot.name && t.date >= segs[1].from);
     const base = { games: own.length, line: own.reduce((l) => add(l, lineOf(b, spot.name)), {}) };
     return total(b, { id: `${spot.name}|${segs.map((x) => `${x.who.name}@${x.from}`).join('>')}`, spot: spot.name, steps, base,
         games: 0, line: {}, moves: segs.length - 1, cats: [], catGain: 0, value: 0 }, pts);
@@ -4788,7 +4558,7 @@ function pathways(b, name, word) {
             if (date <= last && segs.length > 1)
                 continue;
             for (const f of fas) {
-                if (segs.some((x) => x.who.name === f.name) || (f.from ?? TOMORROW) > date)
+                if (segs.some((x) => x.who.name === f.name) || (f.from ?? TOMORROW) > date || !landsOn(f, date))
                     continue;
                 rec([...segs, { who: f, from: date }]);
             }
@@ -4813,8 +4583,9 @@ const beatsBy = (pts) => (q, p) => {
         return q.catGain >= p.catGain && q.games >= p.games && q.value >= p.value;
     return q.catGain >= p.catGain && p.games - q.games < p.moves - q.moves;
 };
-const worth = (p, pts) => pts ? (p.line.FP ?? 0) > 0.05
-    : p.catGain > 0 || (p.catGain === 0 && p.games > 0 && !p.cats.some((c) => c.to !== c.from));
+const worth = (p, pts) => sensible(p, pts) && (pts ? (p.line.FP ?? 0) > 0.05
+    : p.catGain > 0 || (p.catGain === 0 && p.games > 0 && !p.cats.some((c) => c.to !== c.from)));
+const sensible = (p, pts) => !p.moves || (p.games > 0 && (pts ? (p.line.FP ?? 0) > 0.05 : p.value > 0));
 const rank = (pts) => (a, c) => pts
     ? (a.line.FP ?? 0) - (c.line.FP ?? 0) || c.moves - a.moves
     : a.catGain - c.catGain || a.games - c.games || c.moves - a.moves || a.value - c.value;
@@ -4838,13 +4609,21 @@ function faPlans(b, name, word) {
         if (b.plans.some((p) => p.spot === spot.name))
             continue;
         const stay = evaluate(b, spot, [{ who: rosterWho(spot, pts), from: TODAY }], word);
-        for (const date of DAYS.filter((x) => x > TODAY && x >= (who.from ?? TOMORROW))) {
+        for (const date of DAYS.filter((x) => x > TODAY && x >= (who.from ?? TOMORROW) && landsOn(who, x))) {
             const p = evaluate(b, spot, [{ who: rosterWho(spot, pts), from: TODAY }, { who, from: date }], word);
             if (p && worth(p, pts) && !(stay && beats(stay, p)))
                 out.push(p);
         }
     }
     return out.sort((a, c) => rank(pts)(c, a));
+}
+function pointsPicks(b, word) {
+    if (!isPts(b))
+        return [];
+    return poolAll(b.d).filter((w) => !b.added.has(w.name))
+        .map((w) => ({ name: w.name, p: faPlans(b, w.name, word)[0] }))
+        .filter((x) => !!x.p)
+        .sort((a, c) => (c.p.line.FP ?? 0) - (a.p.line.FP ?? 0) || a.p.moves - c.p.moves);
 }
 function planOf(b, name, chain, word) {
     const spot = b.d.roster.find((r) => r.name === name);
@@ -4858,7 +4637,7 @@ function planOf(b, name, chain, word) {
             return null;
         segs.push({ who: w, from: c.from });
     }
-    return evaluate(b, spot, segs, word);
+    return evaluate(b, spot, segs, word, false);
 }
 
 
@@ -5046,7 +4825,6 @@ function mount(root, opts = {}) {
         const screen = (id, html) => `<section class="cp-screen ${st.screen === id ? 'on' : ''}${st.screen === id && entering ? ' wipe' : ''}" data-screen="${id}">${html}</section>`;
         root.dataset.coach = st.coach;
         st.spCat = st.spCat || d.specialist.picked;
-        $('.cp-status span').textContent = statusClock(SAMPLE_NOW, st.tz);
         $('.cp-top').innerHTML = topbar(d);
         syncBell();
         body().innerHTML = [
@@ -5755,12 +5533,12 @@ function mount(root, opts = {}) {
                 render(true);
                 refreshFa();
                 $('.cp-sheet-b').querySelector(`[data-unsave="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
-                toast('Saved to your plan.', 'It counts as one of your moves until you run it or undo it.');
+                toast('Saved to your plan.', SAVED_LINE());
                 return;
             }
             if (!toCard())
                 closeSheet();
-            toast('Saved to your plan.', 'It counts as one of your moves until you run it or undo it.');
+            toast('Saved to your plan.', SAVED_LINE());
             refreshPlayer();
             render(true);
             if (save.closest('.hm-hot'))
@@ -5902,11 +5680,20 @@ function mount(root, opts = {}) {
             openSettings();
             return;
         }
+        if (t.closest('[data-mvundo]')) {
+            undoSwap();
+            return;
+        }
         const conf = t.closest('[data-confirm]');
         if (conf) {
             const id = conf.dataset.confirm;
-            if (id.startsWith('pw:'))
-                commitPlan(id.slice(3), true);
+            const before = keepState();
+            let waits;
+            if (id.startsWith('pw:')) {
+                const s0 = commitPlan(id.slice(3), true)?.steps[0];
+                if (s0?.status === 'saved')
+                    waits = s0;
+            }
             else
                 st.ran[id] = true;
             const first = DATA[st.coach].queue[0];
@@ -5918,9 +5705,28 @@ function mount(root, opts = {}) {
                 if (first.fa)
                     delete st.saved[`fa-${first.fa}`];
             }
+            const sw = instantSwap(id, before);
+            if (sw && cardBack && (cardBack.name === sw.add || cardBack.name === sw.drop))
+                cardBack = null;
             if (!toCard())
                 closeSheet();
-            setTimeout(() => { render(true); toast('Done, in the prototype.', `In the app, this will make the move on ${DATA[st.coach].league.platform} and log it in your history.`); }, 260);
+            setTimeout(() => {
+                render(true);
+                if (!sw && waits?.waiver) {
+                    toast('Claim in.', `${waits.drop} goes when ${waits.name} clears. Undo it from his card.`);
+                    return;
+                }
+                if (!sw && waits) {
+                    toast(`Set for ${weekday(waits.date)}.`, `${waits.drop} goes and ${waits.name} comes in that day. Undo it from his card.`);
+                    return;
+                }
+                if (!sw) {
+                    toast('Done, in the prototype.', `In the app, this will make the move on ${DATA[st.coach].league.platform} and log it in your history.`);
+                    return;
+                }
+                toast(`${sw.add} is on your roster.`, `${sw.drop} is a free agent now. Instant moves: a refresh brings the sample league back.`, ['Undo', 'data-mvundo']);
+                $('.cp-toast .cp-toast-act')?.focus({ preventScroll: true });
+            }, 260);
             return;
         }
         const far = t.closest('[data-farow]');
@@ -6038,9 +5844,15 @@ function mount(root, opts = {}) {
     const recapRow = (l, v) => `<div class="recap-r"><span class="l">${esc(l)}</span><span class="v">${esc(v)}</span></div>`;
     function openRun(id, label, meta, team) {
         const d = DATA[st.coach];
+        const instant = !!faPool(d);
+        const drop = instant && id.startsWith('fa-') && !/, drop /.test(label) ? faDrop(d, st, id.slice(3)) : undefined;
+        if (drop)
+            label = `${label}, drop ${drop}`;
         const rows = (meta || '').split('|').filter(Boolean)
             .map((r) => { const [l, v] = r.split('~'); return recapRow(l, v); }).join('');
         const his = gamesLeft(team).map((x) => dayLabel(ymd(x.tip, ET))).join(' · ');
+        const s0 = id.startsWith('pw:') ? findPlan(id.slice(3))?.steps[0] : undefined;
+        const hisPlan = s0?.kind === 'add' ? s0.fills.map((f) => dayLabel(f.date)).join(' · ') : '';
         const back = fromCard();
         openSheet(`
       <figure class="pt-clipboard cp-clipboard">
@@ -6051,14 +5863,16 @@ function mount(root, opts = {}) {
             <p class="sub">${esc(d.name)} will make the move on ${esc(d.league.platform)} for you. Nothing is sent until you confirm.</p>
             <div class="recap">
               ${rows}
-              ${d.league.waivers ? recapRow('When', `Before the waiver run, ${stamp(d.league.waivers, st.tz, { ref: true })}`) : ''}
-              ${his ? recapRow('His games', his) : ''}
+              ${/(^|\|)When~/.test(meta || '') ? '' : instant ? recapRow('When', 'Now: instant moves') : d.league.waivers ? recapRow('When', `Before the waiver run, ${stamp(d.league.waivers, st.tz, { ref: true })}`) : ''}
+              ${hisPlan || his ? recapRow('His games', hisPlan || his) : ''}
               ${recapRow('Logged', 'Yes, in your history')}
             </div>
           </div>
         </div>
       </figure>
-      <p class="guard">If the player is claimed ahead of you, ${esc(d.name)} will fall back to the next name on the list and tell you what changed, so you’re not left with an empty slot.</p>
+      <p class="guard">${instant
+            ? 'Instant moves: the switch shows across the app at once, and you can undo it. A refresh brings the sample league back.'
+            : `If the player is claimed ahead of you, ${esc(d.name)} will fall back to the next name on the list and tell you what changed, so you’re not left with an empty slot.`}</p>
       <div class="rs">
         <button type="button" class="btn sec" ${back ? 'data-sheetback' : 'data-closesheet'}>Not yet</button>
         <button type="button" class="btn pri move" data-confirm="${esc(id)}">Run it</button>
@@ -6191,10 +6005,9 @@ function mount(root, opts = {}) {
           ${gamesLeft(r.team).map((x) => recapRow(dayLabel(ymd(x.tip, ET)), `${x.home ? 'vs' : '@'} ${x.opp} · ${timeOn(x.tip, st.tz, { ref: true, verb: 'tips' })}`)).join('')}
           ${c ? recapRow(`${c[0]} across those games`, String(Math.round(c[1] * 10) / 10)) : ''}
         </div>
-        ${r.gp === 0 ? `<p class="guard">No games left this week, which is the only reason the injured list will take him. That is the rule the platform enforces, not a preference.</p>` : ''}
       </details>
       ${past ? `<p class="guard">${esc(dayLabel(date))} is over: that day’s lineup is locked.</p>`
-            : !n ? `<p class="guard">No slot he can move to ${date === TODAY ? 'today' : weekday(date)}${r.pos === 'IL' || at === 'IL' ? ': the injured list only swaps with a player who has no games left' : ''}.</p>` : ''}
+            : !n ? `<p class="guard">No slot he can move to ${date === TODAY ? 'today' : weekday(date)}.</p>` : ''}
       <div class="rs">
         <button type="button" class="btn sec" data-closesheet>Close</button>
         ${past ? '' : `<button type="button" class="btn pri" data-pick="${esc(r.name)}"${n ? '' : ' disabled'}>Move${date === TODAY ? '' : ` ${esc(weekday(date))}`}</button>`}
@@ -6240,22 +6053,26 @@ function mount(root, opts = {}) {
         else
             toast('Nothing to change.', 'Everyone who plays already starts, every day left.');
     }
+    function findPlan(id) {
+        const d = DATA[st.coach];
+        const b = boardOf(d, st);
+        const fa = id.split('>')[1]?.replace(/@[^@]*$/, '');
+        return pathways(b, id.split('|')[0], dayWord).find((x) => x.id === id)
+            ?? (fa ? faPlans(b, fa, dayWord).find((x) => x.id === id) : undefined);
+    }
     function commitPlan(id, run) {
         const d = DATA[st.coach];
         const spot = id.split('|')[0];
-        const b = boardOf(d, st);
-        const fa = id.split('>')[1]?.replace(/@[^@]*$/, '');
-        const p = pathways(b, spot, dayWord).find((x) => x.id === id)
-            ?? (fa ? faPlans(b, fa, dayWord).find((x) => x.id === id) : undefined);
+        const p = findPlan(id);
         if (!p)
             return null;
-        p.steps.forEach((s, i) => { s.status = run && i === 0 ? 'done' : 'saved'; });
+        p.steps.forEach((s, i) => { s.status = run && i === 0 && (s.kind !== 'add' || (!s.waiver && s.date <= TOMORROW)) ? 'done' : 'saved'; });
         for (const k of Object.keys(st.tmrw))
             if (k.startsWith(`${d.id}:`) && st.tmrw[k].name === spot)
                 delete st.tmrw[k];
         st.paths[`${d.id}:${spot}`] = p;
         const first = p.steps[0];
-        if (run && first.kind === 'add') {
+        if (run && first.kind === 'add' && first.status === 'done') {
             st.ran[`fa-${first.name}`] = true;
             delete st.saved[`fa-${first.name}`];
             const q = d.queue.find((x) => x.fa === first.name && x.title.endsWith(`drop ${spot}`));
@@ -6265,6 +6082,107 @@ function mount(root, opts = {}) {
             }
         }
         return p;
+    }
+    const keepState = () => JSON.stringify({ ran: st.ran, saved: st.saved, paths: st.paths, tmrw: st.tmrw, seats: st.seats, rsDone: st.rsDone });
+    let swapped = null;
+    function instantSwap(id, before) {
+        const d = DATA[st.coach];
+        const list = faPool(d);
+        if (!list)
+            return null;
+        const q = d.queue[0];
+        let add, drop;
+        if (id.startsWith('pw:')) {
+            const s = st.paths[`${d.id}:${id.slice(3).split('|')[0]}`]?.steps[0];
+            if (s?.kind === 'add' && s.status === 'done') {
+                add = s.name;
+                drop = s.drop;
+            }
+        }
+        else {
+            const qq = d.queue.find((x) => x.id === id) ?? (id.startsWith('chat') || (q?.fa && id === `fa-${q.fa}`) ? q : undefined);
+            if (qq?.fa && st.ran[qq.id]) {
+                add = qq.fa;
+                drop = /drop (.+)$/.exec(qq.title)?.[1];
+            }
+            else if (id.startsWith('fa-')) {
+                add = id.slice(3);
+                drop = faDrop(d, st, add);
+            }
+        }
+        const row = d.roster.find((r) => r.name === drop);
+        const fa = list.find((p) => p.name === add);
+        if (!add || !drop || !row || !fa)
+            return null;
+        const b = boardOf(d, st);
+        const plan = b.plans.find((p) => p.steps.some((s) => s.kind === 'add' && s.name === add && s.drop === drop))
+            ?? planOf(b, drop, [{ name: add, from: poolAll(d).find((w) => w.name === add)?.from ?? TOMORROW }], dayWord);
+        const step = plan?.steps.find((s) => s.kind === 'add' && s.name === add);
+        const rest = plan && step ? plan.steps.filter((s) => s.kind === 'add' && s.date > step.date).map((s) => ({ name: s.name, from: s.date })) : [];
+        swapped = { league: st.coach, add, drop, run: id, roster: d.roster, fas: list, state: before };
+        d.roster = d.roster.map((r) => (r === row ? rosterRowOf(d, fa, r.pos) : r));
+        FREE_AGENTS[faId(d)] = [...list.filter((p) => p.name !== add), freeAgentOf(d, row)];
+        const pre = `${d.id}:`;
+        for (const [k, p] of Object.entries(st.paths)) {
+            if (k.startsWith(pre) && (p.spot === drop || p.steps.some((s) => s.name === add || s.name === drop || s.drop === drop)))
+                delete st.paths[k];
+        }
+        for (const [k, x] of Object.entries(st.tmrw))
+            if (k.startsWith(pre) && x.name === drop)
+                delete st.tmrw[k];
+        delete st.saved[`fa-${add}`];
+        delete st.saved[`fa-${drop}`];
+        delete st.ran[`fa-${drop}`];
+        for (const x of d.queue) {
+            if (x.fa === drop)
+                delete st.ran[x.id];
+            if (!st.ran[x.id] && (x.fa === add || /drop (.+)$/.exec(x.title)?.[1] === drop))
+                delete st.saved[x.id];
+        }
+        if (st.seats)
+            st.seats = st.seats.map((n) => (n === drop ? add : n));
+        st.rsDone = null;
+        RECOS.clear();
+        const b2 = boardOf(d, st);
+        if (rest.length) {
+            const np = planOf(b2, add, rest, dayWord);
+            if (np) {
+                np.steps.forEach((s) => { s.status = 'saved'; });
+                st.paths[`${pre}${add}`] = np;
+            }
+        }
+        else if (step) {
+            for (const f of step.fills) {
+                const seat = daySeats(b2, f.date, false)[f.slot];
+                st.tmrw[`${pre}${f.date}:${add}`] = { date: f.date, name: add, out: seat ?? '', slot: f.slot };
+            }
+        }
+        return { add, drop };
+    }
+    function undoSwap() {
+        const s = swapped;
+        hideToast();
+        if (!s || s.league !== st.coach)
+            return;
+        const d = DATA[st.coach];
+        d.roster = s.roster;
+        FREE_AGENTS[faId(d)] = s.fas;
+        const o = JSON.parse(s.state);
+        st.ranBy[st.coach] = o.ran;
+        st.savedBy[st.coach] = o.saved;
+        bindLeague();
+        st.paths = o.paths;
+        st.tmrw = o.tmrw;
+        st.seats = o.seats;
+        st.rsDone = o.rsDone;
+        swapped = null;
+        RECOS.clear();
+        render(true);
+        toast('Move undone.', `${s.drop} is back on your roster, ${s.add} back in Free agents.`);
+        if (focusOn(`[data-run="${CSS.escape(s.run)}"]`) || focusOn(`[data-fa="${CSS.escape(s.add)}"]`)
+            || focusOn(`.rs-main[data-player="${CSS.escape(s.drop)}"]`))
+            return;
+        focusHot();
     }
     function openPlay(k) {
         const d = DATA[st.coach];
@@ -6610,7 +6528,7 @@ const BRAND = `<span class="cp-logo" role="img" aria-label="PopnBill">
     <span class="cp-logo-word" aria-hidden="true"><b>P</b>OPnBILL</span>
   </span>`;
 const shell = () => `
-  <div class="cp-status"><span>9:40</span></div>
+  <div class="cp-status" aria-hidden="true"></div>
   <div class="cp-hdr">
   <div class="cp-brand">${BRAND}<span class="cp-brand-r"><button type="button" class="cp-bell" data-alerts aria-label="Alerts" title="Alerts">${BELL}<i class="cp-bell-n" aria-hidden="true" hidden></i></button><button type="button" class="cp-ab" data-settings aria-label="Settings" title="Settings">${GEAR}</button></span></div>
   <div class="cp-demo" role="note">Sample league · real players, sample numbers</div>
@@ -6651,7 +6569,7 @@ const TAB_ICON = {
 const TAB_SHORT = { home: 'Home', roster: 'Roster', week: 'My week', market: 'Free agents', coach: 'Assistant' };
 const tabs = (st) => {
     const items = [
-        ['home', 'Home'], ['roster', 'Roster'], ['coach', 'Assistant'], ['week', 'My Week'], ['market', 'FA Market'],
+        ['home', 'Home'], ['roster', 'Roster'], ['market', 'FA Market'], ['week', 'My Week'], ['coach', 'Assistant'],
     ];
     return items.filter(([k]) => k !== 'week' || WEEK_TAB).map(([k, l]) => `
     <button type="button" role="tab" aria-selected="${st.screen === k}" class="cp-tab ${st.screen === k ? 'on' : ''}" data-go="${k}"><span class="cp-tab-i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TAB_ICON[k]}</svg></span><span class="cp-tab-l">${TAB_SHORT[k]}</span></button>`).join('');
@@ -6715,7 +6633,19 @@ function playerCall(d, st, r) {
       <div class="lt-tag"><b>${esc(verb)}</b>${right ? `<span>${esc(right)}</span>` : ''}</div>
       <div class="lt-body">${body}</div>
     </section>` });
-    const q = d.queue.find((x) => x.fa && x.title.endsWith(`drop ${r.name}`));
+    const pick = pickHot(d, st);
+    const pickAdd = pick?.steps[0];
+    if (pick && pickAdd?.kind === 'add' && pickAdd.drop === r.name) {
+        const { label, meta, team, title, plain } = planRun(d, pick);
+        return card('Drop', 'Hot move', true, `
+      <h2>${esc(r.name)} → ${esc(pickAdd.name)}</h2>
+      <p>${esc(plain)}</p>
+      <div class="pc-links">
+        <button type="button" class="btn link" data-run="pw:${esc(pick.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}">${esc(title)} →</button>
+        <button type="button" class="btn link" data-pwsave="${esc(pick.id)}">Save it</button>
+      </div>`, true);
+    }
+    const q = pick ? undefined : d.queue.find((x) => x.fa && x.title.endsWith(`drop ${r.name}`));
     if (q && !overtaken(d, st, q)) {
         const link = st.ran[q.id]
             ? `<span class="pc-done">Done</span>`
@@ -6805,12 +6735,58 @@ function boardOf(d, st) {
 }
 const UNLIMITED_MOVES = true;
 const movesOf = (d) => (UNLIMITED_MOVES ? Infinity : d.league.moves);
+const SAVED_LINE = () => (UNLIMITED_MOVES
+    ? 'It waits in your plan until you run it or undo it.'
+    : 'It counts as one of your moves until you run it or undo it.');
 function overtaken(d, st, q) {
     if (!q.fa || st.ran[q.id])
         return false;
     const drop = /drop (.+)$/.exec(q.title)?.[1];
+    if (faPool(d) && (d.roster.some((r) => r.name === q.fa) || (drop && !d.roster.some((r) => r.name === drop))))
+        return true;
     return Object.entries(st.paths).some(([k, p]) => k.startsWith(`${d.id}:`)
         && p.steps.some((s) => s.kind === 'add' && (s.name === q.fa || s.drop === drop)));
+}
+const FIRST_ROSTER = new Map(Object.values(DATA).flatMap((d) => d.roster.map((r) => [`${d.id}:${r.name}`, { ...r }])));
+const FIRST_FA = new Map(['pop', 'pts'].flatMap((id) => FREE_AGENTS[id].map((p) => [`${id}:${p.name}`, { ...p }])));
+const one = (n) => n.toFixed(1);
+function rosterRowOf(d, p, pos) {
+    const was = FIRST_ROSTER.get(`${d.id}:${p.name}`);
+    if (was)
+        return { ...was, pos };
+    const rates = [[p.stl * 3, `${one(p.stl)} STL`], [p.blk * 3, `${one(p.blk)} BLK`], [p.tpm * 0.5, `${one(p.tpm)} 3PM`]];
+    const tag = d.board === 'pace' ? `${one(p.fpts ?? 0)} FP` : rates.sort((a, b) => b[0] - a[0])[0][1];
+    return { pos, name: p.name, team: p.team, line: `${one(p.pts)}p / ${one(p.reb)}r / ${one(p.ast)}a`, tag, gp: gamesLeft(p.team).length, status: '', elig: p.elig };
+}
+function freeAgentOf(d, r) {
+    const id = faId(d);
+    const was = FIRST_FA.get(`${id}:${r.name}`);
+    if (was)
+        return { ...was };
+    const l = parseLine(r.line, r.tag);
+    const pct = (k) => { const m = new RegExp(`(\\.\\d+)\\s*${k}`).exec(r.tag); return m ? Number(m[1]) : NaN; };
+    const n = (v) => v ?? NaN;
+    const team = r.team ?? '';
+    return {
+        name: r.name, full: r.name, team, elig: r.elig ?? [], status: 'fa', mpg: NaN, own: NaN,
+        pts: n(l.PTS), reb: n(l.REB), ast: n(l.AST), stl: n(l.STL), blk: n(l.BLK), tpm: n(l['3PM']),
+        fgp: pct('FG%'), ftp: pct('FT%'), to: NaN, gp: gamesLeft(team).length, gpWeek: (GAMES[team] ?? []).length,
+        ...(id === 'pts' ? { fpts: n(l.FP) } : {}),
+    };
+}
+function faDrop(d, st, add) {
+    const q = d.queue[0];
+    if (q?.fa === add && !overtaken(d, st, q))
+        return /drop (.+)$/.exec(q.title)?.[1];
+    const b = boardOf(d, st);
+    const pts = d.board === 'pace';
+    const game = (r) => {
+        const l = pts ? parseLine(r.tag) : parseLine(r.line, r.tag);
+        return pts ? l.FP ?? 0 : (l.PTS ?? 0) + 1.2 * (l.REB ?? 0) + 1.5 * (l.AST ?? 0) + 3 * (l.STL ?? 0) + 3 * (l.BLK ?? 0) + 0.5 * (l['3PM'] ?? 0);
+    };
+    const saved = (r) => b.tmrw.filter((t) => t.name === r.name && t.date > TODAY).length * game(r);
+    return benchOf(b).filter((r) => !b.plans.some((p) => p.spot === r.name))
+        .sort((x, y) => saved(x) - saved(y) || game(x) * x.gp - game(y) * y.gp)[0]?.name;
 }
 function lineText(d, l) {
     if (d.board === 'pace')
@@ -6953,16 +6929,18 @@ const FA_STATS = [
 function faNews(d, p) {
     const all = faPool(d) ?? [];
     const n = all.length;
+    const mins = Number.isFinite(p.mpg) ? [[`${p.mpg} minutes a game`, `${p.mpg} minutes a game`]] : [];
     if (d.board === 'pace') {
+        const has = Number.isFinite(p.fpts ?? NaN);
         const r = rankIn(p.fpts ?? 0, all.map((x) => x.fpts ?? 0));
         return newsClip([
-            [`${(p.fpts ?? 0).toFixed(1)} fantasy points a game`, `${(p.fpts ?? 0).toFixed(1)} fantasy points a game`],
-            [`${ord(r)} of ${n} free agents`, `${ord(r)} of ${n} free agents in fantasy points`],
+            ...(has ? [[`${(p.fpts ?? 0).toFixed(1)} fantasy points a game`, `${(p.fpts ?? 0).toFixed(1)} fantasy points a game`],
+                [`${ord(r)} of ${n} free agents`, `${ord(r)} of ${n} free agents in fantasy points`]] : []),
             [gamesLeftLine(p.team), gamesLeftLine(p.team)],
-            [`${p.mpg} minutes a game`, `${p.mpg} minutes a game`],
+            ...mins,
         ]);
     }
-    const best = FA_STATS.map((s) => ({ ...s, r: rankIn(p[s.k], all.map((x) => x[s.k])) }))
+    const best = FA_STATS.filter((s) => Number.isFinite(p[s.k])).map((s) => ({ ...s, r: rankIn(p[s.k], all.map((x) => x[s.k])) }))
         .sort((a, b) => a.r - b.r)[0];
     const line = `${p.pts.toFixed(1)} pts · ${p.reb.toFixed(1)} reb · ${p.ast.toFixed(1)} ast`;
     return newsClip([
@@ -6970,7 +6948,7 @@ function faNews(d, p) {
         ...(best && best.r <= 10 ? [[`${ord(best.r)} of ${n} free agents in ${catName(best.code).toLowerCase()} (${p[best.k].toFixed(1)})`,
                 `${ord(best.r)} of ${n} free agents in ${catName(best.code).toLowerCase()}, ${p[best.k].toFixed(1)} a game`]] : []),
         [gamesLeftLine(p.team), gamesLeftLine(p.team)],
-        [`${p.mpg} minutes a game`, `${p.mpg} minutes a game`],
+        ...mins,
     ]);
 }
 function rosterNews(d, r) {
@@ -7010,7 +6988,8 @@ function faClip(d, st, p, own, name) {
         `Counted on your week as it stands, with your saved moves. ${movesOfLeft(p.moves, b.movesLeft + (own ? p.moves : 0))}`];
     const notes = p.steps.flatMap((s) => s.kind === 'start'
         ? [clipNote(`${stepDays(s)} — Play ${p.spot}`, `${p.spot} plays ${dayWord(s.date)}`)]
-        : [clipNote(`${dayWord(s.date)} — Drop ${s.drop}`, `Drop ${s.drop} ${dayWord(s.date)}`),
+        : [s.waiver ? clipNote(`When he clears — Drop ${s.drop}`, `Drop ${s.drop} when the claim clears`)
+                : clipNote(`${dayWord(s.date)} — Drop ${s.drop}`, `Drop ${s.drop} ${dayWord(s.date)}`),
             clipNote(stepNote(s), `Add ${s.name}, who plays ${s.fills.map((f) => dayWord(f.date)).join(', ')}${s.status ? `, ${stepState(s)}` : ''}`)]);
     const acts = own
         ? (p.steps.some((s) => s.status === 'saved' || (s.status === 'done' && s.kind === 'start'))
@@ -7085,6 +7064,7 @@ const scenarioBand = (d) => faPool(d) ? `
       <p><span class="slab">Scenario</span><span><b>A starter is out.</b> His replacement is a free agent.</span></p>
       <button type="button" class="btn link" data-scenario aria-label="See the scenario: a starter is out, his replacement is a free agent">See it</button>
     </div>` : '';
+const lastAdd = (p) => p.steps.filter((s) => s.kind === 'add').pop()?.name;
 function faReco(d, st, name) {
     const b = boardOf(d, st);
     const own = b.plans.find((x) => x.steps.some((s) => s.kind === 'add' && s.name === name));
@@ -7097,22 +7077,24 @@ function faReco(d, st, name) {
         return null;
     for (const r of d.roster) {
         const pw = pathways(b, r.name, dayWord).find((x) => x.moves > 0);
-        if (pw?.steps.some((s) => s.kind === 'add' && s.name === name))
+        if (pw && lastAdd(pw) === name)
             return { p: pw, own: false };
     }
     return null;
 }
 const stepDays = (s) => (s.kind === 'add' ? s.fills.map((f) => dayWord(f.date)).join(' · ') : dayWord(s.date));
-const stepWhat = (s) => (s.kind === 'add' ? `Add ${s.name}` : 'Play');
+const stepWhat = (s) => (s.kind === 'add' ? `${s.waiver ? 'Claim' : 'Add'} ${s.name}` : 'Play');
 const stepState = (s) => (s.status === 'done' ? (s.kind === 'add' ? 'Done' : `Set for ${dayWord(s.date)}`)
-    : s.status === 'saved' ? `Saved for ${dayWord(s.date)}` : '');
+    : s.status === 'saved' ? (s.waiver ? 'Saved' : `Saved for ${dayWord(s.date)}`) : '');
 const stepChip = (s) => {
     const state = stepState(s);
-    return `<li class="pc-pw-s${s.status ? ` ${s.status}` : ''}"><i>${esc(stepDays(s))}</i><b>${esc(stepWhat(s))}</b>${state ? `<em>${esc(state)}</em>` : ''}</li>`;
+    return `<li class="pc-pw-s${s.status ? ` ${s.status}` : ''}"><i>${esc(s.waiver ? 'Waivers' : stepDays(s))}</i><b>${esc(stepWhat(s))}</b>${state ? `<em>${esc(state)}</em>` : ''}</li>`;
 };
-const stepNote = (s) => `${stepDays(s)} — ${stepWhat(s)}${s.status ? ` · ${s.status === 'done' ? (s.kind === 'add' ? 'Done' : 'Set') : 'Saved'}` : ''}`;
+const stepNote = (s) => `${s.waiver ? `${stepWhat(s)} — plays ${stepDays(s)}` : `${stepDays(s)} — ${stepWhat(s)}`}${s.status ? ` · ${s.status === 'done' ? (s.kind === 'add' ? 'Done' : 'Set') : 'Saved'}` : ''}`;
 const stepWords = (s) => s.kind === 'add'
-    ? `Drop ${s.drop} ${dayWord(s.date)} for ${s.name} (plays ${s.fills.map((f) => dayWord(f.date)).join(', ')})`
+    ? (s.waiver
+        ? `Claim ${s.name}, dropping ${s.drop} when he clears (plays ${s.fills.map((f) => dayWord(f.date)).join(', ')})`
+        : `Drop ${s.drop} ${dayWord(s.date)} for ${s.name} (plays ${s.fills.map((f) => dayWord(f.date)).join(', ')})`)
     : `Play ${dayWord(s.date)}`;
 const movesWord = (n) => (n ? `${n} move${n === 1 ? '' : 's'}` : 'No move');
 function planNet(d, p) {
@@ -7183,13 +7165,18 @@ function pathwaySection(d, st, r, viewOnly = false) {
 function planRun(d, p) {
     const later = p.steps.filter((s, k) => k > 0 && s.kind === 'add').length;
     const first = p.steps[0];
-    const label = first.kind === 'add' ? `Add ${first.name}, drop ${first.drop}` : `Start ${first.name} ${dayWord(first.date)}`;
-    const rest = p.steps.slice(1).map((s) => `${weekday(s.date)}: ${s.kind === 'add' ? `add ${s.name}, drop ${s.drop}` : `start ${s.name}`}`).join('; ');
+    const verb = (s) => (s.waiver ? 'Claim' : 'Add');
+    const label = first.kind === 'add' ? `${verb(first)} ${first.name}, drop ${first.drop}` : `Start ${first.name} ${dayWord(first.date)}`;
+    const rest = p.steps.slice(1).map((s) => `${s.waiver ? 'when he clears' : weekday(s.date)}: ${s.kind === 'add' ? `${verb(s).toLowerCase()} ${s.name}, drop ${s.drop}` : `start ${s.name}`}`).join('; ');
     const plain = planNet(d, p).replace(/<[^>]+>/g, '');
-    const meta = `Costs~${esc(movesWord(p.moves))}${later ? `, ${later} saved for later` : ''}|Worth~${esc(plain)}${rest ? `|Then~${esc(rest)} (saved)` : ''}`;
+    const cost = Number.isFinite(movesOf(d)) ? `Costs~${esc(movesWord(p.moves))}${later ? `, ${later} saved for later` : ''}|` : '';
+    const when = first.kind !== 'add' ? ''
+        : first.waiver ? `|When~The claim goes in now; ${esc(first.drop ?? '')} goes when he clears`
+            : first.date > TOMORROW ? `|When~${esc(dayLabel(first.date))}: the switch waits for that day` : '';
+    const meta = `${cost}Worth~${esc(plain)}${when}${rest ? `|Then~${esc(rest)} (saved)` : ''}`;
     const team = first.kind === 'add' ? pool9Team(d, first.name) : d.roster.find((x) => x.name === p.spot)?.team;
     const add = p.steps.find((s) => s.kind === 'add');
-    const title = add ? `Add ${add.name}, drop ${add.drop}` : label;
+    const title = add ? `${verb(add)} ${add.name}, drop ${add.drop}` : label;
     return { label, meta, team, title, plain };
 }
 const movesLeftWord = (n) => (!Number.isFinite(n) ? 'Unlimited moves' : n ? `${n} move${n === 1 ? '' : 's'} left` : 'No moves left');
@@ -7206,10 +7193,20 @@ function nextMove(d, st) {
         return { left, next: { kind: 'done', why: 'ran', q } };
     if (!b)
         return { left, next: { kind: 'hot', q } };
+    const pick = pickHot(d, st);
+    if (pick)
+        return { left, next: { kind: 'plan', q, p: pick } };
     if (!overtaken(d, st, q))
         return { left, next: st.saved[q.id] || left > 0 ? { kind: 'hot', q } : { kind: 'done', why: 'out', q } };
     const p = bestMove(b, dayWord);
     return { left, next: p ? { kind: 'plan', q, p } : { kind: 'done', why: left ? 'taken' : 'out', q } };
+}
+function pickHot(d, st) {
+    const q = d.queue[0];
+    if (!q?.fa || st.ran[q.id] || st.saved[q.id])
+        return null;
+    const pick = pointsPick(d, st);
+    return pick && pick.name !== q.fa ? pick.p : null;
 }
 function doneWords(d, st, why) {
     const n = esc(d.name);
@@ -7235,7 +7232,10 @@ function faHold(d, st) {
             : b.movesLeft <= 0 ? '<span class="slab">No moves left</span>' : '';
 }
 const pool9Team = (d, name) => d.specialist.options.find((o) => o.name === name)?.team ?? d.tracker?.players.find((p) => p.name === name)?.team ?? poolAll(d).find((w) => w.name === name)?.team;
-const moveMeta = (cost, worth) => `Costs~${esc(cost)}|Worth~${esc(worth)}`;
+const moveMeta = (cost, worth) => [
+    cost && !(UNLIMITED_MOVES && /^\d+ moves?$/.test(cost)) ? `Costs~${esc(cost)}` : '',
+    worth ? `Worth~${esc(worth)}` : '',
+].filter(Boolean).join('|');
 const initials = (name) => name.split(/[\s-]+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 const AL_KINDS = [['all', 'All'], ['injury', 'Injuries'], ['hot', 'Hot moves'], ['schedule', 'Schedule']];
 const AL_NAME = { injury: 'Injury', hot: 'Hot move', schedule: 'Schedule' };
@@ -7314,16 +7314,14 @@ function hotCards(d, st, next, movesLeft) {
     const tr = d.tracker;
     const tp = tr?.alert && tr.players.find((p) => p.name === tr.alert.name);
     const claimed = (n) => !!st.ran[`fa-${n}`] || (!!q && q.fa === n && !!st.ran[q.id]) || d.queue.some((x) => x.fa === n && st.ran[x.id]);
-    if (tp && tp.status !== 'rostered' && !claimed(tp.name) && !faHold(d, st)(tp.name)) {
-        const verb = tp.status === 'waivers' ? 'Claim' : 'Add';
+    const tpReco = tp && tp.status !== 'rostered' && !claimed(tp.name) && !faHold(d, st)(tp.name) ? faReco(d, st, tp.name) : null;
+    if (tp && tpReco && !tpReco.own) {
+        const run = planRun(d, tpReco.p);
         cards.push({ type: 'Move', html: lowerThird({
                 cls: 'hot', tag: 'Move', right: tp.status === 'waivers' ? 'Waivers' : 'Free agent',
-                title: `${verb} ${esc(tp.name)}`, line: esc([tp.worth, tp.cost].filter(Boolean).join(' · ')),
+                title: moveTitle(esc(run.title)), line: esc(planLine(d, tpReco.p)),
                 info: infoBtn(st, 'hot-claim', `Why ${tp.name}`), tip: tipBox(st, 'hot-claim', tp.news),
-                actions: `
-        <button type="button" class="btn pri move" data-run="fa-${esc(tp.name)}" data-label="${verb} ${esc(tp.name)}"
-                data-meta="${moveMeta(tp.cost || '1 waiver claim', tp.worth || 'depth')}" data-team="${esc(tp.team)}">Run it</button>
-        ${faSaveBtn(st, tp.name)}`,
+                actions: planActs(d, st, tpReco.p),
             }) });
     }
     const spot = d.queue.find((x) => x.fa)?.title.match(/drop (.+)$/)?.[1];
@@ -7749,7 +7747,7 @@ function rosterScreen(d, st) {
     </div>`;
     };
     const idx = (want) => slots.map((s, i) => (want(s) ? i : -1)).filter((i) => i >= 0);
-    const starters = idx(isStartSlot), bench = idx((s) => s === 'BN'), il = idx((s) => s === 'IL');
+    const starters = idx(isStartSlot), bench = idx((s) => s === 'BN');
     const today = (ix) => {
         const n = ix.filter((i) => playsOnDay(byName(seats[i])?.team, date)).length;
         return n ? `${n} play${past ? 'ed' : n === 1 ? 's' : ''} ${isToday ? 'today' : day}` : '';
@@ -7774,11 +7772,7 @@ function rosterScreen(d, st) {
 
     ${bench.length ? `
       ${secTitle('Bench', today(bench))}
-      <div class="rs-list${past ? ' past' : ''}">${bench.map(row).join('')}</div>` : ''}
-
-    ${il.length ? `
-      ${secTitle('Injured list', 'Only a player with no games left')}
-      <div class="rs-list${past ? ' past' : ''}">${il.map(row).join('')}</div>` : ''}`;
+      <div class="rs-list${past ? ' past' : ''}">${bench.map(row).join('')}</div>` : ''}`;
 }
 const NEED_POS = ['PG', 'SG', 'SF', 'PF', 'C'];
 const needsOf = (d, st) => st.needs ?? (d.tracker?.needs.map((n) => n.pos) ?? []);
@@ -7821,11 +7815,9 @@ function trackerView(d, st) {
         const act = p.status === 'rostered' ? ''
             : claimed(p.name) ? `<div class="rs"><span class="slab">Claimed</span></div>`
                 : held(p.name) ? `<div class="rs">${held(p.name)}</div>`
-                    : `<div class="rs">
-          <button type="button" class="btn pri grow move" data-run="fa-${esc(p.name)}" data-label="${p.status === 'waivers' ? 'Claim' : 'Add'} ${esc(p.name)}"
-                  data-meta="${moveMeta(p.cost || '1 waiver claim', p.worth || 'depth')}" data-team="${esc(p.team)}">Run it</button>
-          ${faSaveBtn(st, p.name)}
-        </div>`;
+                    : st.saved[`fa-${p.name}`] ? `<div class="rs">${faSaveBtn(st, p.name)}</div>`
+                        : st.trk !== p.name ? ''
+                            : addActs(d, st, p.name);
         const open = st.trk === p.name;
         return `
       <div class="fa-row trk-row${open ? ' on' : ''}">
@@ -7891,7 +7883,7 @@ const segGroup = (label, buttons) => `
     <div class="fa-seg" role="group" aria-label="${esc(label)}">${buttons}
     </div>`;
 function marketScreen(d, st) {
-    const header = headQuiet(`${esc(d.league.platform)} waivers · ${movesLeftWord(nextMove(d, st).left)}`, 'Free agents', faLegend(d));
+    const header = headQuiet(`${esc(d.league.platform)}${faPool(d) ? ' · Instant moves' : ' waivers'} · ${movesLeftWord(nextMove(d, st).left)}`, 'Free agents', faLegend(d));
     const sp = d.specialist;
     const sorting = !!spSort(d, sp.chips[0]?.k ?? '');
     const sortKey = faSortOf(d, st).key;
@@ -7914,7 +7906,7 @@ function marketScreen(d, st) {
         }
         return [o.s.gain >= 1 ? '+1' : o.s.gain > 0 ? 'Tie' : '0', 'cat'];
     };
-    const worth = (o) => o.o.impact || (o.s.gain >= 1 ? '+1 cat' : o.s.gain > 0 ? `Ties ${o.s.cat}` : 'depth');
+    const worth = (o) => o.o.impact || (o.s.gain >= 1 ? '+1 cat' : o.s.gain > 0 ? `Ties ${o.s.cat}` : '');
     const q = d.queue[0];
     const claimed = (name) => !!st.ran[`fa-${name}`] || (!!q && q.fa === name && !!st.ran[q.id]);
     const held = faHold(d, st);
@@ -7928,6 +7920,20 @@ function marketScreen(d, st) {
             gain: top.s.gain >= 1 ? '+1 cat' : top.s.gain > 0 ? 'Tie' : 'No flip',
             line: `${catName(top.s.cat)} go from ${state(top.s.from)} to ${state(top.s.to)}.`,
         } : null;
+    const ptsPick = pointsPick(d, st);
+    const ptsFa = ptsPick ? faPool(d)?.find((x) => x.name === ptsPick.name) : undefined;
+    const ptsAdd = ptsPick?.p.steps.find((s) => s.kind === 'add');
+    const sim1 = ptsPick && ptsAdd ? {
+        name: ptsPick.name,
+        strip: { was: String(pr.gp), now: String(pr.gp + ptsPick.p.games), unit: 'games left', gain: `${sgn(ptsPick.p.games, 0)} GP`,
+            line: `Fills your open slots on ${ptsAdd.fills.map((f) => dayLabel(f.date)).join(' and ')}: about ${(ptsPick.p.line.FP ?? 0).toFixed(1)} fantasy points.` },
+        meta: [`For ${ptsAdd.drop}`, ptsFa && Number.isFinite(ptsFa.own) ? `${ptsFa.own}% rostered` : '', gamesShort(ptsFa?.team)].filter(Boolean).join(' · '),
+    }
+        : d.board === 'pace' && faPool(d) ? null
+            : top && strip ? { name: top.o.name, strip, meta: `${top.o.cost} · ${top.o.own} · ${top.o.team ? gamesShort(top.o.team) : top.o.gp}` } : null;
+    const verdict = ptsPick && chip?.k === 'GP'
+        ? `${ptsPick.name} adds ${games(ptsPick.p.games)}, about ${Math.round(ptsPick.p.line.FP ?? 0)} points.`
+        : chip?.verdict || sp.intro;
     const keyTip = tipHtml(st, 'fa-key', `<p>${esc(sp.compare)}</p>${d.board === 'pace' ? '' : '<p><b>+1 cat</b> the add wins you one more category this week. <b>Tie</b> it draws one level.</p>'}`);
     return `
     ${header}
@@ -7936,19 +7942,19 @@ function marketScreen(d, st) {
 
     ${faPool(d) ? secTitle(FA_MAIN, '') : ''}
 
-    ${top && strip ? `
+    ${sim1 ? `
     <section class="fa-sim">
-      <div class="bug-h"><span>If you add ${esc(top.o.name)}</span></div>
+      <div class="bug-h"><span>If you add ${esc(sim1.name)}</span></div>
       <div class="fa-sim-p">
         <div class="fa-sim-b">
-          <span class="was">${esc(strip.was)}</span>
+          <span class="was">${esc(sim1.strip.was)}</span>
           <span class="arw" aria-hidden="true">→</span>
-          <span class="now">${esc(strip.now)}</span>
-          ${strip.unit ? `<span class="micro">${esc(strip.unit)}</span>` : ''}
-          <span class="slab${strip.gain === '+1 cat' ? ' won' : ''}">${esc(strip.gain)}</span>
+          <span class="now">${esc(sim1.strip.now)}</span>
+          ${sim1.strip.unit ? `<span class="micro">${esc(sim1.strip.unit)}</span>` : ''}
+          <span class="slab${sim1.strip.gain === '+1 cat' ? ' won' : ''}">${esc(sim1.strip.gain)}</span>
         </div>
-        <p>${esc(strip.line)}</p>
-        <p class="fa-meta">${esc(top.o.cost)} · ${esc(top.o.own)} · ${esc(top.o.team ? gamesShort(top.o.team) : top.o.gp)}</p>
+        <p>${esc(sim1.strip.line)}</p>
+        <p class="fa-meta">${esc(sim1.meta)}</p>
       </div>
     </section>` : ''}
 
@@ -7964,7 +7970,7 @@ function marketScreen(d, st) {
     }).join('')}
     </div>
     <div class="cp-band fa-need">
-      <p>${esc(chip?.verdict || sp.intro)} ${shown.length ? infoBtn(st, 'fa-key', 'Why this category, and how to read the list') : ''}</p>
+      <p>${esc(verdict)} ${shown.length ? infoBtn(st, 'fa-key', 'Why this category, and how to read the list') : ''}</p>
       ${!shown.length ? '' : keyTip}
     </div>
 
@@ -8029,9 +8035,11 @@ const FA_COLS = {
     ],
 };
 const pct3 = (n) => n.toFixed(3).replace(/^0/, '');
-const faCell = (p, k) => k === 'own' ? `${p.own}%` : k === 'gp' ? String(p.gp)
-    : k === 'fgp' || k === 'ftp' ? pct3(p[k])
-        : k === 'helps' ? '' : (p[k] ?? 0).toFixed(1);
+const NO_NUM = '<span aria-hidden="true">–</span><span class="sr-only">not in the sample</span>';
+const faCell = (p, k) => k !== 'helps' && k !== 'gp' && !Number.isFinite(p[k]) ? NO_NUM
+    : k === 'own' ? `${p.own}%` : k === 'gp' ? String(p.gp)
+        : k === 'fgp' || k === 'ftp' ? pct3(p[k])
+            : k === 'helps' ? '' : (p[k] ?? 0).toFixed(1);
 const faSortOf = (d, st) => ({ key: st.faSort ?? DEFAULT_SORT[faId(d)], rev: st.faRev });
 const faDesc = (key, rev) => (key === 'to') === rev;
 const faDayOf = (st) => (st.faDay && DAYS.includes(st.faDay) ? st.faDay : null);
@@ -8070,18 +8078,22 @@ function faCard(d, st, p) {
     const pts = d.board === 'pace';
     const cat = weakCats(faId(d))[0];
     const key = { PTS: 'pts', REB: 'reb', AST: 'ast', STL: 'stl', BLK: 'blk', '3PM': 'tpm' }[cat ?? ''];
-    const rate = pts ? `${(p.fpts ?? 0).toFixed(1)} FP/g` : key ? `${p[key].toFixed(1)} ${cat}/g` : '';
+    const known = key ? Number.isFinite(p[key]) : false;
+    const rate = pts ? `${(p.fpts ?? 0).toFixed(1)} FP/g` : key && known ? `${p[key].toFixed(1)} ${cat}/g` : '';
     const s = pts ? null : faSim(project(d, st), o?.stat ?? rate, p.gp);
     const imp = o?.impact ? [o.impact.split(' ')[0], o.impact.split(' ').slice(1).join(' ')]
         : s && s.cat ? [s.gain >= 1 ? '+1' : s.gain > 0 ? 'Tie' : '0', 'cat'] : null;
-    const worth = o?.impact || (s && s.cat ? (s.gain >= 1 ? '+1 cat' : s.gain > 0 ? `Ties ${s.cat}` : 'depth') : `${(p.fpts ?? 0).toFixed(1)} FP a game`);
+    const worth = o?.impact || (s && s.cat ? (s.gain >= 1 ? '+1 cat' : s.gain > 0 ? `Ties ${s.cat}` : '') : pts ? `${(p.fpts ?? 0).toFixed(1)} FP a game` : '');
     const cost = o?.cost ?? (p.status === 'waivers' ? '1 waiver claim' : '1 move');
-    const added = s && key ? Math.round(p[key] * p.gp * 10) / 10 : 0;
+    const added = s && key && known ? Math.round(p[key] * p.gp * 10) / 10 : 0;
+    const mins = Number.isFinite(p.mpg) ? `<p><b>Minutes</b> ${p.mpg} mpg</p>` : '';
     const why = o
         ? `<p>${esc(o.why)}</p><p><b>Costs</b> ${esc(o.cost)} · <b>Minutes</b> ${esc(o.mins)}</p>`
         : pts
-            ? `<p>${esc((p.fpts ?? 0).toFixed(1))} fantasy points a game over ${esc(games(p.gp))}: about ${esc((Math.round((p.fpts ?? 0) * p.gp * 10) / 10).toFixed(1))} if he plays them all for you.</p><p><b>Minutes</b> ${p.mpg} mpg</p>`
-            : `<p>${esc(catName(cat ?? ''))}: ${esc(rate.replace('/g', ''))} a game over ${esc(games(p.gp))} is +${esc(added.toFixed(1))}, ${s && s.gain >= 1 ? 'enough to take the lead' : s && s.gain > 0 ? 'enough to draw level' : 'not enough to flip them'}.</p><p><b>Minutes</b> ${p.mpg} mpg</p>`;
+            ? `<p>${esc((p.fpts ?? 0).toFixed(1))} fantasy points a game over ${esc(games(p.gp))}: about ${esc((Math.round((p.fpts ?? 0) * p.gp * 10) / 10).toFixed(1))} if he plays them all for you.</p>${mins}`
+            : !rate
+                ? `<p>${esc(catName(cat ?? ''))}: not in the sample for him.</p>${mins}`
+                : `<p>${esc(catName(cat ?? ''))}: ${esc(rate.replace('/g', ''))} a game over ${esc(games(p.gp))} is +${esc(added.toFixed(1))}, ${s && s.gain >= 1 ? 'enough to take the lead' : s && s.gain > 0 ? 'enough to draw level' : 'not enough to flip them'}.</p>${mins}`;
     return { o, rate, imp, worth, cost, why };
 }
 function faDays(d, st) {
@@ -8111,15 +8123,13 @@ function faList(d, st) {
     const top = faTop(d);
     const recos = faRecoNames(d, st);
     const chip = (attr, v, on, label, said = '') => `<button type="button" class="slab${on ? '' : ' panel'}" ${attr}="${v}" aria-pressed="${on}"${said ? ` aria-label="${esc(said)}"` : ''}>${label}</button>`;
-    const weak = weakCats(id);
-    const helps = id === 'pop' && weak.length;
     const sortWord = key === 'helps' ? 'Helps your weak category'
         : `${cols.find((c) => c.k === key)?.said ?? key}, ${faDesc(key, rev) ? 'high to low' : 'low to high'}`;
     const head = (c) => {
         const on = c.k === key;
         const desc = faDesc(c.k, on && rev);
         return `<th scope="col" class="fa-n${on ? ' on' : ''}"${on ? ` aria-sort="${desc ? 'descending' : 'ascending'}"` : ''}>
-          <button type="button" class="fa-th" data-fasort="${c.k}" aria-label="${esc(`${c.h}, ${c.said.toLowerCase()}`)}${on ? `, sorted ${desc ? 'high to low' : 'low to high'}` : ''}. Sort">${esc(c.h)}${on ? `<i aria-hidden="true">${desc ? '▼' : '▲'}</i>` : ''}</button>
+          <button type="button" class="fa-th" data-fasort="${c.k}" aria-label="${esc(`${c.h}, ${c.said.toLowerCase()}`)}${on ? `, sorted ${desc ? 'high to low' : 'low to high'}` : ''}. Sort">${esc(c.h)}${on ? `<i aria-hidden="true">${desc ? '▼' : '▲'}</i>` : '<i class="fa-srt" aria-hidden="true">↕︎</i>'}</button>
         </th>`;
     };
     const row = (p) => {
@@ -8150,10 +8160,8 @@ function faList(d, st) {
         </div>
       </div>
       <div class="fa-flt-r fa-sortrow">
-        ${helps ? `${chip('data-fasort', 'helps', key === 'helps', `Helps your weak category · ${esc(weak.join(', '))}`)}${infoBtn(st, 'fa-helps', 'How Helps your weak category sorts')}` : ''}
         <span class="fa-count" aria-live="polite"${rows.length ? ' data-falive' : ''}>${rows.length === pool.length ? `${pool.length} free agents` : `${rows.length} of ${pool.length}`}</span>
       </div>
-      ${helps ? tipBox(st, 'fa-helps', `${d.tracker?.cats.map((c) => c.why).join(' ') ?? ''} This order puts first the free agents who add the most of it over the games they have left: ${weak.map(catName).join(' and ').toLowerCase()} a game × games left. Tap a column’s header to sort by it; tap again to turn the order around.`) : ''}
     </div>
     ${rows.length ? `
     <div class="fa-wrap" role="region" aria-label="Free agents, sorted by ${esc(sortWord)}" tabindex="0">
@@ -8173,12 +8181,28 @@ function faList(d, st) {
     </div>`}`;
 }
 const RECOS = new Map();
+function planKey(d, st) {
+    const on = (o) => Object.keys(o).filter((k) => o[k]).sort();
+    const paths = Object.entries(st.paths).map(([k, p]) => `${k}:${p.id}:${p.steps.map((s) => s.status ?? '').join(',')}`).sort();
+    return JSON.stringify([d.id, d.roster.map((r) => r.name), st.seats, on(st.ran), on(st.saved), paths, Object.entries(st.tmrw).map(([k, t]) => `${k}:${t.slot}`).sort()]);
+}
+const PICKS = new Map();
+function pointsPick(d, st) {
+    if (d.board !== 'pace' || !faPool(d))
+        return null;
+    const key = planKey(d, st);
+    if (PICKS.has(key))
+        return PICKS.get(key);
+    const top = pointsPicks(boardOf(d, st), dayWord)[0] ?? null;
+    if (PICKS.size > 50)
+        PICKS.clear();
+    PICKS.set(key, top);
+    return top;
+}
 function faRecoNames(d, st) {
     if (!faPool(d))
         return new Set();
-    const on = (o) => Object.keys(o).filter((k) => o[k]).sort();
-    const paths = Object.entries(st.paths).map(([k, p]) => `${k}:${p.id}:${p.steps.map((s) => s.status ?? '').join(',')}`).sort();
-    const key = JSON.stringify([d.id, st.seats, on(st.ran), on(st.saved), paths, Object.entries(st.tmrw).map(([k, t]) => `${k}:${t.slot}`).sort()]);
+    const key = planKey(d, st);
     const hit = RECOS.get(key);
     if (hit)
         return hit;
@@ -8186,16 +8210,34 @@ function faRecoNames(d, st) {
     const b = boardOf(d, st);
     for (const r of d.roster) {
         const p = pathways(b, r.name, dayWord).find((x) => x.moves > 0);
-        p?.steps.forEach((s) => { if (s.kind === 'add')
-            out.add(s.name); });
+        const last = p && lastAdd(p);
+        if (last)
+            out.add(last);
     }
     const q = d.queue[0];
-    if (q?.fa && !st.ran[q.id] && !overtaken(d, st, q) && !b.added.has(q.fa))
+    const pick = pickHot(d, st);
+    if (pick) {
+        const s = pick.steps[0];
+        if (s.kind === 'add')
+            out.add(s.name);
+    }
+    else if (q?.fa && !st.ran[q.id] && !overtaken(d, st, q) && !b.added.has(q.fa) && faPlans(b, q.fa, dayWord).length)
         out.add(q.fa);
     if (RECOS.size > 50)
         RECOS.clear();
     RECOS.set(key, out);
     return out;
+}
+const NO_PLAN_LINE = 'No move with him adds games to your week right now, so there is nothing to run.';
+function addActs(d, st, name) {
+    const reco = faReco(d, st, name);
+    if (!reco || reco.own)
+        return `<p class="guard">${esc(NO_PLAN_LINE)}</p>`;
+    const { label, meta, team } = planRun(d, reco.p);
+    return `<div class="rs">
+          <button type="button" class="btn pri grow move" data-run="pw:${esc(reco.p.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}">Run it</button>
+          <button type="button" class="btn sec" data-pwsave="${esc(reco.p.id)}">Save it</button>
+        </div>`;
 }
 function faSheetHtml(d, st, name) {
     const p = faPool(d)?.find((x) => x.name === name);
@@ -8209,22 +8251,19 @@ function faSheetHtml(d, st, name) {
     return `
     <div class="fa-sh-h">
       <h3>${esc(p.name)}</h3>
-      ${c.imp ? `<span class="fa-imp${c.imp[0].startsWith('+') ? ' up' : ''}${c.imp[0] === '+1' && c.imp[1] === 'cat' ? ' flip' : ''}">${esc(c.imp[0])}<i>${esc(c.imp[1])}</i></span>` : ''}
+      ${reco && c.imp && c.imp[0] !== '0' ? `<span class="fa-imp${c.imp[0].startsWith('+') ? ' up' : ''}${c.imp[0] === '+1' && c.imp[1] === 'cat' ? ' flip' : ''}">${esc(c.imp[0])}<i>${esc(c.imp[1])}</i></span>` : ''}
       ${infoBtn(st, tipId, `Why ${p.name}`)}
       ${d.tracker ? starBtn(isStarred(d, st, p.name), p.name) : ''}
     </div>
-    <p class="sub fa-sh-l"><b>${esc(c.o?.stat ?? c.rate)}</b> · ${p.own}% rostered · ${esc(gamesShort(p.team))}</p>
+    <p class="sub fa-sh-l">${c.o?.stat ?? c.rate ? `<b>${esc(c.o?.stat ?? c.rate)}</b> · ` : ''}${Number.isFinite(p.own) ? `${p.own}% rostered · ` : ''}${esc(gamesShort(p.team))}</p>
     <p class="fa-meta">${esc(p.elig.join('/'))} · ${esc(p.team)}${p.status === 'waivers' ? ' · Waivers' : ''}</p>
     ${tipHtml(st, tipId, c.why)}
     ${board}
     ${reco ? '' : faClaimed(d, st, p.name) ? `
     <div class="rs"><span class="slab">Claimed</span></div>` : held ? `
-    <div class="rs">${held}</div>` : `
-    <div class="rs">
-      <button type="button" class="btn pri grow move" data-run="fa-${esc(p.name)}" data-label="${p.status === 'waivers' ? 'Claim' : 'Add'} ${esc(p.name)}"
-              data-meta="${moveMeta(c.cost, c.worth)}" data-team="${esc(p.team)}">Run it</button>
-      ${faSaveBtn(st, p.name)}
-    </div>`}`;
+    <div class="rs">${held}</div>` : st.saved[`fa-${p.name}`] ? `
+    <div class="rs">${faSaveBtn(st, p.name)}</div>` : `
+    <p class="guard">${esc(NO_PLAN_LINE)}</p>`}`;
 }
 function draftScreen(d, st) {
     const dr = d.draft;
@@ -8445,6 +8484,7 @@ function coachScreen(d, st) {
     ];
     const q = d.queue[0];
     const { left, next } = nextMove(d, st);
+    const pick = pickHot(d, st);
     const ranHere = (i) => !!st.ran[`chat${i}`] || (!!q && !!st.ran[q.id]);
     const idle = d.idle && next.kind === 'hot' && !(q && st.saved[q.id]) && !Object.keys(st.ran).some((k) => k.startsWith('chat'))
         ? `<div class="msg coach alert"><div class="bub"><span class="micro">Roster alert</span>${esc(d.idle.say)}</div></div>` : '';
@@ -8469,6 +8509,9 @@ function coachScreen(d, st) {
         <div class="msg ${m.who === 'me' ? 'me' : 'coach'}"><div class="bub">${esc(m.text)}</div></div>
         ${m.card && ranHere(i) ? lowerThird({
         cls: 'done', tag: 'Done', title: moveTitle(esc(m.card.title)), line: esc(m.card.meta),
+    }) : m.card && pick ? lowerThird({
+        cls: 'hot', tag: 'Hot move', title: moveTitle(esc(planRun(d, pick).title)),
+        line: esc(planLine(d, pick)), actions: planActs(d, st, pick),
     }) : m.card && next.kind !== 'hot' ? blocked(m.card.title) : m.card ? lowerThird({
         cls: 'hot', tag: 'Hot move',
         title: moveTitle(esc(m.card.title)), line: esc(m.card.meta),
