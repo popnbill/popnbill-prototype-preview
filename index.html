@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>PopnBill Prototype</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
@@ -2417,6 +2417,31 @@ html:root .cp-app .cp-sheet[data-kind="clip"] [data-save] {
   background: var(--pt-panel); color: var(--pt-text); font-weight: 600;
 }
 html:root .cp-app .cp-clipboard { --ptc-clip: 120px; max-width: none; }
+
+html:root .cp-app .pt-clipboard__board {
+  background:
+    radial-gradient(120% 70% at 30% 0%, rgba(255, 255, 255, .14), transparent 60%),
+    linear-gradient(165deg, #52B0FF 0%, #2E9BFF 45%, #1C88EC 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .28),
+    inset 1.5px 0 0 rgba(255, 255, 255, .10),
+    inset -1.5px 0 0 rgba(0, 0, 0, .08),
+    inset 0 -3px 0 rgba(8, 60, 140, .35),
+    inset 0 0 0 1.5px #0B63CE,
+    0 1px 1px rgba(20, 30, 60, .10),
+    0 10px 14px -4px rgba(10, 60, 140, .22),
+    0 26px 34px -14px rgba(10, 60, 140, .30);
+}
+html:root .cp-app[data-theme="dark"] .pt-clipboard__board {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .28),
+    inset 1.5px 0 0 rgba(255, 255, 255, .10),
+    inset -1.5px 0 0 rgba(0, 0, 0, .08),
+    inset 0 -3px 0 rgba(8, 60, 140, .35),
+    inset 0 0 0 1.5px #9CCFFF,
+    0 10px 14px -4px rgba(0, 0, 0, .35),
+    0 26px 34px -14px rgba(0, 0, 0, .45);
+}
 html:root .cp-app .cp-clipboard .pt-clipboard__board { padding: 12px 8px 8px; border-radius: 14px; }
 
 html:root .cp-app .cp-clipboard .pt-clipboard__sheet {
@@ -2500,6 +2525,9 @@ html:root .cp-app .rs-gl i { font-style: normal; color: var(--pt-text-2); }
 html:root .cp-app .rs-gl em { font-style: normal; color: var(--pt-text-2); }
 html:root .cp-app .rs-gl em.up { color: var(--pt-win); }
 html:root .cp-app .rs-gl em.down { color: var(--pt-loss); }
+
+html:root .cp-app .rs-gl em.same { color: var(--pt-text); }
+html:root .cp-app .rs-rec { align-items: center; }
 
 html:root .cp-app .rs-likely { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; color: var(--pt-text); }
 html:root .cp-app .rs-likely b { font-weight: 600; }
@@ -2677,6 +2705,9 @@ html:root .cp-app .rs-clip {
   line-height: 0; pointer-events: none;
 }
 html:root .cp-app .rs-clip svg { display: block; }
+
+html:root .cp-app .rs-clip .rs-clip-b { fill: var(--pt-move); stroke: #0B63CE; }
+html:root .cp-app[data-theme="dark"] .rs-clip .rs-clip-b { stroke: #9CCFFF; }
 html:root .cp-app .rs-row.noted .rs-nm > span { padding-right: 12px; }
 
 
@@ -3094,6 +3125,8 @@ html:root .cp-app .fa-sortrow .cp-info::after { inset: -12px; }
 html:root .cp-app .fa-wrap {
   overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin;
   background: var(--pt-panel); border: 1px solid var(--pt-line);
+
+  padding-bottom: 6px;
 }
 html:root .cp-app .fa-wrap:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
 
@@ -3198,6 +3231,25 @@ html:root .cp-app .fa-tr:has(.fa-st) .fa-pl .rs-clip { top: 17px; }
 html:root .cp-app .pc-news .pc-pw-top { flex-wrap: wrap; gap: 8px; }
 html:root .cp-app .pc-news .pc-pw-top .slab { margin-left: auto; }
 html:root .cp-app .pc-news-f { margin: 2px 0 0; color: var(--pt-text-2); }
+
+html:root .cp-app .fa-one { background: var(--pt-panel); }
+html:root .cp-app .fa-one-in { display: grid; gap: 8px; padding: 10px 8px 12px; background: var(--pt-panel); }
+html:root .cp-app .fa-sim-p + .fa-one-in { border-top: 1px solid var(--pt-line, rgba(127,127,127,.35)); }
+html:root .cp-app .fa-one-k { margin: 0 4px; color: var(--pt-text-2); }
+html:root .cp-app .fa-one .fa-cats { gap: 8px; }
+html:root .cp-app .fa-one .fa-cat { padding: 8px; }
+html:root .cp-app .fa-one .fa-need { padding: 0 4px; }
+
+
+html:root .cp-app .pc-news-l,
+html:root .cp-app .pc-news-src {
+  font-family: var(--type-text); font-size: 12px; line-height: 16px; letter-spacing: 0;
+}
+html:root .cp-app .pc-news-l { margin: 4px 0 10px; color: var(--pt-text-2); font-weight: 600; }
+html:root .cp-app .pc-news-feed { gap: 12px; }
+html:root .cp-app .pc-news-i { display: grid; gap: 2px; padding-left: 0; }
+html:root .cp-app .pc-news-src { color: var(--pt-text-2); transform: none; }
+html:root .cp-app .pc-news-src b { color: var(--ptc-ink); font-weight: 700; }
 
 
 html:root .cp-app .fa-sh-h { display: flex; align-items: center; gap: 12px; }
@@ -3461,6 +3513,12 @@ html:root .cp-app .hm-quiet .hm-kicker { flex: 1 1 auto; min-width: 0; }
 html:root .cp-app .rs-wk.won { background: var(--pt-win); color: var(--pt-on-win); }
 html:root .cp-app .rs-wk.lost { background: var(--pt-loss); color: var(--pt-on-loss); }
 
+html:root .cp-app .rs-wk-btn { position: relative; border: 0; cursor: pointer; font: inherit; }
+html:root .cp-app .rs-wk-btn::after { content: ''; position: absolute; inset: -12px -6px; }
+html:root .cp-app .rs-catsx .rs-opp-n { padding-top: 0; }
+
+html:root .cp-app .hg-team + .hg-score-x { border-top: 0; margin-top: 0; }
+
 
 html:root .cp-app .al-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 html:root .cp-app.cp-app .al-h .hg-all:disabled { color: var(--pt-text-2); text-decoration: none; cursor: default; opacity: .6; }
@@ -3526,6 +3584,96 @@ html:root .cp-app .hm-arw:disabled { border-color: var(--pt-line); color: var(--
 html:root .cp-app .hm-arw:focus-visible, html:root .cp-app .hm-dot:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   html:root .cp-app .hm-dot::before { transition: none; }
+}
+@media (max-width: 599px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+  html:root .pt-stage {
+    display: block; bottom: auto;
+    height: 100vh; height: 100dvh;
+  }
+  html:root .pt-stage-fit {
+    width: 100%; max-width: 600px; height: 100%; margin: 0 auto;
+  }
+  html:root .pt-stage-fit > .cp-app {
+    position: relative; transform: none;
+    width: 100%; height: 100%; border-radius: 0;
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  html:root .pt-stage-fit > .cp-app .cp-status {
+    padding: max(4px, env(safe-area-inset-top, 0px)) 0 0;
+  }
+  html:root .pt-stage-fit > .cp-app .cp-tabs {
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+  html:root .pt-stage-fit > .cp-app .cp-push {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+  }
+}
+html:root .cp-app .cp-push:not(.on) {
+  transform: translateY(calc(-100% - 48px - env(safe-area-inset-top, 0px)));
+}
+html:root .cp-app { container: cp-app / inline-size; }
+html:root .cp-app.cp-app.cp-app :is(.cp-tab-l, .rs-slot span, .rs-elig, .rs-g, .rs-f, .rs-c, .tm span,
+  .fa-seg-n, .cp-bell-n, .rs-day-c, .cp-push-k, .wk-d .t) {
+  font-size: 12px; line-height: 16px;
+}
+html:root .cp-app.cp-app.cp-app .wk-d .t sup { font-size: 12px; line-height: 14px; }
+html:root .cp-app.cp-app.cp-app :is(.rs-tag, .wk-d .tag, .trk-st, .wk-nums span, .pc-pw-s i, .pc-pw-s em) {
+  font-size: 12px; line-height: 16px;
+}
+html:root .cp-app.cp-app.cp-app .rs-vs em { font-size: 12px; line-height: 16px; }
+html:root .cp-app.cp-app.cp-app .fa-th i { font-size: 12px; width: 16px; }
+html:root .cp-app.cp-app.cp-app .cp-bell-n { min-width: 18px; height: 18px; border-radius: 9px; top: -6px; right: -9px; line-height: 18px; }
+html:root .cp-app.cp-app .cp-pclip :is(.pt-clipboard__note, .pt-clipboard__line),
+html:root .cp-app.cp-app .cp-clipboard :is(.pt-clipboard__note, .pt-clipboard__line, .cp-clip-move) {
+  font: 600 15px/21px var(--type-text); letter-spacing: 0; text-transform: none; transform: none;
+}
+html:root .cp-app.cp-app .cp-clipboard .cp-clip-move { font-size: 17px; line-height: 23px; font-weight: 700; }
+html:root .cp-app.cp-app :is(.cp-pclip, .cp-clipboard) .pt-clipboard__note--check::before { top: 2px; }
+html:root .cp-app.cp-app :is(.cp-bell, .cp-ab)::after {
+  inset: auto; left: 50%; top: 50%; width: 46px; height: 46px; transform: translate(-50%, -50%);
+}
+html:root .cp-app.cp-app .cp-brand-r { gap: 20px; }
+html:root .cp-app.cp-app .cp-info::after { inset: -12px; }
+html:root .cp-app.cp-app .cp-info { z-index: 1; }
+html:root .cp-app.cp-app .trk-sub + .trk-needs { margin-top: 12px; }
+html:root .cp-app.cp-app .slab[data-needs] { position: relative; z-index: 1; min-width: 44px; justify-content: center; }
+html:root .cp-app.cp-app .slab[data-needs]::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 46px); height: 46px; transform: translate(-50%, -50%);
+}
+html:root .cp-app.cp-app :is(.rs-catsbtn, .hg-all) { position: relative; z-index: 1; }
+html:root .cp-app.cp-app .rs-wk-btn { z-index: 1; }
+html:root .cp-app.cp-app .rs-wk-btn::after {
+  inset: auto; left: 50%; top: calc(50% + 3px); width: max(100% + 12px, 46px); height: 46px; transform: translate(-50%, -50%);
+}
+html:root .cp-app.cp-app .cp-star { width: 46px; height: 46px; margin: -9px -13px -9px 0; }
+html:root .cp-app.cp-app.cp-app :is(.hg-all, .rs-catsbtn) {
+  display: inline-flex; align-items: center; min-height: 46px; margin-block: -13px;
+}
+html:root .cp-app.cp-app .wl-mode button { min-height: 44px; }
+html:root .cp-app.cp-app :is(.tz-r, .tz-row) { min-height: 44px; }
+html:root .cp-app.cp-app :is(.slab[data-need], .slab[data-needcat]) {
+  min-width: 44px; min-height: 44px; justify-content: center;
+}
+html:root .cp-app.cp-app .fa-chips .slab { min-width: 44px; }
+html:root .cp-app.cp-app .fa-flt-r .fa-chips { padding-right: 0; }
+html:root .cp-app.cp-app .fa-th { min-width: 44px; }
+html:root .cp-app.cp-app .hm-dot { pointer-events: none; cursor: default; }
+html:root .cp-app.cp-app .hm-arw { flex: none; }
+html:root .cp-app.cp-app .hm-dots { min-width: 0; }
+html:root .cp-app.cp-app .hm-dot { flex: 0 1 24px; min-width: 0; }
+html:root .cp-app.cp-app .rs-main .rs-nm > b { white-space: normal; text-wrap: wrap; overflow: visible; text-overflow: clip; }
+@container cp-app (max-width: 374px) {
+  html:root .cp-app.cp-app .rs-days-list { gap: 2px; margin-inline: -16px; }
+  html:root .cp-app.cp-app .rs-day-c { white-space: normal; text-align: center; }
+  html:root .cp-app.cp-app .hm-quiet .hm-kicker { white-space: normal; }
+  html:root .cp-app.cp-app .rs-cat.inplay .rs-tag { position: static; align-self: flex-start; margin-top: 2px; }
+  html:root .cp-app.cp-app .cp-logo { min-width: 0; }
+  html:root .cp-app.cp-app .cp-logo-word { font-size: 30px; }
+}
+html:root .cp-app.cp-app .cp-logo-mark { flex: none; }
+@container cp-app (max-width: 339px) {
+  html:root .cp-app.cp-app .fa-flt-r { flex-wrap: wrap; row-gap: 0; }
 }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -3791,7 +3939,7 @@ const DATA = {
                 } },
             { k: '3PM', mine: '34', theirs: '31', gap: '+3', state: 'w', dir: 1, lock: .82 },
             { k: 'PTS', mine: '306', theirs: '292', gap: '+14', state: 'w', dir: 1, lock: .78 },
-            { k: 'REB', mine: '98', theirs: '111', gap: '−13', state: 'l', dir: 1, lock: .28 },
+            { k: 'REB', mine: '98', theirs: '111', gap: '−13', state: 'l', dir: 1, lock: .85 },
             { k: 'AST', mine: '81', theirs: '58', gap: '+23', state: 'w', dir: 1, lock: .90 },
             { k: 'STL', mine: '15', theirs: '17', gap: '−2', state: 'l', dir: 1, lock: .46, play: {
                     stand: 'Steals are 2 back with 4 days left. One add closes the gap.', move: 'q1',
@@ -3814,7 +3962,7 @@ const DATA = {
             ]
         },
         queue: [
-            { id: 'q1', urgency: 'now', team: 'LAL', fa: 'M. Thybulle', title: 'Add M. Thybulle, drop A. Gordon', why: 'Steals are 2 back with 4 days left. Thybulle averages 1.5 a game and plays Thursday and Friday: +3, enough to lead. Gordon sits on your bench, so dropping him costs nothing.', gain: '+3 steals this week', cost: '1 waiver claim', impact: '+1 cat' },
+            { id: 'q1', urgency: 'now', team: 'LAL', fa: 'M. Thybulle', title: 'Add M. Thybulle, drop A. Gordon', why: 'Steals are 2 back with 4 days left. Thybulle averages 1.5 a game and plays Thursday and Friday: +3, enough to lead. Gordon sits on your bench, so dropping him costs nothing.', gain: 'STL +3, wins steals', cost: '1 waiver claim', impact: 'STL +3, wins steals' },
             { id: 'q2', urgency: 'thu', title: 'Fill Thursday · 12 games', why: 'Five of your starters play Thursday and three slots are open. Thybulle fills one; the other two are free volume in PTS and 3PM.', cost: '1 waiver claim', impact: '+1 GP' }
         ],
         roster: [
@@ -3844,17 +3992,17 @@ const DATA = {
         specialist: {
             intro: 'Pick the category you want to take. PopnBill weighs each one before you use a move on it.',
             chips: [
-                { k: 'STL', need: '+2', verdict: 'Only flip worth a claim.', tone: 'go' },
-                { k: 'FT%', need: '+.024', verdict: 'Free throws are volatile. They can swing back on their own, so don’t spend a move on them.', tone: 'hold' },
-                { k: 'REB', need: '+13', verdict: '13 back takes about 3 moves. Bigs would help FG% too, but steals flip with one.', tone: 'no' },
+                { k: 'STL', need: '3 to lead', verdict: 'Only flip worth a claim.', tone: 'go' },
+                { k: 'FT%', need: '.023 back', verdict: 'Free throws are volatile. They can swing back on their own, so don’t spend a move on them.', tone: 'hold' },
+                { k: 'REB', need: '13 back', verdict: '13 back takes about 3 moves. Bigs would help FG% too, but steals flip with one.', tone: 'no' },
                 { k: 'TO', need: 'level', verdict: 'Free: bench Simons on Sunday.', tone: 'go' }
             ],
             picked: 'STL',
-            headline: 'You need 2 more steals in the 4 days left.',
+            headline: 'You need 3 more steals to lead: you are 2 back with 4 days left.',
             sub: 'That is one player, not a rebuild. Three candidates are available in your league right now.',
             options: [
                 { name: 'M. Thybulle', elig: ['SG', 'SF'], team: 'LAL', stat: '1.5 STL/g', mins: '26 mpg', gp: `${gamesLeft('LAL').length} GP left`, own: '31% rostered', cost: 'Top claim', why: 'Best steal rate per minute of anyone available, and he plays Thursday and Friday. Costs you .004 of FG%, and you lead field goals by .011, so your lead holds.', best: true },
-                { name: 'K. Ellis', elig: ['SG'], team: 'BKN', stat: '1.4 STL/g', mins: '19 mpg', gp: `${gamesLeft('BKN').length} GP left`, own: '8% rostered', cost: 'Uncontested', why: 'Flips steals on paper too, and nobody else is after him. But his minutes have swung between 12 and 27 in his last five. Take him if Thybulle is claimed ahead of you.' },
+                { name: 'K. Ellis', elig: ['SG'], team: 'BKN', stat: '1.4 STL/g', mins: '19 mpg', gp: `${gamesLeft('BKN').length} GP left`, own: '8% rostered', cost: 'Uncontested', why: 'Flips steals on paper too, and nobody else is after him. But he only gets spot-duty minutes in this sample. Take him if Thybulle is claimed ahead of you.' },
                 { name: 'K. Dunn', elig: ['SG', 'SF'], team: 'LAC', stat: '1.2 STL/g', mins: '31 mpg', gp: `${gamesLeft('LAC').length} GP left`, own: '44% rostered', cost: 'Contested', why: 'More minutes, but his 2.4 steals only draw you level. Two other managers are in on him too.' }
             ],
             compare: 'Rebounds would need +13 in four days, roughly three moves. Free throws can swing on their own. Steals are the only category here that one move decides.'
@@ -3876,7 +4024,7 @@ const DATA = {
                     at: '2027-01-06T09:15:00-05:00', cost: 'Uncontested', worth: '+1 GP Saturday' },
                 { name: 'M. Thybulle', team: 'LAL', elig: ['SG', 'SF'], status: 'fa', starred: true, helps: ['STL'], line: '1.5 STL/g · 31% rostered',
                     news: 'Still on the wire. Nobody has claimed him, and the Lakers play Thursday and Friday.',
-                    at: '2027-01-06T19:40:00-05:00', cost: 'Top claim', worth: '+1 cat' },
+                    at: '2027-01-06T19:40:00-05:00', cost: 'Top claim', worth: 'STL +3, wins steals' },
                 { name: 'K. Dunn', team: 'LAC', elig: ['SG', 'SF'], status: 'fa', starred: true, helps: ['STL'], line: '1.2 STL/g · 44% rostered',
                     news: 'Two managers have claims in on him.',
                     at: '2027-01-05T11:30:00-05:00', cost: 'Contested', worth: 'Ties STL' },
@@ -3890,15 +4038,15 @@ const DATA = {
             name: 'A. Gordon',
             head: 'Drop A. Gordon?',
             body: '2 games left, both from your bench. M. Thybulle would start and flip steals.',
-            say: 'Heads-up on A. Gordon: 2 games left and he sits on your bench, so they only count on a night a starter is off. M. Thybulle plays Thursday and Friday and flips steals. Worth the drop: the move is below.',
+            say: 'Heads-up on A. Gordon: 2 games left and he sits on your bench, so they only count on a night a starter is off. M. Thybulle plays Thursday and Friday and wins steals. Worth the drop: it’s your Hot move on Home.',
         },
         inbox: [
             { id: 'pop-1', kind: 'hot', at: '2027-01-06T21:38:00-05:00', read: false,
                 text: 'M. Bagley III was just dropped. He plays Saturday, your one night with no center.',
-                player: 'M. Bagley III', team: 'DEN', target: { to: 'tracker', name: 'M. Bagley III' } },
+                player: 'M. Bagley III', team: 'DEN', target: { to: 'hot', name: 'M. Bagley III' } },
             { id: 'pop-2', kind: 'hot', at: '2027-01-06T21:30:00-05:00', read: false,
-                text: 'Drop A. Gordon for M. Thybulle: +3 steals this week, enough to take the lead.',
-                player: 'A. Gordon', team: 'DEN', target: { to: 'player', name: 'A. Gordon' } },
+                text: 'Drop A. Gordon for M. Thybulle: STL +3, wins steals.',
+                player: 'A. Gordon', team: 'DEN', target: { to: 'hot', name: 'M. Thybulle' } },
             { id: 'pop-3', kind: 'schedule', at: '2027-01-06T21:00:00-05:00', read: false,
                 text: 'S. Curry has a back-to-back: New York tonight, Detroit on Thursday.',
                 player: 'S. Curry', team: 'GSW', target: { to: 'lineup' } },
@@ -3910,7 +4058,7 @@ const DATA = {
                 player: 'D. Garland', team: 'LAC', target: { to: 'lineup' } },
             { id: 'pop-6', kind: 'hot', at: '2027-01-06T19:40:00-05:00', read: true,
                 text: 'M. Thybulle is still on the wire, and the Lakers play Thursday and Friday.',
-                player: 'M. Thybulle', team: 'LAL', target: { to: 'tracker', name: 'M. Thybulle' } },
+                player: 'M. Thybulle', team: 'LAL', target: { to: 'hot', name: 'M. Thybulle' } },
             { id: 'pop-7', kind: 'schedule', at: '2027-01-06T13:40:00-05:00', read: true,
                 text: 'Saturday has no center: V. Wembanyama and O. Okongwu are both off that night.',
                 player: 'V. Wembanyama', team: 'SAS', target: { to: 'lineup' } },
@@ -3934,7 +4082,7 @@ const DATA = {
         chat: [
             { who: 'me', text: 'why not just trade for a center instead of streaming?' },
             { who: 'pop', text: 'Because you don’t need rebounds, you need one week of steals. A center trade costs you a top-30 player for a category you’re down 13 in. You’d still lose REB, and you’d weaken AST and STL doing it.' },
-            { who: 'pop', text: 'If you want a center, look again after Week 16, when the two teams below you start selling. Right now the whole matchup is one waiver claim.', card: { title: 'Add M. Thybulle, drop A. Gordon', meta: 'Flips STL · +1 cat' } }
+            { who: 'pop', text: 'If you want a center, look again after Week 16, when the two teams below you start selling. Right now the whole matchup is one waiver claim.', card: { title: 'Add M. Thybulle, drop A. Gordon', meta: 'STL +3, wins steals' } }
         ]
     },
     pts: {
@@ -3954,7 +4102,7 @@ const DATA = {
         score: { mine: 0, theirs: 0, ties: 0 },
         scoring: 'PTS 1 · REB 1.2 · AST 1.5 · STL 3 · BLK 3 · 3PM 0.5 · TO −1',
         pace: {
-            mine: '1,299.9', theirs: '1,241.2', margin: '+58.7', proj: '+326',
+            mine: '1,299.9', theirs: '1,241.2', margin: '+58.7', proj: '+326', projMine: '1,973', projTheirs: '1,647',
             gpMine: 18, gpTheirs: 13, slots: 3,
             tiles: [
                 { l: 'Margin now', v: '+58.7', n: '', tone: 'go' }
@@ -4032,7 +4180,7 @@ const DATA = {
         specialist: {
             intro: 'Points leagues are won on volume, not names. Pick what you actually want to buy and PopnBill weighs it before you use a move.',
             chips: [
-                { k: 'GP', need: '+5 games', verdict: 'Thybulle adds two games for one claim.', tone: 'go' },
+                { k: 'GP', need: '+5 games', verdict: 'Buying games is the quickest gain this week.', tone: 'go' },
                 { k: 'THU', need: '3 slots', verdict: 'Twelve games, three open slots, and an opponent out of moves.', tone: 'go' },
                 { k: 'MIN', need: '+6 mpg', verdict: 'Real, but slower than buying games.', tone: 'hold' },
                 { k: 'NAME', need: 'a star', verdict: 'A top-30 player for 8 more points a game.', tone: 'no' }
@@ -4043,7 +4191,7 @@ const DATA = {
             strip: { from: '18', to: '20', unit: 'games left', gain: '+2 GP', line: 'Fills your open slots on Thu, Jan 7 and Fri, Jan 8.' },
             options: [
                 { name: 'M. Thybulle', elig: ['SG', 'SF'], team: 'LAL', stat: '21.4 FP/g', mins: '26 mpg', gp: `${gamesLeft('LAL').length} GP left`, own: '31% rostered', cost: 'Uncontested', impact: '+2 GP', why: 'Plays Thursday and Friday, both nights you have an open slot. His season average is unremarkable, which is why nobody in your league has looked at his schedule.', best: true },
-                { name: 'K. Ellis', elig: ['SG'], team: 'BKN', stat: '16.2 FP/g', mins: '19 mpg', gp: `${gamesLeft('BKN').length} GP left`, own: '8% rostered', cost: 'Uncontested', impact: '+2 GP', why: 'Free, and plays Thursday and Saturday. But his minutes have swung between 12 and 27 in his last five. Take him if Thybulle is claimed ahead of you.' },
+                { name: 'K. Ellis', elig: ['SG'], team: 'BKN', stat: '16.2 FP/g', mins: '19 mpg', gp: `${gamesLeft('BKN').length} GP left`, own: '8% rostered', cost: 'Uncontested', impact: '+2 GP', why: 'Free, and plays Thursday and Saturday. But he only gets spot-duty minutes in this sample. Take him if Thybulle is claimed ahead of you.' },
                 { name: 'K. Dunn', elig: ['SG', 'SF'], team: 'LAC', stat: '24.9 FP/g', mins: '31 mpg', gp: `${gamesLeft('LAC').length} GP left`, own: '44% rostered', cost: 'Contested', impact: '+2 GP', why: 'The most points of the three, about 50 over his two games. But two other managers are in on him, so the claim probably won’t land. Thybulle is the one you’ll actually get.' }
             ],
             compare: 'Trading for a bigger name instead would add about 8 points a game and cost you a top-30 player. Buying games costs one waiver claim and adds nearly three times as much.'
@@ -4051,7 +4199,7 @@ const DATA = {
         inbox: [
             { id: 'pts-1', kind: 'hot', at: '2027-01-06T21:30:00-05:00', read: false,
                 text: 'Drop A. Gordon for G. Bitadze: three more games this week, about 55 points.',
-                player: 'A. Gordon', team: 'DEN', target: { to: 'player', name: 'A. Gordon' } },
+                player: 'A. Gordon', team: 'DEN', target: { to: 'hot', name: 'G. Bitadze' } },
             { id: 'pts-2', kind: 'schedule', at: '2027-01-06T21:00:00-05:00', read: false,
                 text: 'S. Curry has a back-to-back: New York tonight, Detroit on Thursday.',
                 player: 'S. Curry', team: 'GSW', target: { to: 'lineup' } },
@@ -4081,9 +4229,9 @@ const DATA = {
             { at: '2027-01-04T20:15:00-05:00', sev: 'info', head: 'Saturday is the thinnest day: 6 games', body: 'Three of your starters play. Five open slots, and the cheapest points of the week.', act: '', kind: 'trend' }
         ],
         chat: [
-            { who: 'me', text: 'is thybulle really worth my top claim? he’s not that good' },
-            { who: 'pop', text: 'In a points league, you’re not buying his talent, you’re buying his schedule. He plays Thursday and Friday, and you have an open slot both nights. That’s two games for one claim.' },
-            { who: 'pop', text: 'Gordon is on your bench, so his games don’t count for you and dropping him costs nothing. Keep your second move for the weekend: Saturday has five open slots, Sunday four.', card: { title: 'Add M. Thybulle, drop A. Gordon', meta: '+2 GP · 1 claim' } }
+            { who: 'me', text: 'is bitadze really worth a move? he’s not that good' },
+            { who: 'pop', text: 'In a points league, you’re not buying his talent, you’re buying his schedule. He plays Thursday, Friday and Sunday, and you have an open slot all three nights. That’s three games for one move.' },
+            { who: 'pop', text: 'Dropping Gordon costs his Saturday game, about 25 points; Bitadze’s three are worth about 55. Saturday then has five open slots: that’s the next night to fill.', card: { title: 'Add G. Bitadze, drop A. Gordon', meta: '+3 GP · 1 move' } }
         ]
     }
 };
@@ -4134,6 +4282,7 @@ const POOL = [
     fa('T. Kolek', 'Tyler Kolek', 'NYK', ['PG'], 2, 15, [4.5, 1.9, 3.4, 0.6, 0.1, 0.7, .430, .780, 1.0]),
     fa('D. Knecht', 'Dalton Knecht', 'NYK', ['SG', 'SF'], 5, 17, [7.6, 2.6, 0.9, 0.4, 0.2, 1.5, .440, .820, 0.7]),
     fa('P. Dadiet', 'Pacome Dadiet', 'NYK', ['SF'], 1, 10, [3.8, 1.9, 0.6, 0.3, 0.1, 0.6, .420, .740, 0.4]),
+    fa('J. Hart', 'Josh Hart', 'NYK', ['SG', 'SF', 'PF'], 22, 30, [10.8, 7.9, 4.6, 1.1, 0.3, 0.8, .480, .710, 1.3]),
     fa('G. Bitadze', 'Goga Bitadze', 'ORL', ['C'], 7, 17, [5.6, 5.2, 1.7, 0.5, 1.1, 0.1, .580, .680, 0.8]),
     fa('J. Carter', 'Jevon Carter', 'ORL', ['PG', 'SG'], 2, 14, [5.4, 1.8, 2.4, 0.7, 0.1, 1.2, .410, .800, 0.8]),
     fa('N. Penda', 'Noah Penda', 'ORL', ['SF', 'PF'], 1, 15, [4.4, 3.3, 1.2, 0.7, 0.4, 0.4, .450, .700, 0.7]),
@@ -4617,13 +4766,61 @@ function faPlans(b, name, word) {
     }
     return out.sort((a, c) => rank(pts)(c, a));
 }
-function pointsPicks(b, word) {
+function pointsPicks(b, word, ok = () => true) {
     if (!isPts(b))
         return [];
     return poolAll(b.d).filter((w) => !b.added.has(w.name))
-        .map((w) => ({ name: w.name, p: faPlans(b, w.name, word)[0] }))
+        .map((w) => ({ name: w.name, p: faPlans(b, w.name, word).find(ok) }))
         .filter((x) => !!x.p)
         .sort((a, c) => (c.p.line.FP ?? 0) - (a.p.line.FP ?? 0) || a.p.moves - c.p.moves);
+}
+function keepValue(b, p) {
+    const spot = b.d.roster.find((r) => r.name === p.spot);
+    if (!spot)
+        return 0;
+    const me = rosterWho(spot, isPts(b));
+    return keepDays(b, p).length * (isPts(b) ? me.line.FP ?? 0 : proxy(me.line));
+}
+function keepDays(b, p) {
+    const spot = b.d.roster.find((r) => r.name === p.spot);
+    if (!spot)
+        return [];
+    const from = p.steps[0]?.date ?? TOMORROW;
+    const me = rosterWho(spot, isPts(b));
+    return DAYS.filter((date) => date >= from && date !== TODAY && gameOn(spot.team, date)
+        && pickSlot(b, me, date, freeSlots(b, date, spot.name)) !== undefined);
+}
+function suggestMoves(b, first, word, n = 3, ok = () => true) {
+    if (b.movesLeft <= 0)
+        return [];
+    const pts = isPts(b);
+    const sim = { ...b, plans: [...b.plans], added: new Set(b.added) };
+    const hold = (p) => {
+        sim.plans.push({ ...p, steps: p.steps.map((s) => ({ ...s, status: 'saved' })) });
+        for (const s of p.steps)
+            if (s.kind === 'add')
+                sim.added.add(s.name);
+    };
+    if (first)
+        hold(first);
+    const firstDay = (p) => p.steps[0]?.fills[0]?.date ?? '';
+    const used = new Set(first ? [firstDay(first)] : []);
+    const better = rank(pts);
+    const out = [];
+    while (out.length < n) {
+        const cands = poolAll(b.d).filter((w) => !sim.added.has(w.name))
+            .map((w) => faPlans(sim, w.name, word).find((p) => ok(p) && p.value > keepValue(sim, p))).filter((p) => !!p)
+            .sort((a, c) => better(c, a));
+        if (!cands.length)
+            break;
+        const top = cands[0];
+        const close = (x) => x.value >= 0.6 * top.value && (pts || x.catGain === top.catGain);
+        const p = cands.find((x) => !used.has(firstDay(x)) && close(x)) ?? cands[0];
+        out.push(p);
+        used.add(firstDay(p));
+        hold(p);
+    }
+    return out;
 }
 function planOf(b, name, chain, word) {
     const spot = b.d.roster.find((r) => r.name === name);
@@ -4756,6 +4953,7 @@ function initialState(opts) {
         weekView: 'total',
         savedOpen: false,
         hotIdx: 0,
+        asked: [],
         drafted: false,
         ran: {},
         saved: {},
@@ -4966,7 +5164,19 @@ function mount(root, opts = {}) {
             return;
         st.alertRead[a.id] = true;
         const tg = a.target;
-        if (tg.to === 'player') {
+        if (tg.to === 'hot') {
+            const key = hotKeyFor(d, st, tg.name);
+            if (key) {
+                toHot(key);
+                return;
+            }
+        }
+        if (tg.to === 'hot' && d.tracker?.players.some((p) => p.name === tg.name)) {
+            closeSheet();
+            toWatch(tg.name);
+            return;
+        }
+        if (tg.to === 'player' || tg.to === 'hot') {
             render(true);
             if (!$('.cp-sheet').classList.contains('on'))
                 root.querySelector(`.cp-screen.on [data-alert="${CSS.escape(a.id)}"]`)?.focus({ preventScroll: true });
@@ -5075,6 +5285,25 @@ function mount(root, opts = {}) {
             next?.focus({ preventScroll: true });
         if (lost === next && next?.disabled)
             prev?.focus({ preventScroll: true });
+    }
+    function toHot(key) {
+        closeSheet();
+        st.screen = 'home';
+        render();
+        const slides = [...root.querySelectorAll('.cp-screen.on [data-hotslide]')];
+        const i = slides.findIndex((s) => s.dataset.hotkey === key);
+        if (i >= 0) {
+            st.hotIdx = i;
+            render(true);
+            setHot(i, 'auto', false);
+        }
+        const card = root.querySelector(`.cp-screen.on [data-hotkey="${CSS.escape(key)}"]`);
+        const hot = card?.closest('.hm-hot');
+        if (hot) {
+            const top = hot.getBoundingClientRect().top - body().getBoundingClientRect().top + body().scrollTop;
+            body().scrollTop = Math.max(0, top - 12 - (parseFloat(getComputedStyle(root).getPropertyValue('--cp-hdr-h')) || 0));
+        }
+        (card?.querySelector('.btn.pri:not([disabled])') ?? card?.querySelector('button:not([disabled])') ?? card)?.focus({ preventScroll: true });
     }
     function focusHot() {
         const q = (s) => root.querySelector(`.cp-screen.on ${s}`);
@@ -5475,7 +5704,17 @@ function mount(root, opts = {}) {
         }
         const ask = t.closest('[data-ask]');
         if (ask) {
-            toast('This is a prototype.', 'Its answers are scripted. In the app, the coach will answer about your own league.');
+            const key = `${DATA[st.coach].id}:${ask.dataset.ask}`;
+            if (!st.asked.includes(key))
+                st.asked.push(key);
+            render(true);
+            const last = root.querySelectorAll('.cp-screen.on .msg.ans');
+            const a = last[last.length - 1];
+            if (a) {
+                const b = body(), ar = a.getBoundingClientRect(), br = b.getBoundingClientRect();
+                b.scrollTop = Math.max(0, b.scrollTop + ar.top + ar.height / 2 - (br.top + b.clientHeight / 2));
+            }
+            a?.focus({ preventScroll: true });
             return;
         }
         if (t.closest('[data-alerts]')) {
@@ -5561,6 +5800,11 @@ function mount(root, opts = {}) {
                 return;
             }
             focusOn(`[data-save="${CSS.escape(id)}"]`) || (id.startsWith('fa-') && focusOn(`[data-fa="${CSS.escape(id.slice(3))}"]`));
+            return;
+        }
+        const th = t.closest('[data-tohot]');
+        if (th) {
+            toHot(th.dataset.tohot);
             return;
         }
         if (t.closest('[data-coachpick]')) {
@@ -5993,7 +6237,7 @@ function mount(root, opts = {}) {
         const at = slotsOf(d)[seatsOn(d, st, date).indexOf(r.name)] ?? r.pos;
         const c = contribution(r.tag, r.gp);
         const call = past ? NO_CALL : playerCall(d, st, r);
-        const dc = past ? NO_CALL : dayCall(d, st, r, date > TODAY ? date : TOMORROW);
+        const dc = past || call.drop ? NO_CALL : dayCall(d, st, r, date > TODAY ? date : TOMORROW);
         const pw = pathwaySection(d, st, r, past);
         const where = `${at === 'BN' ? 'Bench' : at === 'UT' ? 'UTIL' : at}${date === TODAY ? '' : ` ${weekday(date)}`}`;
         const n = past ? 0 : moveTargets(d, st, r.name).length;
@@ -6540,9 +6784,9 @@ const shell = () => `
   </div>
   <div class="cp-top"></div>
   <div class="cp-body"></div>
-  <div class="cp-composer" aria-hidden="true">
-    <div class="in">Ask about a move, a matchup, a trade…</div>
-    <span class="slab">→</span>
+  <div class="cp-composer" role="note" aria-label="Prototype: typing a question is off here. Tap a suggested question above.">
+    <span class="slab cp-proto" aria-hidden="true">Prototype</span>
+    <div class="in" aria-hidden="true">Typing is off here. Tap a question above.</div>
   </div>
   <div class="cp-tabs" role="tablist"></div>
   <div class="cp-scrim"></div>
@@ -6638,6 +6882,15 @@ function playerCall(d, st, r) {
       <div class="lt-tag"><b>${esc(verb)}</b>${right ? `<span>${esc(right)}</span>` : ''}</div>
       <div class="lt-body">${body}</div>
     </section>` });
+    const hk = hotKeyFor(d, st, r.name);
+    if (hk && hk.split('|')[1] === r.name && date === TODAY) {
+        const add = hk.split('|')[0];
+        const first = firstPlan(d, st, nextMove(d, st).next)?.steps.find((s) => s.kind === 'add');
+        const isFirst = first?.drop === r.name;
+        return { ...card('Drop', isFirst ? 'Hot move' : 'Move', true, `
+      <h2>${esc(r.name)} → ${esc(add)}</h2>
+      <div class="pc-links"><button type="button" class="btn link" data-tohot="${esc(hk)}" aria-label="${esc(`See the move on Home: add ${add}, drop ${r.name}`)}">See the move on Home →</button></div>`, isFirst), drop: true };
+    }
     const pick = pickHot(d, st);
     const pickAdd = pick?.steps[0];
     if (pick && pickAdd?.kind === 'add' && pickAdd.drop === r.name) {
@@ -6892,8 +7145,8 @@ function hasReco(d, st, r) {
         || boardOf(d, st).plans.some((p) => p.spot === r.name);
 }
 const MINI_CLIP = `<span class="rs-clip" role="img" aria-label="Has a recommendation"><svg viewBox="0 0 14 18" width="12" height="15" aria-hidden="true" focusable="false">
-  <rect x=".6" y="2.1" width="12.8" height="15.3" rx="2.2" fill="#2B54B8" stroke="#1B3A85" stroke-width=".6"/>
-  <path d="M1.6 3.6a1.6 1.6 0 0 1 1.6-1.4h7.6a1.6 1.6 0 0 1 1.6 1.4" fill="none" stroke="#5B82DA" stroke-width=".6"/>
+  <rect class="rs-clip-b" x=".6" y="2.1" width="12.8" height="15.3" rx="2.2" fill="#2E9BFF" stroke="#0B63CE" stroke-width=".9"/>
+  <path class="rs-clip-h" d="M1.6 3.6a1.6 1.6 0 0 1 1.6-1.4h7.6a1.6 1.6 0 0 1 1.6 1.4" fill="none" stroke="#9CCFFF" stroke-width=".6"/>
   <rect x="2.4" y="4.2" width="9.2" height="11.6" rx=".5" fill="#FFFFFF"/>
   <path d="M4.1 8.4h5.8M4.1 10.8h5.8M4.1 13.2h3.4" stroke="#17181D" stroke-width=".8" stroke-linecap="round" opacity=".5"/>
   <rect x="3.9" y=".6" width="6.2" height="3.6" rx="1.1" fill="#C9D0D7" stroke="#4B525A" stroke-width=".45"/>
@@ -6908,78 +7161,69 @@ const clipBoard = (inner, label = '', cls = '') => `
           </div>
         </figure>`;
 const clipNote = (shown, said, tick = true) => `<li class="pt-clipboard__note${tick ? ' pt-clipboard__note--check' : ''}"><span aria-hidden="true">${esc(shown)}</span><span class="sr-only">${esc(said)}</span></li>`;
-const ord = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
-const gamesLeftLine = (team) => {
-    const g = team ? gamesLeft(team) : [];
-    return g.length ? `${games(g.length)} left · ${g.map((x) => weekday(ymd(x.tip, ET))).join(', ')}` : 'No games left this week';
-};
-const rankIn = (v, all) => 1 + all.filter((x) => x > v + 1e-9).length;
-function newsClip(notes) {
-    if (!notes.length)
+const NEWS_LABEL = 'Sample · in the app these come from X, Bleacher Report, Yahoo, ESPN';
+const NEWS_AGO = [['1h', '1 hour'], ['3h', '3 hours'], ['6h', '6 hours'], ['1d', '1 day']];
+const NEWS_ORDER = ['X', 'Yahoo', 'Bleacher Report', 'ESPN'];
+function newsClip(items) {
+    if (!items.length)
         return '';
+    const feed = [...items].sort((a, b) => NEWS_ORDER.indexOf(a.src) - NEWS_ORDER.indexOf(b.src));
     return `
       <div class="pc-pw-p pc-pw-clip pc-news">
         ${clipBoard(`
-              <div class="pc-pw-top"><span class="micro">News summary</span><span class="slab">Sample · not real news</span></div>
-              <ol class="pt-clipboard__notes">
-                ${notes.map(([shown, said]) => clipNote(shown, said, false)).join('')}
+              <div class="pc-pw-top"><span class="micro">News summary</span></div>
+              <p class="pc-news-l">${esc(NEWS_LABEL)}</p>
+              <ol class="pt-clipboard__notes pc-news-feed">
+                ${feed.map((it, i) => `<li class="pt-clipboard__note pc-news-i"><span class="pc-news-src" aria-hidden="true"><b>${esc(it.src)}</b> · ${NEWS_AGO[i][0]}</span><span aria-hidden="true">${esc(it.text)}</span><span class="sr-only">${esc(`Sample item tagged ${it.src}, ${NEWS_AGO[i][1]} ago: ${it.text}`)}</span></li>`).join('')}
               </ol>
-              <p class="pc-news-f">Written from our sample numbers, not from real reports.</p>`, 'News summary, sample, not real news', 'pc-news-b')}
+              <p class="pc-news-f">Written by PopnBill from the real schedule and our sample numbers.</p>`, `News summary. ${NEWS_LABEL}`, 'pc-news-b')}
       </div>`;
 }
-const FA_STATS = [
-    { k: 'stl', code: 'STL' }, { k: 'blk', code: 'BLK' }, { k: 'tpm', code: '3PM' },
-    { k: 'reb', code: 'REB' }, { k: 'ast', code: 'AST' }, { k: 'pts', code: 'PTS' },
-];
+const dayGap = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
+function scheduleNews(team) {
+    const all = (GAMES[team] ?? []).map((g) => ({ g, date: ymd(g.tip, ET) }));
+    const left = all.filter((x) => gamesLeft(team).includes(x.g));
+    if (!left.length)
+        return [{ src: 'ESPN', text: 'No games left this week.' }];
+    const i = all.indexOf(left[0]);
+    const gap = i > 0 ? dayGap(all[i - 1].date, left[0].date) : 0;
+    const rest = !gap ? '' : gap === 1 ? ', the second night of a back-to-back' : gap === 2 ? ', on a day’s rest' : `, after ${gap - 1} days off`;
+    const b2b = left.findIndex((x, k) => k > 0 && dayGap(left[k - 1].date, x.date) === 1);
+    const home = left.filter((x) => x.g.home).length;
+    const where = left.length === 1 ? (home ? 'at home' : 'on the road') : home === left.length ? 'all at home' : !home ? 'all on the road' : `${home} at home, ${left.length - home} on the road`;
+    return [
+        { src: 'Yahoo', text: `Next: ${left[0].date === TODAY ? `tonight ${left[0].g.home ? 'vs' : '@'} ${left[0].g.opp}` : gameWord(team, left[0].date)}${rest}.` },
+        { src: 'ESPN', text: `${games(left.length)} left, ${left.map((x) => weekday(x.date)).join(', ')}${b2b > 0 ? `, back-to-back ${weekday(left[b2b - 1].date)}–${weekday(left[b2b].date)}` : ''}; ${where}.` },
+    ];
+}
+const ROLE_SKILL = [['REB', 'rebounds'], ['AST', 'passes'], ['3PM', 'hits threes'], ['STL', 'gets steals'], ['BLK', 'blocks shots']];
+function roleNews(elig, me, base, group) {
+    const kind = elig.includes('C') ? 'big' : elig.every((e) => e === 'PG' || e === 'SG') ? 'guard' : 'wing';
+    const avg = (k) => {
+        const v = base.map((x) => x[k]).filter((x) => Number.isFinite(x));
+        return v.length ? v.reduce((s, x) => s + x, 0) / v.length : NaN;
+    };
+    const above = (k) => (Number.isFinite(me[k]) && avg(k) > 0 ? me[k] / avg(k) : 0);
+    const does = ROLE_SKILL.map(([k, w]) => ({ w, r: above(k) })).filter((x) => x.r >= 1.15).sort((a, b) => b.r - a.r).slice(0, 2).map((x) => x.w);
+    const scores = above('PTS') >= 1.15;
+    if (!does.length && !Number.isFinite(me.PTS))
+        return [];
+    const all = [...(scores ? ['scores'] : []), ...does];
+    const said = all.length > 1 ? `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}` : all[0];
+    const text = does.length ? `a ${kind} who ${said}` : scores ? `a scoring ${kind}` : `a ${kind}; nothing stands out ${group}`;
+    return [{ src: 'Bleacher Report', text: `Role in this sample: ${text}.` }];
+}
+const minutesNews = (mpg) => (!Number.isFinite(mpg) ? [] : [{ src: 'X', text: mpg >= 30 ? 'Minutes: a starter’s load in this sample.' : mpg >= 20 ? 'Minutes: in the rotation in this sample.' : 'Minutes: spot duty in this sample.' }]);
+const faLine = (p) => ({ PTS: p.pts, REB: p.reb, AST: p.ast, STL: p.stl, BLK: p.blk, '3PM': p.tpm });
 function faNews(d, p) {
     const all = faPool(d) ?? [];
-    const n = all.length;
-    const mins = Number.isFinite(p.mpg) ? [[`${p.mpg} minutes a game`, `${p.mpg} minutes a game`]] : [];
-    if (d.board === 'pace') {
-        const has = Number.isFinite(p.fpts ?? NaN);
-        const r = rankIn(p.fpts ?? 0, all.map((x) => x.fpts ?? 0));
-        return newsClip([
-            ...(has ? [[`${(p.fpts ?? 0).toFixed(1)} fantasy points a game`, `${(p.fpts ?? 0).toFixed(1)} fantasy points a game`],
-                [`${ord(r)} of ${n} free agents`, `${ord(r)} of ${n} free agents in fantasy points`]] : []),
-            [gamesLeftLine(p.team), gamesLeftLine(p.team)],
-            ...mins,
-        ]);
-    }
-    const best = FA_STATS.filter((s) => Number.isFinite(p[s.k])).map((s) => ({ ...s, r: rankIn(p[s.k], all.map((x) => x[s.k])) }))
-        .sort((a, b) => a.r - b.r)[0];
-    const line = `${p.pts.toFixed(1)} pts · ${p.reb.toFixed(1)} reb · ${p.ast.toFixed(1)} ast`;
-    return newsClip([
-        [line, `${p.pts.toFixed(1)} points, ${p.reb.toFixed(1)} rebounds and ${p.ast.toFixed(1)} assists a game`],
-        ...(best && best.r <= 10 ? [[`${ord(best.r)} of ${n} free agents in ${catName(best.code).toLowerCase()} (${p[best.k].toFixed(1)})`,
-                `${ord(best.r)} of ${n} free agents in ${catName(best.code).toLowerCase()}, ${p[best.k].toFixed(1)} a game`]] : []),
-        [gamesLeftLine(p.team), gamesLeftLine(p.team)],
-        ...mins,
-    ]);
+    return newsClip([...minutesNews(p.mpg), ...roleNews(p.elig, faLine(p), all.map(faLine), 'among the free agents'), ...(p.team ? scheduleNews(p.team) : [])]);
 }
 function rosterNews(d, r) {
-    const pts = d.board === 'pace';
-    const me = pts ? parseLine(r.tag) : parseLine(r.line, r.tag);
-    const lines = d.roster.filter((x) => x.team).map((x) => (pts ? parseLine(x.tag) : parseLine(x.line, x.tag)));
-    if (!r.team || (pts ? me.FP === undefined : me.PTS === undefined))
+    if (!r.team)
         return '';
-    if (pts) {
-        const k = rankIn(me.FP ?? 0, lines.map((l) => l.FP ?? 0));
-        return newsClip([
-            [`${(me.FP ?? 0).toFixed(1)} fantasy points a game`, `${(me.FP ?? 0).toFixed(1)} fantasy points a game`],
-            [k === 1 ? 'The most on your roster' : `${ord(k)} on your roster`, k === 1 ? 'The most on your roster' : `${ord(k)} on your roster in fantasy points`],
-            [gamesLeftLine(r.team), gamesLeftLine(r.team)],
-        ]);
-    }
-    const keys = ['STL', 'BLK', '3PM', 'REB', 'AST', 'PTS'].filter((k) => me[k] !== undefined);
-    const best = keys.map((k) => ({ k, r: rankIn(me[k] ?? 0, lines.map((l) => l[k] ?? 0)) })).sort((a, b) => a.r - b.r)[0];
-    const said = (k) => catName(k).toLowerCase();
-    return newsClip([
-        [`${(me.PTS ?? 0).toFixed(1)} pts · ${(me.REB ?? 0).toFixed(1)} reb · ${(me.AST ?? 0).toFixed(1)} ast`,
-            `${(me.PTS ?? 0).toFixed(1)} points, ${(me.REB ?? 0).toFixed(1)} rebounds and ${(me.AST ?? 0).toFixed(1)} assists a game`],
-        ...(best && best.r <= 3 ? [[best.r === 1 ? `The most ${said(best.k)} on your roster (${(me[best.k] ?? 0).toFixed(1)})` : `${ord(best.r)} on your roster in ${said(best.k)} (${(me[best.k] ?? 0).toFixed(1)})`,
-                best.r === 1 ? `The most ${said(best.k)} on your roster, ${(me[best.k] ?? 0).toFixed(1)} a game` : `${ord(best.r)} on your roster in ${said(best.k)}, ${(me[best.k] ?? 0).toFixed(1)} a game`]] : []),
-        [gamesLeftLine(r.team), gamesLeftLine(r.team)],
-    ]);
+    const lines = d.roster.filter((x) => x.team).map((x) => parseLine(x.line, x.tag));
+    return newsClip([...roleNews(r.elig ?? [r.pos], parseLine(r.line, r.tag), lines, 'on your roster'), ...scheduleNews(r.team)]);
 }
 function faClip(d, st, p, own, name) {
     const b = boardOf(d, st);
@@ -7028,7 +7272,7 @@ function scenarioHtml(d, st) {
     const b = boardOf(d, st);
     const drop = d.roster.find((r) => r.pos === 'BN' && !b.plans.some((p) => p.spot === r.name))?.name;
     const stl = pts ? null : faSim(project(d, st), `${s.line.STL} STL/g`, n);
-    const flip = stl && stl.gain >= 1 ? ' flips' : stl && stl.gain > 0 ? ' levels' : '';
+    const flip = stl && stl.gain >= 1 ? ', wins steals' : stl && stl.gain > 0 ? ', ties steals' : '';
     const net = pts
         ? `<b>+${n} games</b> · +${(s.fp * n).toFixed(1)} pts`
         : `<b>+${n} games</b> · <span class="${flip ? 'won' : ''}">STL +${(s.line.STL * n).toFixed(1)}${flip}</span>`;
@@ -7108,13 +7352,22 @@ function planNet(d, p) {
         return `${games} · ${esc(fp(p.line.FP ?? 0))} pts`;
     const order = (d.cats ?? []).map((c) => c.k);
     const cats = [...p.cats].sort((a, b) => Number(b.to !== b.from) - Number(a.to !== a.from) || order.indexOf(a.k) - order.indexOf(b.k));
-    const flip = (c) => c.from === c.to ? '' : c.to === 'w' ? ' flips' : c.to === 't' ? ' levels' : ' lost';
+    const flip = (c) => {
+        const nm = catName(c.k).toLowerCase();
+        return c.from === c.to ? '' : c.to === 'w' ? `, wins ${nm}` : c.to === 't' ? `, ties ${nm}` : `, loses ${nm}`;
+    };
     return [games, ...cats.map((c) => `<span class="${c.to === c.from ? '' : c.to === 'l' ? 'lost' : 'won'}">${esc(c.k)} ${esc(sgn(c.d))}${flip(c)}</span>`)].join(' · ');
 }
 function pathwaySection(d, st, r, viewOnly = false) {
     const b = boardOf(d, st);
     const own = b.plans.find((p) => p.spot === r.name);
-    const list = own ? [own] : pathways(b, r.name, dayWord).filter((p) => p.moves > 0);
+    const home = own ? [] : homePlans(d, st);
+    const lead = home.find((p) => p.spot === r.name) ?? null;
+    const homeFa = new Set(home.filter((p) => p !== lead).flatMap((p) => p.steps.filter((s) => s.kind === 'add').map((s) => s.name)));
+    const better = rank(d.board === 'pace');
+    const rest = own ? [] : pathways(b, r.name, dayWord).filter((p) => p.moves > 0 && p.id !== lead?.id
+        && !p.steps.some((s) => s.kind === 'add' && homeFa.has(s.name)) && !(lead && better(p, lead) >= 0));
+    const list = own ? [own] : lead ? [lead, ...rest] : rest;
     if (!list.length)
         return NO_CALL;
     const pts = d.board === 'pace';
@@ -7267,6 +7520,42 @@ function alertRow(a, st) {
       ${read ? '' : '<i class="al-dot" aria-hidden="true"></i>'}
     </button></li>`;
 }
+function firstPlan(d, st, next) {
+    if (next.kind === 'plan')
+        return next.p;
+    if (next.kind !== 'hot' || !next.q.fa)
+        return null;
+    const drop = /drop (.+)$/.exec(next.q.title)?.[1];
+    return drop ? planOf(boardOf(d, st), drop, [{ name: next.q.fa, from: TOMORROW }], dayWord) : null;
+}
+const SUGGESTS = new Map();
+function suggestionsOf(d, st, next) {
+    if (!faPool(d))
+        return [];
+    const first = firstPlan(d, st, next);
+    const key = `${planKey(d, st)}|${first?.id ?? ''}`;
+    const hit = SUGGESTS.get(key);
+    if (hit)
+        return hit;
+    const out = suggestMoves(boardOf(d, st), first, dayWord, 3, noChurn(d));
+    if (SUGGESTS.size > 50)
+        SUGGESTS.clear();
+    SUGGESTS.set(key, out);
+    return out;
+}
+const noChurn = (d) => {
+    const orig = (n) => !!n && FIRST_ROSTER.has(`${d.id}:${n}`);
+    return (p) => p.steps.every((s) => s.kind !== 'add' || (!orig(s.name) && orig(s.drop)));
+};
+function homePlans(d, st) {
+    const { next } = nextMove(d, st);
+    return [firstPlan(d, st, next), ...suggestionsOf(d, st, next)].filter((p) => !!p);
+}
+function hotKeyFor(d, st, name) {
+    const keys = homePlans(d, st)
+        .map((p) => p.steps.find((s) => s.kind === 'add')).filter((s) => !!s).map((s) => `${s.name}|${s.drop}`);
+    return keys.find((k) => k.split('|').includes(name)) ?? null;
+}
 function activePreview(d, st) {
     const slots = slotsOf(d);
     const on = (seats) => new Set(seats.filter((n, i) => !!n && isStartSlot(slots[i])));
@@ -7300,16 +7589,20 @@ function hotCards(d, st, next, movesLeft) {
     const q = next.kind === 'hot' ? next.q : undefined;
     const basket = d.queue.some((x) => x.fa);
     const b = basket ? boardOf(d, st) : null;
+    const firstAdd = next.kind === 'plan' ? next.p.steps.find((s) => s.kind === 'add') : undefined;
+    const planWhy = (p) => [...p.steps.map((s) => s.why),
+        d.board === 'pace' ? 'Points at his average a game.' : 'Field goals and free throws aren’t priced.'];
     if (next.kind === 'plan')
-        cards.push({ type: 'Move', html: lowerThird({
+        cards.push({ type: 'Move', key: firstAdd ? `${firstAdd.name}|${firstAdd.drop}` : undefined, html: lowerThird({
                 cls: 'hot', tag: 'Move', right: esc(movesWord(next.p.moves)), title: moveTitle(esc(planRun(d, next.p).title)),
                 line: esc(planLine(d, next.p)),
+                info: infoBtn(st, 'move-home', 'Why this move'), tip: tipHtml(st, 'move-home', planWhy(next.p).map((w) => `<p>${esc(w)}</p>`).join('')),
                 actions: planActs(d, st, next.p),
             }) });
     else if (q)
-        cards.push({ type: 'Move', html: lowerThird({
+        cards.push({ type: 'Move', key: q.fa ? `${q.fa}|${/drop (.+)$/.exec(q.title)?.[1] ?? ''}` : undefined, html: lowerThird({
                 cls: q.urgency === 'now' ? 'hot' : '',
-                tag: 'Move', right: esc(q.impact), title: moveTitle(esc(q.title)), line: esc(q.gain || q.why),
+                tag: 'Move', right: q.gain ? esc(movesWord(1)) : esc(q.impact), title: moveTitle(esc(q.title)), line: esc(q.gain || q.why),
                 ...(q.gain ? { info: infoBtn(st, 'move-home', 'Why this move'), tip: tipBox(st, 'move-home', q.why) } : {}),
                 actions: `
       <button type="button" class="btn pri move" data-run="${esc(q.id)}" data-label="${esc(q.title)}"
@@ -7317,43 +7610,29 @@ function hotCards(d, st, next, movesLeft) {
       ${savedUndo(st, q.id, q.title)}`,
             }) });
     const tr = d.tracker;
-    const tp = tr?.alert && tr.players.find((p) => p.name === tr.alert.name);
     const claimed = (n) => !!st.ran[`fa-${n}`] || (!!q && q.fa === n && !!st.ran[q.id]) || d.queue.some((x) => x.fa === n && st.ran[x.id]);
-    const tpReco = tp && tp.status !== 'rostered' && !claimed(tp.name) && !faHold(d, st)(tp.name) ? faReco(d, st, tp.name) : null;
-    if (tp && tpReco && !tpReco.own) {
-        const run = planRun(d, tpReco.p);
-        cards.push({ type: 'Move', html: lowerThird({
-                cls: 'hot', tag: 'Move', right: tp.status === 'waivers' ? 'Waivers' : 'Free agent',
-                title: moveTitle(esc(run.title)), line: esc(planLine(d, tpReco.p)),
-                info: infoBtn(st, 'hot-claim', `Why ${tp.name}`), tip: tipBox(st, 'hot-claim', tp.news),
-                actions: planActs(d, st, tpReco.p),
+    const sugg = b ? suggestionsOf(d, st, next) : [];
+    const filled = new Set();
+    sugg.forEach((p, k) => {
+        const add = p.steps.find((s) => s.kind === 'add');
+        const needDay = (n) => /\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day\b/.exec(n.why)?.[1];
+        const needs = (tr?.needs ?? []).filter((n) => p.steps.some((s) => s.fills.some((f) => slotsOf(d)[f.slot] === n.pos && (!needDay(n) || weekday(f.date) === needDay(n)))));
+        for (const n of needs)
+            filled.add(n.pos);
+        const better = rank(d.board === 'pace');
+        const day = p.steps[0]?.fills[0]?.date;
+        const passed = sugg.slice(k + 1).find((x) => better(x, p) > 0)?.steps.find((s) => s.kind === 'add');
+        const newDay = !!day && ![firstPlan(d, st, next), ...sugg.slice(0, k)].some((x) => x?.steps[0]?.fills[0]?.date === day);
+        const order = passed && newDay ? [`Shown before ${passed.name}, who gains more: it starts on ${weekdayLong(day)}, and no earlier move does, so the moves spread over the week.`] : [];
+        const why = [...p.steps.map((s) => s.why), ...needs.map((n) => n.why), ...order,
+            d.board === 'pace' ? 'Points at his average a game.' : 'Field goals and free throws aren’t priced.'];
+        cards.push({ type: 'Move', key: `${add.name}|${add.drop}`, html: lowerThird({
+                cls: 'hot', tag: 'Move', right: esc(add.waiver ? 'Waivers' : movesWord(p.moves)),
+                title: moveTitle(esc(planRun(d, p).title)), line: esc(planLine(d, p)),
+                info: infoBtn(st, `hot-s${k}`, `Why ${add.name}`), tip: tipHtml(st, `hot-s${k}`, why.map((w) => `<p>${esc(w)}</p>`).join('')),
+                actions: planActs(d, st, p),
             }) });
-    }
-    const spot = d.queue.find((x) => x.fa)?.title.match(/drop (.+)$/)?.[1];
-    if (b && spot && !b.plans.some((p) => p.spot === spot)) {
-        const list = pathways(b, spot, dayWord);
-        const p = list[0];
-        if (p && p.steps.length > 1) {
-            const why = [...p.steps.map((s) => s.why),
-                d.board === 'pace' ? 'Points at each player’s average a game.' : 'Field goals and free throws aren’t priced.',
-                `Counted on your week as it stands, with your saved moves. ${p.moves ? movesOfLeft(p.moves, b.movesLeft) : 'No waiver move.'}`];
-            const { label, meta, team } = planRun(d, p);
-            cards.push({ type: 'Pathway', html: lowerThird({
-                    cls: 'pw', tag: 'Pathway', right: `${list.length > 1 ? 'Best · ' : ''}${esc(movesWord(p.moves))}`,
-                    title: `${esc(spot)}’s spot`,
-                    body: `<ol class="pc-pw-steps" aria-label="${esc(p.steps.map(stepWords).join(', then '))}">
-            ${p.steps.map(stepChip).join('<li class="pc-pw-arw" aria-hidden="true">→</li>')}
-          </ol>
-          <p class="pc-pw-net">${planNet(d, p)}</p>`,
-                    info: infoBtn(st, 'hot-pw', 'Why this pathway'),
-                    tip: tipHtml(st, 'hot-pw', why.map((w) => `<p>${esc(w)}</p>`).join('')),
-                    actions: `${p.moves
-                        ? `<button type="button" class="btn pri move" data-run="pw:${esc(p.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}">Run it</button>`
-                        : `<button type="button" class="btn pri move" data-pwrun="${esc(p.id)}">Run it</button>`}
-          <button type="button" class="btn sec" data-pwsave="${esc(p.id)}">Save it</button>`,
-                }) });
-        }
-    }
+    });
     if (b) {
         const days = activePreview(d, st);
         const n = days.reduce((s, x) => s + x.n, 0);
@@ -7365,6 +7644,8 @@ function hotCards(d, st, next, movesLeft) {
                 }) });
     }
     for (const need of tr?.needs ?? []) {
+        if (filled.has(need.pos))
+            continue;
         const fillers = tr.players.filter((p) => p.elig.includes(need.pos)).map((p) => p.name);
         if (fillers.some((n) => claimed(n) || st.saved[`fa-${n}`] || b?.added.has(n)))
             continue;
@@ -7386,12 +7667,12 @@ function hotMoves(d, st, next, movesLeft) {
     const i = Math.min(Math.max(st.hotIdx, 0), n - 1);
     const title = secTitle('Hot moves', esc(movesLeft));
     if (n === 1)
-        return `<section class="hm-hot" aria-label="Hot moves" tabindex="-1">${title}${cards[0].html}</section>`;
+        return `<section class="hm-hot" aria-label="Hot moves" tabindex="-1">${title}${cards[0].key ? cards[0].html.replace('<section class="lt ', `<section data-hotkey="${esc(cards[0].key)}" class="lt `) : cards[0].html}</section>`;
     return `
     <section class="hm-hot" aria-roledescription="carousel" aria-label="Hot moves" tabindex="-1">
       ${title}
       <div class="hm-car" data-hotcar>
-        ${cards.map((c, k) => `<div class="hm-slide" role="group" aria-roledescription="card" aria-label="${k + 1} of ${n}: ${esc(c.type)}" data-hotslide="${k}">${c.html}</div>`).join('')}
+        ${cards.map((c, k) => `<div class="hm-slide" role="group" aria-roledescription="card" aria-label="${k + 1} of ${n}: ${esc(c.type)}" data-hotslide="${k}"${c.key ? ` data-hotkey="${esc(c.key)}"` : ''}>${c.html}</div>`).join('')}
       </div>
       <div class="hm-nav">
         <div class="hm-dots" aria-hidden="true">${cards.map((_, k) => `<button type="button" class="hm-dot${k === i ? ' on' : ''}" tabindex="-1" data-hotgo="${k}"></button>`).join('')}</div>
@@ -7417,7 +7698,7 @@ function homeScreen(d, st) {
     const movesLeft = movesLeftWord(left);
     const move = hotMoves(d, st, next, movesLeft);
     {
-        const score = pace ? scoreCard(d, seeWeek) : detailBlock(d, st, project(d, st), { reset: false, foot: seeWeek, likely: true });
+        const score = pace ? scoreCard(d, seeWeek, projRow(d, project(d, st), false) + gamesLeftHtml(d, st, project(d, st))) : detailBlock(d, st, project(d, st), { reset: false, foot: seeWeek, likely: true });
         const list = inboxOf(d);
         const rows = list.slice(0, 3).map((a) => alertRow(a, st)).join('');
         const unread = unreadOf(d, st);
@@ -7438,21 +7719,21 @@ const TEAM_THEMES = [
     { id: 'atl', city: 'Atlanta', colors: 'red & volt', dark: '#8E1B26', accent: '#C9D63A' },
     { id: 'bos', city: 'Boston', colors: 'green & gold', dark: '#0C4A30', accent: '#CDB073' },
     { id: 'bkn', city: 'Brooklyn', colors: 'black & white', dark: '#161616', accent: '#E8E8E8' },
-    { id: 'cha', city: 'Charlotte', colors: 'purple & teal', dark: '#22195E', accent: '#17A5B2' },
+    { id: 'cha', city: 'Charlotte', colors: 'teal & purple', dark: '#00707F', accent: '#B79AEB' },
     { id: 'chi', city: 'Chicago', colors: 'red & black', dark: '#C9123F', accent: '#1A1A1A' },
     { id: 'cle', city: 'Cleveland', colors: 'wine & gold', dark: '#6A1B32', accent: '#F0B23F' },
     { id: 'dal', city: 'Dallas', colors: 'blue & silver', dark: '#04538A', accent: '#BAC2CA' },
     { id: 'den', city: 'Denver', colors: 'midnight & gold', dark: '#10233F', accent: '#F2B731' },
     { id: 'det', city: 'Detroit', colors: 'blue & red', dark: '#173A7A', accent: '#D4253F' },
-    { id: 'hou', city: 'Houston', colors: 'red & black', dark: '#C41230', accent: '#1A1A1A' },
+    { id: 'hou', city: 'Houston', colors: 'red & gold', dark: '#C41230', accent: '#F5B335' },
     { id: 'ind', city: 'Indiana', colors: 'navy & yellow', dark: '#0E2A5A', accent: '#F7B92E' },
-    { id: 'lac', city: 'Los Angeles', colors: 'navy & red', dark: '#12305F', accent: '#D42B40' },
-    { id: 'lal', city: 'Los Angeles', colors: 'purple & gold', dark: '#3D2170', accent: '#E8B64A' },
-    { id: 'mem', city: 'Memphis', colors: 'blue & navy', dark: '#566EA1', accent: '#1E2B4A' },
-    { id: 'mia', city: 'Miami', colors: 'red & yellow', dark: '#96062F', accent: '#F5A21F' },
+    { id: 'lac', city: 'LA Clippers', colors: 'navy & red', dark: '#12305F', accent: '#D42B40' },
+    { id: 'lal', city: 'LA Lakers', colors: 'purple & gold', dark: '#3D2170', accent: '#E8B64A' },
+    { id: 'mem', city: 'Memphis', colors: 'navy & sky', dark: '#1E2B4A', accent: '#7FA0CA' },
+    { id: 'mia', city: 'Miami', colors: 'black & red', dark: '#1B1B1B', accent: '#E5503B' },
     { id: 'mil', city: 'Milwaukee', colors: 'green & cream', dark: '#1E4630', accent: '#E8DDC3' },
     { id: 'min', city: 'Minnesota', colors: 'navy & lime', dark: '#0E2A48', accent: '#7DC245' },
-    { id: 'nop', city: 'New Orleans', colors: 'navy & red', dark: '#0F2547', accent: '#C8183A' },
+    { id: 'nop', city: 'New Orleans', colors: 'navy & gold', dark: '#0F2547', accent: '#C6A76C' },
     { id: 'nyk', city: 'New York', colors: 'blue & orange', dark: '#174193', accent: '#F27A2D' },
     { id: 'okc', city: 'Oklahoma City', colors: 'blue & sunset', dark: '#055586', accent: '#F5854F' },
     { id: 'orl', city: 'Orlando', colors: 'blue & silver', dark: '#0E4C8F', accent: '#C6CFD5' },
@@ -7460,8 +7741,8 @@ const TEAM_THEMES = [
     { id: 'phx', city: 'Phoenix', colors: 'purple & orange', dark: '#2A1A5C', accent: '#E96C2C' },
     { id: 'por', city: 'Portland', colors: 'red & black', dark: '#D3242B', accent: '#1C1C1C' },
     { id: 'sac', city: 'Sacramento', colors: 'purple & silver', dark: '#4B2A85', accent: '#A9B1B8' },
-    { id: 'sfo', city: 'San Francisco', colors: 'blue & yellow', dark: '#1D3F8F', accent: '#F6BF2E' },
     { id: 'sas', city: 'San Antonio', colors: 'black & silver', dark: '#1A1A1A', accent: '#C6CFD5' },
+    { id: 'sfo', city: 'San Francisco', colors: 'blue & yellow', dark: '#1D3F8F', accent: '#F6BF2E' },
     { id: 'tor', city: 'Toronto', colors: 'red & black', dark: '#BE1335', accent: '#1A1A1A' },
     { id: 'uta', city: 'Utah', colors: 'purple & white', dark: '#33245E', accent: '#EBE4F6' },
     { id: 'was', city: 'Washington', colors: 'navy & red', dark: '#0F2A55', accent: '#E02C3C' },
@@ -7581,21 +7862,22 @@ const catCells = (pr) => pr.rows.map((c) => {
         ? `<button type="button" class="rs-cat ${c.state}${c.moved ? ' moved' : ''} inplay" data-inplay="${esc(c.k)}" aria-label="${esc(catName(c.k))} are in play: what flips them">${inner}<span class="rs-tag" aria-hidden="true">In play</span></button>`
         : `<span class="rs-cat ${c.state}${c.moved ? ' moved' : ''}">${inner}</span>`;
 }).join('');
-const projRow = (d, pr, reset) => {
+const projRow = (d, pr, reset, now = true) => {
     const pace = d.board === 'pace' ? d.pace : undefined;
     const delta = pr.touched
         ? `<span class="slab${pr.gp >= pr.gpBase ? '' : ' panel'}">${pr.gp >= pr.gpBase ? '+' : ''}${pr.gp - pr.gpBase} GP</span>` : '';
+    const recNow = `${d.score.mine}–${d.score.theirs}–${d.score.ties}`;
+    const moved = pr.record !== recNow;
+    const better = pr.w - pr.l > d.score.mine - d.score.theirs;
+    const line = pace
+        ? `<div class="micro">Projected</div><b>${esc(pace.projMine)} <i>–</i> ${esc(pace.projTheirs)} <em class="${numOf(pace.proj) >= 0 ? 'up' : 'down'}">(${esc(pace.proj)})</em></b>`
+        : now
+            ? `<div class="micro">This week</div><b>${esc(recNow)}<i>, projected</i> <em class="${moved ? (better ? 'up' : 'down') : 'same'}">${esc(pr.record)}</em></b>`
+            : `<div class="micro">Projected</div><b><em class="${moved ? (better ? 'up' : 'down') : 'same'}">${esc(pr.record)}</em></b>`;
     return `
-      <div class="rs-two">
-        <div class="rs-col">
-          <div class="micro">Right now</div>
-          <b>${pace ? esc(pace.margin) : `${d.score.mine}–${d.score.theirs}–${d.score.ties}`}</b>
-        </div>
-        <div class="rs-col">
-          <div class="micro">Projected</div>
-          <b>${pace ? esc(pace.proj) : esc(pr.record)}</b>
-          ${delta}
-        </div>
+      <div class="rs-two rs-rec">
+        <div class="rs-col rs-gm rs-gl">${line}</div>
+        ${delta}
         ${reset && pr.touched ? `<button type="button" class="slab panel rs-reset" data-resetlineup>Reset</button>` : ''}
       </div>`;
 };
@@ -7609,11 +7891,24 @@ function likelyLine(st, pr) {
 }
 function detailBlock(d, st, pr, o) {
     const pace = d.board === 'pace' ? d.pace : undefined;
+    return `
+    <section class="rs-top">
+      ${projRow(d, pr, o.reset)}
+      <div class="rs-opp">
+        <p class="rs-opp-n"><span class="micro">vs</span>${esc(d.opponent.name)}</p>${gamesLeftHtml(d, st, pr)}
+      </div>
+      ${pace
+        ? `<p class="rs-scoring">${esc(d.scoring || '')}</p>`
+        : `<div class="rs-cats">${catCells(pr)}</div>${o.likely ? likelyLine(st, pr) : ''}`}
+      ${o.foot ? `<div class="hg-score-f"><span></span>${o.foot}</div>` : ''}
+    </section>`;
+}
+function gamesLeftHtml(d, st, pr) {
     const theirsAll = d.week.gpTheirsAll;
     const mineAll = rosterGp(d, st);
     const edge = theirsAll == null ? 0 : mineAll - theirsAll;
     const sign = edge > 0 ? '+' : edge < 0 ? '−' : '';
-    const gamesLeft = theirsAll == null ? `
+    return theirsAll == null ? `
         <div class="rs-two">
           <div class="rs-col rs-gm"><div class="micro">My games left</div><b>${pr.gp}</b></div>
           <div class="rs-col rs-gm"><div class="micro">Their games left</div><b>${d.week.gpTheirs}</b></div>
@@ -7622,17 +7917,6 @@ function detailBlock(d, st, pr, o) {
           <div class="micro">Games left</div>
           <b>${mineAll} <i>vs</i> ${theirsAll} <em class="${edge > 0 ? 'up' : edge < 0 ? 'down' : ''}">(${sign}${Math.abs(edge)})</em></b>
         </div>`;
-    return `
-    <section class="rs-top">
-      ${projRow(d, pr, o.reset)}
-      <div class="rs-opp">
-        <p class="rs-opp-n"><span class="micro">vs</span>${esc(d.opponent.name)}</p>${gamesLeft}
-      </div>
-      ${pace
-        ? `<p class="rs-scoring">${esc(d.scoring || '')}</p>`
-        : `<div class="rs-cats">${catCells(pr)}</div>${o.likely ? likelyLine(st, pr) : ''}`}
-      ${o.foot ? `<div class="hg-score-f"><span></span>${o.foot}</div>` : ''}
-    </section>`;
 }
 function scoreCard(d, right, extra = '', state = true) {
     const pace = d.board === 'pace' ? d.pace : undefined;
@@ -7653,19 +7937,22 @@ function scoreCard(d, right, extra = '', state = true) {
       <div class="hg-score-h"><span class="micro">${pace ? 'Points' : 'Categories won'}</span>${state ? `<span class="slab ${gap > 0 ? 'won' : gap < 0 ? 'lost' : 'panel'}">${stateLabel}</span>` : ''}</div>
       ${team('me', me, d.league.record, mineN, gap)}
       ${team('them', d.opponent.name, d.opponent.record, theirsN, -gap)}
-      <div class="hg-score-f"><span>${!pace && d.score.ties ? `${d.score.ties} tied` : ''}</span>${right}</div>
+      ${(!pace && d.score.ties) || right ? `<div class="hg-score-f"><span>${!pace && d.score.ties ? `${d.score.ties} tied` : ''}</span>${right}</div>` : ''}
       ${extra ? `<div class="hg-score-x">${extra}</div>` : ''}
     </section>`;
 }
-function weekChip(d) {
+function weekChip(d, st) {
     const pace = d.board === 'pace' ? d.pace : undefined;
     const gap = pace ? numOf(pace.mine) - numOf(pace.theirs) : d.score.mine - d.score.theirs;
     const state = gap > 0 ? 'Leading' : gap < 0 ? 'Trailing' : 'Level';
-    const txt = pace ? `${pace.mine} – ${pace.theirs}` : `${d.score.mine}–${d.score.theirs}–${d.score.ties}`;
-    const said = pace
-        ? `This week: you ${pace.mine}, ${d.opponent.name} ${pace.theirs}. ${state}.`
-        : `This week: ${d.score.mine} categories won, ${d.score.theirs} lost, ${d.score.ties} tied. ${state}.`;
-    return `<span class="slab rs-wk ${gap > 0 ? 'won' : gap < 0 ? 'lost' : 'panel'}" role="img" aria-label="${esc(said)}" title="${esc(said)}">${esc(txt)}</span>`;
+    const tone = gap > 0 ? 'won' : gap < 0 ? 'lost' : 'panel';
+    if (pace) {
+        const said = `This week: you ${pace.mine}, ${d.opponent.name} ${pace.theirs}, ${pace.margin}. ${state}.`;
+        return `<span class="slab rs-wk ${tone}" role="img" aria-label="${esc(said)}" title="${esc(said)}">${esc(`${pace.mine} – ${pace.theirs} (${pace.margin})`)}</span>`;
+    }
+    const txt = `${d.score.mine}–${d.score.theirs}–${d.score.ties}`;
+    const said = `This week against ${d.opponent.name}: ${d.score.mine} categories won, ${d.score.theirs} lost, ${d.score.ties} tied. ${state}. ${st.rsCats ? 'Hide' : 'Show'} the categories`;
+    return `<button type="button" class="slab rs-wk rs-wk-btn ${tone}" data-rscats aria-expanded="${st.rsCats}" aria-label="${esc(said)}">${esc(txt)} <span aria-hidden="true">${st.rsCats ? '▴' : '▾'}</span></button>`;
 }
 function startersOnDay(d, st, x) {
     const slots = slotsOf(d);
@@ -7762,13 +8049,20 @@ function rosterScreen(d, st) {
       <span>Moving <b>${esc(st.moving)}</b>${isToday ? '' : ` for ${esc(day)}`}: tap a lit position to swap.</span>
       <button type="button" class="slab panel" data-pick="${esc(st.moving)}">Cancel</button>
     </div>` : '';
-    const rosterTop = pace ? detailBlock(d, st, pr, { reset: true }) : scoreCard(d, `<button type="button" class="vs-more rs-catsbtn" data-rscats aria-expanded="${st.rsCats}">${st.rsCats ? 'Hide categories ▴' : 'Show categories ▾'}</button>`, `${pr.touched || st.rsCats ? projRow(d, pr, true) : ''}${st.rsCats ? `<div class="rs-cats">${catCells(pr)}</div>` : ''}`, false);
+    const rosterTop = pace ? detailBlock(d, st, pr, { reset: true })
+        : st.rsCats || pr.touched ? `
+    <section class="rs-top rs-catsx" aria-label="Categories this week">
+      ${pr.touched ? projRow(d, pr, true, false) : ''}
+      ${st.rsCats ? `<p class="rs-opp-n"><span class="micro">vs</span>${esc(d.opponent.name)}</p><div class="rs-cats">${catCells(pr)}</div>` : ''}
+    </section>` : '';
     return `
-    ${headQuiet(`${esc(d.league.platform)} · ${esc(d.league.name)}`, 'Roster', weekChip(d))}
+    ${headQuiet(`${esc(d.league.platform)} · ${esc(d.league.name)}`, 'Roster', weekChip(d, st))}
+
+    ${pace ? '' : rosterTop}
 
     ${dayStrip(d, st)}
 
-    ${rosterTop}
+    ${pace ? rosterTop : ''}
 
     ${moving}
     <div class="sec-title rs-st"><h2>Starters</h2>${past ? '' : activeBtn()}</div>
@@ -7922,22 +8216,22 @@ function marketScreen(d, st) {
             was: pr.record,
             now: `${pr.w + (top.s.gain >= 1 ? 1 : 0)}–${pr.l - (top.s.gain > 0 ? 1 : 0)}–${pr.tie + (top.s.gain > 0 && top.s.gain < 1 ? 1 : 0)}`,
             unit: '',
-            gain: top.s.gain >= 1 ? '+1 cat' : top.s.gain > 0 ? 'Tie' : 'No flip',
-            line: `${catName(top.s.cat)} go from ${state(top.s.from)} to ${state(top.s.to)}.`,
+            gain: '',
+            line: `${top.s.cat} ${sgn(top.s.delta)}${top.s.gain >= 1 ? `, wins ${catName(top.s.cat).toLowerCase()}` : top.s.gain > 0 ? `, ties ${catName(top.s.cat).toLowerCase()}` : ''}.`,
         } : null;
     const ptsPick = pointsPick(d, st);
     const ptsFa = ptsPick ? faPool(d)?.find((x) => x.name === ptsPick.name) : undefined;
     const ptsAdd = ptsPick?.p.steps.find((s) => s.kind === 'add');
     const sim1 = ptsPick && ptsAdd ? {
         name: ptsPick.name,
-        strip: { was: String(pr.gp), now: String(pr.gp + ptsPick.p.games), unit: 'games left', gain: `${sgn(ptsPick.p.games, 0)} GP`,
+        strip: { was: String(pr.gp), now: String(pr.gp + ptsPick.p.games), unit: 'starts left', gain: `${sgn(ptsPick.p.games, 0)} GP`,
             line: `Fills your open slots on ${ptsAdd.fills.map((f) => dayLabel(f.date)).join(' and ')}: about ${(ptsPick.p.line.FP ?? 0).toFixed(1)} fantasy points.` },
         meta: [`For ${ptsAdd.drop}`, ptsFa && Number.isFinite(ptsFa.own) ? `${ptsFa.own}% rostered` : '', gamesShort(ptsFa?.team)].filter(Boolean).join(' · '),
     }
         : d.board === 'pace' && faPool(d) ? null
             : top && strip ? { name: top.o.name, strip, meta: `${top.o.cost} · ${top.o.own} · ${top.o.team ? gamesShort(top.o.team) : top.o.gp}` } : null;
     const verdict = ptsPick && chip?.k === 'GP'
-        ? `${ptsPick.name} adds ${games(ptsPick.p.games)}, about ${Math.round(ptsPick.p.line.FP ?? 0)} points.`
+        ? `Buying games is the quickest gain this week: ${ptsPick.name}, above, is the best one.`
         : chip?.verdict || sp.intro;
     const keyTip = tipHtml(st, 'fa-key', `<p>${esc(sp.compare)}</p>${d.board === 'pace' ? '' : '<p><b>+1 cat</b> the add wins you one more category this week. <b>Tie</b> it draws one level.</p>'}`);
     return `
@@ -7947,8 +8241,9 @@ function marketScreen(d, st) {
 
     ${faPool(d) ? secTitle(FA_MAIN, '') : ''}
 
-    ${sim1 ? `
-    <section class="fa-sim">
+    ${''}
+    <section class="fa-sim fa-one" aria-label="${esc(sim1 ? `If you add ${sim1.name}` : d.board === 'pace' ? 'What to shop for' : 'Categories in play')}">
+      ${sim1 ? `
       <div class="bug-h"><span>If you add ${esc(sim1.name)}</span></div>
       <div class="fa-sim-p">
         <div class="fa-sim-b">
@@ -7956,28 +8251,29 @@ function marketScreen(d, st) {
           <span class="arw" aria-hidden="true">→</span>
           <span class="now">${esc(sim1.strip.now)}</span>
           ${sim1.strip.unit ? `<span class="micro">${esc(sim1.strip.unit)}</span>` : ''}
-          <span class="slab${sim1.strip.gain === '+1 cat' ? ' won' : ''}">${esc(sim1.strip.gain)}</span>
+          ${sim1.strip.gain ? `<span class="slab">${esc(sim1.strip.gain)}</span>` : ''}
         </div>
         <p>${esc(sim1.strip.line)}</p>
         <p class="fa-meta">${esc(sim1.meta)}</p>
-      </div>
-    </section>` : ''}
-
-    ${d.board === 'pace' ? '' : secTitle('In play', '')}
-    <div class="fa-cats" role="group" aria-label="${d.board === 'pace' ? 'What to shop for' : sorting ? 'Categories in play: pick one to sort the free agents by it' : 'Categories in play: pick one to shop for'}">
-      ${sp.chips.map((c) => {
+      </div>` : ''}
+      <div class="fa-one-in">
+        ${d.board === 'pace' ? '' : '<p class="micro fa-one-k">In play</p>'}
+        <div class="fa-cats" role="group" aria-label="${d.board === 'pace' ? 'What to shop for' : sorting ? 'Categories in play: pick one to sort the free agents by it' : 'Categories in play: pick one to shop for'}">
+          ${sp.chips.map((c) => {
         const on = pressed(c.k);
         const said = sorting ? `${c.k}, ${catName(c.k).toLowerCase()}, ${c.need}. ${on ? `Sorted ${faDesc(sortKey, st.faRev) ? 'high to low' : 'low to high'}. ` : ''}Sort the free agents by it` : '';
         return `
-        <button type="button" class="fa-cat${on ? ' on' : ''}" data-sp="${esc(c.k)}" aria-pressed="${on}"${said ? ` aria-label="${esc(said)}"` : ''}>
-          <b>${esc(c.k)}</b><span>${esc(c.need)}</span>
-        </button>`;
+          <button type="button" class="fa-cat${on ? ' on' : ''}" data-sp="${esc(c.k)}" aria-pressed="${on}"${said ? ` aria-label="${esc(said)}"` : ''}>
+            <b>${esc(c.k)}</b><span>${esc(c.need)}</span>
+          </button>`;
     }).join('')}
-    </div>
-    <div class="cp-band fa-need">
-      <p>${esc(verdict)} ${shown.length ? infoBtn(st, 'fa-key', 'Why this category, and how to read the list') : ''}</p>
-      ${!shown.length ? '' : keyTip}
-    </div>
+        </div>
+        <div class="fa-need">
+          <p>${esc(verdict)} ${shown.length ? infoBtn(st, 'fa-key', 'Why this category, and how to read the list') : ''}</p>
+          ${!shown.length ? '' : keyTip}
+        </div>
+      </div>
+    </section>
 
     ${faPool(d) ? faDays(d, st) + faList(d, st) : shown.length ? `
     <div class="fa-list">
@@ -8067,16 +8363,16 @@ const faClaimed = (d, st, name) => {
 function faSim(pr, stat, games) {
     const c = contribution(stat, games);
     if (!c)
-        return { cat: '', gain: 0, from: '', to: '' };
+        return { cat: '', gain: 0, from: '', to: '', delta: 0 };
     const row = pr.rows.find((x) => x.k === c[0]);
     if (!row)
-        return { cat: c[0], gain: 0, from: '', to: '' };
+        return { cat: c[0], gain: 0, from: '', to: '', delta: c[1] };
     const mine = numOf(row.mineNow) + c[1];
     const theirs = numOf(row.theirs);
     const better = row.dir > 0 ? mine - theirs : theirs - mine;
     const after = Math.abs(better) < 0.5 ? 't' : better > 0 ? 'w' : 'l';
     const gain = (after === 'w' ? 1 : after === 't' ? 0.5 : 0) - (row.state === 'w' ? 1 : row.state === 't' ? 0.5 : 0);
-    return { cat: c[0], gain, from: row.state, to: after };
+    return { cat: c[0], gain, from: row.state, to: after, delta: c[1] };
 }
 function faCard(d, st, p) {
     const o = faOption(d, p.name);
@@ -8198,7 +8494,8 @@ function pointsPick(d, st) {
     const key = planKey(d, st);
     if (PICKS.has(key))
         return PICKS.get(key);
-    const top = pointsPicks(boardOf(d, st), dayWord)[0] ?? null;
+    const b = boardOf(d, st);
+    const top = pointsPicks(b, dayWord, (p) => noChurn(d)(p) && p.value > keepValue(b, p))[0] ?? null;
     if (PICKS.size > 50)
         PICKS.clear();
     PICKS.set(key, top);
@@ -8487,10 +8784,16 @@ function coachScreen(d, st) {
         'Who should I start tonight?',
         d.queue[0] ? 'What does that move cost me?' : 'Anything urgent today?',
     ];
+    const asked = st.asked.filter((k) => k.startsWith(`${d.id}:`)).map((k) => k.slice(d.id.length + 1));
+    const open = prompts.filter((p) => !asked.includes(p));
     const q = d.queue[0];
     const { left, next } = nextMove(d, st);
     const pick = pickHot(d, st);
+    const first = firstPlan(d, st, next)?.steps.find((s) => s.kind === 'add');
+    const hotLink = first && faPool(d) ? `
+        <p class="as-hot"><button type="button" class="btn link" data-tohot="${esc(`${first.name}|${first.drop}`)}" aria-label="${esc(`See the Hot move on Home: ${first.waiver ? 'claim' : 'add'} ${first.name}, drop ${first.drop}`)}">See the Hot move on Home →</button></p>` : '';
     const ranHere = (i) => !!st.ran[`chat${i}`] || (!!q && !!st.ran[q.id]);
+    const linkInChat = !!hotLink && d.chat.some((m, i) => m.card && !ranHere(i));
     const idle = d.idle && next.kind === 'hot' && !(q && st.saved[q.id]) && !Object.keys(st.ran).some((k) => k.startsWith('chat'))
         ? `<div class="msg coach alert"><div class="bub"><span class="micro">Roster alert</span>${esc(d.idle.say)}</div></div>` : '';
     const blocked = (title) => {
@@ -8514,22 +8817,101 @@ function coachScreen(d, st) {
         <div class="msg ${m.who === 'me' ? 'me' : 'coach'}"><div class="bub">${esc(m.text)}</div></div>
         ${m.card && ranHere(i) ? lowerThird({
         cls: 'done', tag: 'Done', title: moveTitle(esc(m.card.title)), line: esc(m.card.meta),
-    }) : m.card && pick ? lowerThird({
-        cls: 'hot', tag: 'Hot move', title: moveTitle(esc(planRun(d, pick).title)),
-        line: esc(planLine(d, pick)), actions: planActs(d, st, pick),
-    }) : m.card && next.kind !== 'hot' ? blocked(m.card.title) : m.card ? lowerThird({
-        cls: 'hot', tag: 'Hot move',
-        title: moveTitle(esc(m.card.title)), line: esc(m.card.meta),
-        actions: `
+    }) : m.card && hotLink ? hotLink
+        : m.card && pick ? lowerThird({
+            cls: 'hot', tag: 'Hot move', title: moveTitle(esc(planRun(d, pick).title)),
+            line: esc(planLine(d, pick)), actions: planActs(d, st, pick),
+        }) : m.card && next.kind !== 'hot' ? blocked(m.card.title) : m.card ? lowerThird({
+            cls: 'hot', tag: 'Hot move',
+            title: moveTitle(esc(m.card.title)), line: esc(m.card.meta),
+            actions: `
             <button type="button" class="btn pri move" data-run="chat${i}" data-label="${esc(m.card.title)}"
                     ${q ? `data-meta="${moveMeta(q.cost, q.impact)}" data-team="${esc(q.team || '')}"` : ''}>Run it</button>
             ${saveBtn(st, q ? q.id : `chat${i}`)}`,
-    }) : ''}`).join('')}
+        }) : ''}`).join('')}
     </div>
 
+    ${asked.length ? `
+    <div class="chat as-ans">
+      ${asked.map((a) => {
+        const r = askAnswer(d, st, a);
+        return `
+        <div class="msg me"><div class="bub">${esc(a)}</div></div>
+        ${r.map((p, i) => `<div class="msg coach${i === 0 ? ' ans" tabindex="-1' : ''}"><div class="bub">${esc(p)}</div></div>`).join('')}`;
+    }).join('')}
+      ${linkInChat ? '' : hotLink}
+    </div>` : ''}
+
+    ${open.length ? `
     <div class="as-prompts">
-      ${prompts.map((p) => `<button type="button" class="slab panel" data-ask="${esc(p)}">${esc(p)}</button>`).join('')}
-    </div>`;
+      ${open.map((p) => `<button type="button" class="slab panel" data-ask="${esc(p)}">${esc(p)}</button>`).join('')}
+    </div>` : ''}`;
+}
+function askAnswer(d, st, ask) {
+    const pace = d.board === 'pace' ? d.pace : undefined;
+    const { left, next } = nextMove(d, st);
+    const p = firstPlan(d, st, next);
+    const add = p?.steps.find((s) => s.kind === 'add');
+    const q = d.queue[0];
+    const hotLine = !p || !add ? ''
+        : next.kind === 'hot' && q?.gain ? `${add.waiver ? 'Claim' : 'Add'} ${add.name}, drop ${add.drop}: ${q.gain}.`
+            : planLine(d, p);
+    const list = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] ?? '');
+    const cat = /^Can I still win (.+)\?$/.exec(ask)?.[1];
+    if (cat) {
+        const c = d.cats?.find((x) => x.k === cat);
+        if (!c)
+            return ['That category isn’t in this league.'];
+        return [c.play?.stand ?? `${catName(c.k)}: ${c.mine} against ${c.theirs}.`, ...(c.play?.start ?? [])];
+    }
+    if (ask === 'How does the week finish?') {
+        const mineAll = rosterGp(d, st), theirsAll = d.week.gpTheirsAll;
+        const edge = theirsAll == null ? 0 : mineAll - theirsAll;
+        const gamesSaid = theirsAll == null ? '' : `You have ${games(mineAll)} left to their ${theirsAll}${edge ? ` (${edge > 0 ? '+' : '−'}${Math.abs(edge)})` : ''}.`;
+        if (pace) {
+            const up = numOf(pace.proj) >= 0;
+            return [
+                `Projected ${pace.projMine} – ${pace.projTheirs} (${pace.proj}): a ${up ? 'win' : 'loss'}, if your starting slots stay full. Right now it’s ${pace.mine} – ${pace.theirs} (${pace.margin}).`,
+                gamesSaid,
+                ...(hotLine ? [`The biggest lever left is the Hot move: ${hotLine}`] : []),
+            ].filter(Boolean);
+        }
+        const pr = project(d, st);
+        const recNow = `${d.score.mine}–${d.score.theirs}–${d.score.ties}`;
+        return [`This week ${recNow}, projected ${pr.record}.`, gamesSaid, ...(hotLine ? [`The Hot move changes it: ${hotLine}`] : [])].filter(Boolean);
+    }
+    if (ask === 'Who should I start tonight?') {
+        const later = d.roster.filter((r) => playsLaterToday(r.team));
+        if (!later.length)
+            return ['Nobody on your roster has a game still to come tonight. Tomorrow’s calls are on each player’s card, on Roster.'];
+        const tz = zoneAbbr(st.tz, SAMPLE_NOW);
+        const word = (r) => { const g = todaysGame(r.team); return `${r.name} (${g.home ? 'vs' : '@'} ${g.opp}, ${clock(g.tip, st.tz)} ${tz})`; };
+        const off = later.filter((r) => !starting(d, st, r));
+        return [
+            `${later.length === 1 ? 'One' : later.length === 2 ? 'Two' : later.length} of yours still ${later.length === 1 ? 'plays' : 'play'} tonight: ${list(later.map(word))}.`,
+            off.length
+                ? `${list(off.map((r) => r.name))} ${off.length === 1 ? 'is' : 'are'} on your bench. On Roster, move ${off.length === 1 ? 'him' : 'them'} into a slot whose starter has no game left tonight.`
+                : `${later.length === 1 ? 'He is' : 'They are'} in your lineup already: nothing to change.`,
+        ];
+    }
+    if (ask === 'What does that move cost me?') {
+        if (!p || !add)
+            return ['No move is waiting right now: Home has nothing to run.'];
+        const b = boardOf(d, st);
+        const keep = keepValue(b, p);
+        const nights = list(keepDays(b, p).map(weekday));
+        const drop = d.roster.find((r) => r.name === add.drop);
+        return [
+            `One move: ${hotLine}`,
+            !nights
+                ? `${add.drop} has ${games(drop?.gp ?? 0)} left, but on his game nights you have no open slot he fits, so none of them would count. Dropping him costs you nothing this week.`
+                : pace
+                    ? `You give up ${add.drop}’s ${nights} ${keepDays(b, p).length > 1 ? 'games' : 'game'}: he would fill an open slot. That’s about ${keep.toFixed(1)} points, against ${(p.line.FP ?? 0).toFixed(1)} you gain.`
+                    : `You give up ${add.drop}’s ${nights} ${keepDays(b, p).length > 1 ? 'games' : 'game'}: he would fill an open slot.`,
+            `${movesLeftWord(left)} in this league.`,
+        ];
+    }
+    return hotLine ? [`The one thing waiting is the Hot move: ${hotLine}`] : ['Nothing urgent today.'];
 }
 
 
