@@ -4840,6 +4840,8 @@ function mount(root, opts = {}) {
         $('.cp-composer').style.display = st.screen === 'coach' ? 'flex' : 'none';
         $('.cp-top').style.display = st.screen === 'draft' ? '' : 'none';
         body().scrollTop = y;
+        if (st.screen === 'market')
+            faShowSorted();
         setHot(st.hotIdx, 'auto', false);
         resetBar(entering || !keep);
         restoreFocus();
@@ -5959,6 +5961,9 @@ function mount(root, opts = {}) {
         }
         st.tip = null;
         faRedraw(focus);
+        faShowSorted();
+    }
+    function faShowSorted() {
         const w = root.querySelector('.cp-screen.on .fa-wrap');
         const h = w?.querySelector('th.on');
         const pin = w?.querySelector('thead .fa-pl');
