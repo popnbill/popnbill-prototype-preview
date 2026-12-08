@@ -533,6 +533,19 @@ html:root .cp-app .as-prompts .slab { flex: 0 0 auto; white-space: nowrap; box-s
 }
 .cp-app .cp-composer .in { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 20px; color: var(--pt-text-2); }
 
+.cp-app form.cp-composer { margin: 0; padding: 8px 10px; }
+.cp-app form.cp-composer .in {
+  height: 44px; padding: 0 12px; border: 1px solid var(--pt-line); border-radius: 0;
+  background: var(--pt-ground); color: var(--pt-text); font: inherit;
+}
+.cp-app form.cp-composer .in::placeholder { color: var(--pt-text-2); opacity: 1; }
+.cp-app form.cp-composer .in:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
+.cp-app .cp-send {
+  flex: 0 0 44px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; padding: 0; background: var(--pt-slab); color: var(--pt-on-slab); cursor: pointer;
+}
+.cp-app .cp-send:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+
 
 .cp-app .cp-tabs {
   flex: 0 0 auto; display: flex; gap: 4px;
@@ -2653,6 +2666,8 @@ html:root .cp-app .pc-pw-s.done :is(i, em) { color: var(--pt-on-slab); }
 html:root .cp-app .pc-pw-s.saved { border: 1px dashed var(--pt-text); }
 html:root .cp-app .pc-pw-arw { color: var(--pt-text-2); }
 html:root .cp-app .pc-pw-net { margin: 0; color: var(--pt-text-2); }
+
+html:root .cp-app .pc-pw-for { margin: 0; font-weight: 700; color: var(--pt-text); }
 html:root .cp-app .pc-pw-net b { font-weight: 700; color: var(--pt-text); }
 html:root .cp-app .pc-pw-net .won { font-weight: 600; color: var(--pt-win); }
 html:root .cp-app .pc-pw-net .lost { font-weight: 600; color: var(--pt-loss); }
@@ -2673,6 +2688,10 @@ html:root .cp-app .rs-day.on { background: var(--pt-slab); border-color: var(--p
 html:root .cp-app .rs-day.on :is(.rs-day-d, .rs-day-c) { color: var(--pt-on-slab); }
 html:root .cp-app .rs-day.past:not(.on) { background: var(--pt-ground); }
 html:root .cp-app .rs-day.past:not(.on) :is(.rs-day-d, .rs-day-n, .rs-day-c) { color: var(--pt-text-2); }
+
+
+html:root .cp-app .rs-day-t { font: 700 12px/14px var(--type-text); letter-spacing: 0; color: var(--pt-text); }
+html:root .cp-app .rs-day.on .rs-day-t { color: var(--pt-on-slab); }
 html:root .cp-app .rs-day.today::after {
   content: ''; position: absolute; left: 30%; right: 30%; bottom: -8px; height: 3px; background: var(--pt-move);
 }
@@ -2733,6 +2752,64 @@ html:root .cp-app .cp-toast-act {
   color: var(--pt-on-slab); pointer-events: none;
 }
 html:root .cp-app .cp-toast.on .cp-toast-act { pointer-events: auto; }
+
+
+
+html:root .cp-app .wn-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; }
+html:root .cp-app .wn-pill {
+  display: inline-flex; align-items: stretch; flex: 0 0 auto;
+  border: 1px solid var(--pt-line); border-radius: 22px; background: var(--pt-panel); overflow: hidden;
+}
+html:root .cp-app .wn-nav-b {
+  width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; background: none; color: var(--pt-text); cursor: pointer; padding: 0;
+}
+html:root .cp-app .wn-pick {
+  min-width: 88px; min-height: 44px; padding: 0 12px; border: 0;
+  border-inline: 1px solid var(--pt-line); background: none; color: var(--pt-text);
+  font: 700 15px/20px var(--type-text); white-space: nowrap; cursor: pointer;
+}
+html:root .cp-app :is(.wn-nav-b:not(:disabled), .wn-pick):hover { background: var(--pt-ground); }
+html:root .cp-app .wn-nav-b:disabled { color: var(--pt-text-2); opacity: .45; cursor: default; }
+html:root .cp-app :is(.wn-nav-b, .wn-pick):focus-visible { outline: 2px solid var(--pt-text); outline-offset: -3px; }
+html:root .cp-app .wn-nav-t { margin: 0; display: flex; flex-direction: column; align-items: flex-end; text-align: right; min-width: 0; }
+html:root .cp-app .wn-nav-t span { color: var(--pt-text-2); white-space: nowrap; }
+html:root .cp-app .wn-nav-t span + span { color: var(--pt-text); font-weight: 600; }
+
+html:root .cp-app .wn-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; }
+html:root .cp-app .wn-li {
+  width: 100%; min-height: 52px; display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 12px;
+  padding: 6px 12px; border: 0; background: none; color: var(--pt-text); text-align: left; cursor: pointer; font: inherit;
+}
+html:root .cp-app .wn-li:hover { background: var(--pt-panel); }
+html:root .cp-app .wn-li:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
+html:root .cp-app .wn-li.on { background: var(--pt-slab); color: var(--pt-on-slab); }
+html:root .cp-app .wn-li-n { display: flex; flex-direction: column; }
+html:root .cp-app .wn-li-n b { font: 700 16px/22px var(--type-text); }
+html:root .cp-app .wn-li-n span, html:root .cp-app .wn-li-d { font: 400 12px/16px var(--type-text); color: var(--pt-text-2); }
+html:root .cp-app .wn-li.on :is(.wn-li-n span, .wn-li-d) { color: var(--pt-on-slab); }
+html:root .cp-app .wn-li-ok { grid-column: 3; }
+html:root .cp-app .wn-nav-back { margin: -4px 0 0; text-align: center; }
+html:root .cp-app .wn-nav-back .btn.link { min-height: 44px; display: inline-flex; align-items: center; }
+html:root .cp-app .wn-week { display: grid; gap: 8px; padding: 12px; }
+html:root .cp-app .wn-week > p { margin: 0; }
+html:root .cp-app .wn-res { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+html:root .cp-app .wn-res .slab.won { background: var(--pt-win); color: var(--pt-on-win); }
+html:root .cp-app .wn-res .slab.lost { background: var(--pt-loss); color: var(--pt-on-loss); }
+html:root .cp-app .wn-res .slab.panel { box-shadow: inset 0 0 0 1px var(--pt-line); }
+html:root .cp-app .wn-score { font-family: var(--type-display); font-weight: 400; color: var(--pt-text); }
+html:root .cp-app .wn-opp { color: var(--pt-text); }
+html:root .cp-app .wn-opp .micro { color: var(--pt-text-2); margin-right: 4px; }
+html:root .cp-app .wn-rec, html:root .cp-app .wn-proj { color: var(--pt-text-2); }
+html:root .cp-app :is(.wn-rec, .wn-proj) b { color: var(--pt-text); }
+html:root .cp-app .wn-cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+html:root .cp-app .wn-c { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 6px 8px; border: 1px solid var(--pt-line); background: var(--pt-panel); color: var(--pt-text); }
+html:root .cp-app .wn-c.won { background: var(--pt-win); border-color: var(--pt-win); color: var(--pt-on-win); }
+html:root .cp-app .wn-c.lost { background: var(--pt-loss); border-color: var(--pt-loss); color: var(--pt-on-loss); }
+html:root .cp-app .wn-days .rs-days-list { list-style: none; margin: 0; padding: 0; }
+html:root .cp-app .wn-day { cursor: default; }
+html:root .cp-app .wn-day:hover { border-color: var(--pt-line); }
+html:root .cp-app .wn-why { margin: 0; color: var(--pt-text-2); }
 
 
 html:root .cp-app .cp-band {
@@ -3110,6 +3187,10 @@ html:root .cp-app .fa-chips .slab {
 html:root .cp-app .fa-chips .slab::before { content: ''; position: absolute; inset: -7px 0; }
 html:root .cp-app .fa-chips .slab.panel { box-shadow: inset 0 0 0 1px var(--pt-line); }
 html:root .cp-app .fa-chips .slab:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+
+@container cp-app (max-width: 429px) {
+  html:root .cp-app .fa-pos-chips { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 6px; row-gap: 0; }
+}
 html:root .cp-app .fa-flt-r { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 
 html:root .cp-app .fa-flt-r .fa-chips { padding-right: 2px; }
@@ -3240,16 +3321,26 @@ html:root .cp-app .fa-one .fa-cats { gap: 8px; }
 html:root .cp-app .fa-one .fa-cat { padding: 8px; }
 html:root .cp-app .fa-one .fa-need { padding: 0 4px; }
 
+html:root .cp-app .fa-one .fa-cats.fa-reco { grid-template-columns: repeat(auto-fill, minmax(72px, 96px)); }
 
-html:root .cp-app .pc-news-l,
-html:root .cp-app .pc-news-src {
-  font-family: var(--type-text); font-size: 12px; line-height: 16px; letter-spacing: 0;
+
+html:root .cp-app .pc-news .pc-news-tag { padding: 2px 8px; box-shadow: inset 0 0 0 1px currentColor; }
+html:root .cp-app.cp-app .pc-news-s {
+  margin: 8px 0 0; font: 600 15px/21px var(--type-text); letter-spacing: 0; color: var(--ptc-ink);
 }
-html:root .cp-app .pc-news-l { margin: 4px 0 10px; color: var(--pt-text-2); font-weight: 600; }
-html:root .cp-app .pc-news-feed { gap: 12px; }
-html:root .cp-app .pc-news-i { display: grid; gap: 2px; padding-left: 0; }
-html:root .cp-app .pc-news-src { color: var(--pt-text-2); transform: none; }
-html:root .cp-app .pc-news-src b { color: var(--ptc-ink); font-weight: 700; }
+html:root .cp-app .pc-news-act { display: flex; margin-top: 12px; }
+html:root .cp-app.cp-app .pc-news-cta { min-height: 44px; width: 100%; }
+html:root .cp-app.cp-app .pc-news-src {
+  display: flex; flex-wrap: nowrap; align-items: center; margin: 8px 0 -6px; white-space: nowrap;
+  font: 400 12px/16px var(--type-text); letter-spacing: 0; color: var(--pt-text-2); transform: none;
+}
+
+html:root .cp-app .pc-news-src i { display: inline-flex; justify-content: center; width: 0; font-style: normal; pointer-events: none; }
+html:root .cp-app.cp-app .pc-news-src a {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+  padding: 0 2px; color: var(--ptc-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px;
+}
+html:root .cp-app .pc-news-src a:focus-visible { outline: 2px solid var(--ptc-ink); outline-offset: -6px; }
 
 
 html:root .cp-app .fa-sh-h { display: flex; align-items: center; gap: 12px; }
@@ -3270,7 +3361,7 @@ html:root .cp-app :is(.hm-head h1, .cp-sheet h3, .cp-sheet .lead, .vs-v b, .rs-c
   font-size: 34px; line-height: 38px; letter-spacing: .01em;
 }
 html:root .cp-app :is(.sec-title h2, .lt-body h2, .fa-sim-b .was, .fa-sim-b .arw, .fa-imp, .draft-banner .clk,
-  .rs-opp-n, .rs-gm b, .fa-cat b, .rs-day-n) {
+  .rs-opp-n, .rs-gm b, .fa-cat b, .rs-day-n, .wn-score) {
   font-family: var(--type-display); font-weight: 400; font-style: normal;
   font-size: 26px; line-height: 28px; letter-spacing: .01em;
 }
@@ -3289,7 +3380,7 @@ html:root .cp-app .rs-row.empty .rs-nm b {
 
 
 
-html:root .cp-app :is(.hm-h, .cp-band > p, .cp-sheet .sub, .fa-need, .rs-days-t b, .rs-active b) {
+html:root .cp-app :is(.hm-h, .cp-band > p, .cp-sheet .sub, .fa-need, .rs-days-t b, .rs-active b, .pc-pw-for, .wn-nav-t b, .wn-opp, .cp-composer .in) {
   font-family: var(--type-text); font-size: 16px; line-height: 24px;
 }
 html:root .cp-app .cp-sheet[data-kind="welcome"] .sub { font-size: 16px; line-height: 24px; }
@@ -3298,10 +3389,10 @@ html:root .cp-app .fa-seg-b {
   font: 700 16px/22px var(--type-text); letter-spacing: 0; text-transform: none;
 }
 
-html:root .cp-app :is(.lt-body p, .hm-b, .fa-sim-p > p, .fa-body > p, .msg .bub, .cp-composer .in,
+html:root .cp-app :is(.lt-body p, .hm-b, .fa-sim-p > p, .fa-body > p, .msg .bub,
   .recap-r .v, .ip-list, .tz-r .c, .pick p, .vs-more, .trk-on, .cp-tip, .cp-tip p,
   .trk-news, .rs-moving span, .fact b, .wl-mode button, .cp-clipboard .sub, .pc-links .btn, .pc-done, .pc-more-n,
-  .pc-pw-net, .al-t, .rs-days-t span, .rs-likely, .fa-tbl td, .fa-flt-l, .fa-count, .fa-legend) {
+  .pc-pw-net, .al-t, .rs-days-t span, .rs-likely, .fa-tbl td, .fa-flt-l, .fa-count, .fa-legend, .wn-nav-t span, .wn-rec, .wn-why, .wn-proj) {
   font-family: var(--type-text); font-size: 14px; line-height: 20px; letter-spacing: 0;
 }
 
@@ -3332,7 +3423,7 @@ html:root .cp-app .wk-d .t sup { font-size: 11px; line-height: 14px; }
 html:root .cp-app :is(.cp-status, .slab, .micro, .hm-kicker, .sec-title p, .bug-h, .bug-l, .vs-rec, .vs-cap,
   .lt-tag span, .hm-kick, .hm-when, .hm-act, .rs-pos, .rs-cat i, .rs-cat b, .rs-vs b, .rs-scoring,
   .fact span, .wk-cat, .wk-cat .st, .wk-cat .v > i, .wk-saved, .lane .v, .fa-meta, .fa-imp i, .recap-r .l,
-  .tz-r .o, .back, .cp-toast b, .pick-n span, .wk-saved-r span i, .cs-slab, .fa-cat span, .rs-day-d, .hm-count, .fa-tbl thead th) {
+  .tz-r .o, .back, .cp-toast b, .pick-n span, .wk-saved-r span i, .cs-slab, .fa-cat span, .rs-day-d, .hm-count, .fa-tbl thead th, .wn-c b, .wn-c span) {
   font-family: var(--type-label); font-style: normal; font-weight: 500;
   font-size: 12px; line-height: 16px;
 }
@@ -3407,6 +3498,14 @@ html:root .cp-app .hg-nm > span { font: 400 12px/16px var(--type-text); color: v
 html:root .cp-app .hg-n { font: 400 34px/38px var(--type-display); color: var(--pt-text); }
 html:root .cp-app .hg-n.up { color: var(--pt-win); }
 html:root .cp-app .hg-n.down { color: var(--pt-loss); }
+
+html:root .cp-app .hg-sc { display: flex; flex-direction: column; align-items: flex-end; }
+html:root .cp-app .hg-proj { font: 400 12px/16px var(--type-text); color: var(--pt-text-2); white-space: nowrap; }
+html:root .cp-app .hg-proj em { font-style: normal; font-weight: 600; color: var(--pt-text); }
+html:root .cp-app .hg-proj em.up { color: var(--pt-win); }
+html:root .cp-app .hg-proj em.down { color: var(--pt-loss); }
+html:root .cp-app .hg-wlt b .up { color: var(--pt-win); }
+html:root .cp-app .hg-wlt b .down { color: var(--pt-loss); }
 html:root .cp-app .hg-score-f { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; font: 400 12px/16px var(--type-text); color: var(--pt-text-2); }
 html:root .cp-app .hg-score-f .vs-more { display: inline; width: auto; padding: 0; background: none; }
 
@@ -3504,6 +3603,21 @@ html:root .cp-app .hg-chip {
   font: 600 12px/16px var(--type-text); color: var(--pt-text);
 }
 html:root .cp-app .hg-chip.on { background: var(--pt-text); color: var(--pt-panel); }
+
+html:root .cp-app .hg-chip.live { background: var(--pt-win); color: var(--pt-on-win); border-color: var(--pt-win); }
+html:root .cp-app .hg-chip.live i { display: inline-block; width: 6px; height: 6px; margin: 0 5px 1px 0; border-radius: 50%; background: currentColor; vertical-align: middle; }
+html:root .cp-app.cp-app .hg-live {
+  display: grid; grid-template-columns: auto 1fr 12px; align-items: center; gap: 10px; width: 100%; min-height: 44px;
+  padding: 10px 14px; border: 0; background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line);
+  color: var(--pt-text); text-align: left; cursor: pointer;
+}
+html:root .cp-app .hg-live:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
+html:root .cp-app .hg-live:hover b { text-decoration: underline; text-underline-offset: 3px; }
+html:root .cp-app .hg-live-t { display: flex; flex-direction: column; min-width: 0; font: 400 14px/20px var(--type-text); }
+html:root .cp-app .hg-live-t b { font-weight: 600; }
+html:root .cp-app .hg-live-go { font-size: 18px; color: var(--pt-text-2); }
+html:root .cp-app .pc-live { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; font: 600 14px/20px var(--type-text); }
+html:root .cp-app.cp-app .rs-nm > .rs-live { display: block; font: 600 12px/16px var(--type-text); color: var(--pt-text); white-space: normal; }
 html:root .cp-app .hg-when { font: 400 12px/16px var(--type-text); color: var(--pt-text-2); white-space: nowrap; }
 
 
@@ -3521,6 +3635,11 @@ html:root .cp-app .hg-team + .hg-score-x { border-top: 0; margin-top: 0; }
 
 
 html:root .cp-app .al-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+
+html:root .cp-app :is(.sec-title h2, .al-h h3) .news-tag {
+  margin-left: 6px; padding: 2px 8px; vertical-align: middle; position: relative; top: -2px;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
 html:root .cp-app.cp-app .al-h .hg-all:disabled { color: var(--pt-text-2); text-decoration: none; cursor: default; opacity: .6; }
 html:root .cp-app .al-chips { margin: 12px 0 4px; gap: 6px; }
 html:root .cp-app .al-chips .slab { cursor: pointer; border: 0; padding: 6px 10px; }
@@ -3545,6 +3664,14 @@ html:root .cp-app .al-dot { width: 8px; height: 8px; margin-top: 7px; border-rad
 html:root .cp-app .al-row.read .al-t { font-weight: 400; }
 html:root .cp-app .al-row.read :is(.al-ic, .al-tx) { opacity: .55; }
 html:root .cp-app .al-none { padding: 16px 0; }
+
+html:root .cp-app.cp-app .hg-news .al-row { min-height: 44px; }
+html:root .cp-app.cp-app .hg-news .news-info { cursor: default; }
+html:root .cp-app.cp-app .hg-news .news-info:hover .al-t { text-decoration: none; }
+html:root .cp-app .news-chip { align-self: flex-start; margin-top: 6px; padding: 6px 10px; font-weight: 600; white-space: nowrap; }
+html:root .cp-app .al-row.read .al-tx .news-chip { opacity: 1; }
+html:root .cp-app .al-row.read:has(.news-chip) .al-tx { opacity: 1; }
+html:root .cp-app .al-row.read:has(.news-chip) :is(.al-t, .al-m) { opacity: .55; }
 
 
 html:root .cp-app .hm-hot { display: flex; flex-direction: column; gap: 8px; }
@@ -3585,6 +3712,9 @@ html:root .cp-app .hm-arw:focus-visible, html:root .cp-app .hm-dot:focus-visible
 @media (prefers-reduced-motion: reduce) {
   html:root .cp-app .hm-dot::before { transition: none; }
 }
+
+
+
 @media (max-width: 599px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
   html:root .pt-stage {
     display: block; bottom: auto;
@@ -3599,20 +3729,29 @@ html:root .cp-app .hm-arw:focus-visible, html:root .cp-app .hm-dot:focus-visible
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);
   }
+
   html:root .pt-stage-fit > .cp-app .cp-status {
     padding: max(4px, env(safe-area-inset-top, 0px)) 0 0;
   }
+
   html:root .pt-stage-fit > .cp-app .cp-tabs {
     padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
   }
+
   html:root .pt-stage-fit > .cp-app .cp-push {
     top: calc(8px + env(safe-area-inset-top, 0px));
   }
 }
+
 html:root .cp-app .cp-push:not(.on) {
   transform: translateY(calc(-100% - 48px - env(safe-area-inset-top, 0px)));
 }
+
+
 html:root .cp-app { container: cp-app / inline-size; }
+
+
+
 html:root .cp-app.cp-app.cp-app :is(.cp-tab-l, .rs-slot span, .rs-elig, .rs-g, .rs-f, .rs-c, .tm span,
   .fa-seg-n, .cp-bell-n, .rs-day-c, .cp-push-k, .wk-d .t) {
   font-size: 12px; line-height: 16px;
@@ -3622,31 +3761,43 @@ html:root .cp-app.cp-app.cp-app :is(.rs-tag, .wk-d .tag, .trk-st, .wk-nums span,
   font-size: 12px; line-height: 16px;
 }
 html:root .cp-app.cp-app.cp-app .rs-vs em { font-size: 12px; line-height: 16px; }
+
 html:root .cp-app.cp-app.cp-app .fa-th i { font-size: 12px; width: 16px; }
+
 html:root .cp-app.cp-app.cp-app .cp-bell-n { min-width: 18px; height: 18px; border-radius: 9px; top: -6px; right: -9px; line-height: 18px; }
+
+
 html:root .cp-app.cp-app .cp-pclip :is(.pt-clipboard__note, .pt-clipboard__line),
 html:root .cp-app.cp-app .cp-clipboard :is(.pt-clipboard__note, .pt-clipboard__line, .cp-clip-move) {
   font: 600 15px/21px var(--type-text); letter-spacing: 0; text-transform: none; transform: none;
 }
 html:root .cp-app.cp-app .cp-clipboard .cp-clip-move { font-size: 17px; line-height: 23px; font-weight: 700; }
 html:root .cp-app.cp-app :is(.cp-pclip, .cp-clipboard) .pt-clipboard__note--check::before { top: 2px; }
+
+
+
 html:root .cp-app.cp-app :is(.cp-bell, .cp-ab)::after {
   inset: auto; left: 50%; top: 50%; width: 46px; height: 46px; transform: translate(-50%, -50%);
 }
+
 html:root .cp-app.cp-app .cp-brand-r { gap: 20px; }
 html:root .cp-app.cp-app .cp-info::after { inset: -12px; }
+
 html:root .cp-app.cp-app .cp-info { z-index: 1; }
+
 html:root .cp-app.cp-app .trk-sub + .trk-needs { margin-top: 12px; }
 html:root .cp-app.cp-app .slab[data-needs] { position: relative; z-index: 1; min-width: 44px; justify-content: center; }
 html:root .cp-app.cp-app .slab[data-needs]::after {
   content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 46px); height: 46px; transform: translate(-50%, -50%);
 }
 html:root .cp-app.cp-app :is(.rs-catsbtn, .hg-all) { position: relative; z-index: 1; }
+
 html:root .cp-app.cp-app .rs-wk-btn { z-index: 1; }
 html:root .cp-app.cp-app .rs-wk-btn::after {
   inset: auto; left: 50%; top: calc(50% + 3px); width: max(100% + 12px, 46px); height: 46px; transform: translate(-50%, -50%);
 }
 html:root .cp-app.cp-app .cp-star { width: 46px; height: 46px; margin: -9px -13px -9px 0; }
+
 html:root .cp-app.cp-app.cp-app :is(.hg-all, .rs-catsbtn) {
   display: inline-flex; align-items: center; min-height: 46px; margin-block: -13px;
 }
@@ -3655,24 +3806,36 @@ html:root .cp-app.cp-app :is(.tz-r, .tz-row) { min-height: 44px; }
 html:root .cp-app.cp-app :is(.slab[data-need], .slab[data-needcat]) {
   min-width: 44px; min-height: 44px; justify-content: center;
 }
+
 html:root .cp-app.cp-app .fa-chips .slab { min-width: 44px; }
 html:root .cp-app.cp-app .fa-flt-r .fa-chips { padding-right: 0; }
 html:root .cp-app.cp-app .fa-th { min-width: 44px; }
+
 html:root .cp-app.cp-app .hm-dot { pointer-events: none; cursor: default; }
+
 html:root .cp-app.cp-app .hm-arw { flex: none; }
 html:root .cp-app.cp-app .hm-dots { min-width: 0; }
 html:root .cp-app.cp-app .hm-dot { flex: 0 1 24px; min-width: 0; }
+
+
+
 html:root .cp-app.cp-app .rs-main .rs-nm > b { white-space: normal; text-wrap: wrap; overflow: visible; text-overflow: clip; }
 @container cp-app (max-width: 374px) {
+
   html:root .cp-app.cp-app .rs-days-list { gap: 2px; margin-inline: -16px; }
   html:root .cp-app.cp-app .rs-day-c { white-space: normal; text-align: center; }
+
   html:root .cp-app.cp-app .hm-quiet .hm-kicker { white-space: normal; }
+
   html:root .cp-app.cp-app .rs-cat.inplay .rs-tag { position: static; align-self: flex-start; margin-top: 2px; }
+
   html:root .cp-app.cp-app .cp-logo { min-width: 0; }
   html:root .cp-app.cp-app .cp-logo-word { font-size: 30px; }
 }
+
 html:root .cp-app.cp-app .cp-logo-mark { flex: none; }
 @container cp-app (max-width: 339px) {
+
   html:root .cp-app.cp-app .fa-flt-r { flex-wrap: wrap; row-gap: 0; }
 }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
@@ -3746,6 +3909,7 @@ const dayLabel = (date) => fmt(date, { weekday: 'short', month: 'short', day: 'n
 const weekday = (date) => fmt(date, { weekday: 'short' });
 const weekdayLong = (date) => fmt(date, { weekday: 'long' });
 const dayNum = (date) => fmt(date, { day: 'numeric' });
+const monthDay = (date) => fmt(date, { month: 'short', day: 'numeric' });
 function range(from, to) {
     const m1 = fmt(from, { month: 'short' }), m2 = fmt(to, { month: 'short' });
     return m1 === m2 ? `${m1} ${dayNum(from)}–${dayNum(to)}` : `${m1} ${dayNum(from)} – ${m2} ${dayNum(to)}`;
@@ -3796,12 +3960,12 @@ const cityOf = (zone) => {
 };
 
 
-const SAMPLE_NOW = '2027-01-06T21:40:00-05:00';
+const SAMPLE_NOW = '2027-01-06T19:40:00-05:00';
 const SAMPLE_WEEK = { n: 12, start: '2027-01-04', end: '2027-01-10' };
 const SLATE = [
     { date: '2027-01-04', games: 6, first: '19:00' },
     { date: '2027-01-05', games: 9, first: '19:00' },
-    { date: '2027-01-06', games: 5, first: '19:30' },
+    { date: '2027-01-06', games: 5, first: '19:00' },
     { date: '2027-01-07', games: 12, first: '19:00' },
     { date: '2027-01-08', games: 8, first: '19:00' },
     { date: '2027-01-09', games: 6, first: '17:00' },
@@ -3810,17 +3974,31 @@ const SLATE = [
 const g = (date, time, opp, home) => ({ tip: `${date}T${time}:00-05:00`, opp, home });
 const GAMES = {
     ATL: [g('2027-01-04', '19:00', 'PHI', false), g('2027-01-05', '19:00', 'CHA', false), g('2027-01-07', '19:00', 'IND', true), g('2027-01-10', '15:00', 'SAS', true)],
-    BKN: [g('2027-01-04', '21:00', 'UTA', false), g('2027-01-06', '19:30', 'UTA', true), g('2027-01-07', '19:30', 'MIA', true), g('2027-01-09', '18:00', 'HOU', true)],
+    BKN: [g('2027-01-04', '21:00', 'UTA', false), g('2027-01-06', '20:00', 'UTA', true), g('2027-01-07', '19:30', 'MIA', true), g('2027-01-09', '18:00', 'HOU', true)],
     BOS: [g('2027-01-04', '21:00', 'PHX', false), g('2027-01-07', '22:00', 'LAL', false), g('2027-01-09', '22:30', 'LAC', false)],
     DEN: [g('2027-01-05', '22:00', 'PHX', true), g('2027-01-07', '19:00', 'CHA', false), g('2027-01-09', '17:00', 'CLE', false)],
-    GSW: [g('2027-01-06', '22:00', 'NYK', true), g('2027-01-07', '22:00', 'DET', true), g('2027-01-09', '20:30', 'CHI', true)],
+    GSW: [g('2027-01-06', '20:00', 'NYK', true), g('2027-01-07', '22:00', 'DET', true), g('2027-01-09', '20:30', 'CHI', true)],
     LAC: [g('2027-01-05', '19:00', 'ORL', false), g('2027-01-07', '20:00', 'MIL', false), g('2027-01-09', '22:30', 'BOS', true)],
     LAL: [g('2027-01-05', '19:00', 'WAS', false), g('2027-01-07', '22:00', 'BOS', true), g('2027-01-08', '22:00', 'DET', true)],
-    NYK: [g('2027-01-04', '22:00', 'POR', false), g('2027-01-06', '22:00', 'GSW', false), g('2027-01-08', '22:00', 'SAC', false)],
+    NYK: [g('2027-01-04', '22:00', 'POR', false), g('2027-01-06', '20:00', 'GSW', false), g('2027-01-08', '22:00', 'SAC', false)],
     ORL: [g('2027-01-05', '19:00', 'LAC', true), g('2027-01-07', '19:00', 'CLE', true), g('2027-01-08', '20:00', 'NOP', false), g('2027-01-10', '18:00', 'OKC', true)],
-    PHI: [g('2027-01-04', '19:00', 'ATL', true), g('2027-01-06', '19:30', 'OKC', true), g('2027-01-08', '19:00', 'MIA', true), g('2027-01-10', '18:00', 'TOR', false)],
-    SAS: [g('2027-01-06', '20:00', 'IND', true), g('2027-01-08', '20:00', 'MEM', true), g('2027-01-10', '15:00', 'ATL', false)],
+    PHI: [g('2027-01-04', '19:00', 'ATL', true), g('2027-01-06', '20:00', 'OKC', true), g('2027-01-08', '19:00', 'MIA', true), g('2027-01-10', '18:00', 'TOR', false)],
+    SAS: [g('2027-01-06', '19:00', 'IND', true), g('2027-01-08', '20:00', 'MEM', true), g('2027-01-10', '15:00', 'ATL', false)],
 };
+const LIVE = {
+    'V. Wembanyama': { team: 'SAS', q: 'Q2', pts: 14, reb: 7, blk: 3 },
+};
+const liveText = (l) => `${l.q} · ${l.pts} pts ${l.reb} reb ${l.blk} blk`;
+const LIVE_SUM = Object.values(LIVE).reduce((s, l) => ({ PTS: s.PTS + l.pts, REB: s.REB + l.reb, BLK: s.BLK + l.blk }), { PTS: 0, REB: 0, BLK: 0 });
+const liveCats = (k, done) => String(done + LIVE_SUM[k]);
+const PTS_SCORING = { reb: 1.2, blk: 3 };
+const PTS_DONE = 1173.6;
+const PTS_NOW = PTS_DONE + Object.values(LIVE).reduce((s, l) => s + l.pts + l.reb * PTS_SCORING.reb + l.blk * PTS_SCORING.blk, 0);
+const PTS_PROJ = PTS_DONE + 56.3 + 31.8 + 38.2 + 672.9;
+const PTS_THEIRS = 1241.2;
+const PTS_PROJ_THEIRS = 1646.8;
+const fpNum = (n, dp = 1) => (Math.round(n * 10 ** dp) / 10 ** dp).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+const fpSigned = (n, dp = 1) => `${n >= 0 ? '+' : '−'}${fpNum(Math.abs(n), dp)}`;
 const NOW_MS = new Date(SAMPLE_NOW).getTime();
 const gamesLeft = (team) => team ? (GAMES[team] ?? []).filter((x) => new Date(x.tip).getTime() > NOW_MS) : [];
 const TODAY = ymd(SAMPLE_NOW, ET);
@@ -3929,7 +4107,7 @@ const DATA = {
         accent: 'pop',
         league: { name: 'Maghreb Hoops League', team: 'Peace & Love', format: 'H2H · 9-CAT · 12 team', platform: 'Yahoo', week: 'Week 12', record: '7–3–1', rank: '3rd', moves: 3, waivers: '2027-01-06T23:00:00-05:00', slots: SAMPLE_SLOTS },
         opponent: { name: 'Rookie Get Cookie', record: '8–3', rank: '2nd' },
-        clock: 'Wed 9:40 pm · 4 days left',
+        clock: 'Wed 7:40 pm · 4 days left',
         score: { mine: 5, theirs: 3, ties: 1 },
         cats: [
             { k: 'FG%', mine: '.482', theirs: '.471', gap: '+.011', state: 'w', dir: 1, lock: .74 },
@@ -3938,14 +4116,14 @@ const DATA = {
                     start: ['Start S. Curry all three nights: about 5 free throws a game at .920.', 'If they are still close on Sunday, sit J. Johnson: your weakest shooter at the line, and Atlanta plays that night.']
                 } },
             { k: '3PM', mine: '34', theirs: '31', gap: '+3', state: 'w', dir: 1, lock: .82 },
-            { k: 'PTS', mine: '306', theirs: '292', gap: '+14', state: 'w', dir: 1, lock: .78 },
-            { k: 'REB', mine: '98', theirs: '111', gap: '−13', state: 'l', dir: 1, lock: .85 },
+            { k: 'PTS', mine: liveCats('PTS', 292), theirs: '292', gap: '+14', state: 'w', dir: 1, lock: .78 },
+            { k: 'REB', mine: liveCats('REB', 91), theirs: '111', gap: '−13', state: 'l', dir: 1, lock: .85 },
             { k: 'AST', mine: '81', theirs: '58', gap: '+23', state: 'w', dir: 1, lock: .90 },
             { k: 'STL', mine: '15', theirs: '17', gap: '−2', state: 'l', dir: 1, lock: .46, play: {
                     stand: 'Steals are 2 back with 4 days left. One add closes the gap.', move: 'q1',
                     start: ['Keep M. Bridges in today: 1.1 a game, and his game hasn’t tipped off yet.', 'Start J. Suggs every night he plays: 1.6 a game, 3 games left.']
                 } },
-            { k: 'BLK', mine: '13', theirs: '8', gap: '+5', state: 'w', dir: 1, lock: .88 },
+            { k: 'BLK', mine: liveCats('BLK', 10), theirs: '8', gap: '+5', state: 'w', dir: 1, lock: .88 },
             { k: 'TO', mine: '33', theirs: '33', gap: 'even', state: 't', dir: -1, lock: .50, play: {
                     stand: 'Turnovers are level at 33 and up for grabs. The side with fewer takes them, so every extra game is a risk.',
                     start: ['Sit A. Simons on Sunday, the last night, if turnovers are still level.', 'Don’t add a player just for volume this week: one bad night loses them.']
@@ -3953,7 +4131,7 @@ const DATA = {
         ],
         read: {
             head: 'Steals are the only losing category still in reach.',
-            body: 'You’re 2 steals back with 4 days left and 18 games still to come from your starters. One add closes the gap, and no other losing category is reachable this week. Rebounds need +13 and their center plays 3 more games, so leave them.',
+            body: 'You’re 2 steals back with 4 days left and 20 games still to come from your starters. One add closes the gap, and no other losing category is reachable this week. Rebounds need +13 and their center plays 3 more games, so leave them.',
             bullets: [
                 ['STL', '−2 · one add closes the gap', 'go'],
                 ['FT%', '−.023 · Curry’s three games can swing them back', 'hold'],
@@ -3982,7 +4160,7 @@ const DATA = {
         pathways: [],
         week: {
             days: [],
-            gpMine: 18, gpTheirs: 15, gpTheirsAll: 22,
+            gpMine: 20, gpTheirs: 15, gpTheirsAll: 22,
             lanes: [
                 { label: 'Empty slots you can fill', value: '16 across Thu 7 – Sun 10', tone: 'go' },
                 { label: 'Opponent empty slots', value: '2 · near-capped', tone: 'n' }
@@ -4008,7 +4186,7 @@ const DATA = {
             compare: 'Rebounds would need +13 in four days, roughly three moves. Free throws can swing on their own. Steals are the only category here that one move decides.'
         },
         tracker: {
-            checked: '2027-01-06T21:38:00-05:00',
+            checked: '2027-01-06T19:38:00-05:00',
             needs: [
                 { pos: 'C', why: 'Saturday has no center: V. Wembanyama and O. Okongwu are both off.' }
             ],
@@ -4018,13 +4196,13 @@ const DATA = {
             players: [
                 { name: 'M. Bagley III', team: 'DEN', elig: ['PF', 'C'], status: 'waivers', line: '9.8p / 7.6r · 0.8 BLK · 22 mpg',
                     news: 'Just dropped in your league. He plays Saturday at Cleveland, your night with no center.',
-                    at: '2027-01-06T21:38:00-05:00', until: '2027-01-07T23:00:00-05:00', cost: '1 waiver claim', worth: '+1 GP Saturday', helps: ['REB'] },
+                    at: '2027-01-06T19:38:00-05:00', until: '2027-01-07T23:00:00-05:00', cost: '1 waiver claim', worth: '+1 GP Saturday', helps: ['REB'] },
                 { name: 'D. Sharpe', team: 'BKN', elig: ['C'], status: 'fa', helps: ['REB'], line: '8.1p / 6.9r · 0.7 BLK · 12% rostered',
-                    news: 'Free agent. Brooklyn plays Thursday and Saturday.',
-                    at: '2027-01-06T09:15:00-05:00', cost: 'Uncontested', worth: '+1 GP Saturday' },
+                    news: 'Free agent. Brooklyn plays tonight, Thursday and Saturday.',
+                    at: '2027-01-06T07:15:00-05:00', cost: 'Uncontested', worth: '+1 GP Saturday' },
                 { name: 'M. Thybulle', team: 'LAL', elig: ['SG', 'SF'], status: 'fa', starred: true, helps: ['STL'], line: '1.5 STL/g · 31% rostered',
                     news: 'Still on the wire. Nobody has claimed him, and the Lakers play Thursday and Friday.',
-                    at: '2027-01-06T19:40:00-05:00', cost: 'Top claim', worth: 'STL +3, wins steals' },
+                    at: '2027-01-06T17:40:00-05:00', cost: 'Top claim', worth: 'STL +3, wins steals' },
                 { name: 'K. Dunn', team: 'LAC', elig: ['SG', 'SF'], status: 'fa', starred: true, helps: ['STL'], line: '1.2 STL/g · 44% rostered',
                     news: 'Two managers have claims in on him.',
                     at: '2027-01-05T11:30:00-05:00', cost: 'Contested', worth: 'Ties STL' },
@@ -4041,25 +4219,25 @@ const DATA = {
             say: 'Heads-up on A. Gordon: 2 games left and he sits on your bench, so they only count on a night a starter is off. M. Thybulle plays Thursday and Friday and wins steals. Worth the drop: it’s your Hot move on Home.',
         },
         inbox: [
-            { id: 'pop-1', kind: 'hot', at: '2027-01-06T21:38:00-05:00', read: false,
+            { id: 'pop-1', kind: 'hot', at: '2027-01-06T19:38:00-05:00', read: false,
                 text: 'M. Bagley III was just dropped. He plays Saturday, your one night with no center.',
                 player: 'M. Bagley III', team: 'DEN', target: { to: 'hot', name: 'M. Bagley III' } },
-            { id: 'pop-2', kind: 'hot', at: '2027-01-06T21:30:00-05:00', read: false,
-                text: 'Drop A. Gordon for M. Thybulle: STL +3, wins steals.',
+            { id: 'pop-2', kind: 'hot', at: '2027-01-06T19:30:00-05:00', read: false,
+                text: 'M. Thybulle for A. Gordon: STL +3, wins steals.',
                 player: 'A. Gordon', team: 'DEN', target: { to: 'hot', name: 'M. Thybulle' } },
-            { id: 'pop-3', kind: 'schedule', at: '2027-01-06T21:00:00-05:00', read: false,
+            { id: 'pop-3', kind: 'schedule', at: '2027-01-06T19:00:00-05:00', read: false,
                 text: 'S. Curry has a back-to-back: New York tonight, Detroit on Thursday.',
                 player: 'S. Curry', team: 'GSW', target: { to: 'lineup' } },
-            { id: 'pop-4', kind: 'injury', at: '2027-01-06T21:39:00-05:00', read: false,
+            { id: 'pop-4', kind: 'injury', at: '2027-01-06T19:39:00-05:00', read: false,
                 text: 'Scenario: a starter is ruled out, and his replacement is a free agent in your league. Fictional players.',
                 player: 'Example player', target: { to: 'player', name: 'Example player' } },
-            { id: 'pop-5', kind: 'schedule', at: '2027-01-06T18:40:00-05:00', read: true,
+            { id: 'pop-5', kind: 'schedule', at: '2027-01-06T16:40:00-05:00', read: true,
                 text: 'D. Garland has no game tonight, and nobody on your bench plays either, so your lineup stays as it is.',
                 player: 'D. Garland', team: 'LAC', target: { to: 'lineup' } },
-            { id: 'pop-6', kind: 'hot', at: '2027-01-06T19:40:00-05:00', read: true,
+            { id: 'pop-6', kind: 'hot', at: '2027-01-06T17:40:00-05:00', read: true,
                 text: 'M. Thybulle is still on the wire, and the Lakers play Thursday and Friday.',
                 player: 'M. Thybulle', team: 'LAL', target: { to: 'hot', name: 'M. Thybulle' } },
-            { id: 'pop-7', kind: 'schedule', at: '2027-01-06T13:40:00-05:00', read: true,
+            { id: 'pop-7', kind: 'schedule', at: '2027-01-06T11:40:00-05:00', read: true,
                 text: 'Saturday has no center: V. Wembanyama and O. Okongwu are both off that night.',
                 player: 'V. Wembanyama', team: 'SAS', target: { to: 'lineup' } },
             { id: 'pop-8', kind: 'schedule', at: '2027-01-05T18:10:00-05:00', read: true,
@@ -4067,14 +4245,14 @@ const DATA = {
                 player: 'J. Suggs', team: 'ORL', target: { to: 'lineup' } },
         ],
         alerts: [
-            { at: '2027-01-06T21:38:00-05:00', sev: 'ok', head: 'M. Bagley III was just dropped', body: 'He plays center Saturday, the one night you have none. He’s on waivers, so a claim puts you in line. He’s in My watch under Free agents.', act: '', kind: 'wire', pin: true },
-            { at: '2027-01-06T21:26:00-05:00', sev: 'warn', head: 'Rookie Get Cookie’s top scorer plays 2 more games this week', body: 'Their scoring slows after Friday. Your +14 lead in PTS should hold without a move.', act: '', kind: 'star' },
-            { at: '2027-01-06T21:00:00-05:00', sev: 'warn', head: 'M. Bridges plays tonight', body: 'The Knicks are at Golden State, the last tip-off of the night. He’s already in your lineup, so there’s nothing to do.', act: '', kind: 'star', pin: true },
-            { at: '2027-01-06T20:40:00-05:00', sev: 'auto', head: 'Example: how an injury alert reads', body: 'When a starter is ruled out, you get one alert with the replacement already picked, and only if it changes your week. Nobody on this sample roster is injured.', act: '', kind: 'injury' },
-            { at: '2027-01-06T19:40:00-05:00', sev: 'ok', head: 'M. Thybulle is still on the wire', body: '31% rostered and nobody has claimed him. The Lakers play Thursday and Friday, and his steals flip STL.', act: '', kind: 'wire', pin: true },
-            { at: '2027-01-06T18:40:00-05:00', sev: 'info', head: 'Rookie Get Cookie’s center plays 3 more games this week', body: 'Rebounds stay out of reach at −13. PopnBill isn’t spending a move on them.', act: '', kind: 'trend' },
-            { at: '2027-01-06T16:40:00-05:00', sev: 'warn', head: 'S. Curry and J. Suggs play 3 more games each', body: 'Golden State plays tonight, Thursday and Saturday; Orlando Thursday, Friday and Sunday. They carry more of your points, threes and assists from here than anyone else.', act: '', kind: 'star' },
-            { at: '2027-01-06T13:40:00-05:00', sev: 'info', head: 'Thursday is the big night: 12 games', body: 'Five of your starters play. With Thybulle, six of your eight slots are full.', act: '', kind: 'trend' },
+            { at: '2027-01-06T19:38:00-05:00', sev: 'ok', head: 'M. Bagley III was just dropped', body: 'He plays center Saturday, the one night you have none. He’s on waivers, so a claim puts you in line. He’s in My watch under Free agents.', act: '', kind: 'wire', pin: true },
+            { at: '2027-01-06T19:26:00-05:00', sev: 'warn', head: 'Rookie Get Cookie’s top scorer plays 2 more games this week', body: 'Their scoring slows after Friday. Your +14 lead in PTS should hold without a move.', act: '', kind: 'star' },
+            { at: '2027-01-06T19:00:00-05:00', sev: 'warn', head: 'M. Bridges plays tonight', body: 'The Knicks are at Golden State, and the game hasn’t tipped off yet. He’s already in your lineup, so there’s nothing to do.', act: '', kind: 'star', pin: true },
+            { at: '2027-01-06T18:40:00-05:00', sev: 'auto', head: 'Example: how an injury alert reads', body: 'When a starter is ruled out, you get one alert with the replacement already picked, and only if it changes your week. Nobody on this sample roster is injured.', act: '', kind: 'injury' },
+            { at: '2027-01-06T17:40:00-05:00', sev: 'ok', head: 'M. Thybulle is still on the wire', body: '31% rostered and nobody has claimed him. The Lakers play Thursday and Friday, and his steals flip STL.', act: '', kind: 'wire', pin: true },
+            { at: '2027-01-06T16:40:00-05:00', sev: 'info', head: 'Rookie Get Cookie’s center plays 3 more games this week', body: 'Rebounds stay out of reach at −13. PopnBill isn’t spending a move on them.', act: '', kind: 'trend' },
+            { at: '2027-01-06T14:40:00-05:00', sev: 'warn', head: 'S. Curry and J. Suggs play 3 more games each', body: 'Golden State plays tonight, Thursday and Saturday; Orlando Thursday, Friday and Sunday. They carry more of your points, threes and assists from here than anyone else.', act: '', kind: 'star' },
+            { at: '2027-01-06T11:40:00-05:00', sev: 'info', head: 'Thursday is the big night: 12 games', body: 'Five of your starters play. With Thybulle, six of your eight slots are full.', act: '', kind: 'trend' },
             { at: '2027-01-05T18:10:00-05:00', sev: 'ok', head: 'Waiver claim processed: you won M. Bridges', body: 'Claim placed Sunday. Two other managers were in on him, and you had the higher waiver priority.', act: '', kind: 'wire' },
             { at: '2027-01-05T11:30:00-05:00', sev: 'ok', head: 'Two managers have claims in on K. Dunn', body: 'That’s why PopnBill has him third, behind two players you can actually get.', act: '', kind: 'wire' },
             { at: '2027-01-04T20:15:00-05:00', sev: 'info', head: 'The weekend is thin: 6 games Saturday, 8 Sunday', body: 'Three of your starters play Saturday, four Sunday. That’s where your open slots pile up.', act: '', kind: 'trend' }
@@ -4098,14 +4276,15 @@ const DATA = {
         accent: 'pop',
         league: { name: 'Atlas Points League', team: 'Peace & Love', format: 'H2H Points · 10 team', platform: 'Yahoo', week: 'Week 12', record: '8–3', rank: '2nd', moves: 2, waivers: '2027-01-06T23:00:00-05:00', slots: SAMPLE_SLOTS },
         opponent: { name: 'Desert Foxes', record: '7–4', rank: '4th' },
-        clock: 'Wed 9:40 pm · 4 days left',
+        clock: 'Wed 7:40 pm · 4 days left',
         score: { mine: 0, theirs: 0, ties: 0 },
         scoring: 'PTS 1 · REB 1.2 · AST 1.5 · STL 3 · BLK 3 · 3PM 0.5 · TO −1',
         pace: {
-            mine: '1,299.9', theirs: '1,241.2', margin: '+58.7', proj: '+326', projMine: '1,973', projTheirs: '1,647',
-            gpMine: 18, gpTheirs: 13, slots: 3,
+            mine: fpNum(PTS_NOW), theirs: fpNum(PTS_THEIRS), margin: fpSigned(PTS_NOW - PTS_THEIRS),
+            proj: fpSigned(PTS_PROJ - PTS_PROJ_THEIRS, 0), projMine: fpNum(PTS_PROJ, 0), projTheirs: fpNum(PTS_PROJ_THEIRS, 0),
+            gpMine: 20, gpTheirs: 13, slots: 3,
             tiles: [
-                { l: 'Margin now', v: '+58.7', n: '', tone: 'go' }
+                { l: 'Margin now', v: fpSigned(PTS_NOW - PTS_THEIRS), n: '', tone: PTS_NOW >= PTS_THEIRS ? 'go' : 'no' }
             ]
         },
         draft: {
@@ -4140,10 +4319,10 @@ const DATA = {
             }
         },
         read: {
-            head: 'You’re 59 points up, and the schedule is doing it.',
-            body: 'Eighteen games left against their thirteen. That five-game edge is worth roughly 110 fantasy points on its own, nearly double your current margin, and Curry’s three games, Wembanyama’s two and J. Johnson’s assists add another 160 or so. The only way you lose this week is by leaving slots empty.',
+            head: 'You’re 36 points behind, and the schedule is on your side.',
+            body: 'Twenty games left against their thirteen, four of yours tonight. That seven-game edge is worth roughly 155 fantasy points on its own, about four times what you’re behind by, and Curry’s three games, Wembanyama’s two and J. Johnson’s assists add another 160 or so. The only way you lose this week is by leaving slots empty.',
             bullets: [
-                ['GP', '+5 games · worth about 110 points', 'go'],
+                ['GP', '+7 games · worth about 155 points', 'go'],
                 ['THU', '12-game slate · Thybulle fills one of your 3 open slots', 'go'],
                 ['FRI', '8 games · you have 4 open slots', 'go'],
                 ['SAT', '6 games · 5 open slots', 'watch']
@@ -4169,7 +4348,7 @@ const DATA = {
         pathways: [],
         week: {
             days: [],
-            gpMine: 18, gpTheirs: 13, gpTheirsAll: 20,
+            gpMine: 20, gpTheirs: 13, gpTheirsAll: 20,
             lanes: [
                 { label: 'Empty slots you can still fill', value: '16 across Thu 7 – Sun 10', tone: 'go' },
                 { label: 'Opponent moves left', value: '0 · out of moves', tone: 'n' },
@@ -4180,36 +4359,36 @@ const DATA = {
         specialist: {
             intro: 'Points leagues are won on volume, not names. Pick what you actually want to buy and PopnBill weighs it before you use a move.',
             chips: [
-                { k: 'GP', need: '+5 games', verdict: 'Buying games is the quickest gain this week.', tone: 'go' },
+                { k: 'GP', need: '+7 games', verdict: 'Buying games is the quickest gain this week.', tone: 'go' },
                 { k: 'THU', need: '3 slots', verdict: 'Twelve games, three open slots, and an opponent out of moves.', tone: 'go' },
                 { k: 'MIN', need: '+6 mpg', verdict: 'Real, but slower than buying games.', tone: 'hold' },
                 { k: 'NAME', need: 'a star', verdict: 'A top-30 player for 8 more points a game.', tone: 'no' }
             ],
             picked: 'GP',
             headline: 'You want five more games played across four days.',
-            sub: 'That is worth about 110 fantasy points, nearly double the margin you are protecting. Three available players each add two.',
-            strip: { from: '18', to: '20', unit: 'games left', gain: '+2 GP', line: 'Fills your open slots on Thu, Jan 7 and Fri, Jan 8.' },
+            sub: 'That is worth about 110 fantasy points, three times the 36 you are behind by tonight. Three available players add two or three each.',
+            strip: { from: '20', to: '22', unit: 'games left', gain: '+2 GP', line: 'Fills your open slots on Thu, Jan 7 and Fri, Jan 8.' },
             options: [
                 { name: 'M. Thybulle', elig: ['SG', 'SF'], team: 'LAL', stat: '21.4 FP/g', mins: '26 mpg', gp: `${gamesLeft('LAL').length} GP left`, own: '31% rostered', cost: 'Uncontested', impact: '+2 GP', why: 'Plays Thursday and Friday, both nights you have an open slot. His season average is unremarkable, which is why nobody in your league has looked at his schedule.', best: true },
-                { name: 'K. Ellis', elig: ['SG'], team: 'BKN', stat: '16.2 FP/g', mins: '19 mpg', gp: `${gamesLeft('BKN').length} GP left`, own: '8% rostered', cost: 'Uncontested', impact: '+2 GP', why: 'Free, and plays Thursday and Saturday. But he only gets spot-duty minutes in this sample. Take him if Thybulle is claimed ahead of you.' },
+                { name: 'K. Ellis', elig: ['SG'], team: 'BKN', stat: '16.2 FP/g', mins: '19 mpg', gp: `${gamesLeft('BKN').length} GP left`, own: '8% rostered', cost: 'Uncontested', impact: '+3 GP', why: 'Free, and plays tonight, Thursday and Saturday. But he only gets spot-duty minutes in this sample. Take him if Thybulle is claimed ahead of you.' },
                 { name: 'K. Dunn', elig: ['SG', 'SF'], team: 'LAC', stat: '24.9 FP/g', mins: '31 mpg', gp: `${gamesLeft('LAC').length} GP left`, own: '44% rostered', cost: 'Contested', impact: '+2 GP', why: 'The most points of the three, about 50 over his two games. But two other managers are in on him, so the claim probably won’t land. Thybulle is the one you’ll actually get.' }
             ],
             compare: 'Trading for a bigger name instead would add about 8 points a game and cost you a top-30 player. Buying games costs one waiver claim and adds nearly three times as much.'
         },
         inbox: [
-            { id: 'pts-1', kind: 'hot', at: '2027-01-06T21:30:00-05:00', read: false,
-                text: 'Drop A. Gordon for G. Bitadze: three more games this week, about 55 points.',
-                player: 'A. Gordon', team: 'DEN', target: { to: 'hot', name: 'G. Bitadze' } },
-            { id: 'pts-2', kind: 'schedule', at: '2027-01-06T21:00:00-05:00', read: false,
+            { id: 'pts-1', kind: 'hot', at: '2027-01-06T19:30:00-05:00', read: false,
+                text: 'J. Hart for A. Gordon: he plays tonight and Friday, about 61 points.',
+                player: 'A. Gordon', team: 'DEN', target: { to: 'hot', name: 'J. Hart' } },
+            { id: 'pts-2', kind: 'schedule', at: '2027-01-06T19:00:00-05:00', read: false,
                 text: 'S. Curry has a back-to-back: New York tonight, Detroit on Thursday.',
                 player: 'S. Curry', team: 'GSW', target: { to: 'lineup' } },
-            { id: 'pts-3', kind: 'injury', at: '2027-01-06T21:39:00-05:00', read: false,
+            { id: 'pts-3', kind: 'injury', at: '2027-01-06T19:39:00-05:00', read: false,
                 text: 'Scenario: a starter is ruled out, and his replacement is a free agent in your league. Fictional players.',
                 player: 'Example player', target: { to: 'player', name: 'Example player' } },
-            { id: 'pts-4', kind: 'schedule', at: '2027-01-06T18:40:00-05:00', read: true,
+            { id: 'pts-4', kind: 'schedule', at: '2027-01-06T16:40:00-05:00', read: true,
                 text: 'D. Garland has no game tonight, and nobody on your bench plays either, so your lineup stays as it is.',
                 player: 'D. Garland', team: 'LAC', target: { to: 'lineup' } },
-            { id: 'pts-5', kind: 'schedule', at: '2027-01-06T13:40:00-05:00', read: true,
+            { id: 'pts-5', kind: 'schedule', at: '2027-01-06T11:40:00-05:00', read: true,
                 text: 'After tonight, Saturday is the thinnest night: 6 games, and three of your starters play.',
                 target: { to: 'lineup' } },
             { id: 'pts-6', kind: 'schedule', at: '2027-01-05T18:10:00-05:00', read: true,
@@ -4217,21 +4396,21 @@ const DATA = {
                 player: 'J. Suggs', team: 'ORL', target: { to: 'lineup' } },
         ],
         alerts: [
-            { at: '2027-01-06T21:26:00-05:00', sev: 'warn', head: 'M. Bridges plays three times this week', body: 'Monday, tonight and Friday. At 29.4 points a game, he’s a big part of your games edge.', act: '', kind: 'star' },
-            { at: '2027-01-06T21:00:00-05:00', sev: 'ok', head: 'M. Thybulle is still on the wire', body: 'Uncontested, and the Lakers play Thursday and Friday, both nights you have an open slot.', act: '', kind: 'wire' },
-            { at: '2027-01-06T20:40:00-05:00', sev: 'auto', head: 'Example: how an injury alert reads', body: 'When a starter is ruled out, you get one alert with a replacement who plays that night, picked before lineups lock. Nobody on this sample roster is injured.', act: '', kind: 'injury' },
-            { at: '2027-01-06T19:40:00-05:00', sev: 'warn', head: 'J. Suggs plays 3 more games', body: 'Orlando has Thursday, Friday and Sunday. At 26.9 a game, he’s worth about 80 points to you from here.', act: '', kind: 'star' },
-            { at: '2027-01-06T18:40:00-05:00', sev: 'info', head: 'Desert Foxes are out of waiver moves', body: 'They used their last add this morning. Their 13 games are locked, so anything you add from here is a straight gain.', act: '', kind: 'trend' },
-            { at: '2027-01-06T16:40:00-05:00', sev: 'ok', head: 'K. Ellis is free on the wire', body: '8% rostered. Brooklyn plays Thursday and Saturday. He’s the backup if Thybulle goes.', act: '', kind: 'wire' },
-            { at: '2027-01-06T13:40:00-05:00', sev: 'warn', head: 'V. Wembanyama plays Friday and Sunday', body: 'Memphis at home Friday, Atlanta away Sunday. At 56.3 a game, that’s about 113 points.', act: '', kind: 'star' },
+            { at: '2027-01-06T19:26:00-05:00', sev: 'warn', head: 'M. Bridges plays three times this week', body: 'Monday, tonight and Friday. At 29.4 points a game, he’s a big part of your games edge.', act: '', kind: 'star' },
+            { at: '2027-01-06T19:00:00-05:00', sev: 'ok', head: 'M. Thybulle is still on the wire', body: 'Uncontested, and the Lakers play Thursday and Friday, both nights you have an open slot.', act: '', kind: 'wire' },
+            { at: '2027-01-06T18:40:00-05:00', sev: 'auto', head: 'Example: how an injury alert reads', body: 'When a starter is ruled out, you get one alert with a replacement who plays that night, picked before lineups lock. Nobody on this sample roster is injured.', act: '', kind: 'injury' },
+            { at: '2027-01-06T17:40:00-05:00', sev: 'warn', head: 'J. Suggs plays 3 more games', body: 'Orlando has Thursday, Friday and Sunday. At 26.9 a game, he’s worth about 80 points to you from here.', act: '', kind: 'star' },
+            { at: '2027-01-06T16:40:00-05:00', sev: 'info', head: 'Desert Foxes are out of waiver moves', body: 'They used their last add this morning. Their 13 games are locked, so anything you add from here is a straight gain.', act: '', kind: 'trend' },
+            { at: '2027-01-06T14:40:00-05:00', sev: 'ok', head: 'K. Ellis is free on the wire', body: '8% rostered. Added now, he plays tonight, Thursday and Saturday for you. He’s the backup if Thybulle goes.', act: '', kind: 'wire' },
+            { at: '2027-01-06T11:40:00-05:00', sev: 'warn', head: 'V. Wembanyama plays Friday and Sunday', body: 'Memphis at home Friday, Atlanta away Sunday. At 56.3 a game, that’s about 113 points.', act: '', kind: 'star' },
             { at: '2027-01-05T18:10:00-05:00', sev: 'info', head: 'Thursday slate confirmed: 12 games', body: 'PopnBill is holding your second move for the weekend, when you have the most open slots.', act: '', kind: 'trend' },
             { at: '2027-01-05T11:30:00-05:00', sev: 'ok', head: 'Two managers have claims in on K. Dunn', body: 'He scores more than Thybulle, but you’d lose the claim. PopnBill has him third.', act: '', kind: 'wire' },
             { at: '2027-01-04T20:15:00-05:00', sev: 'info', head: 'Saturday is the thinnest day: 6 games', body: 'Three of your starters play. Five open slots, and the cheapest points of the week.', act: '', kind: 'trend' }
         ],
         chat: [
-            { who: 'me', text: 'is bitadze really worth a move? he’s not that good' },
-            { who: 'pop', text: 'In a points league, you’re not buying his talent, you’re buying his schedule. He plays Thursday, Friday and Sunday, and you have an open slot all three nights. That’s three games for one move.' },
-            { who: 'pop', text: 'Dropping Gordon costs his Saturday game, about 25 points; Bitadze’s three are worth about 55. Saturday then has five open slots: that’s the next night to fill.', card: { title: 'Add G. Bitadze, drop A. Gordon', meta: '+3 GP · 1 move' } }
+            { who: 'me', text: 'is hart really worth a move? he only plays twice' },
+            { who: 'pop', text: 'Twice is enough. New York plays tonight and Friday, and you have an open slot both nights. At about 30.5 points a game, that’s about 61 points for one move. G. Bitadze plays three times, but for about 55.' },
+            { who: 'pop', text: 'Gordon is on your bench, so dropping him costs nothing. Saturday still has five open slots: that’s the next night to fill.', card: { title: 'Add J. Hart, drop A. Gordon', meta: '+2 GP · 1 move' } }
         ]
     }
 };
@@ -4318,9 +4497,11 @@ function sortFreeAgents(list, key, id, reverse = false) {
         || or0(b.own) - or0(a.own)
         || a.name.localeCompare(b.name));
 }
-const POSITIONS = ['PG', 'SG', 'SF', 'PF', 'C'];
+const POSITIONS = ['G', 'F', 'C', 'PG', 'SG', 'SF', 'PF'];
+const POS_GROUP = { G: ['PG', 'SG'], F: ['SF', 'PF'] };
 function filterFreeAgents(list, f) {
-    return list.filter((p) => (!f.pos || p.elig.includes(f.pos)) && p.gp >= (f.minGames ?? 0));
+    const want = f.pos ? POS_GROUP[f.pos] ?? [f.pos] : null;
+    return list.filter((p) => (!want || p.elig.some((e) => want.includes(e))) && p.gp >= (f.minGames ?? 0));
 }
 
 
@@ -4380,11 +4561,11 @@ function pool(d) {
     };
     for (const o of d.specialist.options)
         if (o.team)
-            put(o.name, o.team, o.elig, o.stat, TOMORROW, 'fa', o.cost);
+            put(o.name, o.team, o.elig, o.stat, TODAY, 'fa', o.cost);
     for (const p of d.tracker?.players ?? []) {
         if (p.status === 'rostered')
             continue;
-        const from = p.status === 'waivers' && p.until ? nextDay(ymd(p.until, ET)) : TOMORROW;
+        const from = p.status === 'waivers' && p.until ? nextDay(ymd(p.until, ET)) : TODAY;
         if (out.has(p.name) && out.get(p.name).how !== 'contested') {
             const w = out.get(p.name);
             w.elig = w.elig ?? p.elig;
@@ -4404,7 +4585,7 @@ function listWho(d, name) {
     for (const k of Object.keys(line))
         if (!Number.isFinite(line[k]))
             delete line[k];
-    return { name: p.name, team: p.team, elig: p.elig, line, fa: true, from: p.status === 'waivers' ? DAYS[2] ?? TOMORROW : TOMORROW, how: p.status };
+    return { name: p.name, team: p.team, elig: p.elig, line, fa: true, from: p.status === 'waivers' ? DAYS[2] ?? TOMORROW : TODAY, how: p.status };
 }
 function poolAll(d) {
     const own = pool(d);
@@ -4629,7 +4810,7 @@ function evaluate(b, spot, segs, word, strict = true) {
         const waiver = who.how === 'waivers';
         const mine = [];
         for (const date of dates) {
-            if (date < from || date >= to || date === TODAY || !gameOn(who.team, date))
+            if (date < from || date >= to || !gameOn(who.team, date))
                 continue;
             const slot = pickSlot(b, who, date, freeSlots(b, date, spot.name));
             if (slot !== undefined && slot >= 0)
@@ -4693,7 +4874,7 @@ function pathways(b, name, word) {
     const pts = isPts(b);
     const me = rosterWho(spot, pts);
     const fas = pool(b.d).filter((w) => !b.added.has(w.name));
-    const later = DAYS.filter((x) => x > TODAY);
+    const later = DAYS;
     const max = Math.min(3, b.movesLeft);
     const out = [];
     const rec = (segs) => {
@@ -4758,7 +4939,7 @@ function faPlans(b, name, word) {
         if (b.plans.some((p) => p.spot === spot.name))
             continue;
         const stay = evaluate(b, spot, [{ who: rosterWho(spot, pts), from: TODAY }], word);
-        for (const date of DAYS.filter((x) => x > TODAY && x >= (who.from ?? TOMORROW) && landsOn(who, x))) {
+        for (const date of DAYS.filter((x) => x >= (who.from ?? TOMORROW) && landsOn(who, x))) {
             const p = evaluate(b, spot, [{ who: rosterWho(spot, pts), from: TODAY }, { who, from: date }], word);
             if (p && worth(p, pts) && !(stay && beats(stay, p)))
                 out.push(p);
@@ -4787,8 +4968,10 @@ function keepDays(b, p) {
         return [];
     const from = p.steps[0]?.date ?? TOMORROW;
     const me = rosterWho(spot, isPts(b));
-    return DAYS.filter((date) => date >= from && date !== TODAY && gameOn(spot.team, date)
-        && pickSlot(b, me, date, freeSlots(b, date, spot.name)) !== undefined);
+    const startsTonight = (date) => date === TODAY
+        && b.tonight.some((n, i) => n === spot.name && isStartSlot(b.slots[i]));
+    return DAYS.filter((date) => date >= from && gameOn(spot.team, date)
+        && (startsTonight(date) || pickSlot(b, me, date, freeSlots(b, date, spot.name)) !== undefined));
 }
 function suggestMoves(b, first, word, n = 3, ok = () => true) {
     if (b.movesLeft <= 0)
@@ -4836,6 +5019,88 @@ function planOf(b, name, chain, word) {
     }
     return evaluate(b, spot, segs, word, false);
 }
+
+
+const SEASON = {
+    pop: {
+        past: [
+            { n: 1, opp: 'Rookie Get Cookie', cats: 'wllwlwlwl' },
+            { n: 2, opp: 'Glass Cleaners', cats: 'wwlwwlwwl' },
+            { n: 3, opp: 'Corner Three Club', cats: 'lwlwwlwlw' },
+            { n: 4, opp: 'Pick and Pop', cats: 'wltwlwlwl' },
+            { n: 5, opp: 'Bench Mob', cats: 'wwwlwwlww' },
+            { n: 6, opp: 'Fast Break FC', cats: 'llwlwllwl' },
+            { n: 7, opp: 'Zone Busters', cats: 'wlwwltwlw' },
+            { n: 8, opp: 'Backdoor Cutters', cats: 'wwlwtwlww' },
+            { n: 9, opp: 'Triple Double Trouble', cats: 'lwlwlwlwl' },
+            { n: 10, opp: 'Box Out Kings', cats: 'wlwlwwlwl' },
+            { n: 11, opp: 'Full Court Press', cats: 'wwlwlwwlw' },
+        ],
+        next: [
+            { n: 13, opp: 'Glass Cleaners', games: [4, 6, 3, 5, 2, 6, 4], theirGames: 27, proj: { w: 5, l: 4, t: 0 } },
+            { n: 14, opp: 'Corner Three Club', games: [5, 3, 6, 2, 5, 4, 3], theirGames: 29, proj: { w: 4, l: 4, t: 1 } },
+            { n: 15, opp: 'Pick and Pop', games: [3, 5, 4, 6, 3, 5, 2], theirGames: 26, proj: { w: 5, l: 3, t: 1 } },
+        ],
+    },
+    pts: {
+        past: [
+            { n: 1, opp: 'Paint Patrol', mine: 1688.4, theirs: 1602.1 },
+            { n: 2, opp: 'Alley Oops', mine: 1745.0, theirs: 1690.3 },
+            { n: 3, opp: 'Desert Foxes', mine: 1590.2, theirs: 1644.8 },
+            { n: 4, opp: 'Shot Clock', mine: 1812.6, theirs: 1577.9 },
+            { n: 5, opp: 'Sixth Men', mine: 1701.3, theirs: 1699.0 },
+            { n: 6, opp: 'High Post', mine: 1555.7, theirs: 1720.4 },
+            { n: 7, opp: 'Hang Time', mine: 1770.1, theirs: 1630.6 },
+            { n: 8, opp: 'Euro Steppers', mine: 1698.9, theirs: 1612.2 },
+            { n: 9, opp: 'Free Throw Line', mine: 1640.0, theirs: 1702.5 },
+            { n: 10, opp: 'Paint Patrol', mine: 1733.3, theirs: 1580.4 },
+            { n: 11, opp: 'Alley Oops', mine: 1804.7, theirs: 1688.1 },
+        ],
+        next: [
+            { n: 13, opp: 'Shot Clock', games: [5, 4, 6, 3, 5, 3, 4], theirGames: 28, proj: { mine: 1702, theirs: 1655 } },
+            { n: 14, opp: 'Sixth Men', games: [4, 5, 3, 6, 4, 4, 2], theirGames: 30, proj: { mine: 1648, theirs: 1690 } },
+            { n: 15, opp: 'High Post', games: [6, 3, 5, 4, 3, 5, 4], theirGames: 27, proj: { mine: 1731, theirs: 1622 } },
+        ],
+    },
+};
+const CAT_ORDER = ['FG%', 'FT%', '3PM', 'PTS', 'REB', 'AST', 'STL', 'BLK', 'TO'];
+const catScore = (cats) => ({
+    w: [...cats].filter((c) => c === 'w').length,
+    l: [...cats].filter((c) => c === 'l').length,
+    t: [...cats].filter((c) => c === 't').length,
+});
+function weekResult(p) {
+    if (p.cats) {
+        const s = catScore(p.cats);
+        return s.w > s.l ? 'W' : s.w < s.l ? 'L' : 'T';
+    }
+    const g = (p.mine ?? 0) - (p.theirs ?? 0);
+    return g > 0 ? 'W' : g < 0 ? 'L' : 'T';
+}
+function recordAfter(s, n) {
+    const r = { w: 0, l: 0, t: 0 };
+    for (const p of s.past.filter((x) => x.n <= n)) {
+        const x = weekResult(p);
+        if (x === 'W')
+            r.w++;
+        else if (x === 'L')
+            r.l++;
+        else
+            r.t++;
+    }
+    return r;
+}
+const addDays = (date, k) => {
+    const t = new Date(`${date}T12:00:00Z`);
+    t.setUTCDate(t.getUTCDate() + k);
+    return t.toISOString().slice(0, 10);
+};
+const weekDates = (n) => Array.from({ length: 7 }, (_, k) => addDays(SAMPLE_WEEK.start, (n - SAMPLE_WEEK.n) * 7 + k));
+const weekRange = (id) => ({
+    first: Math.min(...SEASON[id].past.map((p) => p.n)),
+    last: Math.max(...SEASON[id].next.map((p) => p.n)),
+});
+
 
 
 
@@ -4921,6 +5186,7 @@ function project(d, st) {
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const games = (n) => `${n} game${n === 1 ? '' : 's'}`;
+const gms = (n) => `${n} gm${n === 1 ? '' : 's'}`;
 const WEEK_TAB = false;
 const reach = (s) => (s === 'week' && !WEEK_TAB ? 'home' : s);
 function initialState(opts) {
@@ -4935,6 +5201,7 @@ function initialState(opts) {
         moving: null,
         rsDay: null,
         rsDone: null,
+        wkOff: 0,
         fa: null,
         faSort: null,
         faRev: false,
@@ -4954,6 +5221,7 @@ function initialState(opts) {
         savedOpen: false,
         hotIdx: 0,
         asked: [],
+        talk: [],
         drafted: false,
         ran: {},
         saved: {},
@@ -4961,7 +5229,7 @@ function initialState(opts) {
         savedBy: {},
         tmrw: {},
         paths: {},
-        tz: opts.tz && isZone(opts.tz) ? opts.tz : ET,
+        tz: opts.tz && isZone(opts.tz) ? opts.tz : 'Europe/Paris',
     };
 }
 const weekLeft = () => {
@@ -4971,7 +5239,7 @@ const weekLeft = () => {
 const gameDays = (team) => gamesLeft(team).map((x) => { const day = ymd(x.tip, ET); return `${weekday(day)} ${dayNum(day)}`; }).join(', ');
 const gamesShort = (team) => {
     const n = gamesLeft(team).length;
-    return n ? `${games(n)}: ${gameDays(team)}` : 'No games left';
+    return n ? `${gms(n)}: ${gameDays(team)}` : 'No gms left';
 };
 function mount(root, opts = {}) {
     const st = initialState(opts);
@@ -5129,7 +5397,7 @@ function mount(root, opts = {}) {
         const kindWord = AL_KINDS.find(([k]) => k === st.alertKind)?.[1].toLowerCase() ?? '';
         return `
       <div class="al-h">
-        <h3>Alerts</h3>
+        <h3>Alerts ${NEWS_SAMPLE_TAG}</h3>
         <button type="button" class="hg-all" data-alreadall${unread ? '' : ' disabled'}>Mark all read</button>
       </div>
       <div class="slabs al-chips" role="group" aria-label="Show">
@@ -5153,8 +5421,10 @@ function mount(root, opts = {}) {
         }
     }
     function showScreen(s) {
-        if (s !== 'roster')
+        if (s !== 'roster') {
             st.rsDay = null;
+            st.wkOff = 0;
+        }
         st.screen = reach(s);
     }
     function openAlert(id) {
@@ -5224,6 +5494,16 @@ function mount(root, opts = {}) {
       <div class="rs"><button type="button" class="btn sec" data-closesheet>Close</button></div>`, 'player');
     }
     let lastTap = null;
+    const sayWeek = () => {
+        const live = root.querySelector('[data-wklive]');
+        if (!live)
+            return;
+        const d = DATA[st.coach];
+        const n = shownWeek(d, st);
+        const state = n === SAMPLE_WEEK.n ? 'This week' : n < SAMPLE_WEEK.n ? 'Final' : 'Upcoming';
+        live.textContent = '';
+        setTimeout(() => { live.textContent = `Week ${n}, ${weekSpan(n)}, ${state}.`; }, 60);
+    };
     let cardBack = null;
     const fromCard = () => {
         const sh = $('.cp-sheet');
@@ -5458,6 +5738,42 @@ function mount(root, opts = {}) {
         if (player) {
             st.tip = null;
             openPlayer(player.dataset.player);
+            return;
+        }
+        const wn = t.closest('[data-wknav]');
+        if (wn) {
+            const k = Number(wn.dataset.wknav);
+            const id = DATA[st.coach].id === 'pts' ? 'pts' : 'pop';
+            const { first, last } = weekRange(id);
+            st.wkOff = k === 0 ? 0 : Math.min(Math.max(st.wkOff + k, first - SAMPLE_WEEK.n), last - SAMPLE_WEEK.n);
+            st.moving = null;
+            st.rsDay = null;
+            st.tip = null;
+            render(true);
+            const same = root.querySelector(`.cp-screen.on [data-wknav="${wn.dataset.wknav}"]:not(:disabled)`);
+            (same ?? root.querySelector(`.cp-screen.on [data-wknav="${k < 0 ? '1' : '-1'}"]:not(:disabled)`))?.focus({ preventScroll: true });
+            sayWeek();
+            return;
+        }
+        const wp = t.closest('[data-wkpick]');
+        if (wp) {
+            wp.focus({ preventScroll: true });
+            openSheet(weekList(DATA[st.coach], st), 'weeks');
+            const cur = $('.cp-sheet-b').querySelector('[data-wkgo][aria-current]');
+            cur?.focus({ preventScroll: true });
+            cur?.scrollIntoView({ block: 'center' });
+            return;
+        }
+        const wg = t.closest('[data-wkgo]');
+        if (wg) {
+            st.wkOff = Number(wg.dataset.wkgo) - SAMPLE_WEEK.n;
+            st.moving = null;
+            st.rsDay = null;
+            st.tip = null;
+            closeSheet();
+            render(true);
+            root.querySelector('.cp-screen.on [data-wkpick]')?.focus({ preventScroll: true });
+            sayWeek();
             return;
         }
         const rd = t.closest('[data-rsday]');
@@ -5705,8 +6021,10 @@ function mount(root, opts = {}) {
         const ask = t.closest('[data-ask]');
         if (ask) {
             const key = `${DATA[st.coach].id}:${ask.dataset.ask}`;
-            if (!st.asked.includes(key))
+            if (!st.asked.includes(key)) {
                 st.asked.push(key);
+                st.talk.push({ k: DATA[st.coach].id, q: ask.dataset.ask });
+            }
             render(true);
             const last = root.querySelectorAll('.cp-screen.on .msg.ans');
             const a = last[last.length - 1];
@@ -5757,6 +6075,8 @@ function mount(root, opts = {}) {
         const run = t.closest('[data-run]');
         if (run) {
             const r = run;
+            if (r.dataset.alread)
+                st.alertRead[r.dataset.alread] = true;
             openRun(r.dataset.run, r.dataset.label || 'this move', r.dataset.meta || '', r.dataset.team);
             return;
         }
@@ -5827,6 +6147,7 @@ function mount(root, opts = {}) {
             st.seats = null;
             st.moving = null;
             st.rsDay = null;
+            st.wkOff = 0;
             st.drafted = false;
             closeSheet();
             setTimeout(render, 120);
@@ -5984,6 +6305,37 @@ function mount(root, opts = {}) {
             return;
         }
     }, { signal: ac.signal });
+    root.addEventListener('submit', (e) => {
+        const f = e.target?.closest('[data-askform]');
+        if (!f)
+            return;
+        e.preventDefault();
+        const inp = f.querySelector('input[name="ask"]');
+        const text = inp.value.trim().slice(0, 280);
+        if (!text) {
+            inp.focus();
+            return;
+        }
+        const entry = { k: DATA[st.coach].id, q: text, typed: true };
+        st.talk.push(entry);
+        inp.value = '';
+        inp.focus({ preventScroll: true });
+        const toEnd = () => { const b = body(); b.scrollTop = b.scrollHeight; };
+        render(true);
+        toEnd();
+        void askCoach(text).then((r) => r, () => null).then((r) => {
+            entry.a = r?.trim() ? r : ASK_STUB;
+            if (st.screen === 'coach') {
+                render(true);
+                toEnd();
+            }
+            const live = f.querySelector('[data-asklive]');
+            if (live) {
+                live.textContent = '';
+                setTimeout(() => { live.textContent = `Coach: ${entry.a}`; }, 60);
+            }
+        });
+    }, { signal: ac.signal });
     root.addEventListener('input', (e) => {
         const f = e.target;
         if (f && f.matches('[data-zonesearch]'))
@@ -6025,7 +6377,7 @@ function mount(root, opts = {}) {
     document.addEventListener('keydown', onKey, { signal: ac.signal });
     let opener = null;
     let refocus = null;
-    const TWIN_ATTRS = ['data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fapos', 'data-famin', 'data-faday', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-trk', 'data-info'];
+    const TWIN_ATTRS = ['data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fapos', 'data-famin', 'data-faday', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-trk', 'data-info', 'data-wkpick'];
     const twinOf = (el) => {
         const a = TWIN_ATTRS.find((n) => el.hasAttribute(n));
         return a ? `[${a}="${CSS.escape(el.getAttribute(a) || '')}"]` : '';
@@ -6244,13 +6596,15 @@ function mount(root, opts = {}) {
         return `
       <h3>${esc(r.name)}</h3>
       <p class="sub">${esc(`${where} · ${r.line} · ${r.tag}`)}</p>
+      ${LIVE[r.name] ? `<p class="pc-live"><span class="hg-chip live"><i aria-hidden="true"></i>Live</span> ${esc(liveText(LIVE[r.name]))}</p>` : ''}
       ${call.html}
       ${dc.html}
-      ${pw.html || rosterNews(d, r)}
+      ${pw.html || rosterNews(d, st, r, past ? null : newsCta(call.html + dc.html), call.html + dc.html)}
       <details class="pc-more">
-        <summary><span class="micro">His week</span><span class="pc-more-n">${esc(games(r.gp))} left</span></summary>
+        <summary><span class="micro">His week</span><span class="pc-more-n">${esc(gms(r.gp))} left</span></summary>
         <div class="recap">
           ${recapRow('Can play', [...new Set(slotsOf(d).filter((s) => isStartSlot(s) && fits(r, s)))].join(' · '))}
+          ${LIVE[r.name] ? recapRow('Live now', liveText(LIVE[r.name])) : ''}
           ${gamesLeft(r.team).map((x) => recapRow(dayLabel(ymd(x.tip, ET)), `${x.home ? 'vs' : '@'} ${x.opp} · ${timeOn(x.tip, st.tz, { ref: true, verb: 'tips' })}`)).join('')}
           ${c ? recapRow(`${c[0]} across those games`, String(Math.round(c[1] * 10) / 10)) : ''}
         </div>
@@ -6325,7 +6679,7 @@ function mount(root, opts = {}) {
             st.ran[`fa-${first.name}`] = true;
             delete st.saved[`fa-${first.name}`];
             const q = d.queue.find((x) => x.fa === first.name && x.title.endsWith(`drop ${spot}`));
-            if (q && first.date === TOMORROW) {
+            if (q && first.date <= TOMORROW) {
                 st.ran[q.id] = true;
                 delete st.saved[q.id];
             }
@@ -6549,14 +6903,14 @@ function mount(root, opts = {}) {
             <button type="button" data-wlmode="dark" aria-pressed="${mode === 'dark'}">Dark</button>
           </span>
         </div>
-        <button type="button" class="recap-r tz-row" data-coachpick aria-label="League: ${esc(league.league.name)}, ${esc(league.leagueLabel)}. Switch team">
-          <span class="l">League</span><span class="v">${esc(league.league.name)} · ${esc(league.leagueLabel)}</span>
+        <button type="button" class="recap-r tz-row" data-coachpick aria-label="Switch league: now ${esc(league.league.name)}, ${esc(league.leagueLabel)}">
+          <span class="l">Switch league</span><span class="v">${esc(league.league.name)} · ${esc(league.leagueLabel)}</span>
         </button>
         <button type="button" class="recap-r tz-row" data-teampick>
           <span class="l">Team colours</span><span class="v"><i class="st-dot" aria-hidden="true"></i>${esc(team)}</span>
         </button>
         <button type="button" class="recap-r tz-row" data-zones>
-          <span class="l">Time zone</span><span class="v">${esc(zoneName(st.tz))}</span>
+          <span class="l">Select time zone</span><span class="v">${esc(zoneName(st.tz))}</span>
         </button>
       </div>`);
     }
@@ -6760,6 +7114,7 @@ function mount(root, opts = {}) {
             bindLeague();
             st.spCat = null;
             st.rsDay = null;
+            st.wkOff = 0;
         } showScreen(screen); render(); },
         openPath(id) { st.openPath = id; render(); },
         resetDraft() { st.drafted = false; render(); },
@@ -6784,14 +7139,17 @@ const shell = () => `
   </div>
   <div class="cp-top"></div>
   <div class="cp-body"></div>
-  <div class="cp-composer" role="note" aria-label="Prototype: typing a question is off here. Tap a suggested question above.">
-    <span class="slab cp-proto" aria-hidden="true">Prototype</span>
-    <div class="in" aria-hidden="true">Typing is off here. Tap a question above.</div>
-  </div>
+  <form class="cp-composer" data-askform aria-label="Ask the coach" autocomplete="off">
+    <label class="sr-only" for="cp-ask-in">Your question</label>
+    <input class="in" id="cp-ask-in" type="text" name="ask" maxlength="280" placeholder="Ask about your week" enterkeyhint="send" autocomplete="off">
+    <button type="submit" class="cp-send" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    <p class="sr-only" aria-live="polite" data-asklive></p>
+  </form>
   <div class="cp-tabs" role="tablist"></div>
   <div class="cp-scrim"></div>
   <div class="cp-sheet" role="dialog" aria-modal="true" aria-label="Confirm move" inert><div class="grab"></div><div class="cp-sheet-b"></div></div>
   <div class="cp-toast" role="status" aria-live="polite"></div>
+  <p class="sr-only" aria-live="polite" data-wklive></p>
   <button type="button" class="cp-push" data-pushopen hidden></button>`;
 const PUSH_MARK = `<svg viewBox="0 0 275 265" fill="none" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
     <path stroke="#2E9BFF" d="M107.656 198.75H182.188C212 198.75 227.734 177.219 227.734 149.062V103.516"/>
@@ -6845,6 +7203,7 @@ const headQuiet = (kicker, title, aside = '') => `
     <div class="hm-row"><div class="hm-kicker">${kicker}</div>${aside ? `<div class="slabs hm-aside">${aside}</div>` : ''}</div>
   </header>`;
 const secTitle = (h, p) => `<div class="sec-title"><h2>${h}</h2><p>${p}</p></div>`;
+const NEWS_SAMPLE_TAG = `<span class="slab panel news-tag" title="Written by PopnBill from the real schedule and our sample numbers">Sample</span>`;
 const scorebug = (left, right, big, label) => `
   <section class="bug">
     <div class="bug-h"><span>${left}</span><span>${right}</span></div>
@@ -6888,7 +7247,7 @@ function playerCall(d, st, r) {
         const first = firstPlan(d, st, nextMove(d, st).next)?.steps.find((s) => s.kind === 'add');
         const isFirst = first?.drop === r.name;
         return { ...card('Drop', isFirst ? 'Hot move' : 'Move', true, `
-      <h2>${esc(r.name)} → ${esc(add)}</h2>
+      <h2>${esc(forTitle(add, r.name))}</h2>
       <div class="pc-links"><button type="button" class="btn link" data-tohot="${esc(hk)}" aria-label="${esc(`See the move on Home: add ${add}, drop ${r.name}`)}">See the move on Home →</button></div>`, isFirst), drop: true };
     }
     const pick = pickHot(d, st);
@@ -6896,7 +7255,7 @@ function playerCall(d, st, r) {
     if (pick && pickAdd?.kind === 'add' && pickAdd.drop === r.name) {
         const { label, meta, team, title, plain } = planRun(d, pick);
         return card('Drop', 'Hot move', true, `
-      <h2>${esc(r.name)} → ${esc(pickAdd.name)}</h2>
+      <h2>${esc(forTitle(pickAdd.name, r.name))}</h2>
       <p>${esc(plain)}</p>
       <div class="pc-links">
         <button type="button" class="btn link" data-run="pw:${esc(pick.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}">${esc(title)} →</button>
@@ -6913,7 +7272,7 @@ function playerCall(d, st, r) {
            data-meta="${moveMeta(q.cost, q.impact)}" data-team="${esc(q.team || '')}">${esc(q.title)} →</button>
          ${saveLink(st, q.id)}`;
         return card('Drop', q.urgency === 'now' ? 'Hot move' : '', true, `
-      <h2>${esc(r.name)} → ${esc(q.fa)}</h2>
+      <h2>${esc(forTitle(q.fa, r.name))}</h2>
       ${q.gain ? `<p>${esc(q.gain)}</p>` : ''}
       <div class="pc-links">${link}</div>`, !st.ran[q.id]);
     }
@@ -7161,69 +7520,103 @@ const clipBoard = (inner, label = '', cls = '') => `
           </div>
         </figure>`;
 const clipNote = (shown, said, tick = true) => `<li class="pt-clipboard__note${tick ? ' pt-clipboard__note--check' : ''}"><span aria-hidden="true">${esc(shown)}</span><span class="sr-only">${esc(said)}</span></li>`;
-const NEWS_LABEL = 'Sample · in the app these come from X, Bleacher Report, Yahoo, ESPN';
-const NEWS_AGO = [['1h', '1 hour'], ['3h', '3 hours'], ['6h', '6 hours'], ['1d', '1 day']];
-const NEWS_ORDER = ['X', 'Yahoo', 'Bleacher Report', 'ESPN'];
-function newsClip(items) {
-    if (!items.length)
+const NEWS_SOURCES = [
+    ['B/R', 'Bleacher Report', () => 'https://bleacherreport.com/nba'],
+    ['Yahoo', 'Yahoo Sports', () => 'https://sports.yahoo.com/nba'],
+    ['ESPN', 'ESPN', () => 'https://www.espn.com/nba'],
+    ['X', 'X', (n) => `https://x.com/search?q=${encodeURIComponent(n)}`],
+];
+function newsCta(html) {
+    for (const k of ['data-run', 'data-tmrw', 'data-seatback']) {
+        const m = new RegExp(`<button[^>]*\\b${k}="[^"]*"[^>]*>([\\s\\S]*?)</button>`).exec(html);
+        if (!m)
+            continue;
+        const attrs = [...m[0].slice(0, m[0].indexOf('>')).matchAll(/\b(data-[a-z]+)="([^"]*)"/g)].map((x) => `${x[1]}="${x[2]}"`).join(' ');
+        const text = m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+        const date = /\bdata-date="([^"]*)"/.exec(m[0])?.[1];
+        const verb = k === 'data-run' ? 'Move' : /^Bench\b/.test(text) ? 'Bench' : 'Start';
+        return { attrs, text, verb, date, move: k === 'data-run' };
+    }
+    return null;
+}
+function newsClip(name, summary, cta = null) {
+    if (!summary)
         return '';
-    const feed = [...items].sort((a, b) => NEWS_ORDER.indexOf(a.src) - NEWS_ORDER.indexOf(b.src));
+    const said = `News summary, sample: written by PopnBill from the real schedule and our sample numbers. ${summary}`;
     return `
       <div class="pc-pw-p pc-pw-clip pc-news">
         ${clipBoard(`
-              <div class="pc-pw-top"><span class="micro">News summary</span></div>
-              <p class="pc-news-l">${esc(NEWS_LABEL)}</p>
-              <ol class="pt-clipboard__notes pc-news-feed">
-                ${feed.map((it, i) => `<li class="pt-clipboard__note pc-news-i"><span class="pc-news-src" aria-hidden="true"><b>${esc(it.src)}</b> · ${NEWS_AGO[i][0]}</span><span aria-hidden="true">${esc(it.text)}</span><span class="sr-only">${esc(`Sample item tagged ${it.src}, ${NEWS_AGO[i][1]} ago: ${it.text}`)}</span></li>`).join('')}
-              </ol>
-              <p class="pc-news-f">Written by PopnBill from the real schedule and our sample numbers.</p>`, `News summary. ${NEWS_LABEL}`, 'pc-news-b')}
+              <div class="pc-pw-top"><span class="micro">News summary</span><span class="slab panel pc-news-tag" title="Written by PopnBill from the real schedule and our sample numbers">Sample</span></div>
+              <p class="pc-news-s">${esc(summary)}</p>
+              ${cta ? `<div class="pc-news-act"><button type="button" class="btn pri${cta.move ? ' move' : ''} pc-news-cta" ${cta.attrs}>${esc(cta.text.replace(/\s*→$/, ''))} →</button></div>` : ''}
+              <p class="pc-news-src">Sources: ${NEWS_SOURCES.map(([s, full, url]) => `<a href="${esc(url(name))}" target="_blank" rel="noopener" aria-label="${esc(`${full}${s === 'X' ? `, posts about ${name}` : ', NBA'} (opens in a new tab)`)}">${esc(s)}</a>`).join('<i aria-hidden="true">·</i>')}</p>`, said, 'pc-news-b')}
       </div>`;
 }
 const dayGap = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
-function scheduleNews(team) {
-    const all = (GAMES[team] ?? []).map((g) => ({ g, date: ymd(g.tip, ET) }));
-    const left = all.filter((x) => gamesLeft(team).includes(x.g));
+function scheduleLine(team, name = '') {
+    const left = gamesLeft(team).map((g) => ({ g, date: ymd(g.tip, ET) }));
+    const live = LIVE[name];
+    if (live)
+        return left.length ? `On now in ${live.q}, then ${scheduleLine(team)}` : `On now in ${live.q}, his last game this week.`;
     if (!left.length)
-        return [{ src: 'ESPN', text: 'No games left this week.' }];
-    const i = all.indexOf(left[0]);
-    const gap = i > 0 ? dayGap(all[i - 1].date, left[0].date) : 0;
-    const rest = !gap ? '' : gap === 1 ? ', the second night of a back-to-back' : gap === 2 ? ', on a day’s rest' : `, after ${gap - 1} days off`;
-    const b2b = left.findIndex((x, k) => k > 0 && dayGap(left[k - 1].date, x.date) === 1);
+        return 'No games left this week.';
+    const day = (x) => (x === TODAY ? 'tonight' : weekday(x));
+    const parts = [];
+    for (let k = 0; k < left.length; k++) {
+        const nx = left[k + 1];
+        if (nx && dayGap(left[k].date, nx.date) === 1) {
+            parts.push(left[k].date === TODAY ? `tonight and ${day(nx.date)}, back-to-back` : `${day(left[k].date)}–${day(nx.date)} back-to-back`);
+            k++;
+        }
+        else
+            parts.push(day(left[k].date));
+    }
     const home = left.filter((x) => x.g.home).length;
-    const where = left.length === 1 ? (home ? 'at home' : 'on the road') : home === left.length ? 'all at home' : !home ? 'all on the road' : `${home} at home, ${left.length - home} on the road`;
-    return [
-        { src: 'Yahoo', text: `Next: ${left[0].date === TODAY ? `tonight ${left[0].g.home ? 'vs' : '@'} ${left[0].g.opp}` : gameWord(team, left[0].date)}${rest}.` },
-        { src: 'ESPN', text: `${games(left.length)} left, ${left.map((x) => weekday(x.date)).join(', ')}${b2b > 0 ? `, back-to-back ${weekday(left[b2b - 1].date)}–${weekday(left[b2b].date)}` : ''}; ${where}.` },
-    ];
+    const where = left.length === 1 ? (home ? 'at home' : 'on the road')
+        : home === left.length ? 'all at home' : !home ? 'all on the road' : `${home} at home`;
+    return `${games(left.length)} left (${parts.join(', ')}), ${where}.`;
 }
-const ROLE_SKILL = [['REB', 'rebounds'], ['AST', 'passes'], ['3PM', 'hits threes'], ['STL', 'gets steals'], ['BLK', 'blocks shots']];
-function roleNews(elig, me, base, group) {
+const ROLE_SKILL = [['STL', 'Steals-first'], ['BLK', 'Shot-blocking'], ['AST', 'Pass-first'], ['REB', 'Rebounding'], ['3PM', 'Sharpshooting'], ['PTS', 'Scoring']];
+function roleWord(elig, me, base, tag = '') {
     const kind = elig.includes('C') ? 'big' : elig.every((e) => e === 'PG' || e === 'SG') ? 'guard' : 'wing';
+    const own = ROLE_SKILL.find(([k]) => k !== 'PTS' && new RegExp(`\\s${k.replace('%', '\\%')}$`).test(tag));
+    if (own)
+        return `${own[1]} ${kind}`;
     const avg = (k) => {
         const v = base.map((x) => x[k]).filter((x) => Number.isFinite(x));
         return v.length ? v.reduce((s, x) => s + x, 0) / v.length : NaN;
     };
     const above = (k) => (Number.isFinite(me[k]) && avg(k) > 0 ? me[k] / avg(k) : 0);
-    const does = ROLE_SKILL.map(([k, w]) => ({ w, r: above(k) })).filter((x) => x.r >= 1.15).sort((a, b) => b.r - a.r).slice(0, 2).map((x) => x.w);
-    const scores = above('PTS') >= 1.15;
-    if (!does.length && !Number.isFinite(me.PTS))
-        return [];
-    const all = [...(scores ? ['scores'] : []), ...does];
-    const said = all.length > 1 ? `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}` : all[0];
-    const text = does.length ? `a ${kind} who ${said}` : scores ? `a scoring ${kind}` : `a ${kind}; nothing stands out ${group}`;
-    return [{ src: 'Bleacher Report', text: `Role in this sample: ${text}.` }];
+    const top = ROLE_SKILL.map(([k, w]) => ({ w, r: above(k) })).filter((x) => x.r >= 1.15).sort((a, b) => b.r - a.r)[0];
+    return top ? `${top.w} ${kind}` : `All-round ${kind}`;
 }
-const minutesNews = (mpg) => (!Number.isFinite(mpg) ? [] : [{ src: 'X', text: mpg >= 30 ? 'Minutes: a starter’s load in this sample.' : mpg >= 20 ? 'Minutes: in the rotation in this sample.' : 'Minutes: spot duty in this sample.' }]);
+const minutesWord = (mpg) => (!Number.isFinite(mpg) ? ''
+    : mpg >= 30 ? 'a starter’s minutes' : mpg >= 20 ? 'in the rotation' : 'spot-duty minutes');
 const faLine = (p) => ({ PTS: p.pts, REB: p.reb, AST: p.ast, STL: p.stl, BLK: p.blk, '3PM': p.tpm });
 function faNews(d, p) {
     const all = faPool(d) ?? [];
-    return newsClip([...minutesNews(p.mpg), ...roleNews(p.elig, faLine(p), all.map(faLine), 'among the free agents'), ...(p.team ? scheduleNews(p.team) : [])]);
+    const mins = minutesWord(p.mpg);
+    const role = `${roleWord(p.elig, faLine(p), all.map(faLine))}${mins ? `, ${mins}` : ''} in this sample.`;
+    return newsClip(p.name, [p.team ? scheduleLine(p.team) : '', role].filter(Boolean).join(' '));
 }
-function rosterNews(d, r) {
+function rosterNews(d, st, r, cta, cardCalls = '') {
     if (!r.team)
         return '';
     const lines = d.roster.filter((x) => x.team).map((x) => parseLine(x.line, x.tag));
-    return newsClip([...roleNews(r.elig ?? [r.pos], parseLine(r.line, r.tag), lines, 'on your roster'), ...scheduleNews(r.team)]);
+    const tag = Object.values(DATA).map((x) => x.roster.find((y) => y.name === r.name)?.tag ?? '').find((t) => !/FP$/.test(t)) ?? r.tag;
+    const role = roleWord(r.elig ?? [r.pos], parseLine(r.line, r.tag), lines, tag);
+    const i = syncedSeats(d).indexOf(r.name);
+    const starter = i >= 0 && isStartSlot(slotsOf(d)[i]);
+    const when = (x) => (!x ? 'tonight' : x === TODAY ? 'today' : weekdayLong(x));
+    const off = (x) => !!x && !gameOn(r.team, x);
+    const second = !gamesLeft(r.team).length ? `${role}.`
+        : cta?.verb === 'Bench' ? (off(cta.date) ? `${role} with no game ${when(cta.date)}: bench him.` : `${role}: bench him ${when(cta.date)}.`)
+            : cta?.verb === 'Start' ? `${role} who plays ${when(cta.date)}: start him.`
+                : cta?.verb === 'Move' ? `${role}: PopnBill has a move for him.`
+                    : starter ? `${role}, worth starting every night.` : `${role}, a bench piece this week.`;
+    const act = cta?.attrs.match(/\bdata-(?:run|tmrw|seatback)="[^"]*"/)?.[0];
+    const onCard = !!act && cardCalls.includes(act);
+    return newsClip(r.name, `${scheduleLine(r.team, r.name)} ${second}`, onCard ? null : cta);
 }
 function faClip(d, st, p, own, name) {
     const b = boardOf(d, st);
@@ -7232,14 +7625,23 @@ function faClip(d, st, p, own, name) {
     if (!p.steps.some((s) => s.kind === 'add'))
         return '';
     const { label, meta, team } = planRun(d, p);
+    const forDrop = p.steps.find((s) => s.kind === 'add' && s.name === name)?.drop;
     const why = [...p.steps.map((s) => s.why),
         pts ? 'Points at each player’s average a game.' : 'Field goals and free throws aren’t priced.',
         `Counted on your week as it stands, with your saved moves. ${movesOfLeft(p.moves, b.movesLeft + (own ? p.moves : 0))}`];
+    const unused = (s) => {
+        const until = p.steps.find((x) => x.kind === 'add' && x.date > s.date)?.date ?? '9999';
+        const tm = pool9Team(d, s.name);
+        const avail = s === p.steps.find((x) => x.kind === 'add') ? poolAll(d).find((w) => w.name === s.name)?.from ?? s.date : s.date;
+        const from = avail < s.date ? avail : s.date;
+        return DAYS.filter((x) => x >= from && x < until && gameOn(tm, x) && !s.fills.some((f) => f.date === x));
+    };
+    const unusedWords = (s) => { const u = unused(s); return u.length ? ` (no open slot he fits ${u.map(dayWord).join(', ')})` : ''; };
     const notes = p.steps.flatMap((s) => s.kind === 'start'
         ? [clipNote(`${stepDays(s)} — Play ${p.spot}`, `${p.spot} plays ${dayWord(s.date)}`)]
         : [s.waiver ? clipNote(`When he clears — Drop ${s.drop}`, `Drop ${s.drop} when the claim clears`)
                 : clipNote(`${dayWord(s.date)} — Drop ${s.drop}`, `Drop ${s.drop} ${dayWord(s.date)}`),
-            clipNote(stepNote(s), `Add ${s.name}, who plays ${s.fills.map((f) => dayWord(f.date)).join(', ')}${s.status ? `, ${stepState(s)}` : ''}`)]);
+            clipNote(stepNote(s), `Add ${s.name}, who plays ${s.fills.map((f) => dayWord(f.date)).join(', ')}${unusedWords(s)}${s.status ? `, ${stepState(s)}` : ''}`)]);
     const acts = own
         ? (p.steps.some((s) => s.status === 'saved' || (s.status === 'done' && s.kind === 'start'))
             ? `<button type="button" class="btn sec" data-pwundo="${esc(p.spot)}">${p.steps.some((s) => s.status === 'done' && s.kind === 'add') ? 'Undo the rest' : 'Undo'}</button>` : '')
@@ -7253,6 +7655,7 @@ function faClip(d, st, p, own, name) {
                 <span class="micro">${esc(movesWord(p.moves))}</span>
                 ${infoBtn(st, tip, 'Why this pick-up plan')}
               </div>
+              ${forDrop ? `<p class="pc-pw-for">${esc(forTitle(name, forDrop))}</p>` : ''}
               <ol class="pt-clipboard__notes">${notes.join('')}</ol>
               <p class="pc-pw-net">${planNet(d, p)}</p>
               ${tipHtml(st, tip, why.map((w) => `<p>${esc(w)}</p>`).join(''))}`, own ? 'Your pathway' : 'Pick-up plan')}
@@ -7299,6 +7702,8 @@ function scenarioHtml(d, st) {
     <div class="pc-pw-p pc-pw-clip">
       ${clipBoard(`
             <div class="pc-pw-top"><span class="micro">The move</span><span class="micro">1 move</span></div>
+            ${''}
+            <p class="pc-pw-for">${esc(forTitle(s.sub, drop))}</p>
             <ol class="pt-clipboard__notes">
               ${clipNote(`Thu — Drop ${drop}`, `Drop ${drop} Thursday`)}
               ${clipNote(`${days} — Add ${s.sub}`, `Add ${s.sub}, who plays ${s.days.join(', ')}`)}
@@ -7314,6 +7719,24 @@ const scenarioBand = (d) => faPool(d) ? `
       <button type="button" class="btn link" data-scenario aria-label="See the scenario: a starter is out, his replacement is a free agent">See it</button>
     </div>` : '';
 const lastAdd = (p) => p.steps.filter((s) => s.kind === 'add').pop()?.name;
+const forTitle = (add, drop, il = false) => (il ? `Move ${drop} to IL, add ${add}` : `${add} for ${drop}`);
+const faDropOf = (d, st, name) => faReco(d, st, name)?.p.steps.find((s) => s.kind === 'add' && s.name === name)?.drop;
+function faPick(d, st) {
+    if (!faPool(d))
+        return null;
+    if (d.board === 'pace') {
+        const pp = pointsPick(d, st);
+        const add = pp?.p.steps.find((s) => s.kind === 'add');
+        return pp && add?.drop ? { name: pp.name, drop: add.drop } : null;
+    }
+    const pr = project(d, st);
+    const ranked = d.specialist.options
+        .map((o) => ({ name: o.name, gain: faSim(pr, o.stat, o.team ? gamesLeft(o.team).length : numOf(o.gp)).gain }))
+        .sort((a, b) => b.gain - a.gain);
+    const name = (ranked.find((r) => r.name === st.fa) ?? ranked[0])?.name;
+    const drop = name ? faDropOf(d, st, name) : undefined;
+    return name && drop ? { name, drop } : null;
+}
 function faReco(d, st, name) {
     const b = boardOf(d, st);
     const own = b.plans.find((x) => x.steps.some((s) => s.kind === 'add' && s.name === name));
@@ -7343,15 +7766,20 @@ const stepNote = (s) => `${s.waiver ? `${stepWhat(s)} — plays ${stepDays(s)}` 
 const stepWords = (s) => s.kind === 'add'
     ? (s.waiver
         ? `Claim ${s.name}, dropping ${s.drop} when he clears (plays ${s.fills.map((f) => dayWord(f.date)).join(', ')})`
-        : `Drop ${s.drop} ${dayWord(s.date)} for ${s.name} (plays ${s.fills.map((f) => dayWord(f.date)).join(', ')})`)
+        : s.drop ? `${forTitle(s.name, s.drop)} ${dayWord(s.date)} (plays ${s.fills.map((f) => dayWord(f.date)).join(', ')})`
+            : `Add ${s.name} ${dayWord(s.date)} (plays ${s.fills.map((f) => dayWord(f.date)).join(', ')})`)
     : `Play ${dayWord(s.date)}`;
 const movesWord = (n) => (n ? `${n} move${n === 1 ? '' : 's'}` : 'No move');
-function planNet(d, p) {
+function planNet(d, p, top = 0) {
     const games = `<b>${sgn(p.games, 0)} game${Math.abs(p.games) === 1 ? '' : 's'}</b>`;
     if (d.board === 'pace')
         return `${games} · ${esc(fp(p.line.FP ?? 0))} pts`;
     const order = (d.cats ?? []).map((c) => c.k);
-    const cats = [...p.cats].sort((a, b) => Number(b.to !== b.from) - Number(a.to !== a.from) || order.indexOf(a.k) - order.indexOf(b.k));
+    const rankOf = (c) => (c.to !== c.from ? 0 : c.from !== 'w' ? 1 : 2);
+    const share = (c) => Math.abs(c.d) / Math.max(1, numOf((d.cats ?? []).find((x) => x.k === c.k)?.theirs ?? '1'));
+    const cats = top
+        ? [...p.cats].sort((a, b) => rankOf(a) - rankOf(b) || share(b) - share(a)).slice(0, top)
+        : [...p.cats].sort((a, b) => Number(b.to !== b.from) - Number(a.to !== a.from) || order.indexOf(a.k) - order.indexOf(b.k));
     const flip = (c) => {
         const nm = catName(c.k).toLowerCase();
         return c.from === c.to ? '' : c.to === 'w' ? `, wins ${nm}` : c.to === 't' ? `, ties ${nm}` : `, loses ${nm}`;
@@ -7480,7 +7908,7 @@ const planActs = (d, st, p) => {
     <button type="button" class="btn pri move" data-run="pw:${esc(p.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}">Run it</button>
     <button type="button" class="btn sec" data-pwsave="${esc(p.id)}">Save it</button>`;
 };
-const planLine = (d, p) => `${p.steps.map(stepWords).join(', then ')}. ${planRun(d, p).plain} · ${movesWord(p.moves)}.`;
+const planLine = (d, p, short = false) => `${p.steps.map(stepWords).join(', then ')}. ${short && d.board !== 'pace' ? planNet(d, p, 2).replace(/<[^>]+>/g, '') : planRun(d, p).plain} · ${movesWord(p.moves)}.`;
 function faHold(d, st) {
     if (!d.queue.some((x) => x.fa))
         return () => '';
@@ -7519,6 +7947,58 @@ function alertRow(a, st) {
       </span>
       ${read ? '' : '<i class="al-dot" aria-hidden="true"></i>'}
     </button></li>`;
+}
+const surname = (n) => n.replace(/^[A-Z]\.\s+/, '');
+function runAttrsFor(cards, key) {
+    const html = cards.find((c) => c.key === key)?.html ?? '';
+    const btn = /<button[^>]*\bdata-run="[^"]*"[^>]*>/.exec(html)?.[0];
+    if (!btn)
+        return null;
+    return ['data-run', 'data-label', 'data-meta', 'data-team']
+        .map((k) => new RegExp(`\\b${k}="[^"]*"`).exec(btn)?.[0] ?? '').filter(Boolean).join(' ');
+}
+function newsRow(d, st, a, cards) {
+    const read = isRead(st, a);
+    const who = [a.player, a.team].filter(Boolean).join(' · ');
+    const when = ago(a.at, SAMPLE_NOW, st.tz);
+    const name = a.target.to === 'hot' ? a.target.name : undefined;
+    let key = name ? hotKeyFor(d, st, name) : null;
+    let run = key ? runAttrsFor(cards, key) : null;
+    if (name && !run) {
+        const reco = faReco(d, st, name);
+        const step = reco && !reco.own ? reco.p.steps.find((s) => s.kind === 'add' && s.name === name) : undefined;
+        if (reco && step?.drop) {
+            const { label, meta, team } = planRun(d, reco.p);
+            key = `${name}|${step.drop}`;
+            run = `data-run="pw:${esc(reco.p.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}"`;
+        }
+    }
+    const icon = `<span class="al-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${AL_ICON[a.kind]}</svg></span>`;
+    const dot = read ? '' : '<i class="al-dot" aria-hidden="true"></i>';
+    if (key && run) {
+        const [add, drop] = key.split('|');
+        const chip = forTitle(surname(add), surname(drop));
+        return `
+    <li><button type="button" class="al-row al-${a.kind} news-act${read ? ' read' : ''}" ${run} data-alread="${esc(a.id)}"
+        aria-label="${esc(AL_NAME[a.kind])}${read ? '' : ', unread'}. ${esc(a.text)}${who ? ` ${esc(who)}.` : ''} ${esc(when)}. Move: ${esc(forTitle(add, drop))}.">
+      ${icon}
+      <span class="al-tx">
+        <span class="al-t">${esc(a.text)}</span>
+        <span class="al-m">${who ? `${esc(who)} · ` : ''}${esc(when)}</span>
+        <span class="slab move news-chip" aria-hidden="true">${esc(chip)} →</span>
+      </span>
+      ${dot}
+    </button></li>`;
+    }
+    return `
+    <li><div class="al-row al-${a.kind} news-info${read ? ' read' : ''}">
+      ${icon}
+      <span class="al-tx">
+        <span class="al-t">${esc(a.text)}</span>
+        <span class="al-m">${who ? `${esc(who)} · ` : ''}${esc(when)}</span>
+      </span>
+      ${dot}${read ? '' : '<span class="sr-only">Unread.</span>'}
+    </div></li>`;
 }
 function firstPlan(d, st, next) {
     if (next.kind === 'plan')
@@ -7592,17 +8072,21 @@ function hotCards(d, st, next, movesLeft) {
     const firstAdd = next.kind === 'plan' ? next.p.steps.find((s) => s.kind === 'add') : undefined;
     const planWhy = (p) => [...p.steps.map((s) => s.why),
         d.board === 'pace' ? 'Points at his average a game.' : 'Field goals and free throws aren’t priced.'];
+    const titleOf = (key, t) => {
+        const [add, drop] = (key ?? '').split('|');
+        return add && drop ? esc(forTitle(add, drop)) : moveTitle(esc(t));
+    };
     if (next.kind === 'plan')
         cards.push({ type: 'Move', key: firstAdd ? `${firstAdd.name}|${firstAdd.drop}` : undefined, html: lowerThird({
-                cls: 'hot', tag: 'Move', right: esc(movesWord(next.p.moves)), title: moveTitle(esc(planRun(d, next.p).title)),
-                line: esc(planLine(d, next.p)),
+                cls: 'hot', tag: 'Move', right: esc(movesWord(next.p.moves)), title: titleOf(firstAdd ? `${firstAdd.name}|${firstAdd.drop}` : undefined, planRun(d, next.p).title),
+                line: esc(planLine(d, next.p, true)),
                 info: infoBtn(st, 'move-home', 'Why this move'), tip: tipHtml(st, 'move-home', planWhy(next.p).map((w) => `<p>${esc(w)}</p>`).join('')),
                 actions: planActs(d, st, next.p),
             }) });
     else if (q)
         cards.push({ type: 'Move', key: q.fa ? `${q.fa}|${/drop (.+)$/.exec(q.title)?.[1] ?? ''}` : undefined, html: lowerThird({
                 cls: q.urgency === 'now' ? 'hot' : '',
-                tag: 'Move', right: q.gain ? esc(movesWord(1)) : esc(q.impact), title: moveTitle(esc(q.title)), line: esc(q.gain || q.why),
+                tag: 'Move', right: q.gain ? esc(movesWord(1)) : esc(q.impact), title: titleOf(q.fa ? `${q.fa}|${/drop (.+)$/.exec(q.title)?.[1] ?? ''}` : undefined, q.title), line: esc(q.gain || q.why),
                 ...(q.gain ? { info: infoBtn(st, 'move-home', 'Why this move'), tip: tipBox(st, 'move-home', q.why) } : {}),
                 actions: `
       <button type="button" class="btn pri move" data-run="${esc(q.id)}" data-label="${esc(q.title)}"
@@ -7628,7 +8112,7 @@ function hotCards(d, st, next, movesLeft) {
             d.board === 'pace' ? 'Points at his average a game.' : 'Field goals and free throws aren’t priced.'];
         cards.push({ type: 'Move', key: `${add.name}|${add.drop}`, html: lowerThird({
                 cls: 'hot', tag: 'Move', right: esc(add.waiver ? 'Waivers' : movesWord(p.moves)),
-                title: moveTitle(esc(planRun(d, p).title)), line: esc(planLine(d, p)),
+                title: titleOf(`${add.name}|${add.drop}`, planRun(d, p).title), line: esc(planLine(d, p, true)),
                 info: infoBtn(st, `hot-s${k}`, `Why ${add.name}`), tip: tipHtml(st, `hot-s${k}`, why.map((w) => `<p>${esc(w)}</p>`).join('')),
                 actions: planActs(d, st, p),
             }) });
@@ -7698,20 +8182,30 @@ function homeScreen(d, st) {
     const movesLeft = movesLeftWord(left);
     const move = hotMoves(d, st, next, movesLeft);
     {
-        const score = pace ? scoreCard(d, seeWeek, projRow(d, project(d, st), false) + gamesLeftHtml(d, st, project(d, st))) : detailBlock(d, st, project(d, st), { reset: false, foot: seeWeek, likely: true });
+        const score = pace
+            ? scoreCard(d, seeWeek, projRow(d, project(d, st), false, true, true) + gamesLeftHtml(d, st, project(d, st)), true, true)
+            : detailBlock(d, st, project(d, st), { reset: false, foot: seeWeek, likely: true, home: true });
         const list = inboxOf(d);
-        const rows = list.slice(0, 3).map((a) => alertRow(a, st)).join('');
+        const cards = hotCards(d, st, next, movesLeft);
+        const rows = list.slice(0, 3).map((a) => newsRow(d, st, a, cards)).join('');
         const unread = unreadOf(d, st);
         const allBtn = list.length
             ? `<button type="button" class="hg-all" data-alerts aria-label="See all ${list.length} alerts${unread ? `, ${unread} unread` : ''}">See all ${list.length} →</button>`
             : '';
+        const live = d.roster.filter((r) => LIVE[r.name]).map((r) => `
+      <button type="button" class="hg-live" data-player="${esc(r.name)}" aria-label="Live: ${esc(r.name)}, ${esc(liveText(LIVE[r.name]))}. Open his card">
+        <span class="hg-chip live"><i aria-hidden="true"></i>Live</span>
+        <span class="hg-live-t"><b>${esc(r.name)}</b><span>${esc(liveText(LIVE[r.name]))}</span></span>
+        <span class="hg-live-go" aria-hidden="true">›</span>
+      </button>`).join('');
         return `
     ${head(`${esc(d.league.week)} · ${daysLeft(SAMPLE_NOW, SAMPLE_WEEK.end)} days left`, esc(d.league.name), '', false).replace('class="hm-head"', 'class="hm-head hg-league"')}
     ${draftBanner}
     ${score}
+    ${live}
     ${move}
-    ${secTitle('Alerts', allBtn)}
-    ${rows ? `<ul class="hg-alerts al-list">${rows}</ul>` : `<p class="cp-band foot">No alerts. ${esc(d.name)} only sends one when it changes something on your roster.</p>`}`;
+    ${secTitle(`News ${NEWS_SAMPLE_TAG}`, allBtn)}
+    ${rows ? `<ul class="hg-alerts al-list hg-news">${rows}</ul>` : `<p class="cp-band foot">No news. ${esc(d.name)} only sends an alert when it changes something on your roster.</p>`}`;
     }
 }
 const TEAM_THEMES = [
@@ -7840,14 +8334,14 @@ const CAT_NAME = {
 };
 const catName = (k) => CAT_NAME[k] ?? k;
 const posGroup = (p) => /^(PG|SG|G)$/.test(p) ? 'g' : /^(SF|PF|F)$/.test(p) ? 'f' : p === 'C' ? 'c' : p === 'UT' ? 'u' : 'b';
-function todayChip(team, tz, swap = '') {
+function todayChip(team, tz, swap = '', name = '') {
     const left = gamesLeft(team);
     const g = todaysGame(team);
     if (swap === 'out')
         return `<span class="hg-when">Sits tonight</span>`;
     if (g) {
         if (new Date(g.tip).getTime() <= new Date(SAMPLE_NOW).getTime())
-            return `<span class="hg-chip">Tipped off</span>`;
+            return LIVE[name] ? `<span class="hg-chip live"><i aria-hidden="true"></i>Live</span>` : `<span class="hg-chip">Tipped off</span>`;
         return `<span class="hg-chip on">${swap === 'in' ? 'Starts ' : 'Today '}${esc(clock(g.tip, tz).replace(':00 ', ' '))}</span>`;
     }
     if (!left.length)
@@ -7862,10 +8356,29 @@ const catCells = (pr) => pr.rows.map((c) => {
         ? `<button type="button" class="rs-cat ${c.state}${c.moved ? ' moved' : ''} inplay" data-inplay="${esc(c.k)}" aria-label="${esc(catName(c.k))} are in play: what flips them">${inner}<span class="rs-tag" aria-hidden="true">In play</span></button>`
         : `<span class="rs-cat ${c.state}${c.moved ? ' moved' : ''}">${inner}</span>`;
 }).join('');
-const projRow = (d, pr, reset, now = true) => {
+const projRow = (d, pr, reset, now = true, home = false) => {
     const pace = d.board === 'pace' ? d.pace : undefined;
     const delta = pr.touched
         ? `<span class="slab${pr.gp >= pr.gpBase ? '' : ' panel'}">${pr.gp >= pr.gpBase ? '+' : ''}${pr.gp - pr.gpBase} GP</span>` : '';
+    if (home && pace)
+        return delta ? `<div class="rs-two rs-rec">${delta}</div>` : '';
+    if (home) {
+        const { mine, theirs, ties } = d.score;
+        const tone = (a, b) => (a > b ? 'up' : a < b ? 'down' : '');
+        const proj = pr.record;
+        const projTone = proj !== `${mine}–${theirs}–${ties}` ? (pr.w - pr.l > mine - theirs ? 'up' : 'down') : '';
+        const said = `This week ${mine} categories won, ${theirs} lost, ${ties} tied. Projected ${pr.w}–${pr.l}–${pr.tie}.`;
+        return `
+      <div class="rs-two rs-rec">
+        <div class="rs-col rs-gm rs-gl hg-wlt">
+          <div class="micro">This week</div>
+          <b aria-hidden="true"><span class="${tone(mine, theirs)}">${mine}</span>–<span class="${tone(theirs, mine)}">${theirs}</span>–<span>${ties}</span></b>
+          <span class="hg-proj" aria-hidden="true">Proj. <em class="${projTone}">${esc(proj)}</em></span>
+          <span class="sr-only">${esc(said)}</span>
+        </div>
+        ${delta}
+      </div>`;
+    }
     const recNow = `${d.score.mine}–${d.score.theirs}–${d.score.ties}`;
     const moved = pr.record !== recNow;
     const better = pr.w - pr.l > d.score.mine - d.score.theirs;
@@ -7893,7 +8406,7 @@ function detailBlock(d, st, pr, o) {
     const pace = d.board === 'pace' ? d.pace : undefined;
     return `
     <section class="rs-top">
-      ${projRow(d, pr, o.reset)}
+      ${projRow(d, pr, o.reset, true, o.home)}
       <div class="rs-opp">
         <p class="rs-opp-n"><span class="micro">vs</span>${esc(d.opponent.name)}</p>${gamesLeftHtml(d, st, pr)}
       </div>
@@ -7918,7 +8431,7 @@ function gamesLeftHtml(d, st, pr) {
           <b>${mineAll} <i>vs</i> ${theirsAll} <em class="${edge > 0 ? 'up' : edge < 0 ? 'down' : ''}">(${sign}${Math.abs(edge)})</em></b>
         </div>`;
 }
-function scoreCard(d, right, extra = '', state = true) {
+function scoreCard(d, right, extra = '', state = true, proj = false) {
     const pace = d.board === 'pace' ? d.pace : undefined;
     const gap = pace ? numOf(pace.mine) - numOf(pace.theirs) : d.score.mine - d.score.theirs;
     const stateLabel = gap > 0 ? 'Leading' : gap < 0 ? 'Trailing' : 'Tied';
@@ -7926,17 +8439,19 @@ function scoreCard(d, right, extra = '', state = true) {
     const mineN = pace ? esc(pace.mine) : String(d.score.mine);
     const theirsN = pace ? esc(pace.theirs) : String(d.score.theirs);
     const caption = pace ? 'Points' : `Categories won${d.score.ties ? ` · ${d.score.ties} tied` : ''}`;
-    const team = (cls, name, record, score, ahead) => `
+    const projOf = (p) => (proj && pace && p ? `<span class="hg-proj">Proj. ${esc(p)}</span>` : '');
+    const projSaid = proj && pace ? ` Projected ${pace.projMine} to ${pace.projTheirs}.` : '';
+    const team = (cls, name, record, score, ahead, p) => `
     <div class="hg-team ${cls}">
       <span class="vs-pic" aria-hidden="true">${esc(initials(name))}</span>
       <span class="hg-nm"><b class="vs-nm">${esc(name)}</b><span>Season ${esc(record)}</span></span>
-      <b class="hg-n${ahead > 0 ? ' up' : ahead < 0 ? ' down' : ''}">${score}</b>
+      <span class="hg-sc"><b class="hg-n${ahead > 0 ? ' up' : ahead < 0 ? ' down' : ''}">${score}</b>${projOf(p)}</span>
     </div>`;
     return `
-    <section class="hg-score" aria-label="${esc(me)} ${mineN}, ${esc(d.opponent.name)} ${theirsN}. ${esc(caption)}. ${stateLabel}.">
+    <section class="hg-score" aria-label="${esc(me)} ${mineN}, ${esc(d.opponent.name)} ${theirsN}. ${esc(caption)}. ${stateLabel}.${esc(projSaid)}">
       <div class="hg-score-h"><span class="micro">${pace ? 'Points' : 'Categories won'}</span>${state ? `<span class="slab ${gap > 0 ? 'won' : gap < 0 ? 'lost' : 'panel'}">${stateLabel}</span>` : ''}</div>
-      ${team('me', me, d.league.record, mineN, gap)}
-      ${team('them', d.opponent.name, d.opponent.record, theirsN, -gap)}
+      ${team('me', me, d.league.record, mineN, gap, pace?.projMine)}
+      ${team('them', d.opponent.name, d.opponent.record, theirsN, -gap, pace?.projTheirs)}
       ${(!pace && d.score.ties) || right ? `<div class="hg-score-f"><span>${!pace && d.score.ties ? `${d.score.ties} tied` : ''}</span>${right}</div>` : ''}
       ${extra ? `<div class="hg-score-x">${extra}</div>` : ''}
     </section>`;
@@ -7959,6 +8474,8 @@ function startersOnDay(d, st, x) {
     return seatsOn(d, st, x).filter((n, i) => n && isStartSlot(slots[i]) && playsOnDay(whoOn(d, n)?.team, x)).length;
 }
 const openOnDay = (d, st, x) => slotsOf(d).filter(isStartSlot).length - startersOnDay(d, st, x);
+const dayWd = (x) => `<span class="rs-day-d" aria-hidden="true">${esc(weekday(x))}</span>`;
+const dayNumT = (x) => `<span class="rs-day-n" aria-hidden="true">${esc(dayNum(x))}</span>${x === TODAY ? '<span class="rs-day-t" aria-hidden="true">Today</span>' : ''}`;
 function dayStrip(d, st) {
     const date = rosterDay(st);
     const startersOn = (x) => startersOnDay(d, st, x);
@@ -7966,9 +8483,9 @@ function dayStrip(d, st) {
     const cell = (x) => {
         const on = x === date, today = x === TODAY, past = x < TODAY;
         const n = startersOn(x);
-        const said = `${dayLabel(x)}${today ? ', today' : past ? ', view only' : ''}: ${games(n)} for your starters`;
+        const said = `${today ? 'Today, ' : ''}${dayLabel(x)}${past ? ', view only' : ''}: ${games(n)} for your starters`;
         return `<button type="button" class="rs-day${on ? ' on' : ''}${today ? ' today' : ''}${past ? ' past' : ''}" data-rsday="${x}" aria-pressed="${on}" aria-label="${esc(said)}">
-        <span class="rs-day-d" aria-hidden="true">${esc(weekday(x))}</span><span class="rs-day-n" aria-hidden="true">${esc(dayNum(x))}</span><span class="rs-day-c" aria-hidden="true">${esc(games(n))}</span>
+        ${dayWd(x)}${dayNumT(x)}<span class="rs-day-c" aria-hidden="true">${esc(gms(n))}</span>
       </button>`;
     };
     const past = date < TODAY, isToday = date === TODAY;
@@ -7986,7 +8503,111 @@ function dayStrip(d, st) {
 const activeBtn = () => `<button type="button" class="btn pri move rs-active" data-rsactive>
       <b>Start active players</b><span>for all days this week</span>
     </button>`;
+const seasonOf = (d) => SEASON[d.id === 'pts' ? 'pts' : 'pop'];
+function shownWeek(d, st) {
+    const { first, last } = weekRange(d.id === 'pts' ? 'pts' : 'pop');
+    return Math.min(Math.max(SAMPLE_WEEK.n + st.wkOff, first), last);
+}
+const weekSpan = (n) => { const x = weekDates(n); return `${monthDay(x[0])} – ${monthDay(x[6])}`; };
+const fp1 = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const rec = (r, ties) => `${r.w}–${r.l}${ties ? `–${r.t}` : ''}`;
+function weekNav(d, st) {
+    const n = shownWeek(d, st);
+    const { first, last } = weekRange(d.id === 'pts' ? 'pts' : 'pop');
+    const now = n === SAMPLE_WEEK.n;
+    const state = now ? 'This week' : n < SAMPLE_WEEK.n ? 'Final' : 'Upcoming';
+    const arrow = (k) => {
+        const to = n + k;
+        const off = to < first || to > last;
+        return `<button type="button" class="wn-nav-b" data-wknav="${k}" aria-label="${k < 0 ? 'Previous' : 'Next'} week${off ? '' : `, Week ${to}`}"${off ? ' disabled' : ''}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${k < 0 ? 'M14.5 6 8.5 12l6 6' : 'M9.5 6l6 6-6 6'}"/></svg>
+      </button>`;
+    };
+    return `
+    <nav class="wn-nav" aria-label="Weeks">
+      <div class="wn-pill">
+        ${arrow(-1)}
+        <button type="button" class="wn-pick" data-wkpick aria-haspopup="dialog" aria-label="Week ${n}, ${esc(state)}. Choose a week">Week ${n}</button>
+        ${arrow(1)}
+      </div>
+      <p class="wn-nav-t"><span>${esc(weekSpan(n))}</span><span>${state}</span></p>
+    </nav>
+    ${now ? '' : `<p class="wn-nav-back"><button type="button" class="btn link" data-wknav="0">Back to this week</button></p>`}`;
+}
+function weekList(d, st) {
+    const n = shownWeek(d, st);
+    const { first, last } = weekRange(d.id === 'pts' ? 'pts' : 'pop');
+    const weeks = Array.from({ length: last - first + 1 }, (_, k) => first + k);
+    const tick = '<svg class="wn-li-ok" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    return `
+      <h3>Select week</h3>
+      <ul class="wn-list">
+        ${weeks.map((w) => `<li><button type="button" class="wn-li${w === n ? ' on' : ''}" data-wkgo="${w}"${w === n ? ' aria-current="true"' : ''}>
+          <span class="wn-li-n"><b>Week ${w}</b>${w === SAMPLE_WEEK.n ? '<span>This week</span>' : ''}</span>
+          <span class="wn-li-d">${esc(weekSpan(w))}</span>
+          ${w === n ? tick : ''}
+        </button></li>`).join('')}
+      </ul>`;
+}
+function otherWeek(d, n) {
+    const s = seasonOf(d);
+    const pts = d.board === 'pace';
+    const ties = !pts;
+    if (n < SAMPLE_WEEK.n) {
+        const p = s.past.find((x) => x.n === n);
+        if (!p)
+            return '';
+        const r = weekResult(p);
+        const word = r === 'W' ? 'Won' : r === 'L' ? 'Lost' : 'Tied';
+        const tone = r === 'W' ? 'won' : r === 'L' ? 'lost' : 'panel';
+        const score = p.cats ? rec(catScore(p.cats), true) : `${fp1(p.mine ?? 0)} – ${fp1(p.theirs ?? 0)}`;
+        const margin = p.cats ? '' : ` (${fp((p.mine ?? 0) - (p.theirs ?? 0))})`;
+        const said = p.cats
+            ? `${word} against ${p.opp}, ${catScore(p.cats).w} categories won, ${catScore(p.cats).l} lost, ${catScore(p.cats).t} tied`
+            : `${word} against ${p.opp}, ${fp1(p.mine ?? 0)} to ${fp1(p.theirs ?? 0)}`;
+        const cells = p.cats ? `
+      <ul class="wn-cats" aria-label="Categories">
+        ${[...p.cats].map((c, i) => `<li class="wn-c ${c === 'w' ? 'won' : c === 'l' ? 'lost' : 'tied'}"><b>${esc(CAT_ORDER[i])}</b><span>${c === 'w' ? 'Won' : c === 'l' ? 'Lost' : 'Tied'}</span></li>`).join('')}
+      </ul>` : '';
+        return `
+    <section class="cp-band wn-week" aria-label="Week ${n} final">
+      <p class="wn-res"><span class="slab ${tone}">${word}</span><b class="wn-score" aria-hidden="true">${esc(score)}${esc(margin)}</b><span class="sr-only">${esc(said)}</span></p>
+      <p class="wn-opp"><span class="micro">vs</span> ${esc(p.opp)}</p>
+      ${cells}
+      <p class="wn-rec">Record after Week ${n}: <b>${rec(recordAfter(s, n), ties)}</b></p>
+    </section>
+    <p class="guard wn-why">Week ${n} is over: view only. Past lineups aren’t kept in this sample.</p>`;
+    }
+    const f = s.next.find((x) => x.n === n);
+    if (!f)
+        return '';
+    const dates = weekDates(n);
+    const mine = f.games.reduce((a, b) => a + b, 0);
+    const proj = 'w' in f.proj
+        ? `<b>${rec(f.proj, true)}</b>`
+        : `<b>${esc(f.proj.mine.toLocaleString('en-US'))} – ${esc(f.proj.theirs.toLocaleString('en-US'))}</b> (${esc(sgn(f.proj.mine - f.proj.theirs, 0))})`;
+    const tile = (x, k) => `
+        <li class="rs-day wn-day" aria-label="${esc(`${dayLabel(x)}: ${games(f.games[k])} for your starters`)}">
+          <span class="rs-day-d" aria-hidden="true">${esc(weekday(x))}</span><span class="rs-day-n" aria-hidden="true">${esc(dayNum(x))}</span><span class="rs-day-c" aria-hidden="true">${esc(gms(f.games[k]))}</span>
+        </li>`;
+    return `
+    <section class="cp-band wn-week" aria-label="Week ${n}, upcoming">
+      <p class="wn-res"><span class="slab panel">Upcoming</span><span class="wn-proj">Projected ${proj}</span></p>
+      <p class="wn-opp"><span class="micro">vs</span> ${esc(f.opp)}</p>
+      <p class="wn-rec">Starts ${mine} vs ${f.theirGames} (${esc(sgn(mine - f.theirGames, 0))})</p>
+    </section>
+    <section class="rs-days wn-days" aria-label="Games per day, Week ${n}">
+      <ul class="rs-days-list">${dates.map(tile).join('')}</ul>
+    </section>
+    <p class="guard wn-why">No moves yet: Week ${n} starts ${esc(dayLabel(dates[0]))}. Run it, Save it and the lineup open that day.</p>`;
+}
 function rosterScreen(d, st) {
+    const wkN = shownWeek(d, st);
+    if (wkN !== SAMPLE_WEEK.n)
+        return `
+    ${headQuiet(`${esc(d.league.platform)} · ${esc(d.league.name)}`, 'Roster')}
+    ${weekNav(d, st)}
+    ${otherWeek(d, wkN)}`;
     const pr = project(d, st);
     const pace = d.board === 'pace' ? d.pace : undefined;
     const slots = slotsOf(d);
@@ -8022,8 +8643,9 @@ function rosterScreen(d, st) {
             ? `<span class="rs-nm">
           <b>${esc(r.name)} ${elig}</b>
           <span>${fa ? `Added in your pathway` : `${esc(r.line)} · <em class="v1">${esc(r.tag)}</em>`}</span>
+          ${isToday && LIVE[r.name] ? `<span class="rs-live">${esc(liveText(LIVE[r.name]))}</span>` : ''}
         </span>
-        <span class="hg-today">${isToday ? todayChip(r.team, st.tz, swap) : dayChip(r.team, date)}</span>
+        <span class="hg-today">${isToday ? todayChip(r.team, st.tz, swap, r.name) : dayChip(r.team, date)}</span>
         ${note ? MINI_CLIP : ''}`
             : `<span class="rs-nm"><b>Empty</b></span>`;
         const open = !!r && !fa;
@@ -8057,6 +8679,8 @@ function rosterScreen(d, st) {
     </section>` : '';
     return `
     ${headQuiet(`${esc(d.league.platform)} · ${esc(d.league.name)}`, 'Roster', weekChip(d, st))}
+
+    ${weekNav(d, st)}
 
     ${pace ? '' : rosterTop}
 
@@ -8184,9 +8808,11 @@ const segGroup = (label, buttons) => `
 function marketScreen(d, st) {
     const header = headQuiet(`${esc(d.league.platform)}${faPool(d) ? ' · Instant moves' : ' waivers'} · ${movesLeftWord(nextMove(d, st).left)}`, 'Free agents', faLegend(d));
     const sp = d.specialist;
-    const sorting = !!spSort(d, sp.chips[0]?.k ?? '');
+    const recos = recoChips(d);
+    const sorting = !!faPool(d);
     const sortKey = faSortOf(d, st).key;
-    const cat = (sorting ? sp.chips.find((c) => spSort(d, c.k) === sortKey)?.k : null) ?? st.spCat ?? sp.picked;
+    const cat = (sorting ? recos.find((c) => spSort(d, c.k) === sortKey)?.k : null)
+        ?? (recos.some((c) => c.k === st.spCat) ? st.spCat : null) ?? recos[0]?.k ?? sp.picked;
     const pressed = (k) => (sorting ? spSort(d, k) === sortKey : k === cat);
     const pr = project(d, st);
     const sim = (o) => faSim(pr, o.stat, o.team ? gamesLeft(o.team).length : numOf(o.gp));
@@ -8223,13 +8849,14 @@ function marketScreen(d, st) {
     const ptsFa = ptsPick ? faPool(d)?.find((x) => x.name === ptsPick.name) : undefined;
     const ptsAdd = ptsPick?.p.steps.find((s) => s.kind === 'add');
     const sim1 = ptsPick && ptsAdd ? {
-        name: ptsPick.name,
+        name: ptsPick.name, drop: ptsAdd.drop,
         strip: { was: String(pr.gp), now: String(pr.gp + ptsPick.p.games), unit: 'starts left', gain: `${sgn(ptsPick.p.games, 0)} GP`,
             line: `Fills your open slots on ${ptsAdd.fills.map((f) => dayLabel(f.date)).join(' and ')}: about ${(ptsPick.p.line.FP ?? 0).toFixed(1)} fantasy points.` },
-        meta: [`For ${ptsAdd.drop}`, ptsFa && Number.isFinite(ptsFa.own) ? `${ptsFa.own}% rostered` : '', gamesShort(ptsFa?.team)].filter(Boolean).join(' · '),
+        meta: [ptsFa && Number.isFinite(ptsFa.own) ? `${ptsFa.own}% rostered` : '', gamesShort(ptsFa?.team)].filter(Boolean).join(' · '),
     }
         : d.board === 'pace' && faPool(d) ? null
-            : top && strip ? { name: top.o.name, strip, meta: `${top.o.cost} · ${top.o.own} · ${top.o.team ? gamesShort(top.o.team) : top.o.gp}` } : null;
+            : top && strip ? { name: top.o.name, drop: faDropOf(d, st, top.o.name), strip, meta: `${top.o.cost} · ${top.o.own} · ${top.o.team ? gamesShort(top.o.team) : top.o.gp}` } : null;
+    const pickHead = sim1 ? (sim1.drop ? forTitle(sim1.name, sim1.drop) : `Add ${sim1.name}`) : '';
     const verdict = ptsPick && chip?.k === 'GP'
         ? `Buying games is the quickest gain this week: ${ptsPick.name}, above, is the best one.`
         : chip?.verdict || sp.intro;
@@ -8242,9 +8869,9 @@ function marketScreen(d, st) {
     ${faPool(d) ? secTitle(FA_MAIN, '') : ''}
 
     ${''}
-    <section class="fa-sim fa-one" aria-label="${esc(sim1 ? `If you add ${sim1.name}` : d.board === 'pace' ? 'What to shop for' : 'Categories in play')}">
+    <section class="fa-sim fa-one" aria-label="${esc(sim1 ? pickHead : sorting ? 'Our reco' : d.board === 'pace' ? 'What to shop for' : 'Our reco')}">
       ${sim1 ? `
-      <div class="bug-h"><span>If you add ${esc(sim1.name)}</span></div>
+      <div class="bug-h"><span>${esc(pickHead)}</span></div>
       <div class="fa-sim-p">
         <div class="fa-sim-b">
           <span class="was">${esc(sim1.strip.was)}</span>
@@ -8257,11 +8884,11 @@ function marketScreen(d, st) {
         <p class="fa-meta">${esc(sim1.meta)}</p>
       </div>` : ''}
       <div class="fa-one-in">
-        ${d.board === 'pace' ? '' : '<p class="micro fa-one-k">In play</p>'}
-        <div class="fa-cats" role="group" aria-label="${d.board === 'pace' ? 'What to shop for' : sorting ? 'Categories in play: pick one to sort the free agents by it' : 'Categories in play: pick one to shop for'}">
-          ${sp.chips.map((c) => {
+        ${sorting ? '<p class="micro fa-one-k" id="fa-reco-k">Our reco</p>' : d.board === 'pace' ? '' : '<p class="micro fa-one-k">Our reco</p>'}
+        <div class="fa-cats${sorting ? ' fa-reco' : ''}" role="group" ${sorting ? 'aria-labelledby="fa-reco-k"' : `aria-label="${d.board === 'pace' ? 'What to shop for' : 'Our reco: pick one to shop for'}"`}>
+          ${(sorting ? recos : sp.chips).map((c) => {
         const on = pressed(c.k);
-        const said = sorting ? `${c.k}, ${catName(c.k).toLowerCase()}, ${c.need}. ${on ? `Sorted ${faDesc(sortKey, st.faRev) ? 'high to low' : 'low to high'}. ` : ''}Sort the free agents by it` : '';
+        const said = sorting ? `Our reco: ${c.k}, ${(FA_COLS[faId(d)].find((x) => x.k === spSort(d, c.k))?.said ?? catName(c.k)).toLowerCase()}, ${c.need}. ${on ? `Sorted ${faDesc(sortKey, st.faRev) ? 'high to low' : 'low to high'}. ` : ''}Sort the free agents by it` : '';
         return `
           <button type="button" class="fa-cat${on ? ' on' : ''}" data-sp="${esc(c.k)}" aria-pressed="${on}"${said ? ` aria-label="${esc(said)}"` : ''}>
             <b>${esc(c.k)}</b><span>${esc(c.need)}</span>
@@ -8314,13 +8941,17 @@ function marketScreen(d, st) {
 }
 const faPool = (d) => d.id === 'pop' || d.id === 'pts' ? FREE_AGENTS[d.id] : null;
 const faId = (d) => (d.id === 'pts' ? 'pts' : 'pop');
-const SP_COL = { PTS: 'pts', REB: 'reb', AST: 'ast', STL: 'stl', BLK: 'blk', '3PM': 'tpm', 'FG%': 'fgp', 'FT%': 'ftp', TO: 'to' };
+const SP_COL = { PTS: 'pts', REB: 'reb', AST: 'ast', STL: 'stl', BLK: 'blk', '3PM': 'tpm', 'FG%': 'fgp', 'FT%': 'ftp', TO: 'to', GP: 'gp' };
 function spSort(d, k) {
-    const pool = faPool(d);
-    if (!pool)
+    if (!faPool(d))
         return null;
-    const cols = FA_COLS[faId(d)].map((c) => c.k);
-    return d.specialist.chips.every((c) => cols.includes(SP_COL[c.k])) ? SP_COL[k] ?? null : null;
+    const col = SP_COL[k];
+    return col && FA_COLS[faId(d)].some((c) => c.k === col) ? col : null;
+}
+function recoChips(d) {
+    const sp = d.specialist;
+    const needs = d.board === 'pace' ? sp.chips.filter((c) => c.tone === 'go').map((c) => c.k) : weakCats(faId(d));
+    return sp.chips.filter((c) => needs.includes(c.k) && spSort(d, c.k)).slice(0, 2);
 }
 const FA_COLS = {
     pts: [
@@ -8401,9 +9032,9 @@ function faDays(d, st) {
     const day = faDayOf(st);
     const cell = (x) => {
         const on = x === day, today = x === TODAY, n = openOnDay(d, st, x);
-        const said = `${dayLabel(x)}${today ? ', today' : ''}: ${n} open slot${n === 1 ? '' : 's'}. Show free agents who play that day`;
+        const said = `${today ? 'Today, ' : ''}${dayLabel(x)}: ${n} open slot${n === 1 ? '' : 's'}. Show free agents who play that day`;
         return `<button type="button" class="rs-day${on ? ' on' : ''}${today ? ' today' : ''}" data-faday="${x}" aria-pressed="${on}" aria-label="${esc(said)}">
-        <span class="rs-day-d" aria-hidden="true">${esc(weekday(x))}</span><span class="rs-day-n" aria-hidden="true">${esc(dayNum(x))}</span><span class="rs-day-c" aria-hidden="true">${n} open</span>
+        ${dayWd(x)}${dayNumT(x)}<span class="rs-day-c" aria-hidden="true">${n} open</span>
       </button>`;
     };
     const plays = day ? faRows(d, { ...st, faPos: null, faMin: 0 }).length : 0;
@@ -8451,8 +9082,8 @@ function faList(d, st) {
     };
     return `
     <div class="fa-flt">
-      <div class="slabs fa-chips" role="group" aria-label="Position">
-        ${chip('data-fapos', '', !st.faPos, 'All', 'All positions')}${POSITIONS.map((x) => chip('data-fapos', x, st.faPos === x, x)).join('')}
+      <div class="slabs fa-chips fa-pos-chips" role="group" aria-label="Position">
+        ${chip('data-fapos', '', !st.faPos, 'All', 'All positions')}${POSITIONS.map((x) => chip('data-fapos', x, st.faPos === x, x, x === 'G' ? 'G, guards: PG or SG' : x === 'F' ? 'F, forwards: SF or PF' : '')).join('')}
       </div>
       <div class="fa-flt-r">
         <span class="fa-flt-l" id="fa-gl">Games this week</span>
@@ -8777,6 +9408,11 @@ function savedRows(d, st) {
               ${item ? `data-meta="${moveMeta(item.cost, item.impact)}"` : ''}>Run it</button></div>`;
     }).join('');
 }
+async function askCoach(text) {
+    void text;
+    return null;
+}
+const ASK_STUB = 'Got it. The coach will answer in the app; this prototype doesn’t answer free questions yet.';
 function coachScreen(d, st) {
     const losing = (d.cats ?? []).filter((c) => c.state === 'l');
     const prompts = [
@@ -8786,6 +9422,7 @@ function coachScreen(d, st) {
     ];
     const asked = st.asked.filter((k) => k.startsWith(`${d.id}:`)).map((k) => k.slice(d.id.length + 1));
     const open = prompts.filter((p) => !asked.includes(p));
+    const talk = st.talk.filter((m) => m.k === d.id);
     const q = d.queue[0];
     const { left, next } = nextMove(d, st);
     const pick = pickHot(d, st);
@@ -8831,15 +9468,16 @@ function coachScreen(d, st) {
         }) : ''}`).join('')}
     </div>
 
-    ${asked.length ? `
+    ${talk.length ? `
     <div class="chat as-ans">
-      ${asked.map((a) => {
-        const r = askAnswer(d, st, a);
+      ${talk.map((m) => {
+        const r = m.typed ? (m.a === undefined ? null : [m.a]) : askAnswer(d, st, m.q);
         return `
-        <div class="msg me"><div class="bub">${esc(a)}</div></div>
-        ${r.map((p, i) => `<div class="msg coach${i === 0 ? ' ans" tabindex="-1' : ''}"><div class="bub">${esc(p)}</div></div>`).join('')}`;
+        <div class="msg me"><div class="bub">${esc(m.q)}</div></div>
+        ${r ? r.map((p, i) => `<div class="msg coach${i === 0 && !m.typed ? ' ans" tabindex="-1' : ''}${m.typed ? ' typed' : ''}"><div class="bub">${esc(p)}</div></div>`).join('')
+            : '<div class="msg coach typed"><div class="bub" aria-label="The coach is answering">…</div></div>'}`;
     }).join('')}
-      ${linkInChat ? '' : hotLink}
+      ${!asked.length || linkInChat ? '' : hotLink}
     </div>` : ''}
 
     ${open.length ? `
