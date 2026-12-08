@@ -3714,6 +3714,138 @@ html:root .cp-app .hm-arw:focus-visible, html:root .cp-app .hm-dot:focus-visible
 }
 
 
+html:root .cp-app .vt { display: flex; flex-direction: column; gap: 8px; }
+html:root .cp-app .vt > .sec-title { margin: 0; }
+html:root .cp-app .vt > .sec-title h2 .news-tag { white-space: nowrap; }
+html:root .cp-app .vt-box {
+  display: flex; flex-direction: column; gap: 12px; padding: 14px;
+  background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line);
+}
+html:root .cp-app .vt-ask { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: center; }
+html:root .cp-app .vt-av {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--pt-ground); box-shadow: inset 0 0 0 1px var(--pt-line);
+  font: 700 16px/1 var(--type-text); color: var(--pt-text);
+}
+html:root .cp-app .vt-ask p { display: flex; flex-direction: column; gap: 2px; margin: 0; min-width: 0; }
+html:root .cp-app .vt-ask b { font: 500 12px/16px var(--type-label); letter-spacing: .06em; text-transform: uppercase; color: var(--pt-text-2); }
+html:root .cp-app .vt-ask span { font: 600 16px/22px var(--type-text); color: var(--pt-text); }
+html:root .cp-app .vt-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  transition: transform .22s var(--pt-ease);
+}
+html:root .cp-app .vt-card.drag { transition: none; cursor: grabbing; }
+html:root .cp-app.cp-app .vt-side {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  min-width: 0; min-height: 44px; padding: 12px 10px; overflow: hidden;
+  border: 1px solid var(--pt-line); background: var(--pt-ground); color: var(--pt-text);
+  text-align: left; cursor: pointer;
+}
+html:root .cp-app.cp-app .vt-side.vt-b { align-items: flex-end; text-align: right; }
+html:root .cp-app .vt-side:hover .vt-nm { text-decoration: underline; text-underline-offset: 3px; }
+html:root .cp-app .vt-side:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+html:root .cp-app .vt-nm {
+  font: 400 20px/22px var(--type-display); letter-spacing: .01em; text-transform: uppercase;
+  overflow-wrap: anywhere; color: var(--pt-text);
+}
+html:root .cp-app :is(.vt-meta, .vt-next) { font: 400 12px/16px var(--type-text); color: var(--pt-text-2); }
+html:root .cp-app .vt-proj { display: flex; flex-direction: column; margin-top: auto; padding-top: 6px; }
+html:root .cp-app.cp-app .vt-b .vt-proj { align-items: flex-end; }
+html:root .cp-app .vt-proj b { font: 400 26px/28px var(--type-display); color: var(--pt-text); white-space: nowrap; }
+html:root .cp-app .vt-proj i { font: 500 12px/16px var(--type-label); font-style: normal; letter-spacing: .02em; color: var(--pt-text-2); }
+
+html:root .cp-app.cp-app .vt-side.on,
+html:root .cp-app .vt-card[data-lean="a"] .vt-a,
+html:root .cp-app .vt-card[data-lean="b"] .vt-b { border-color: var(--pt-win); box-shadow: inset 0 0 0 1px var(--pt-win); }
+html:root .cp-app .vt-side.off :is(.vt-nm, .vt-proj b) { color: var(--pt-text-2); }
+
+html:root .cp-app.cp-app .vt-side.on :is(.vt-meta, .vt-next) { display: none; }
+html:root .cp-app .vt-stamp {
+  position: relative; align-self: stretch; margin: 6px -4px 2px;
+  display: flex; align-items: center; justify-content: center; gap: 3px;
+  padding: 5px 6px; transform: rotate(-4deg);
+  background: var(--pt-win); color: var(--pt-on-win); box-shadow: 0 0 0 2px var(--pt-ground);
+  font: 400 14px/16px var(--type-display); letter-spacing: .02em; text-transform: uppercase; text-align: center;
+  pointer-events: none;
+}
+html:root .cp-app .vt-stamp svg { flex: 0 0 auto; }
+html:root .cp-app .vt-or {
+  position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line);
+  font: 600 12px/1 var(--type-text); color: var(--pt-text-2); pointer-events: none;
+}
+html:root .cp-app .vt-hint { margin: 0; font: 400 14px/20px var(--type-text); color: var(--pt-text-2); text-align: center; }
+html:root .cp-app .vt-res { display: flex; flex-direction: column; gap: 8px; }
+html:root .cp-app .vt-res-h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+html:root .cp-app .vt-r { display: flex; flex-direction: column; margin: 0; min-width: 0; }
+html:root .cp-app .vt-rb { align-items: flex-end; text-align: right; }
+html:root .cp-app .vt-r b { font: 400 28px/30px var(--type-display); color: var(--pt-text); }
+html:root .cp-app .vt-r.on b { color: var(--pt-win); }
+html:root .cp-app .vt-r span { font: 600 14px/20px var(--type-text); color: var(--pt-text); overflow-wrap: anywhere; }
+html:root .cp-app .vt-r span svg { display: inline-block; vertical-align: -3px; color: var(--pt-win); }
+html:root .cp-app .vt-r i { font: 400 12px/16px var(--type-text); font-style: normal; color: var(--pt-text-2); }
+html:root .cp-app .vt-bar { display: flex; gap: 2px; height: 12px; }
+html:root .cp-app .vt-bar span { display: block; height: 100%; min-width: 2px; background: var(--pt-text-2); }
+html:root .cp-app .vt-bar span:first-child { background: var(--pt-text); }
+html:root .cp-app .vt-bar.voted-a span:first-child,
+html:root .cp-app .vt-bar.voted-b span:last-child { background: var(--pt-win); }
+html:root .cp-app .vt-bar.voted-b span:first-child { background: var(--pt-text-2); }
+html:root .cp-app .vt-tot { margin: 0; font: 400 12px/16px var(--type-text); color: var(--pt-text-2); text-align: center; }
+html:root .cp-app .vt-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+html:root .cp-app .vt-count { font: 600 14px/20px var(--type-text); color: var(--pt-text); white-space: nowrap; }
+html:root .cp-app .vt-acts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+html:root .cp-app.cp-app .vt-acts .btn { width: 100%; min-height: 44px; padding: 10px 8px; white-space: normal; text-align: center; }
+html:root .cp-app .cp-sheet .vt-soon { margin: 12px 0 16px; font: 400 16px/24px var(--type-text); color: var(--pt-text); }
+@media (prefers-reduced-motion: reduce) {
+  html:root .cp-app .vt-card { transition: none; }
+}
+
+
+html:root .cp-app .nh-h {
+  margin: 14px 0 6px; font: 500 12px/16px var(--type-label); letter-spacing: .06em;
+  text-transform: uppercase; color: var(--pt-text-2);
+}
+html:root .cp-app .nh-list {
+  display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none;
+  background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line);
+}
+html:root .cp-app .nh-list > li + li { border-top: 1px solid var(--pt-line); }
+html:root .cp-app.cp-app .nh-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px;
+  width: 100%; min-height: 44px; padding: 12px 14px; border: 0; background: none;
+  color: var(--pt-text); text-align: left; cursor: pointer;
+}
+html:root .cp-app .nh-row:hover .nh-t { text-decoration: underline; text-underline-offset: 3px; }
+html:root .cp-app .nh-row:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
+html:root .cp-app .nh-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+html:root .cp-app .nh-t { font: 400 16px/20px var(--type-display); letter-spacing: .02em; text-transform: uppercase; }
+html:root .cp-app .nh-m { font: 400 12px/16px var(--type-text); color: var(--pt-text-2); }
+html:root .cp-app .nh-tag { padding: 2px 8px; box-shadow: inset 0 0 0 1px currentColor; }
+
+
+html:root .cp-app .pn { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+html:root .cp-app .cp-sheet .pn-h {
+  margin: 0; font: 400 24px/28px var(--type-display); letter-spacing: .01em; text-transform: uppercase; color: var(--pt-text);
+}
+html:root .cp-app .pn-h:focus { outline: none; }
+html:root .cp-app .pn-h:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+html:root .cp-app .pn-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 12px 14px;
+  background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line);
+}
+html:root .cp-app .pn-tag { align-self: flex-start; margin-bottom: 4px; padding: 2px 8px; box-shadow: inset 0 0 0 1px currentColor; }
+html:root .cp-app .cp-sheet .pn-hl {
+  margin: 0; font: 400 19px/22px var(--type-display); letter-spacing: .02em; text-transform: uppercase; color: var(--pt-text);
+}
+html:root .cp-app .pn-meta { margin: 0; font: 400 12px/16px var(--type-text); color: var(--pt-text-2); }
+html:root .cp-app .pn-body { margin: 6px 0 0; font: 400 15px/21px var(--type-text); color: var(--pt-text); }
+html:root .cp-app .pn-take { margin: 6px 0 0; font: 400 15px/21px var(--type-text); color: var(--pt-text-2); }
+html:root .cp-app .pn-take b { font-weight: 600; color: var(--pt-text); }
+html:root .cp-app .pn-none { margin: 0; font: 400 14px/20px var(--type-text); color: var(--pt-text-2); }
+
+
 
 @media (max-width: 599px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
   html:root .pt-stage {
@@ -5101,6 +5233,63 @@ const weekRange = (id) => ({
     last: Math.max(...SEASON[id].next.map((p) => p.n)),
 });
 
+const SAMPLE_POLLS = [
+    { id: 'poll-g', asker: 'Nora', q: 'Who should I start at G this week?', a: 'J. Suggs', b: 'P. Pritchard', votes: [1184, 937] },
+    { id: 'poll-c', asker: 'Theo', q: 'Who should I start at C this week?', a: 'O. Okongwu', b: 'D. Sharpe', votes: [1530, 402] },
+    { id: 'poll-f', asker: 'Sam', q: 'Who should I start at F this week?', a: 'M. Porter Jr.', b: 'J. Johnson', votes: [2210, 2391] },
+    { id: 'poll-ut', asker: 'Ilyes', q: 'Who should I start at UTIL tonight?', a: 'S. Curry', b: 'M. Bridges', votes: [3402, 689] },
+];
+const POLL_FULL_NAMES = {
+    'D. Garland': 'Darius Garland',
+    'A. Simons': 'Anfernee Simons',
+    'M. Bridges': 'Mikal Bridges',
+    'J. Johnson': 'Jalen Johnson',
+    'V. Wembanyama': 'Victor Wembanyama',
+    'J. Suggs': 'Jalen Suggs',
+    'M. Porter Jr.': 'Michael Porter Jr.',
+    'S. Curry': 'Stephen Curry',
+    'A. Gordon': 'Aaron Gordon',
+    'P. Pritchard': 'Payton Pritchard',
+    'C. Braun': 'Christian Braun',
+    'O. Okongwu': 'Onyeka Okongwu',
+};
+
+const NEWS_SAMPLE_SOURCE = 'PopnBill sample';
+const NEWS_IS_SAMPLE = true;
+const newsItem = (time, headline, body, take) => ({ headline, time, source: NEWS_SAMPLE_SOURCE, body, take });
+const SAMPLE_PLAYER_NEWS = {
+    'D. Garland': [
+        newsItem('2027-01-05T23:05:00-05:00', 'Back from toe soreness', 'Garland returned Tuesday in Orlando after missing two games with a sore right toe. He played with no minutes limit.', 'Treat him as a full-go starter again. The Clippers play Thursday and Saturday: start him both nights.'),
+        newsItem('2027-01-02T18:00:00-05:00', 'Sits with toe soreness', 'Garland will miss the Clippers’ next two games with soreness in his right toe.', 'Use a bench guard while he’s out. He should be back early in Week 12.'),
+    ],
+    'A. Simons': [
+        newsItem('2027-01-06T14:20:00-05:00', 'Probable tonight (left ankle)', 'Simons is listed as probable for tonight’s home game against Oklahoma City with a mild left ankle sprain. He took part in the morning shootaround.', 'Expect him to play, so keep him in tonight. Philadelphia is off Thursday, then plays Friday and Sunday.'),
+    ],
+    'J. Johnson': [
+        newsItem('2027-01-05T10:30:00-05:00', 'Cleared after hip bruise', 'Johnson left Monday’s game in Philadelphia late with a bruised right hip. He was cleared the next morning and is expected to play Tuesday in Charlotte.', 'No lingering issue. After Tuesday, Atlanta plays Thursday and Sunday: keep him in your lineup both days.'),
+    ],
+    'V. Wembanyama': [
+        newsItem('2027-01-06T12:45:00-05:00', 'Minutes limit lifted', 'San Antonio says Wembanyama no longer has a minutes limit, three weeks after he came back from a left calf strain.', 'More minutes means more of everything he gives you. After tonight he plays Friday and Sunday: start him every game.'),
+    ],
+    'J. Suggs': [
+        newsItem('2027-01-06T16:10:00-05:00', 'Questionable Thursday (back)', 'Suggs is questionable for Thursday’s home game against Cleveland with lower-back tightness.', 'Orlando plays three more times this week. Keep him in, and check again before Thursday’s tip-off: if he sits, a bench guard can take that night.'),
+    ],
+    'M. Porter Jr.': [
+        newsItem('2027-01-06T13:00:00-05:00', 'Off the injury report', 'Porter Jr. is cleared for tonight’s home game against Utah after back spasms kept him out of Tuesday’s practice.', 'Brooklyn plays tonight, Thursday and Saturday. Start him all three.'),
+    ],
+    'S. Curry': [
+        newsItem('2027-01-05T18:30:00-05:00', 'No rest night this week', 'Golden State says Curry will play both ends of the back-to-back: Wednesday against New York and Thursday against Detroit.', 'Golden State plays Wednesday, Thursday and Saturday. Start him in all three.'),
+    ],
+    'A. Gordon': [
+        newsItem('2027-01-05T17:00:00-05:00', 'Back at practice (hamstring)', 'Gordon was a full participant in Tuesday’s practice, but Denver plans to keep his minutes down on Thursday in Charlotte.', 'Fewer minutes for a player already on your bench: he’s the one to drop when you pick someone up.'),
+    ],
+};
+async function getPlayerNews(playerId) {
+    return (SAMPLE_PLAYER_NEWS[playerId] ?? []).map((x) => ({ ...x }));
+}
+
+
+
 
 
 
@@ -5220,6 +5409,9 @@ function initialState(opts) {
         weekView: 'total',
         savedOpen: false,
         hotIdx: 0,
+        pollIdx: 0,
+        pollVote: {},
+        pollShow: {},
         asked: [],
         talk: [],
         drafted: false,
@@ -5623,6 +5815,41 @@ function mount(root, opts = {}) {
         if (hg) {
             const w = hg.dataset.hotgo;
             setHot(w === 'prev' ? st.hotIdx - 1 : w === 'next' ? st.hotIdx + 1 : Number(w), hotMotion());
+            return;
+        }
+        const vote = t.closest('[data-vote]');
+        if (vote) {
+            castVote(vote.dataset.vote === 'b' ? 'b' : 'a');
+            return;
+        }
+        const pgo = t.closest('[data-pollgo]');
+        if (pgo) {
+            goPoll(pgo.dataset.pollgo === 'prev' ? -1 : 1);
+            return;
+        }
+        if (t.closest('[data-pollshow]')) {
+            const d = DATA[st.coach];
+            const p = SAMPLE_POLLS[pollIndex(st)];
+            const show = !(st.pollShow[p.id] ?? !!st.pollVote[p.id]);
+            st.pollShow[p.id] = show;
+            render(true);
+            focusOn('[data-pollshow]');
+            if (show) {
+                const c = pollCount(p, st.pollVote[p.id]);
+                sayPoll(`Results: ${pollSide(d, p.a, 'a')?.full} ${c.pa}%, ${pollSide(d, p.b, 'b')?.full} ${c.pb}%, ${c.total.toLocaleString('en-US')} votes.`);
+            }
+            else
+                sayPoll('Results hidden.');
+            return;
+        }
+        if (t.closest('[data-pollask]')) {
+            openAsk();
+            return;
+        }
+        const pnews = t.closest('[data-pnews]');
+        if (pnews) {
+            st.tip = null;
+            openPlayer(pnews.dataset.pnews, true);
             return;
         }
         const info = t.closest('[data-info]');
@@ -6377,7 +6604,7 @@ function mount(root, opts = {}) {
     document.addEventListener('keydown', onKey, { signal: ac.signal });
     let opener = null;
     let refocus = null;
-    const TWIN_ATTRS = ['data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fapos', 'data-famin', 'data-faday', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-trk', 'data-info', 'data-wkpick'];
+    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fapos', 'data-famin', 'data-faday', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-trk', 'data-info', 'data-wkpick'];
     const twinOf = (el) => {
         const a = TWIN_ATTRS.find((n) => el.hasAttribute(n));
         return a ? `[${a}="${CSS.escape(el.getAttribute(a) || '')}"]` : '';
@@ -6496,12 +6723,65 @@ function mount(root, opts = {}) {
         [sh.scrollTop, box.scrollTop] = y;
         (sel && box.querySelector(`[${sel.name}="${CSS.escape(sel.value)}"]`) || box.querySelector('h3'))?.focus({ preventScroll: true });
     }
-    function openPlayer(name) {
+    function openPlayer(name, atNews = false) {
         const html = playerHtml(name);
         if (!html)
             return;
         cardOf = name;
         openSheet(html, 'player');
+        if (!NEWS_CACHE.has(name))
+            void loadNews([name]).then(() => { if (cardOf === name)
+                refreshPlayer(); });
+        if (atNews)
+            toPlayerNews();
+    }
+    function toPlayerNews() {
+        const h = $('.cp-sheet-b').querySelector('#pn-h');
+        if (!h)
+            return;
+        for (const sc of [$('.cp-sheet-b'), $('.cp-sheet')]) {
+            if (sc.scrollHeight <= sc.clientHeight + 1)
+                continue;
+            const k = sc.getBoundingClientRect().height / (sc.offsetHeight || 1) || 1;
+            sc.scrollTop += (h.getBoundingClientRect().top - sc.getBoundingClientRect().top) / k - 12;
+            break;
+        }
+        h.focus({ preventScroll: true });
+    }
+    function castVote(k) {
+        const d = DATA[st.coach];
+        const p = SAMPLE_POLLS[pollIndex(st)];
+        const s = pollSide(d, k === 'a' ? p.a : p.b, k);
+        st.pollVote[p.id] = k;
+        delete st.pollShow[p.id];
+        render(true);
+        focusOn(`[data-vote="${k}"]`);
+        const c = pollCount(p, k);
+        const A = pollSide(d, p.a, 'a'), B = pollSide(d, p.b, 'b');
+        sayPoll(`Start ${s?.full ?? ''}. Results: ${A?.full} ${c.pa}%, ${B?.full} ${c.pb}%, ${c.total.toLocaleString('en-US')} votes.`);
+    }
+    function sayPoll(text) {
+        const el = $('[data-pollive]');
+        el.textContent = '';
+        setTimeout(() => { el.textContent = text; }, 60);
+    }
+    function goPoll(step) {
+        const n = SAMPLE_POLLS.length;
+        const i = Math.min(n - 1, Math.max(0, pollIndex(st) + step));
+        if (i === pollIndex(st))
+            return;
+        st.pollIdx = i;
+        render(true);
+        focusOn(`[data-pollgo="${step < 0 ? 'prev' : 'next'}"]:not([disabled])`) || focusOn(`[data-pollgo="${step < 0 ? 'next' : 'prev'}"]`);
+        const p = SAMPLE_POLLS[i];
+        sayPoll(`Poll ${i + 1} of ${n}. ${p.asker} asks: ${p.q}`);
+    }
+    function openAsk() {
+        openSheet(`
+      <h3>Ask the league</h3>
+      <p class="sub">Coming soon</p>
+      <p class="vt-soon">You’ll post your own “Who would you start?” and see what your league mates pick. It isn’t in this prototype yet.</p>
+      <div class="rs"><button type="button" class="btn sec" data-closesheet>Close</button></div>`, 'ask');
     }
     let faOf = null;
     function openFa(name) {
@@ -6600,6 +6880,7 @@ function mount(root, opts = {}) {
       ${call.html}
       ${dc.html}
       ${pw.html || rosterNews(d, st, r, past ? null : newsCta(call.html + dc.html), call.html + dc.html)}
+      ${newsCards(r.name, st.tz)}
       <details class="pc-more">
         <summary><span class="micro">His week</span><span class="pc-more-n">${esc(gms(r.gp))} left</span></summary>
         <div class="recap">
@@ -7072,6 +7353,65 @@ function mount(root, opts = {}) {
     };
     root.addEventListener('pointerup', pushRelease);
     root.addEventListener('pointercancel', pushRelease);
+    let vd = null;
+    let voteSwiped = 0;
+    root.addEventListener('pointerdown', (e) => {
+        const el = e.target.closest('[data-vtcard]');
+        if (!el || !e.isPrimary || e.button > 0)
+            return;
+        const k = el.getBoundingClientRect().width / (el.offsetWidth || 1) || 1;
+        vd = { id: e.pointerId, x0: e.clientX, y0: e.clientY, k, dx: 0, t: e.timeStamp, v: 0, on: false, el };
+    }, { signal: ac.signal });
+    root.addEventListener('pointermove', (e) => {
+        if (!vd || e.pointerId !== vd.id)
+            return;
+        const dx = (e.clientX - vd.x0) / vd.k, dy = (e.clientY - vd.y0) / vd.k;
+        if (!vd.on) {
+            if (Math.abs(dx) < 8) {
+                if (Math.abs(dy) > 8)
+                    vd = null;
+                return;
+            }
+            if (Math.abs(dx) < Math.abs(dy)) {
+                vd = null;
+                return;
+            }
+            vd.on = true;
+            try {
+                vd.el.setPointerCapture(e.pointerId);
+            }
+            catch { }
+            vd.el.classList.add('drag');
+        }
+        vd.v = (dx - vd.dx) / Math.max(1, e.timeStamp - vd.t);
+        vd.dx = dx;
+        vd.t = e.timeStamp;
+        vd.el.style.transform = reduceMotion() ? `translateX(${dx}px)` : `translateX(${dx}px) rotate(${Math.max(-6, Math.min(6, dx / 24))}deg)`;
+        vd.el.dataset.lean = dx < 0 ? 'a' : 'b';
+    }, { signal: ac.signal });
+    const voteRelease = (e) => {
+        if (!vd || e.pointerId !== vd.id)
+            return;
+        const g = vd;
+        vd = null;
+        if (!g.on)
+            return;
+        voteSwiped = Date.now();
+        g.el.classList.remove('drag');
+        g.el.style.transform = '';
+        delete g.el.dataset.lean;
+        const flick = Math.abs(g.v) > 0.5 && e.timeStamp - g.t < 120 && Math.abs(g.dx) > 24;
+        if (e.type !== 'pointercancel' && (Math.abs(g.dx) > g.el.offsetWidth * 0.25 || flick))
+            castVote(g.dx < 0 ? 'a' : 'b');
+    };
+    root.addEventListener('pointerup', voteRelease, { signal: ac.signal });
+    root.addEventListener('pointercancel', voteRelease, { signal: ac.signal });
+    root.addEventListener('click', (e) => {
+        if (Date.now() - voteSwiped < 400 && e.target.closest('[data-vtcard]')) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+        }
+    }, { capture: true, signal: ac.signal });
     root.addEventListener('click', (e) => {
         if (Date.now() - pushSwiped < 400 && e.target.closest('.cp-push')) {
             e.preventDefault();
@@ -7095,6 +7435,12 @@ function mount(root, opts = {}) {
       <div class="rs"><button type="button" class="btn pri" data-closesheet>Done</button></div>`);
     }
     render();
+    void loadNews(Object.values(DATA).flatMap((x) => x.roster.map((r) => r.name))).then((got) => {
+        if (!got || ac.signal.aborted)
+            return;
+        render(true);
+        refreshPlayer();
+    });
     let wt;
     if (opts.welcome && welcomeDue())
         wt = setTimeout(openWelcome, 450);
@@ -7150,6 +7496,7 @@ const shell = () => `
   <div class="cp-sheet" role="dialog" aria-modal="true" aria-label="Confirm move" inert><div class="grab"></div><div class="cp-sheet-b"></div></div>
   <div class="cp-toast" role="status" aria-live="polite"></div>
   <p class="sr-only" aria-live="polite" data-wklive></p>
+  <p class="sr-only" aria-live="polite" data-pollive></p>
   <button type="button" class="cp-push" data-pushopen hidden></button>`;
 const PUSH_MARK = `<svg viewBox="0 0 275 265" fill="none" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
     <path stroke="#2E9BFF" d="M107.656 198.75H182.188C212 198.75 227.734 177.219 227.734 149.062V103.516"/>
@@ -7549,7 +7896,7 @@ function newsClip(name, summary, cta = null) {
               <div class="pc-pw-top"><span class="micro">News summary</span><span class="slab panel pc-news-tag" title="Written by PopnBill from the real schedule and our sample numbers">Sample</span></div>
               <p class="pc-news-s">${esc(summary)}</p>
               ${cta ? `<div class="pc-news-act"><button type="button" class="btn pri${cta.move ? ' move' : ''} pc-news-cta" ${cta.attrs}>${esc(cta.text.replace(/\s*→$/, ''))} →</button></div>` : ''}
-              <p class="pc-news-src">Sources: ${NEWS_SOURCES.map(([s, full, url]) => `<a href="${esc(url(name))}" target="_blank" rel="noopener" aria-label="${esc(`${full}${s === 'X' ? `, posts about ${name}` : ', NBA'} (opens in a new tab)`)}">${esc(s)}</a>`).join('<i aria-hidden="true">·</i>')}</p>`, said, 'pc-news-b')}
+              ${NEWS_IS_SAMPLE ? '' : `<p class="pc-news-src">Sources: ${NEWS_SOURCES.map(([s, full, url]) => `<a href="${esc(url(name))}" target="_blank" rel="noopener" aria-label="${esc(`${full}${s === 'X' ? `, posts about ${name}` : ', NBA'} (opens in a new tab)`)}">${esc(s)}</a>`).join('<i aria-hidden="true">·</i>')}</p>`}`, said, 'pc-news-b')}
       </div>`;
 }
 const dayGap = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
@@ -8000,6 +8347,146 @@ function newsRow(d, st, a, cards) {
       ${dot}${read ? '' : '<span class="sr-only">Unread.</span>'}
     </div></li>`;
 }
+const NEWS_CACHE = new Map();
+function loadNews(ids) {
+    const want = [...new Set(ids)].filter((id) => !NEWS_CACHE.has(id));
+    if (!want.length)
+        return Promise.resolve(false);
+    return Promise.all(want.map((id) => getPlayerNews(id).then((x) => { NEWS_CACHE.set(id, x); }, () => { NEWS_CACHE.set(id, []); }))).then(() => true);
+}
+const NEWS_CARD_TAG = 'Sample — not real news';
+function newsCards(name, tz) {
+    const items = NEWS_CACHE.get(name);
+    const card = (x) => `
+        <article class="pn-card">
+          <span class="slab panel pn-tag">${esc(NEWS_CARD_TAG)}</span>
+          <h5 class="pn-hl">${esc(x.headline)}</h5>
+          <p class="pn-meta">${esc(ago(x.time, SAMPLE_NOW, tz))} · ${esc(x.source)}</p>
+          <p class="pn-body">${esc(x.body)}</p>
+          <p class="pn-take"><b>Coach’s take:</b> ${esc(x.take)}</p>
+        </article>`;
+    return `
+      <section class="pn" aria-labelledby="pn-h" data-pnfor="${esc(name)}">
+        <h4 class="pn-h" id="pn-h" tabindex="-1">News</h4>
+        ${!items ? '<p class="pn-none">Loading news…</p>'
+        : !items.length ? '<p class="pn-none">No news on him in this sample.</p>'
+            : items.map(card).join('')}
+      </section>`;
+}
+const HOME_HEADLINES = 4;
+function homeHeadlines(d, st) {
+    const rows = d.roster
+        .map((r) => ({ r, x: NEWS_CACHE.get(r.name)?.[0] }))
+        .filter((h) => !!h.x)
+        .sort((a, b) => Date.parse(b.x.time) - Date.parse(a.x.time))
+        .slice(0, HOME_HEADLINES);
+    if (!rows.length)
+        return '';
+    return `
+    <h3 class="micro nh-h">Your players</h3>
+    <ul class="nh-list">${rows.map(({ r, x }) => {
+        const when = ago(x.time, SAMPLE_NOW, st.tz);
+        return `
+      <li><button type="button" class="nh-row" data-pnews="${esc(r.name)}"
+          aria-label="${esc(`${x.headline}. ${r.name}, ${when}. Sample, not real news. Opens his card at News.`)}">
+        <span class="nh-tx"><span class="nh-t">${esc(x.headline)}</span><span class="nh-m">${esc(r.name)} · ${esc(when)}</span></span>
+        <span class="slab panel nh-tag" aria-hidden="true">Sample</span>
+      </button></li>`;
+    }).join('')}
+    </ul>`;
+}
+function pollSide(d, short, k) {
+    const r = FIRST_ROSTER.get(`${d.id}:${short}`);
+    const p = FIRST_FA.get(`${faId(d)}:${short}`);
+    const team = r?.team ?? p?.team;
+    if (!team)
+        return null;
+    const full = p?.full ?? POLL_FULL_NAMES[short] ?? short;
+    const pos = (r?.elig ?? p?.elig ?? [r?.pos ?? '']).join(', ');
+    const left = gamesLeft(team);
+    const g = left[0];
+    const day = g ? (ymd(g.tip, ET) === TODAY ? 'Tonight' : weekday(ymd(g.tip, ET))) : '';
+    const next = g ? `${day} ${g.home ? 'vs' : '@'} ${g.opp}` : 'No game left';
+    const pts = d.board === 'pace';
+    let proj, projLabel, projSay;
+    if (pts) {
+        const fp = p ? (p.fpts ?? fptsOf(p)) : numOf(r?.tag ?? '');
+        proj = fp.toFixed(1);
+        projLabel = 'Proj. FP / gm';
+        projSay = `${proj} fantasy points a game`;
+    }
+    else {
+        const l = r ? parseLine(r.line, r.tag) : { PTS: p.pts, REB: p.reb, AST: p.ast };
+        const n = (x) => String(Math.round(x ?? 0));
+        proj = `${n(l.PTS)}·${n(l.REB)}·${n(l.AST)}`;
+        projLabel = 'Proj. pts·reb·ast';
+        projSay = `${n(l.PTS)} points, ${n(l.REB)} rebounds, ${n(l.AST)} assists a game`;
+    }
+    return { k, short, full, pos, team, next, gp: left.length, proj, projLabel, projSay };
+}
+const pollIndex = (st) => Math.min(Math.max(0, st.pollIdx), SAMPLE_POLLS.length - 1);
+function pollCount(p, mine) {
+    const a = p.votes[0] + (mine === 'a' ? 1 : 0), b = p.votes[1] + (mine === 'b' ? 1 : 0);
+    const pa = Math.round((a * 100) / (a + b));
+    return { a, b, total: a + b, pa, pb: 100 - pa };
+}
+const CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function voteCard(d, st) {
+    const n = SAMPLE_POLLS.length;
+    const i = pollIndex(st);
+    const p = SAMPLE_POLLS[i];
+    const A = pollSide(d, p.a, 'a'), B = pollSide(d, p.b, 'b');
+    if (!A || !B)
+        return '';
+    const mine = st.pollVote[p.id];
+    const show = st.pollShow[p.id] ?? !!mine;
+    const c = pollCount(p, mine);
+    const num = (x) => x.toLocaleString('en-US');
+    const side = (s) => `
+        <button type="button" class="vt-side vt-${s.k}${mine === s.k ? ' on' : mine ? ' off' : ''}" data-vote="${s.k}" aria-pressed="${mine === s.k}"
+            aria-label="${esc(`Start ${s.full}. ${s.pos}, ${s.team}. Next: ${s.next}, ${games(s.gp)} left. Projected ${s.projSay}.`)}">
+          <span class="vt-nm">${esc(s.full)}</span>
+          <span class="vt-meta">${esc(s.pos)} · ${esc(s.team)}</span>
+          <span class="vt-next">Next: ${esc(s.next)}</span>
+          ${mine === s.k ? `<span class="vt-stamp" aria-hidden="true">${CHECK}Start ${esc(s.full)}</span>` : ''}
+          <span class="vt-proj"><b>${esc(s.proj)}</b><i>${esc(s.projLabel)}</i></span>
+        </button>`;
+    const res = show ? `
+      <div class="vt-res">
+        <div class="vt-res-h">
+          <p class="vt-r vt-ra${mine === 'a' ? ' on' : ''}"><b>${c.pa}%</b><span>${esc(A.full)}${mine === 'a' ? ` ${CHECK}<span class="sr-only">, your pick</span>` : ''}</span><i>${num(c.a)} votes</i></p>
+          <p class="vt-r vt-rb${mine === 'b' ? ' on' : ''}"><b>${c.pb}%</b><span>${esc(B.full)}${mine === 'b' ? ` ${CHECK}<span class="sr-only">, your pick</span>` : ''}</span><i>${num(c.b)} votes</i></p>
+        </div>
+        <div class="vt-bar${mine ? ` voted-${mine}` : ''}" aria-hidden="true"><span style="width:${c.pa}%"></span><span style="width:${c.pb}%"></span></div>
+        <p class="vt-tot">${num(c.total)} votes${mine ? '' : ' · you haven’t voted'}</p>
+      </div>`
+        : `<p class="vt-hint">Tap a player, or swipe the card toward the one you’d start.</p>`;
+    return `
+    <section class="vt" aria-labelledby="vt-h" data-poll="${esc(p.id)}">
+      <div class="sec-title"><h2 id="vt-h">Who would you start? <span class="slab panel news-tag">Sample poll</span></h2></div>
+      <div class="vt-box">
+        <div class="vt-ask">
+          <span class="vt-av" aria-hidden="true">${esc(p.asker.slice(0, 1))}</span>
+          <p><b>${esc(p.asker)} asks…</b><span>${esc(p.q)}</span></p>
+        </div>
+        <div class="vt-card" data-vtcard role="group" aria-label="${esc(`${p.q} ${A.full} or ${B.full}`)}">
+          ${side(A)}
+          <span class="vt-or" aria-hidden="true">or</span>
+          ${side(B)}
+        </div>
+        ${res}
+        <div class="vt-nav">
+          <button type="button" class="hm-arw" data-pollgo="prev" aria-label="Previous poll"${i === 0 ? ' disabled' : ''}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span class="vt-count"><span aria-hidden="true">${i + 1} / ${n}</span><span class="sr-only">Poll ${i + 1} of ${n}</span></span>
+          <button type="button" class="hm-arw" data-pollgo="next" aria-label="Next poll"${i === n - 1 ? ' disabled' : ''}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="vt-acts">
+          <button type="button" class="btn sec" data-pollshow aria-pressed="${show}">${show ? 'Hide results' : 'See results'}</button>
+          <button type="button" class="btn sec" data-pollask>Ask the league</button>
+        </div>
+      </div>
+    </section>`;
+}
 function firstPlan(d, st, next) {
     if (next.kind === 'plan')
         return next.p;
@@ -8188,6 +8675,7 @@ function homeScreen(d, st) {
         const list = inboxOf(d);
         const cards = hotCards(d, st, next, movesLeft);
         const rows = list.slice(0, 3).map((a) => newsRow(d, st, a, cards)).join('');
+        const heads = homeHeadlines(d, st);
         const unread = unreadOf(d, st);
         const allBtn = list.length
             ? `<button type="button" class="hg-all" data-alerts aria-label="See all ${list.length} alerts${unread ? `, ${unread} unread` : ''}">See all ${list.length} →</button>`
@@ -8204,8 +8692,12 @@ function homeScreen(d, st) {
     ${score}
     ${live}
     ${move}
+    ${''}
+    ${voteCard(d, st)}
     ${secTitle(`News ${NEWS_SAMPLE_TAG}`, allBtn)}
-    ${rows ? `<ul class="hg-alerts al-list hg-news">${rows}</ul>` : `<p class="cp-band foot">No news. ${esc(d.name)} only sends an alert when it changes something on your roster.</p>`}`;
+    ${''}
+    ${rows ? `<ul class="hg-alerts al-list hg-news">${rows}</ul>` : heads ? '' : `<p class="cp-band foot">No news. ${esc(d.name)} only sends an alert when it changes something on your roster.</p>`}
+    ${heads}`;
     }
 }
 const TEAM_THEMES = [
