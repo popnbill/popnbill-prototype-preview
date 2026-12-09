@@ -3138,6 +3138,17 @@ html:root .cp-app .cp-push {
 }
 html:root .cp-app .cp-push.on { transform: none; }
 
+html:root .cp-app .cp-push { top: var(--cp-push-top, 8px); padding-right: 52px; }
+html:root .cp-app .cp-push-x {
+  position: absolute; z-index: 71; top: var(--cp-push-top, 8px); right: 8px;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 0 18px 0 12px; background: transparent; cursor: pointer;
+  color: var(--pt-text-2); font: 400 22px/1 var(--type-text);
+}
+html:root .cp-app .cp-push-x:hover { color: var(--pt-text); }
+html:root .cp-app .cp-push-x:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -4px; }
+html:root .cp-app .cp-push.drag + .cp-push-x, html:root .cp-app .cp-push:not(.on) + .cp-push-x { visibility: hidden; }
+
 html:root .cp-app .cp-push { touch-action: none; user-select: none; -webkit-user-select: none; }
 html:root .cp-app .cp-push.drag { transition: none; cursor: grabbing; }
 html:root .cp-app .cp-push:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
@@ -3163,66 +3174,91 @@ html:root .cp-app .fa-saved > span:first-child { color: var(--pt-text); font-wei
 html:root .cp-app .fa-saved .btn.link { display: inline-flex; align-items: center; min-height: 44px; }
 
 html:root .cp-app .fa-mark { margin: 0 0 0 8px; vertical-align: 3px; }
-
-
 html:root .cp-app { --fa-blue: var(--pt-move); --fa-label: var(--pt-text-2); }
 html:root .cp-app[data-theme="light"] { --fa-blue: #0B63C4; }
-
-
 html:root .cp-app .fa-legend { display: inline-flex; align-items: center; gap: 6px; color: var(--pt-text-2); white-space: nowrap; }
 html:root .cp-app .fa-legend i { width: 3px; height: 16px; background: var(--pt-move); }
-
-
 html:root .cp-app .fa-days .rs-days-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 html:root .cp-app .fa-days .rs-day { min-height: 60px; }
-
-
-html:root .cp-app .fa-flt { display: flex; flex-direction: column; gap: 4px; }
-html:root .cp-app .fa-chips { gap: 6px; flex-wrap: nowrap; }
-html:root .cp-app .fa-chips .slab {
-  position: relative; cursor: pointer; border: 0; min-width: 40px; height: 30px; margin: 7px 0;
-  justify-content: center; padding: 0 10px;
+html:root .cp-app .hm-kicker:has(.fa-live) { overflow: visible; white-space: normal; }
+html:root .cp-app .fa-live { display: inline-flex; align-items: center; gap: 8px; margin: 0 2px 0 6px; vertical-align: middle; }
+html:root .cp-app .fa-live .cp-info { text-transform: none; letter-spacing: 0; }
+html:root .cp-app .hm-quiet + .cp-tip { margin-top: 8px; }
+html:root .cp-app .hm-quiet + .cp-tip .rs { margin-top: 10px; }
+html:root .cp-app .fa-needs { display: flex; align-items: center; gap: 4px; min-height: 44px; }
+html:root .cp-app .fa-needs-b {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: 0; padding: 0;
+  background: none; border: 0; color: var(--pt-text); cursor: pointer; text-align: left;
 }
-
-html:root .cp-app .fa-chips .slab::before { content: ''; position: absolute; inset: -7px 0; }
-html:root .cp-app .fa-chips .slab.panel { box-shadow: inset 0 0 0 1px var(--pt-line); }
-html:root .cp-app .fa-chips .slab:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
-
-@container cp-app (max-width: 429px) {
-  html:root .cp-app .fa-pos-chips { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 6px; row-gap: 0; }
+html:root .cp-app p.fa-needs-b { cursor: default; }
+html:root .cp-app .fa-needs-k { color: var(--pt-text-2); }
+html:root .cp-app .fa-needs-b b { font-weight: 700; }
+html:root .cp-app .fa-needs-b i { font-style: normal; color: var(--pt-text-2); }
+html:root .cp-app button.fa-needs-b:hover b { text-decoration: underline; text-underline-offset: 3px; }
+html:root .cp-app .fa-needs-b:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+html:root .cp-app .fa-needs-e { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+html:root .cp-app .fa-flt { display: flex; flex-direction: column; gap: 0; }
+html:root .cp-app .fa-pills {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 -16px; padding: 0 16px; overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: none; scroll-padding-inline: 16px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%);
 }
-html:root .cp-app .fa-flt-r { display: flex; align-items: center; gap: 10px; min-height: 44px; }
-
-html:root .cp-app .fa-flt-r .fa-chips { padding-right: 2px; }
-html:root .cp-app .fa-flt-l { color: var(--pt-text-2); white-space: nowrap; }
-html:root .cp-app .fa-sortrow .fa-count { margin-left: auto; color: var(--pt-text-2); white-space: nowrap; }
-html:root .cp-app .fa-sortrow .slab { position: relative; cursor: pointer; border: 0; height: 30px; padding: 0 10px; }
-html:root .cp-app .fa-sortrow .slab::before { content: ''; position: absolute; inset: -7px 0; }
-html:root .cp-app .fa-sortrow .slab.panel { box-shadow: inset 0 0 0 1px var(--pt-line); }
-
-html:root .cp-app .fa-sortrow .cp-info::after { inset: -12px; }
-
-
+html:root .cp-app .fa-pills::-webkit-scrollbar { display: none; }
+html:root .cp-app .fa-pills::after { content: ''; flex: 0 0 12px; }
+html:root .cp-app .fa-pg { display: flex; gap: 8px; flex: none; }
+html:root .cp-app :is(.fa-pill, .fa-seg2-b) {
+  position: relative; isolation: isolate; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 44px; height: 44px; margin: 0; padding: 0 14px;
+  background: none; border: 0; border-radius: 999px; color: var(--pt-text); cursor: pointer; white-space: nowrap;
+}
+html:root .cp-app :is(.fa-pill, .fa-seg2)::before {
+  content: ''; position: absolute; inset: 5px 0; z-index: -1; border-radius: 999px;
+  background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line);
+}
+html:root .cp-app .fa-pill:hover::before { box-shadow: inset 0 0 0 1px var(--pt-text-2); }
+html:root .cp-app .fa-pill.on { color: var(--pt-on-slab); }
+html:root .cp-app .fa-pill.on::before { background: var(--pt-slab); box-shadow: none; }
+html:root .cp-app :is(.fa-pill, .fa-seg2-b):focus-visible { outline: 2px solid var(--pt-text); outline-offset: -3px; }
+html:root .cp-app .fa-tg-star { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+html:root .cp-app .fa-pill.on .fa-tg-star { fill: currentColor; }
+html:root .cp-app .fa-bdg {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-right: -6px; padding: 0 6px;
+  border-radius: 999px; background: var(--pt-text); color: var(--pt-panel);
+}
+html:root .cp-app .fa-pill.on .fa-bdg { background: var(--pt-on-slab); color: var(--pt-slab); }
+html:root .cp-app .fa-seg2 { position: relative; isolation: isolate; flex: none; display: inline-flex; align-items: center; height: 44px; padding: 0 3px; }
+html:root .cp-app .fa-seg2-b { padding: 0 10px; }
+html:root .cp-app .fa-seg2-b::before { content: ''; position: absolute; inset: 8px 0; z-index: -1; border-radius: 999px; }
+html:root .cp-app .fa-seg2-b:hover::before { background: color-mix(in srgb, var(--pt-text) 8%, transparent); }
+html:root .cp-app .fa-seg2-b.on { color: var(--pt-on-slab); }
+html:root .cp-app .fa-seg2-b.on::before { background: var(--pt-slab); }
+html:root .cp-app .fa-seg2-l { padding: 0 2px 0 11px; color: var(--pt-text-2); white-space: nowrap; }
+html:root .cp-app .fa-cnt { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+html:root .cp-app .fa-cnt .fa-count { color: var(--pt-text-2); }
+html:root .cp-app .fa-clear {
+  display: inline-flex; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; margin-right: -4px; padding: 0 4px;
+  background: none; border: 0; color: var(--pt-text); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+html:root .cp-app .fa-clear:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
 html:root .cp-app .fa-wrap {
   overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin;
   background: var(--pt-panel); border: 1px solid var(--pt-line);
-
   padding-bottom: 6px;
 }
 html:root .cp-app .fa-wrap:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
-
 html:root .cp-app .fa-tbl {
   border-collapse: separate; border-spacing: 0; table-layout: auto;
   width: max-content; min-width: 100%;
 }
 html:root .cp-app .fa-tbl .fa-pos { width: 54px; }
 html:root .cp-app .fa-tbl .fa-tm { width: 44px; }
-
 html:root .cp-app .fa-tbl.fa-pts .fa-n { width: 64px; }
 html:root .cp-app .fa-tbl.fa-pts .fa-n:nth-last-child(2) { width: 44px; }
 html:root .cp-app .fa-tbl.fa-pts .fa-n:last-child { width: 46px; }
 html:root .cp-app .fa-tbl.fa-pop .fa-n { width: 50px; }
-
 html:root .cp-app .fa-tbl :is(th, td) {
   height: 44px; padding: 0 4px; border-bottom: 1px solid var(--pt-line);
   text-align: left; vertical-align: middle; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -3232,8 +3268,6 @@ html:root .cp-app .fa-tbl tbody tr:last-child :is(th, td) { border-bottom: 0; }
 html:root .cp-app .fa-tbl .fa-n { text-align: right; font-variant-numeric: tabular-nums; }
 html:root .cp-app .fa-tbl :is(.fa-pos, .fa-tm) { color: var(--pt-text-2); }
 html:root .cp-app .fa-tbl td.fa-n.on { font-weight: 700; background: color-mix(in srgb, var(--pt-move) 9%, transparent); }
-
-
 html:root .cp-app .fa-tbl thead th {
   color: var(--fa-label); border-bottom: 1px solid var(--pt-text); text-transform: uppercase; letter-spacing: .04em;
 }
@@ -3246,73 +3280,86 @@ html:root .cp-app .fa-th {
 html:root .cp-app .fa-th:hover { color: var(--pt-text); }
 html:root .cp-app .fa-th:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
 html:root .cp-app .fa-tbl thead th.on { color: var(--fa-blue); }
-
 html:root .cp-app .fa-th i { font-style: normal; font-size: 9px; display: inline-block; width: 12px; text-align: center; flex: none; }
-
 html:root .cp-app .fa-th i.fa-srt { opacity: .6; }
-
-
 html:root .cp-app .fa-tbl .fa-pl {
   position: sticky; left: 0; z-index: 1; background: var(--pt-panel);
   box-shadow: inset -1px 0 0 var(--pt-line), -1px 0 0 var(--pt-panel);
 }
 html:root .cp-app .fa-tbl thead .fa-pl { z-index: 2; }
-
 html:root .cp-app .fa-tr.top .fa-pl { box-shadow: inset 3px 0 0 var(--pt-move), inset -1px 0 0 var(--pt-line), -1px 0 0 var(--pt-panel); }
 html:root .cp-app .fa-nm {
   display: block; width: max-content; min-width: 100%; min-height: 44px; padding: 0; text-align: left;
   background: none; border: 0; color: var(--pt-text); cursor: pointer;
   white-space: nowrap;
-
   max-width: 184px; overflow: hidden; text-overflow: ellipsis;
 }
 html:root .cp-app .fa-tr:hover .fa-nm { text-decoration: underline; text-underline-offset: 3px; }
 html:root .cp-app .fa-nm:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
 html:root .cp-app .fa-tr { cursor: pointer; }
-
 html:root .cp-app .fa-tr:has(.fa-st) .fa-nm { min-height: 28px; padding-top: 6px; }
-
 html:root .cp-app .fa-tr:has(.fa-st) .fa-nm:focus-visible { outline: 0; }
 html:root .cp-app .fa-tbl th.fa-pl:has(> .fa-nm:focus-visible) { outline: 2px solid var(--pt-text); outline-offset: -2px; }
 html:root .cp-app .fa-st { display: flex; align-items: center; min-height: 0; margin-top: -4px; }
 html:root .cp-app .fa-st .fa-saved { align-self: auto; }
 html:root .cp-app .fa-st .fa-mark { margin: 0 0 8px; }
-
 html:root .cp-app .fa-saved .btn.link { min-width: 44px; justify-content: center; }
-
-
+html:root .cp-app .fa-tbl .fa-pl.has-star { padding-left: 44px; }
+html:root .cp-app .fa-tbl .fa-pl .cp-star.cp-star {
+  position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: 0; z-index: 1;
+}
+html:root .cp-app .fa-tbl .fa-pl .cp-star svg { width: 20px; height: 20px; }
+html:root .cp-app .fa-tbl .fa-pl .fa-st { width: 0; min-width: 100%; flex-wrap: wrap; gap: 4px; white-space: normal; }
+html:root .cp-app .fa-tbl .fa-pl .fa-st:has(.fa-tag) { margin-top: 2px; padding-bottom: 8px; }
+html:root .cp-app .fa-st .fa-tag ~ .fa-mark { margin: 0; }
+html:root .cp-app .fa-tbl .fa-tr:has(.fa-st) .fa-nm::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; }
+html:root .cp-app .fa-tbl .fa-tr:has(.fa-st) .fa-pl.has-star .fa-nm::before { left: 44px; }
+html:root .cp-app .fa-tbl .fa-pl .fa-st { position: relative; z-index: 1; pointer-events: none; }
+html:root .cp-app .fa-tbl .fa-pl .fa-st :is(button, a) { pointer-events: auto; }
+html:root .cp-app .fa-tbl .fa-pl .cp-star.cp-star { z-index: 2; }
+html:root .cp-app .fa-live .cp-info { position: relative; z-index: 1; }
+html:root .cp-app.cp-app .fa-live .cp-info::after { inset: -10px -12px -14px; }
+html:root .cp-app .fa-st .fa-tag + .fa-mark, html:root .cp-app .fa-st .fa-tag + .fa-saved { margin-left: 2px; }
+html:root .cp-app .fa-tag {
+  display: inline-flex; align-items: center; padding: 0 5px; white-space: nowrap;
+  border: 1px solid var(--pt-text); color: var(--pt-text);
+}
+html:root .cp-app .fa-tag.st-waivers { border-style: dashed; }
+html:root .cp-app .fa-tag.fit { background: var(--pt-text); color: var(--pt-panel); }
+html:root .cp-app .fa-wrap { container-type: inline-size; }
+html:root .cp-app .fa-tr.has-sub :is(th, td) { border-bottom: 0; }
+html:root .cp-app .fa-tbl .fa-sub td { height: auto; padding: 0; white-space: normal; overflow: visible; }
+html:root .cp-app .fa-news {
+  position: sticky; left: 0; box-sizing: border-box; width: 100cqw; margin: -2px 0 0; padding: 0 12px 10px 44px;
+  color: var(--pt-text-2); white-space: normal;
+}
+html:root .cp-app .fa-news i { font-style: normal; color: var(--pt-text-2); white-space: nowrap; }
+html:root .cp-app .fa-tbl .fa-off :is(th, td), html:root .cp-app .fa-tbl .fa-off .fa-nm { color: var(--pt-text-2); cursor: default; }
+html:root .cp-app .fa-tbl .fa-off .fa-nm { display: block; min-height: 28px; padding-top: 6px; text-decoration: none; }
+html:root .cp-app .fa-tbl tr.fa-off:not(.fa-sub) :is(th, td) { background-color: color-mix(in srgb, var(--pt-text) 4%, var(--pt-panel)); }
+html:root .cp-app .fa-tbl tr.fa-sub.fa-off td { background-color: color-mix(in srgb, var(--pt-text) 4%, var(--pt-panel)); }
+html:root .cp-app .fa-tag.off { border-color: var(--pt-text-2); color: var(--pt-text-2); }
+html:root .cp-app .fa-off .fa-tag.fit { border-color: var(--pt-text-2); background: var(--pt-text-2); color: var(--pt-panel); }
+html:root .cp-app .fa-tbl .fa-tr.fa-off:hover .fa-nm { text-decoration: none; }
+html:root .cp-app .fa-tbl tr.fa-off { cursor: default; }
+html:root .cp-app .fa-tbl :is(.fa-tr, .fa-sub).hi > :is(th, td) { background-color: color-mix(in srgb, var(--pt-text) 8%, var(--pt-panel)); }
+html:root .cp-app .fa-tbl .fa-tr.hi .fa-pl { box-shadow: inset 4px 0 0 var(--pt-text), inset -1px 0 0 var(--pt-line), -1px 0 0 var(--pt-panel); }
+html:root .cp-app .fa-tbl .fa-tr.top.hi .fa-pl { box-shadow: inset 3px 0 0 var(--pt-move), inset 6px 0 0 var(--pt-text), inset -1px 0 0 var(--pt-line), -1px 0 0 var(--pt-panel); }
+html:root .cp-app .fa-tbl .fa-sub.hi td { box-shadow: inset 4px 0 0 var(--pt-text); }
 html:root .cp-app .fa-none { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 html:root .cp-app .fa-none .btn.link { min-height: 44px; display: inline-flex; align-items: center; }
-
-
 html:root .cp-app .fa-scn { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 html:root .cp-app .fa-scn p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; }
 html:root .cp-app .fa-scn .btn.link { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 html:root .cp-app .scn-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 html:root .cp-app .cp-sheet[data-kind="scenario"] .lt { margin-top: 12px; }
 html:root .cp-app .cp-sheet[data-kind="scenario"] .pc-pw-clip { margin-top: 16px; }
-
-
-html:root .cp-app .fa-watch {
-  display: flex; flex-direction: column; gap: 12px;
-  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--pt-line);
-}
-html:root .cp-app .fa-watch > .sec-title { padding-top: 0; }
-html:root .cp-app .trk-sub { padding-top: 4px; }
-html:root .cp-app .trk-sub h3 { margin: 0; color: var(--pt-text); }
-html:root .cp-app .fa-watch h2:focus { outline: none; }
-html:root .cp-app .fa-watch h2:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
-
-
 html:root .cp-app .fa-tr:has(.rs-clip) .fa-nm { padding-right: 20px; max-width: 204px; }
 html:root .cp-app .fa-pl .rs-clip { right: 8px; top: 22px; bottom: auto; transform: translateY(-50%); }
 html:root .cp-app .fa-tr:has(.fa-st) .fa-pl .rs-clip { top: 17px; }
-
-
 html:root .cp-app .pc-news .pc-pw-top { flex-wrap: wrap; gap: 8px; }
 html:root .cp-app .pc-news .pc-pw-top .slab { margin-left: auto; }
 html:root .cp-app .pc-news-f { margin: 2px 0 0; color: var(--pt-text-2); }
-
 html:root .cp-app .fa-one { background: var(--pt-panel); }
 html:root .cp-app .fa-one-in { display: grid; gap: 8px; padding: 10px 8px 12px; background: var(--pt-panel); }
 html:root .cp-app .fa-sim-p + .fa-one-in { border-top: 1px solid var(--pt-line, rgba(127,127,127,.35)); }
@@ -3320,10 +3367,7 @@ html:root .cp-app .fa-one-k { margin: 0 4px; color: var(--pt-text-2); }
 html:root .cp-app .fa-one .fa-cats { gap: 8px; }
 html:root .cp-app .fa-one .fa-cat { padding: 8px; }
 html:root .cp-app .fa-one .fa-need { padding: 0 4px; }
-
 html:root .cp-app .fa-one .fa-cats.fa-reco { grid-template-columns: repeat(auto-fill, minmax(72px, 96px)); }
-
-
 html:root .cp-app .pc-news .pc-news-tag { padding: 2px 8px; box-shadow: inset 0 0 0 1px currentColor; }
 html:root .cp-app.cp-app .pc-news-s {
   margin: 8px 0 0; font: 600 15px/21px var(--type-text); letter-spacing: 0; color: var(--ptc-ink);
@@ -3334,15 +3378,12 @@ html:root .cp-app.cp-app .pc-news-src {
   display: flex; flex-wrap: nowrap; align-items: center; margin: 8px 0 -6px; white-space: nowrap;
   font: 400 12px/16px var(--type-text); letter-spacing: 0; color: var(--pt-text-2); transform: none;
 }
-
 html:root .cp-app .pc-news-src i { display: inline-flex; justify-content: center; width: 0; font-style: normal; pointer-events: none; }
 html:root .cp-app.cp-app .pc-news-src a {
   display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
   padding: 0 2px; color: var(--ptc-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px;
 }
 html:root .cp-app .pc-news-src a:focus-visible { outline: 2px solid var(--ptc-ink); outline-offset: -6px; }
-
-
 html:root .cp-app .fa-sh-h { display: flex; align-items: center; gap: 12px; }
 html:root .cp-app .fa-sh-h h3 { flex: 1 1 auto; min-width: 0; margin: 0; }
 html:root .cp-app .fa-sh-l { margin: 8px 0 0; }
@@ -3350,12 +3391,7 @@ html:root .cp-app .fa-sh-l b { color: var(--pt-text); font-weight: 700; }
 html:root .cp-app .cp-sheet[data-kind="fa"] .fa-meta { margin: 4px 0 0; color: var(--pt-text-2); }
 html:root .cp-app .cp-sheet[data-kind="fa"] .cp-tip { margin-top: 12px; }
 html:root .cp-app .cp-sheet[data-kind="fa"] .rs { margin-top: 16px; }
-
-
-
 html:root .cp-app { text-wrap: pretty; }
-
-
 html:root .cp-app :is(.hm-head h1, .cp-sheet h3, .cp-sheet .lead, .vs-v b, .rs-col b, .fa-sim-b .now, .wk-gl b) {
   font-family: var(--type-display); font-weight: 400; font-style: normal;
   font-size: 34px; line-height: 38px; letter-spacing: .01em;
@@ -3369,17 +3405,11 @@ html:root .cp-app :is(.lt-tag b, .vs-nm, .vs-pic, .rs-nm b, .pick-n b, .cp-coach
   font-family: var(--type-display); font-weight: 400; font-style: normal;
   font-size: 18px; line-height: 22px; letter-spacing: .02em; text-transform: none;
 }
-
 html:root .cp-app :is(.vs-n, .bug-b b) { font-size: 66px; line-height: 70px; }
 html:root .cp-app[data-coach="pts"] :is(.vs-n, .bug-b b) { font-size: 44px; line-height: 70px; }
-
 html:root .cp-app .rs-row.empty .rs-nm b {
   font-family: var(--type-text); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0;
 }
-
-
-
-
 html:root .cp-app :is(.hm-h, .cp-band > p, .cp-sheet .sub, .fa-need, .rs-days-t b, .rs-active b, .pc-pw-for, .wn-nav-t b, .wn-opp, .cp-composer .in) {
   font-family: var(--type-text); font-size: 16px; line-height: 24px;
 }
@@ -3388,38 +3418,27 @@ html:root .cp-app :is(.btn, .btn.link) { font-size: 16px; line-height: 22px; }
 html:root .cp-app .fa-seg-b {
   font: 700 16px/22px var(--type-text); letter-spacing: 0; text-transform: none;
 }
-
 html:root .cp-app :is(.lt-body p, .hm-b, .fa-sim-p > p, .fa-body > p, .msg .bub,
   .recap-r .v, .ip-list, .tz-r .c, .pick p, .vs-more, .trk-on, .cp-tip, .cp-tip p,
   .trk-news, .rs-moving span, .fact b, .wl-mode button, .cp-clipboard .sub, .pc-links .btn, .pc-done, .pc-more-n,
-  .pc-pw-net, .al-t, .rs-days-t span, .rs-likely, .fa-tbl td, .fa-flt-l, .fa-count, .fa-legend, .wn-nav-t span, .wn-rec, .wn-why, .wn-proj) {
+  .pc-pw-net, .al-t, .rs-days-t span, .rs-likely, .fa-tbl td, .fa-seg2-l, .fa-count, .fa-pill, .fa-seg2-b, .fa-clear, .fa-legend, .fa-needs-b, .wn-nav-t span, .wn-rec, .wn-why, .wn-proj) {
   font-family: var(--type-text); font-size: 14px; line-height: 20px; letter-spacing: 0;
 }
-
 html:root .cp-app .fa-tbl td.on { font-size: 16px; }
-
 html:root .cp-app .as-prompts .slab.panel {
   font: 500 14px/20px var(--type-text); letter-spacing: 0; text-transform: none; padding: 6px 10px;
 }
-
 html:root .cp-app .cp-push-t > span:last-child { font-size: 14px; line-height: 20px; }
-
 html:root .cp-app :is(.rs-nm span, .rs-when, .wk-d .n, .cp-sheet .hint, .cp-sheet .guard, .foot,
-  .wk-legend span, .lane .l, .cp-toast span, .cp-coach-btn span, .draft-banner span, .tm b, .pc-pw-s b, .pc-pw-arw, .al-m, .rs-active span, .pc-news-f) {
+  .wk-legend span, .lane .l, .cp-toast span, .cp-coach-btn span, .draft-banner span, .tm b, .pc-pw-s b, .pc-pw-arw, .al-m, .rs-active span, .pc-news-f, .fa-tag, .fa-news, .fa-bdg) {
   font-family: var(--type-text); font-size: 12px; line-height: 16px;
 }
-
 html:root .cp-app .rs-main .rs-nm > span { font-size: 14px; line-height: 20px; }
-
 html:root .cp-app :is(.cp-tab-l, .rs-slot span, .rs-elig, .rs-g, .rs-f, .rs-c, .tm span, .fa-seg-n, .cp-bell-n, .rs-day-c) {
   font-family: var(--type-text); font-size: 11px; line-height: 14px;
 }
-
 html:root .cp-app .wk-d .t { font-family: var(--type-text); font-size: 11px; line-height: 14px; letter-spacing: -.03em; }
-
 html:root .cp-app .wk-d .t sup { font-size: 11px; line-height: 14px; }
-
-
 html:root .cp-app :is(.cp-status, .slab, .micro, .hm-kicker, .sec-title p, .bug-h, .bug-l, .vs-rec, .vs-cap,
   .lt-tag span, .hm-kick, .hm-when, .hm-act, .rs-pos, .rs-cat i, .rs-cat b, .rs-vs b, .rs-scoring,
   .fact span, .wk-cat, .wk-cat .st, .wk-cat .v > i, .wk-saved, .lane .v, .fa-meta, .fa-imp i, .recap-r .l,
@@ -3428,17 +3447,17 @@ html:root .cp-app :is(.cp-status, .slab, .micro, .hm-kicker, .sec-title p, .bug-
   font-size: 12px; line-height: 16px;
 }
 html:root .cp-app .wk-d .d { font-family: var(--type-label); font-weight: 500; font-size: 12px; line-height: 16px; }
-
 html:root .cp-app :is(.rs-tag, .wk-d .tag, .trk-st, .cp-demo, .wk-nums span, .pc-pw-s i, .pc-pw-s em) {
   font-family: var(--type-label); font-style: normal; font-weight: 500;
   font-size: 10px; line-height: 12px; letter-spacing: .06em; text-transform: uppercase;
 }
 html:root .cp-app .trk-st { line-height: 16px; }
-
 html:root .cp-app .rs-vs em { font: 500 10px/14px var(--type-label); font-style: normal; letter-spacing: .02em; }
-
-
 html:root .cp-app .cp-info { font: 700 14px/1 var(--type-text); font-style: normal; }
+html:root .cp-app .fa-tag { font-weight: 600; line-height: 18px; }
+html:root .cp-app :is(.fa-pill, .fa-seg2-b) { font-weight: 500; }
+html:root .cp-app :is(.fa-pill, .fa-seg2-b).on { font-weight: 600; }
+html:root .cp-app .fa-bdg { font-weight: 700; font-variant-numeric: tabular-nums; }
 
 
 html:root .cp-app .cp-brand-r { display: flex; align-items: center; gap: 10px; }
@@ -3673,6 +3692,16 @@ html:root .cp-app .al-row.read .al-tx .news-chip { opacity: 1; }
 html:root .cp-app .al-row.read:has(.news-chip) .al-tx { opacity: 1; }
 html:root .cp-app .al-row.read:has(.news-chip) :is(.al-t, .al-m) { opacity: .55; }
 
+html:root .cp-app .news-split { display: flex; flex-direction: column; }
+html:root .cp-app.cp-app .hg-news .news-split .news-open { padding-bottom: 4px; }
+html:root .cp-app.cp-app .news-split .news-chip {
+  display: inline-flex; align-items: center; min-height: 44px; margin: 0 14px 12px 52px;
+}
+html:root .cp-app .news-split .news-chip:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+
+html:root .cp-app.cp-app .al-board .news-split .al-row { padding-bottom: 4px; }
+html:root .cp-app.cp-app .al-board .news-split .news-chip { margin: 0 2px 12px 40px; }
+
 
 html:root .cp-app .hm-hot { display: flex; flex-direction: column; gap: 8px; }
 html:root .cp-app .hm-hot > .sec-title { margin: 0; }
@@ -3824,6 +3853,8 @@ html:root .cp-app .nh-t { font: 400 16px/20px var(--type-display); letter-spacin
 html:root .cp-app .nh-m { font: 400 12px/16px var(--type-text); color: var(--pt-text-2); }
 html:root .cp-app .nh-tag { padding: 2px 8px; box-shadow: inset 0 0 0 1px currentColor; }
 
+html:root .cp-app .al-tx .al-sample { align-self: flex-start; margin-top: 2px; }
+
 
 html:root .cp-app .pn { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 html:root .cp-app .cp-sheet .pn-h {
@@ -3870,13 +3901,14 @@ html:root .cp-app .pn-none { margin: 0; font: 400 14px/20px var(--type-text); co
     padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
   }
 
-  html:root .pt-stage-fit > .cp-app .cp-push {
-    top: calc(8px + env(safe-area-inset-top, 0px));
+  html:root .pt-stage-fit > .cp-app :is(.cp-push, .cp-push-x) {
+    top: var(--cp-push-top, calc(8px + env(safe-area-inset-top, 0px)));
   }
 }
 
+
 html:root .cp-app .cp-push:not(.on) {
-  transform: translateY(calc(-100% - 48px - env(safe-area-inset-top, 0px)));
+  transform: translateY(calc(-100% - 40px - var(--cp-push-top, 8px)));
 }
 
 
@@ -3938,9 +3970,6 @@ html:root .cp-app.cp-app :is(.tz-r, .tz-row) { min-height: 44px; }
 html:root .cp-app.cp-app :is(.slab[data-need], .slab[data-needcat]) {
   min-width: 44px; min-height: 44px; justify-content: center;
 }
-
-html:root .cp-app.cp-app .fa-chips .slab { min-width: 44px; }
-html:root .cp-app.cp-app .fa-flt-r .fa-chips { padding-right: 0; }
 html:root .cp-app.cp-app .fa-th { min-width: 44px; }
 
 html:root .cp-app.cp-app .hm-dot { pointer-events: none; cursor: default; }
@@ -3966,10 +3995,6 @@ html:root .cp-app.cp-app .rs-main .rs-nm > b { white-space: normal; text-wrap: w
 }
 
 html:root .cp-app.cp-app .cp-logo-mark { flex: none; }
-@container cp-app (max-width: 339px) {
-
-  html:root .cp-app.cp-app .fa-flt-r { flex-wrap: wrap; row-gap: 0; }
-}
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -4361,8 +4386,8 @@ const DATA = {
                 text: 'S. Curry has a back-to-back: New York tonight, Detroit on Thursday.',
                 player: 'S. Curry', team: 'GSW', target: { to: 'lineup' } },
             { id: 'pop-4', kind: 'injury', at: '2027-01-06T19:39:00-05:00', read: false,
-                text: 'Scenario: a starter is ruled out, and his replacement is a free agent in your league. Fictional players.',
-                player: 'Example player', target: { to: 'player', name: 'Example player' } },
+                text: 'A. Gordon is doubtful for Thursday in Charlotte: his hamstring tightened again at practice.',
+                player: 'A. Gordon', team: 'DEN', target: { to: 'hot', name: 'M. Thybulle' } },
             { id: 'pop-5', kind: 'schedule', at: '2027-01-06T16:40:00-05:00', read: true,
                 text: 'D. Garland has no game tonight, and nobody on your bench plays either, so your lineup stays as it is.',
                 player: 'D. Garland', team: 'LAC', target: { to: 'lineup' } },
@@ -4377,10 +4402,10 @@ const DATA = {
                 player: 'J. Suggs', team: 'ORL', target: { to: 'lineup' } },
         ],
         alerts: [
-            { at: '2027-01-06T19:38:00-05:00', sev: 'ok', head: 'M. Bagley III was just dropped', body: 'He plays center Saturday, the one night you have none. He’s on waivers, so a claim puts you in line. He’s in My watch under Free agents.', act: '', kind: 'wire', pin: true },
+            { at: '2027-01-06T19:38:00-05:00', sev: 'ok', head: 'M. Bagley III was just dropped', body: 'He plays center Saturday, the one night you have none. He’s on waivers, so a claim puts you in line. In Free agents, Fits my needs shows him.', act: '', kind: 'wire', pin: true },
             { at: '2027-01-06T19:26:00-05:00', sev: 'warn', head: 'Rookie Get Cookie’s top scorer plays 2 more games this week', body: 'Their scoring slows after Friday. Your +14 lead in PTS should hold without a move.', act: '', kind: 'star' },
             { at: '2027-01-06T19:00:00-05:00', sev: 'warn', head: 'M. Bridges plays tonight', body: 'The Knicks are at Golden State, and the game hasn’t tipped off yet. He’s already in your lineup, so there’s nothing to do.', act: '', kind: 'star', pin: true },
-            { at: '2027-01-06T18:40:00-05:00', sev: 'auto', head: 'Example: how an injury alert reads', body: 'When a starter is ruled out, you get one alert with the replacement already picked, and only if it changes your week. Nobody on this sample roster is injured.', act: '', kind: 'injury' },
+            { at: '2027-01-06T18:40:00-05:00', sev: 'auto', head: 'A. Gordon is doubtful for Thursday', body: 'His hamstring tightened again at practice. He was already the one to drop from your bench: M. Thybulle plays Thursday and Friday.', act: '', kind: 'injury' },
             { at: '2027-01-06T17:40:00-05:00', sev: 'ok', head: 'M. Thybulle is still on the wire', body: '31% rostered and nobody has claimed him. The Lakers play Thursday and Friday, and his steals flip STL.', act: '', kind: 'wire', pin: true },
             { at: '2027-01-06T16:40:00-05:00', sev: 'info', head: 'Rookie Get Cookie’s center plays 3 more games this week', body: 'Rebounds stay out of reach at −13. PopnBill isn’t spending a move on them.', act: '', kind: 'trend' },
             { at: '2027-01-06T14:40:00-05:00', sev: 'warn', head: 'S. Curry and J. Suggs play 3 more games each', body: 'Golden State plays tonight, Thursday and Saturday; Orlando Thursday, Friday and Sunday. They carry more of your points, threes and assists from here than anyone else.', act: '', kind: 'star' },
@@ -4507,6 +4532,21 @@ const DATA = {
             ],
             compare: 'Trading for a bigger name instead would add about 8 points a game and cost you a top-30 player. Buying games costs one waiver claim and adds nearly three times as much.'
         },
+        tracker: {
+            checked: '2027-01-06T19:38:00-05:00',
+            needs: [
+                { pos: 'C', why: 'Saturday has no center: V. Wembanyama and O. Okongwu are both off.' }
+            ],
+            cats: [],
+            players: [
+                { name: 'M. Thybulle', team: 'LAL', elig: ['SG', 'SF'], status: 'fa', starred: true, line: '21.4 FP/g · 31% rostered',
+                    news: 'Still on the wire and uncontested. The Lakers play Thursday and Friday, both nights you have an open slot.',
+                    at: '2027-01-06T19:00:00-05:00', cost: 'Uncontested', worth: '+2 GP' },
+                { name: 'N. Clowney', team: 'BKN', elig: ['PF', 'C'], status: 'rostered', starred: true, line: '9.4p / 5.6r · 1.2 BLK',
+                    news: 'Rostered in your league. You’ll know the minute he’s dropped.',
+                    at: '2027-01-04T09:00:00-05:00' }
+            ]
+        },
         inbox: [
             { id: 'pts-1', kind: 'hot', at: '2027-01-06T19:30:00-05:00', read: false,
                 text: 'J. Hart for A. Gordon: he plays tonight and Friday, about 61 points.',
@@ -4515,8 +4555,8 @@ const DATA = {
                 text: 'S. Curry has a back-to-back: New York tonight, Detroit on Thursday.',
                 player: 'S. Curry', team: 'GSW', target: { to: 'lineup' } },
             { id: 'pts-3', kind: 'injury', at: '2027-01-06T19:39:00-05:00', read: false,
-                text: 'Scenario: a starter is ruled out, and his replacement is a free agent in your league. Fictional players.',
-                player: 'Example player', target: { to: 'player', name: 'Example player' } },
+                text: 'A. Gordon is doubtful for Thursday in Charlotte: his hamstring tightened again at practice.',
+                player: 'A. Gordon', team: 'DEN', target: { to: 'hot', name: 'J. Hart' } },
             { id: 'pts-4', kind: 'schedule', at: '2027-01-06T16:40:00-05:00', read: true,
                 text: 'D. Garland has no game tonight, and nobody on your bench plays either, so your lineup stays as it is.',
                 player: 'D. Garland', team: 'LAC', target: { to: 'lineup' } },
@@ -4530,7 +4570,7 @@ const DATA = {
         alerts: [
             { at: '2027-01-06T19:26:00-05:00', sev: 'warn', head: 'M. Bridges plays three times this week', body: 'Monday, tonight and Friday. At 29.4 points a game, he’s a big part of your games edge.', act: '', kind: 'star' },
             { at: '2027-01-06T19:00:00-05:00', sev: 'ok', head: 'M. Thybulle is still on the wire', body: 'Uncontested, and the Lakers play Thursday and Friday, both nights you have an open slot.', act: '', kind: 'wire' },
-            { at: '2027-01-06T18:40:00-05:00', sev: 'auto', head: 'Example: how an injury alert reads', body: 'When a starter is ruled out, you get one alert with a replacement who plays that night, picked before lineups lock. Nobody on this sample roster is injured.', act: '', kind: 'injury' },
+            { at: '2027-01-06T18:40:00-05:00', sev: 'auto', head: 'A. Gordon is doubtful for Thursday', body: 'His hamstring tightened again at practice. He was already the one to drop from your bench: J. Hart plays tonight and Friday.', act: '', kind: 'injury' },
             { at: '2027-01-06T17:40:00-05:00', sev: 'warn', head: 'J. Suggs plays 3 more games', body: 'Orlando has Thursday, Friday and Sunday. At 26.9 a game, he’s worth about 80 points to you from here.', act: '', kind: 'star' },
             { at: '2027-01-06T16:40:00-05:00', sev: 'info', head: 'Desert Foxes are out of waiver moves', body: 'They used their last add this morning. Their 13 games are locked, so anything you add from here is a straight gain.', act: '', kind: 'trend' },
             { at: '2027-01-06T14:40:00-05:00', sev: 'ok', head: 'K. Ellis is free on the wire', body: '8% rostered. Added now, he plays tonight, Thursday and Saturday for you. He’s the backup if Thybulle goes.', act: '', kind: 'wire' },
@@ -5269,7 +5309,7 @@ const SAMPLE_PLAYER_NEWS = {
         newsItem('2027-01-05T10:30:00-05:00', 'Cleared after hip bruise', 'Johnson left Monday’s game in Philadelphia late with a bruised right hip. He was cleared the next morning and is expected to play Tuesday in Charlotte.', 'No lingering issue. After Tuesday, Atlanta plays Thursday and Sunday: keep him in your lineup both days.'),
     ],
     'V. Wembanyama': [
-        newsItem('2027-01-06T12:45:00-05:00', 'Minutes limit lifted', 'San Antonio says Wembanyama no longer has a minutes limit, three weeks after he came back from a left calf strain.', 'More minutes means more of everything he gives you. After tonight he plays Friday and Sunday: start him every game.'),
+        newsItem('2027-01-06T12:45:00-05:00', 'Minutes limit lifted', 'Wembanyama no longer has a minutes limit, three weeks after he came back from a left calf strain.', 'More minutes means more of everything he gives you. After tonight he plays Friday and Sunday: start him every game.'),
     ],
     'J. Suggs': [
         newsItem('2027-01-06T16:10:00-05:00', 'Questionable Thursday (back)', 'Suggs is questionable for Thursday’s home game against Cleveland with lower-back tightness.', 'Orlando plays three more times this week. Keep him in, and check again before Thursday’s tip-off: if he sits, a bench guard can take that night.'),
@@ -5278,10 +5318,11 @@ const SAMPLE_PLAYER_NEWS = {
         newsItem('2027-01-06T13:00:00-05:00', 'Off the injury report', 'Porter Jr. is cleared for tonight’s home game against Utah after back spasms kept him out of Tuesday’s practice.', 'Brooklyn plays tonight, Thursday and Saturday. Start him all three.'),
     ],
     'S. Curry': [
-        newsItem('2027-01-05T18:30:00-05:00', 'No rest night this week', 'Golden State says Curry will play both ends of the back-to-back: Wednesday against New York and Thursday against Detroit.', 'Golden State plays Wednesday, Thursday and Saturday. Start him in all three.'),
+        newsItem('2027-01-05T18:30:00-05:00', 'No rest night this week', 'Curry will play both ends of the back-to-back: Wednesday against New York and Thursday against Detroit.', 'Golden State plays Wednesday, Thursday and Saturday. Start him in all three.'),
     ],
     'A. Gordon': [
-        newsItem('2027-01-05T17:00:00-05:00', 'Back at practice (hamstring)', 'Gordon was a full participant in Tuesday’s practice, but Denver plans to keep his minutes down on Thursday in Charlotte.', 'Fewer minutes for a player already on your bench: he’s the one to drop when you pick someone up.'),
+        newsItem('2027-01-06T19:39:00-05:00', 'Doubtful Thursday (hamstring)', 'Gordon’s hamstring tightened again at Wednesday’s practice. He’s doubtful for Thursday’s game in Charlotte.', 'He was already the one to drop from your bench. Swap him for a free agent with more games left this week.'),
+        newsItem('2027-01-05T17:00:00-05:00', 'Back at practice (hamstring)', 'Gordon was a full participant in Tuesday’s practice, but his minutes will stay down on Thursday in Charlotte.', 'Fewer minutes for a player already on your bench: he’s the one to drop when you pick someone up.'),
     ],
 };
 async function getPlayerNews(playerId) {
@@ -5397,12 +5438,13 @@ function initialState(opts) {
         faPos: null,
         faMin: 0,
         faDay: null,
+        faWatch: false,
+        faFits: false,
+        faHi: null,
         stars: {},
         needs: null,
         needCats: null,
-        trk: null,
         pushed: false,
-        trkSeen: false,
         idled: false,
         rsCats: false,
         tip: null,
@@ -5579,25 +5621,27 @@ function mount(root, opts = {}) {
         const badge = bell.querySelector('.cp-bell-n');
         badge.textContent = n > 9 ? '9+' : String(n);
         badge.hidden = n === 0;
-        bell.setAttribute('aria-label', n ? `Alerts, ${n} unread` : 'Alerts, none unread');
+        bell.setAttribute('aria-label', n ? `${NEWS_WORD}, ${n} unread` : `${NEWS_WORD}, none unread`);
     }
     function boardHtml() {
         const d = DATA[st.coach];
         const all = inboxOf(d);
         const list = all.filter((a) => st.alertKind === 'all' || a.kind === st.alertKind);
         const unread = unreadOf(d, st);
-        const kindWord = AL_KINDS.find(([k]) => k === st.alertKind)?.[1].toLowerCase() ?? '';
+        const kindWord = st.alertKind === 'all' ? '' : AL_KINDS.find(([k]) => k === st.alertKind)?.[1] ?? '';
+        const { left, next } = nextMove(d, st);
+        const cards = hotCards(d, st, next, movesLeftWord(left));
         return `
       <div class="al-h">
-        <h3>Alerts ${NEWS_SAMPLE_TAG}</h3>
+        <h3 data-name="${NEWS_WORD}">${NEWS_WORD} ${NEWS_SAMPLE_TAG}</h3>
         <button type="button" class="hg-all" data-alreadall${unread ? '' : ' disabled'}>Mark all read</button>
       </div>
       <div class="slabs al-chips" role="group" aria-label="Show">
         ${AL_KINDS.map(([k, l]) => `<button type="button" class="slab${st.alertKind === k ? '' : ' panel'}" data-alkind="${k}" aria-pressed="${st.alertKind === k}">${l}</button>`).join('')}
       </div>
       ${list.length
-            ? `<ul class="al-list">${list.map((a) => alertRow(a, st)).join('')}</ul>`
-            : `<p class="foot al-none">No ${esc(kindWord)} alerts in ${esc(d.league.name)} right now.</p>`}`;
+            ? `<ul class="al-list al-board">${list.map((a) => boardRow(d, st, a, cards)).join('')}</ul>`
+            : `<p class="foot al-none">No ${NEWS_WORD.toLowerCase()}${kindWord ? ` under ${esc(kindWord)}` : ''} in ${esc(d.league.name)} right now.</p>`}`;
     }
     function openBoard() {
         st.alertKind = 'all';
@@ -5617,6 +5661,8 @@ function mount(root, opts = {}) {
             st.rsDay = null;
             st.wkOff = 0;
         }
+        if (s !== 'market')
+            st.faHi = null;
         st.screen = reach(s);
     }
     function openAlert(id) {
@@ -5626,6 +5672,11 @@ function mount(root, opts = {}) {
             return;
         st.alertRead[a.id] = true;
         const tg = a.target;
+        if (tg.to === 'hot' && a.player && d.roster.some((r) => r.name === a.player)) {
+            render(true);
+            openPlayer(a.player, true);
+            return;
+        }
         if (tg.to === 'hot') {
             const key = hotKeyFor(d, st, tg.name);
             if (key) {
@@ -5634,8 +5685,7 @@ function mount(root, opts = {}) {
             }
         }
         if (tg.to === 'hot' && d.tracker?.players.some((p) => p.name === tg.name)) {
-            closeSheet();
-            toWatch(tg.name);
+            toList('auto', tg.name);
             return;
         }
         if (tg.to === 'player' || tg.to === 'hot') {
@@ -5644,46 +5694,40 @@ function mount(root, opts = {}) {
                 root.querySelector(`.cp-screen.on [data-alert="${CSS.escape(a.id)}"]`)?.focus({ preventScroll: true });
             if (d.roster.some((r) => r.name === tg.name))
                 openPlayer(tg.name);
-            else if (a.kind === 'injury')
-                openScenario();
-            else
-                openExample(a);
             return;
         }
         closeSheet();
         if (tg.to === 'tracker' && d.tracker) {
-            toWatch(tg.name && d.tracker.players.some((p) => p.name === tg.name) ? tg.name : null);
+            toList(tg.name && d.tracker.players.some((p) => p.name === tg.name) ? 'auto' : 'fits', tg.name ?? null);
             return;
         }
         st.screen = 'roster';
         render();
     }
-    function toWatch(name) {
+    function toList(filter, name) {
         closeSheet();
         showScreen('market');
-        st.trkSeen = true;
-        st.trk = name;
+        const d = DATA[st.coach];
+        const p = name ? faPool(d)?.find((x) => x.name === name) : undefined;
+        const f = filter !== 'auto' ? filter
+            : name && isStarred(d, st, name) ? 'watch'
+                : p && needsFilledBy(d, st)(p).length ? 'fits' : null;
+        st.faPos = null;
+        st.faMin = 0;
+        st.faDay = null;
+        st.faWatch = f === 'watch';
+        st.faFits = f === 'fits';
+        st.faHi = name;
+        st.tip = null;
         render();
-        const el = root.querySelector(name ? `.cp-screen.on [data-trk="${CSS.escape(name)}"]` : '.cp-screen.on #fa-watch')
-            ?? root.querySelector('.cp-screen.on #fa-watch');
+        const row = name ? root.querySelector(`.cp-screen.on .fa-tr[data-farow="${CSS.escape(name)}"]`) : null;
+        const el = row ?? root.querySelector('.cp-screen.on .fa-needs, .cp-screen.on .fa-flt');
         if (!el)
             return;
         const top = el.getBoundingClientRect().top - body().getBoundingClientRect().top + body().scrollTop;
-        body().scrollTop = Math.max(0, top - 12 - (parseFloat(getComputedStyle(root).getPropertyValue('--cp-hdr-h')) || 0));
-        (name ? el : el.querySelector('h2'))?.focus({ preventScroll: true });
-    }
-    function openScenario() {
-        openSheet(scenarioHtml(DATA[st.coach], st), 'scenario');
-    }
-    function openExample(a) {
-        openSheet(`
-      <h3>Example player</h3>
-      <p class="sub">Injury · example</p>
-      <section class="lt pc-call" aria-label="How an injury alert reads">
-        <div class="lt-tag"><b>Example</b></div>
-        <div class="lt-body"><p>${esc(a.text)} Nobody on this sample roster is injured.</p></div>
-      </section>
-      <div class="rs"><button type="button" class="btn sec" data-closesheet>Close</button></div>`, 'player');
+        body().scrollTop = Math.max(0, top - (row ? 96 : 12) - (parseFloat(getComputedStyle(root).getPropertyValue('--cp-hdr-h')) || 0));
+        (row?.querySelector('[data-fa]') ?? row?.querySelector('[data-star]')
+            ?? root.querySelector(`.cp-screen.on ${f === 'watch' ? '[data-fawatch]' : '[data-fafits]'}`))?.focus({ preventScroll: true });
     }
     let lastTap = null;
     const sayWeek = () => {
@@ -5806,6 +5850,11 @@ function mount(root, opts = {}) {
         if (s && Number(s.dataset.hotslide) !== st.hotIdx)
             setHot(Number(s.dataset.hotslide), hotMotion());
     }, { signal: ac.signal });
+    root.addEventListener('focusin', (e) => {
+        const t = e.target;
+        if (t?.parentElement?.closest?.('.fa-pills') && t.matches(':focus-visible'))
+            t.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    }, { signal: ac.signal });
     root.addEventListener('click', (e) => {
         const t = e.target;
         if (!t || typeof t.closest !== 'function')
@@ -5849,6 +5898,12 @@ function mount(root, opts = {}) {
         const pnews = t.closest('[data-pnews]');
         if (pnews) {
             st.tip = null;
+            if (pnews.dataset.alread) {
+                const id = pnews.dataset.alread;
+                st.alertRead[id] = true;
+                render(true);
+                root.querySelector(`.cp-screen.on [data-pnews][data-alread="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+            }
             openPlayer(pnews.dataset.pnews, true);
             return;
         }
@@ -5874,7 +5929,7 @@ function mount(root, opts = {}) {
                 st.moving = null;
                 if (shown !== 'market' && !$('.cp-push').hidden)
                     hidePush();
-                toWatch(null);
+                toList('fits', null);
                 arrivePush();
                 return;
             }
@@ -6075,7 +6130,7 @@ function mount(root, opts = {}) {
             const run = !!pws.dataset.pwrun;
             const p = commitPlan((pws.dataset.pwrun ?? pws.dataset.pwsave), run);
             if (p)
-                toast(run ? 'Done, in the prototype.' : 'Saved to your plan.', run ? 'The first step is set; the rest wait for their days.' : 'Each step waits for its day. Undo it from his card.');
+                toast(run ? 'Done.' : 'Saved to your plan.', run ? 'The first step is set; the rest wait for their days.' : 'Each step waits for its day. Undo it from his card.');
             const hot = !!pws.closest('.hm-hot');
             const inFa = !!pws.closest('.cp-sheet') && $('.cp-sheet').dataset.kind === 'fa';
             st.tip = null;
@@ -6137,6 +6192,7 @@ function mount(root, opts = {}) {
         const fp = t.closest('[data-fapos]');
         if (fp) {
             st.faPos = fp.dataset.fapos || null;
+            st.faHi = null;
             faRedraw(`[data-fapos="${fp.dataset.fapos}"]`);
             faSay();
             return;
@@ -6144,6 +6200,7 @@ function mount(root, opts = {}) {
         const fm = t.closest('[data-famin]');
         if (fm) {
             st.faMin = Number(fm.dataset.famin) || 0;
+            st.faHi = null;
             faRedraw(`[data-famin="${fm.dataset.famin}"]`);
             faSay();
             return;
@@ -6152,7 +6209,29 @@ function mount(root, opts = {}) {
         if (fd) {
             const x = fd.dataset.faday || null, prev = st.faDay;
             st.faDay = x && x !== st.faDay ? x : null;
+            st.faHi = null;
             faRedraw(`.rs-day[data-faday="${x ?? prev}"]`, '.fa-days .rs-day');
+            faSay();
+            return;
+        }
+        if (t.closest('[data-fawatch]')) {
+            st.faWatch = !st.faWatch;
+            st.faHi = null;
+            faRedraw('[data-fawatch]');
+            faSay();
+            return;
+        }
+        if (t.closest('[data-fafits]')) {
+            st.faFits = !st.faFits;
+            st.faHi = null;
+            faRedraw('[data-fafits]');
+            faSay();
+            return;
+        }
+        if (t.closest('[data-faneeds]')) {
+            st.faFits = true;
+            st.faHi = null;
+            faRedraw('[data-faneeds]');
             faSay();
             return;
         }
@@ -6160,6 +6239,9 @@ function mount(root, opts = {}) {
             st.faPos = null;
             st.faMin = 0;
             st.faDay = null;
+            st.faWatch = false;
+            st.faFits = false;
+            st.faHi = null;
             faRedraw('[data-fapos=""]');
             faSay();
             return;
@@ -6169,17 +6251,13 @@ function mount(root, opts = {}) {
             const n = star.dataset.star;
             const on = !isStarred(DATA[st.coach], st, n);
             st.stars[n] = on;
-            render(true);
-            refreshFa();
+            if (star.closest('.cp-sheet')) {
+                render(true);
+                refreshFa();
+            }
+            else
+                faRedraw(`[data-star="${CSS.escape(n)}"]`, '[data-fawatch]');
             toast(on ? `On your watchlist · ${n}` : `Off your watchlist · ${n}`, on ? 'You get an alert when he’s dropped, put on waivers or claimed.' : 'No more alerts about him.');
-            return;
-        }
-        const trk = t.closest('[data-trk]');
-        if (trk) {
-            const n = trk.dataset.trk;
-            st.trk = st.trk === n ? null : n;
-            st.trkSeen = true;
-            render(true);
             return;
         }
         if (t.closest('[data-needs]')) {
@@ -6219,6 +6297,13 @@ function mount(root, opts = {}) {
                 showPush(a);
             return;
         }
+        if (t.closest('[data-pushx]')) {
+            hidePush();
+            const back = pushBack?.isConnected && pushBack.getClientRects().length ? pushBack : $('.cp-bell');
+            pushBack = null;
+            back.focus({ preventScroll: true });
+            return;
+        }
         if (t.closest('[data-pushopen]')) {
             const a = DATA[st.coach].tracker?.alert;
             hidePush();
@@ -6230,7 +6315,7 @@ function mount(root, opts = {}) {
             }
             if (a) {
                 st.pushed = true;
-                toWatch(a.name);
+                toList('auto', a.name);
             }
             return;
         }
@@ -6282,10 +6367,6 @@ function mount(root, opts = {}) {
         const al = t.closest('[data-alert]');
         if (al) {
             openAlert(al.dataset.alert);
-            return;
-        }
-        if (t.closest('[data-scenario]')) {
-            openScenario();
             return;
         }
         const sp = t.closest('[data-sp]');
@@ -6370,7 +6451,9 @@ function mount(root, opts = {}) {
             st.faPos = null;
             st.faMin = 0;
             st.faDay = null;
-            st.trk = null;
+            st.faWatch = false;
+            st.faFits = false;
+            st.faHi = null;
             st.seats = null;
             st.moving = null;
             st.rsDay = null;
@@ -6515,10 +6598,10 @@ function mount(root, opts = {}) {
                     return;
                 }
                 if (!sw) {
-                    toast('Done, in the prototype.', `In the app, this will make the move on ${DATA[st.coach].league.platform} and log it in your history.`);
+                    toast('Done.', 'It’s logged in your history.');
                     return;
                 }
-                toast(`${sw.add} is on your roster.`, `${sw.drop} is a free agent now. Instant moves: a refresh brings the sample league back.`, ['Undo', 'data-mvundo']);
+                toast(`${sw.add} is on your roster.`, `${sw.drop} is a free agent now. You can undo it.`, ['Undo', 'data-mvundo']);
                 $('.cp-toast .cp-toast-act')?.focus({ preventScroll: true });
             }, 260);
             return;
@@ -6604,7 +6687,7 @@ function mount(root, opts = {}) {
     document.addEventListener('keydown', onKey, { signal: ac.signal });
     let opener = null;
     let refocus = null;
-    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fapos', 'data-famin', 'data-faday', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-trk', 'data-info', 'data-wkpick'];
+    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick'];
     const twinOf = (el) => {
         const a = TWIN_ATTRS.find((n) => el.hasAttribute(n));
         return a ? `[${a}="${CSS.escape(el.getAttribute(a) || '')}"]` : '';
@@ -6696,7 +6779,7 @@ function mount(root, opts = {}) {
         </div>
       </figure>
       <p class="guard">${instant
-            ? 'Instant moves: the switch shows across the app at once, and you can undo it. A refresh brings the sample league back.'
+            ? 'The switch shows across the app at once, and you can undo it.'
             : `If the player is claimed ahead of you, ${esc(d.name)} will fall back to the next name on the list and tell you what changed, so you’re not left with an empty slot.`}</p>
       <div class="rs">
         <button type="button" class="btn sec" ${back ? 'data-sheetback' : 'data-closesheet'}>Not yet</button>
@@ -6780,7 +6863,7 @@ function mount(root, opts = {}) {
         openSheet(`
       <h3>Ask the league</h3>
       <p class="sub">Coming soon</p>
-      <p class="vt-soon">You’ll post your own “Who would you start?” and see what your league mates pick. It isn’t in this prototype yet.</p>
+      <p class="vt-soon">You’ll post your own “Who would you start?” and see what your league mates pick. It’s on its way.</p>
       <div class="rs"><button type="button" class="btn sec" data-closesheet>Close</button></div>`, 'ask');
     }
     let faOf = null;
@@ -6820,11 +6903,16 @@ function mount(root, opts = {}) {
         return !!el;
     };
     function faRedraw(...sels) {
-        const x = root.querySelector('.cp-screen.on .fa-wrap')?.scrollLeft ?? 0;
+        const q = (s) => root.querySelector(`.cp-screen.on ${s}`);
+        const x = q('.fa-wrap')?.scrollLeft ?? 0;
+        const px = q('.fa-pills')?.scrollLeft ?? 0;
         render(true);
-        const w = root.querySelector('.cp-screen.on .fa-wrap');
+        const w = q('.fa-wrap');
         if (w)
             w.scrollLeft = x;
+        const p = q('.fa-pills');
+        if (p)
+            p.scrollLeft = px;
         sels.some(focusOn);
     }
     function faSortBy(k, focus) {
@@ -7098,7 +7186,7 @@ function mount(root, opts = {}) {
     function openPicker() {
         openSheet(`
       <h3>Your teams</h3>
-      <p class="sub">You have a team in two leagues. Pick one and the whole app switches to it: roster, opponent, alerts, and advice written for that league’s scoring.</p>
+      <p class="sub">You have a team in two leagues. Pick one and the whole app switches to it: roster, opponent, news and advice written for that league’s scoring.</p>
       <div class="tp-list" role="group" aria-label="Your teams">
         ${MY_TEAMS.map((k) => {
             const x = DATA[k], on = st.coach === k;
@@ -7240,8 +7328,11 @@ function mount(root, opts = {}) {
     let pt;
     let ph;
     let pushTo = 'tracker';
+    let pushBack = null;
     function showPush(a, to = 'tracker') {
         pushTo = to;
+        const f = document.activeElement;
+        pushBack = f && f !== document.body && root.contains(f) && !f.closest('.cp-push, .cp-push-x') ? f : null;
         const el = $('.cp-push');
         el.innerHTML = `
       <span class="cp-push-i" aria-hidden="true">${PUSH_MARK}</span>
@@ -7250,11 +7341,15 @@ function mount(root, opts = {}) {
         <b>${esc(a.head)}</b>
         <span>${esc(a.body)}</span>
       </span>`;
-        el.setAttribute('aria-label', `Alert: ${a.head}. ${a.body} Open it in ${to === 'coach' ? 'the Assistant' : 'My watch'}.`);
+        el.setAttribute('aria-label', `Alert: ${a.head}. ${a.body} Open it in ${to === 'coach' ? 'the Assistant' : 'Free agents'}.`);
         pd = null;
         el.classList.remove('drag');
         el.style.transform = '';
         el.hidden = false;
+        $('.cp-push-x').hidden = false;
+        pushY = body().scrollTop;
+        measureHdr();
+        root.style.setProperty('--cp-push-top', `${hdr.offsetTop + (barOff() ? 0 : hdrH) + 8}px`);
         requestAnimationFrame(() => el.classList.add('on'));
         clearTimeout(ph);
         ph = setTimeout(hidePush, 6000);
@@ -7288,8 +7383,15 @@ function mount(root, opts = {}) {
         el.classList.remove('drag');
         el.style.transform = '';
         el.classList.remove('on');
+        $('.cp-push-x').hidden = true;
         ph = setTimeout(() => { el.hidden = true; }, 400);
     }
+    let pushY = 0;
+    body().addEventListener('scroll', () => {
+        const el = $('.cp-push');
+        if (!el.hidden && el.classList.contains('on') && !pd?.on && Math.abs(body().scrollTop - pushY) > 24)
+            hidePush();
+    }, { passive: true, signal: ac.signal });
     let pd = null;
     let pushSwiped = 0;
     let pushDue = 0;
@@ -7428,8 +7530,8 @@ function mount(root, opts = {}) {
       <p class="sub">You get an alert when a free agent who fills one is dropped or comes off waivers.</p>
       <p class="micro nd-h">Positions</p>
       <div class="slabs nd-pos" role="group" aria-label="Positions">${toggles('data-need', NEED_POS, cur)}</div>
-      <p class="micro nd-h">Categories</p>
-      <div class="slabs nd-pos" role="group" aria-label="Categories">${toggles('data-needcat', catsOfLeague(d), curCats)}</div>
+      ${catsOfLeague(d).length ? `<p class="micro nd-h">Categories</p>
+      <div class="slabs nd-pos" role="group" aria-label="Categories">${toggles('data-needcat', catsOfLeague(d), curCats)}</div>` : ''}
       ${[...(d.tracker?.needs ?? []).map((n) => [n.pos, n.why]), ...(d.tracker?.cats ?? []).map((n) => [n.cat, n.why])]
             .map(([k, w]) => `<p class="hint"><b>Suggested: ${esc(k)}.</b> ${esc(w)}</p>`).join('')}
       <div class="rs"><button type="button" class="btn pri" data-closesheet>Done</button></div>`);
@@ -7480,7 +7582,7 @@ const BRAND = `<span class="cp-logo" role="img" aria-label="PopnBill">
 const shell = () => `
   <div class="cp-status" aria-hidden="true"></div>
   <div class="cp-hdr">
-  <div class="cp-brand">${BRAND}<span class="cp-brand-r"><button type="button" class="cp-bell" data-alerts aria-label="Alerts" title="Alerts">${BELL}<i class="cp-bell-n" aria-hidden="true" hidden></i></button><button type="button" class="cp-ab" data-settings aria-label="Settings" title="Settings">${GEAR}</button></span></div>
+  <div class="cp-brand">${BRAND}<span class="cp-brand-r"><button type="button" class="cp-bell" data-alerts aria-label="${NEWS_WORD}" title="${NEWS_WORD}">${BELL}<i class="cp-bell-n" aria-hidden="true" hidden></i></button><button type="button" class="cp-ab" data-settings aria-label="Settings" title="Settings">${GEAR}</button></span></div>
   <div class="cp-demo" role="note">Sample league · real players, sample numbers</div>
   </div>
   <div class="cp-top"></div>
@@ -7497,7 +7599,8 @@ const shell = () => `
   <div class="cp-toast" role="status" aria-live="polite"></div>
   <p class="sr-only" aria-live="polite" data-wklive></p>
   <p class="sr-only" aria-live="polite" data-pollive></p>
-  <button type="button" class="cp-push" data-pushopen hidden></button>`;
+  <button type="button" class="cp-push" data-pushopen hidden></button>
+  <button type="button" class="cp-push-x" data-pushx aria-label="Dismiss the notification" hidden><span aria-hidden="true">×</span></button>`;
 const PUSH_MARK = `<svg viewBox="0 0 275 265" fill="none" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
     <path stroke="#2E9BFF" d="M107.656 198.75H182.188C212 198.75 227.734 177.219 227.734 149.062V103.516"/>
     <path stroke="#2E9BFF" d="M194.609 136.641L227.734 99.375L260.859 136.641"/>
@@ -7511,7 +7614,7 @@ const topbar = (d) => `
       <span>${esc(d.tagline)}</span>
       <span class="chev">${ICO.sw}</span>
     </button>
-    <button type="button" class="cp-icon-btn" data-alerts aria-label="Alerts"><span aria-hidden="true">${ICO.bell}</span></button>
+    <button type="button" class="cp-icon-btn" data-alerts aria-label="${NEWS_WORD}"><span aria-hidden="true">${ICO.bell}</span></button>
   </div>`;
 const TAB_ICON = {
     home: '<path d="M4.5 11.2 11 5.6a1.6 1.6 0 0 1 2 0l6.5 5.6"/><path d="M6.5 10v7.5a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5V10"/><path d="M10 19v-3.5a2 2 0 0 1 4 0V19"/>',
@@ -7550,6 +7653,8 @@ const headQuiet = (kicker, title, aside = '') => `
     <div class="hm-row"><div class="hm-kicker">${kicker}</div>${aside ? `<div class="slabs hm-aside">${aside}</div>` : ''}</div>
   </header>`;
 const secTitle = (h, p) => `<div class="sec-title"><h2>${h}</h2><p>${p}</p></div>`;
+const NEWS_WORD = 'News';
+const RECO_WORD = 'Our reco';
 const NEWS_SAMPLE_TAG = `<span class="slab panel news-tag" title="Written by PopnBill from the real schedule and our sample numbers">Sample</span>`;
 const scorebug = (left, right, big, label) => `
   <section class="bug">
@@ -7654,7 +7759,7 @@ function playerCall(d, st, r) {
         const starts = i >= 0 && isStartSlot(slots[i]);
         return card(v, catName(tip.c.k), false, `
     <p>${esc(tip.s)}</p>
-    <div class="pc-links"><button type="button" class="btn link" data-inplay="${esc(tip.c.k)}">${esc(catName(tip.c.k))} in play →</button></div>`, onDay && (v === 'Bench') === starts);
+    <div class="pc-links"><button type="button" class="btn link" data-inplay="${esc(tip.c.k)}">${RECO_WORD}: ${esc(catName(tip.c.k))} →</button></div>`, onDay && (v === 'Bench') === starts);
     }
     return NO_CALL;
 }
@@ -8009,62 +8114,6 @@ function faClip(d, st, p, own, name) {
         ${acts ? `<div class="rs">${acts}</div>` : ''}
       </div>`;
 }
-const INJURY_SCENARIO = {
-    out: 'Example Starter', pos: 'small forward', weeks: 'about two weeks',
-    sub: 'Example Backup',
-    line: { PTS: 14.8, REB: 5.2, AST: 2.1, STL: 1.6, BLK: 0.4, '3PM': 1.8 }, fp: 29.6, mins: 30,
-    days: ['Thu', 'Sat', 'Sun'],
-};
-function scenarioHtml(d, st) {
-    const s = INJURY_SCENARIO;
-    const n = s.days.length;
-    const pts = d.board === 'pace';
-    const b = boardOf(d, st);
-    const drop = d.roster.find((r) => r.pos === 'BN' && !b.plans.some((p) => p.spot === r.name))?.name;
-    const stl = pts ? null : faSim(project(d, st), `${s.line.STL} STL/g`, n);
-    const flip = stl && stl.gain >= 1 ? ', wins steals' : stl && stl.gain > 0 ? ', ties steals' : '';
-    const net = pts
-        ? `<b>+${n} games</b> · +${(s.fp * n).toFixed(1)} pts`
-        : `<b>+${n} games</b> · <span class="${flip ? 'won' : ''}">STL +${(s.line.STL * n).toFixed(1)}${flip}</span>`;
-    const days = s.days.join(' · ');
-    const stats = pts
-        ? `${s.fp.toFixed(1)} fantasy points · ${s.mins} minutes a game`
-        : `${s.line.PTS} pts · ${s.line.REB} reb · ${s.line.STL} stl · ${s.mins} minutes a game`;
-    return `
-    <h3 data-name="Scenario: Starter out">Starter out</h3>
-    <p class="sub scn-lead"><span class="slab">Scenario</span><span>Fictional players, sample numbers. Nobody real is hurt.</span></p>
-    <section class="lt pc-call" aria-label="Who is out">
-      <div class="lt-tag"><b>Out</b><span>${esc(s.weeks[0].toUpperCase() + s.weeks.slice(1))}</span></div>
-      <div class="lt-body"><p>${esc(s.out)}, the starting ${esc(s.pos)} of an example team, is ruled out for ${esc(s.weeks)}.</p></div>
-    </section>
-    <section class="lt pc-call" aria-label="Who replaces him">
-      <div class="lt-tag"><b>Replaces him</b><span>Free agent</span></div>
-      <div class="lt-body">
-        <h2>${esc(s.sub)}</h2>
-        <p>Moves into the starting five. In his starts this season: ${esc(stats)}.</p>
-        <p>${n} games left · ${esc(s.days.join(', '))}</p>
-      </div>
-    </section>
-    ${drop ? `
-    <div class="pc-pw-p pc-pw-clip">
-      ${clipBoard(`
-            <div class="pc-pw-top"><span class="micro">The move</span><span class="micro">1 move</span></div>
-            ${''}
-            <p class="pc-pw-for">${esc(forTitle(s.sub, drop))}</p>
-            <ol class="pt-clipboard__notes">
-              ${clipNote(`Thu — Drop ${drop}`, `Drop ${drop} Thursday`)}
-              ${clipNote(`${days} — Add ${s.sub}`, `Add ${s.sub}, who plays ${s.days.join(', ')}`)}
-            </ol>
-            <p class="pc-pw-net">${net}</p>`, 'The move')}
-    </div>` : `<p class="guard">No bench spot is free for him: every one is in a pathway already.</p>`}
-    <p class="guard">A demo of how the alert reads: nothing here runs in your sample league.</p>
-    <div class="rs"><button type="button" class="btn sec" data-closesheet>Close</button></div>`;
-}
-const scenarioBand = (d) => faPool(d) ? `
-    <div class="cp-band fa-scn">
-      <p><span class="slab">Scenario</span><span><b>A starter is out.</b> His replacement is a free agent.</span></p>
-      <button type="button" class="btn link" data-scenario aria-label="See the scenario: a starter is out, his replacement is a free agent">See it</button>
-    </div>` : '';
 const lastAdd = (p) => p.steps.filter((s) => s.kind === 'add').pop()?.name;
 const forTitle = (add, drop, il = false) => (il ? `Move ${drop} to IL, add ${add}` : `${add} for ${drop}`);
 const faDropOf = (d, st, name) => faReco(d, st, name)?.p.steps.find((s) => s.kind === 'add' && s.name === name)?.drop;
@@ -8124,8 +8173,12 @@ function planNet(d, p, top = 0) {
     const order = (d.cats ?? []).map((c) => c.k);
     const rankOf = (c) => (c.to !== c.from ? 0 : c.from !== 'w' ? 1 : 2);
     const share = (c) => Math.abs(c.d) / Math.max(1, numOf((d.cats ?? []).find((x) => x.k === c.k)?.theirs ?? '1'));
+    const dirOf = (k) => (d.cats ?? []).find((x) => x.k === k)?.dir ?? 1;
+    const worthIt = (c) => c.to !== c.from || (Math.abs(c.d) >= 0.5 && c.d * dirOf(c.k) > 0);
+    const conceded = new Set((d.read?.bullets ?? []).filter((x) => x[2] === 'concede').map((x) => x[0]));
+    const rankTop = (c) => (c.to === c.from && conceded.has(c.k) ? 3 : rankOf(c));
     const cats = top
-        ? [...p.cats].sort((a, b) => rankOf(a) - rankOf(b) || share(b) - share(a)).slice(0, top)
+        ? p.cats.filter(worthIt).sort((a, b) => rankTop(a) - rankTop(b) || share(b) - share(a)).slice(0, top)
         : [...p.cats].sort((a, b) => Number(b.to !== b.from) - Number(a.to !== a.from) || order.indexOf(a.k) - order.indexOf(b.k));
     const flip = (c) => {
         const nm = catName(c.k).toLowerCase();
@@ -8202,11 +8255,12 @@ function planRun(d, p) {
     const label = first.kind === 'add' ? `${verb(first)} ${first.name}, drop ${first.drop}` : `Start ${first.name} ${dayWord(first.date)}`;
     const rest = p.steps.slice(1).map((s) => `${s.waiver ? 'when he clears' : weekday(s.date)}: ${s.kind === 'add' ? `${verb(s).toLowerCase()} ${s.name}, drop ${s.drop}` : `start ${s.name}`}`).join('; ');
     const plain = planNet(d, p).replace(/<[^>]+>/g, '');
+    const worth = planNet(d, p, 2).replace(/<[^>]+>/g, '');
     const cost = Number.isFinite(movesOf(d)) ? `Costs~${esc(movesWord(p.moves))}${later ? `, ${later} saved for later` : ''}|` : '';
     const when = first.kind !== 'add' ? ''
         : first.waiver ? `|When~The claim goes in now; ${esc(first.drop ?? '')} goes when he clears`
             : first.date > TOMORROW ? `|When~${esc(dayLabel(first.date))}: the switch waits for that day` : '';
-    const meta = `${cost}Worth~${esc(plain)}${when}${rest ? `|Then~${esc(rest)} (saved)` : ''}`;
+    const meta = `${cost}Worth~${esc(worth)}${when}${rest ? `|Then~${esc(rest)} (saved)` : ''}`;
     const team = first.kind === 'add' ? pool9Team(d, first.name) : d.roster.find((x) => x.name === p.spot)?.team;
     const add = p.steps.find((s) => s.kind === 'add');
     const title = add ? `${verb(add)} ${add.name}, drop ${add.drop}` : label;
@@ -8215,7 +8269,7 @@ function planRun(d, p) {
 const movesLeftWord = (n) => (!Number.isFinite(n) ? 'Unlimited moves' : n ? `${n} move${n === 1 ? '' : 's'} left` : 'No moves left');
 const movesOfLeft = (moves, left) => Number.isFinite(left)
     ? `${movesWord(moves)} of the ${left} you have left.`
-    : `${movesWord(moves)}; moves are unlimited in the prototype.`;
+    : `${movesWord(moves)}; moves are unlimited in this league.`;
 function nextMove(d, st) {
     const q = d.queue[0];
     const b = q?.fa ? boardOf(d, st) : null;
@@ -8280,17 +8334,20 @@ const AL_ICON = {
 const inboxOf = (d) => [...(d.inbox ?? [])].sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime());
 const isRead = (st, a) => st.alertRead[a.id] ?? a.read;
 const unreadOf = (d, st) => (d.inbox ?? []).filter((a) => !isRead(st, a)).length;
+const rowSample = (a) => (a.kind === 'injury' ? '<span class="slab panel nh-tag al-sample" aria-hidden="true">Sample</span>' : '');
+const rowSampleSay = (a) => (a.kind === 'injury' ? ' Sample, not real news.' : '');
 function alertRow(a, st) {
     const read = isRead(st, a);
     const who = [a.player, a.team].filter(Boolean).join(' · ');
     const when = ago(a.at, SAMPLE_NOW, st.tz);
     return `
     <li><button type="button" class="al-row al-${a.kind}${read ? ' read' : ''}" data-alert="${esc(a.id)}"
-        aria-label="${esc(AL_NAME[a.kind])}${read ? '' : ', unread'}. ${esc(a.text)}${who ? ` ${esc(who)}.` : ''} ${esc(when)}.">
+        aria-label="${esc(AL_NAME[a.kind])}${read ? '' : ', unread'}. ${esc(a.text)}${who ? ` ${esc(who)}.` : ''} ${esc(when)}.${rowSampleSay(a)}">
       <span class="al-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${AL_ICON[a.kind]}</svg></span>
       <span class="al-tx">
         <span class="al-t">${esc(a.text)}</span>
         <span class="al-m">${who ? `${esc(who)} · ` : ''}${esc(when)}</span>
+        ${rowSample(a)}
       </span>
       ${read ? '' : '<i class="al-dot" aria-hidden="true"></i>'}
     </button></li>`;
@@ -8304,10 +8361,7 @@ function runAttrsFor(cards, key) {
     return ['data-run', 'data-label', 'data-meta', 'data-team']
         .map((k) => new RegExp(`\\b${k}="[^"]*"`).exec(btn)?.[0] ?? '').filter(Boolean).join(' ');
 }
-function newsRow(d, st, a, cards) {
-    const read = isRead(st, a);
-    const who = [a.player, a.team].filter(Boolean).join(' · ');
-    const when = ago(a.at, SAMPLE_NOW, st.tz);
+function newsMove(d, st, a, cards) {
     const name = a.target.to === 'hot' ? a.target.name : undefined;
     let key = name ? hotKeyFor(d, st, name) : null;
     let run = key ? runAttrsFor(cards, key) : null;
@@ -8320,18 +8374,53 @@ function newsRow(d, st, a, cards) {
             run = `data-run="pw:${esc(reco.p.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}"`;
         }
     }
+    return key && run ? { key, run } : null;
+}
+const aboutMine = (d, a) => !!a.player && d.roster.some((r) => r.name === a.player);
+function newsChip(a, m) {
+    const [add, drop] = m.key.split('|');
+    return `<button type="button" class="slab move news-chip" ${m.run} data-alread="${esc(a.id)}" aria-label="Move: ${esc(forTitle(add, drop))}">${esc(forTitle(surname(add), surname(drop)))} →</button>`;
+}
+function boardRow(d, st, a, cards) {
+    const m = aboutMine(d, a) ? newsMove(d, st, a, cards) : null;
+    if (!m)
+        return alertRow(a, st);
+    return alertRow(a, st).replace(/^\s*<li>/, '\n    <li><div class="news-split">').replace(/<\/li>\s*$/, `\n      ${newsChip(a, m)}\n    </div></li>`);
+}
+function newsRow(d, st, a, cards) {
+    const read = isRead(st, a);
+    const who = [a.player, a.team].filter(Boolean).join(' · ');
+    const when = ago(a.at, SAMPLE_NOW, st.tz);
+    const mv = newsMove(d, st, a, cards);
     const icon = `<span class="al-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${AL_ICON[a.kind]}</svg></span>`;
     const dot = read ? '' : '<i class="al-dot" aria-hidden="true"></i>';
-    if (key && run) {
-        const [add, drop] = key.split('|');
+    if (mv) {
+        const { run } = mv;
+        const [add, drop] = mv.key.split('|');
         const chip = forTitle(surname(add), surname(drop));
+        if (aboutMine(d, a))
+            return `
+    <li><div class="news-split">
+      <button type="button" class="al-row al-${a.kind} news-act news-open${read ? ' read' : ''}" data-pnews="${esc(a.player)}" data-alread="${esc(a.id)}"
+          aria-label="${esc(AL_NAME[a.kind])}${read ? '' : ', unread'}. ${esc(a.text)}${who ? ` ${esc(who)}.` : ''} ${esc(when)}.${rowSampleSay(a)} Opens his card at News.">
+        ${icon}
+        <span class="al-tx">
+          <span class="al-t">${esc(a.text)}</span>
+          <span class="al-m">${who ? `${esc(who)} · ` : ''}${esc(when)}</span>
+          ${rowSample(a)}
+        </span>
+        ${dot}
+      </button>
+      ${newsChip(a, mv)}
+    </div></li>`;
         return `
     <li><button type="button" class="al-row al-${a.kind} news-act${read ? ' read' : ''}" ${run} data-alread="${esc(a.id)}"
-        aria-label="${esc(AL_NAME[a.kind])}${read ? '' : ', unread'}. ${esc(a.text)}${who ? ` ${esc(who)}.` : ''} ${esc(when)}. Move: ${esc(forTitle(add, drop))}.">
+        aria-label="${esc(AL_NAME[a.kind])}${read ? '' : ', unread'}. ${esc(a.text)}${who ? ` ${esc(who)}.` : ''} ${esc(when)}.${rowSampleSay(a)} Move: ${esc(forTitle(add, drop))}.">
       ${icon}
       <span class="al-tx">
         <span class="al-t">${esc(a.text)}</span>
         <span class="al-m">${who ? `${esc(who)} · ` : ''}${esc(when)}</span>
+        ${rowSample(a)}
         <span class="slab move news-chip" aria-hidden="true">${esc(chip)} →</span>
       </span>
       ${dot}
@@ -8343,6 +8432,7 @@ function newsRow(d, st, a, cards) {
       <span class="al-tx">
         <span class="al-t">${esc(a.text)}</span>
         <span class="al-m">${who ? `${esc(who)} · ` : ''}${esc(when)}</span>
+        ${rowSample(a)}${a.kind === 'injury' ? '<span class="sr-only">Sample, not real news.</span>' : ''}
       </span>
       ${dot}${read ? '' : '<span class="sr-only">Unread.</span>'}
     </div></li>`;
@@ -8580,7 +8670,7 @@ function hotCards(d, st, next, movesLeft) {
               data-meta="${moveMeta(q.cost, q.impact)}" data-team="${esc(q.team || '')}">Run it</button>
       ${savedUndo(st, q.id, q.title)}`,
             }) });
-    const tr = d.tracker;
+    const tr = d.board === 'pace' ? undefined : d.tracker;
     const claimed = (n) => !!st.ran[`fa-${n}`] || (!!q && q.fa === n && !!st.ran[q.id]) || d.queue.some((x) => x.fa === n && st.ran[x.id]);
     const sugg = b ? suggestionsOf(d, st, next) : [];
     const filled = new Set();
@@ -8622,7 +8712,7 @@ function hotCards(d, st, next, movesLeft) {
             continue;
         const [head, ...rest] = need.why.split(': ');
         cards.push({ type: 'Recommendation', html: lowerThird({
-                tag: 'Recommendation', right: 'My watch', title: esc(head), line: esc(rest.join(': ')),
+                tag: 'Recommendation', right: 'Your needs', title: esc(head), line: esc(rest.join(': ')),
                 actions: `<button type="button" class="btn sec" data-go="market" data-trkview>See who fits</button>`,
             }) });
     }
@@ -8678,7 +8768,7 @@ function homeScreen(d, st) {
         const heads = homeHeadlines(d, st);
         const unread = unreadOf(d, st);
         const allBtn = list.length
-            ? `<button type="button" class="hg-all" data-alerts aria-label="See all ${list.length} alerts${unread ? `, ${unread} unread` : ''}">See all ${list.length} →</button>`
+            ? `<button type="button" class="hg-all" data-alerts aria-label="See all ${list.length} ${NEWS_WORD.toLowerCase()} items${unread ? `, ${unread} unread` : ''}">See all ${list.length} →</button>`
             : '';
         const live = d.roster.filter((r) => LIVE[r.name]).map((r) => `
       <button type="button" class="hg-live" data-player="${esc(r.name)}" aria-label="Live: ${esc(r.name)}, ${esc(liveText(LIVE[r.name]))}. Open his card">
@@ -8694,9 +8784,9 @@ function homeScreen(d, st) {
     ${move}
     ${''}
     ${voteCard(d, st)}
-    ${secTitle(`News ${NEWS_SAMPLE_TAG}`, allBtn)}
+    ${secTitle(`${NEWS_WORD} ${NEWS_SAMPLE_TAG}`, allBtn)}
     ${''}
-    ${rows ? `<ul class="hg-alerts al-list hg-news">${rows}</ul>` : heads ? '' : `<p class="cp-band foot">No news. ${esc(d.name)} only sends an alert when it changes something on your roster.</p>`}
+    ${rows ? `<ul class="hg-alerts al-list hg-news">${rows}</ul>` : heads ? '' : `<p class="cp-band foot">No ${NEWS_WORD.toLowerCase()}. ${esc(d.name)} only posts here when something changes on your roster.</p>`}
     ${heads}`;
     }
 }
@@ -8845,7 +8935,7 @@ const catCells = (pr) => pr.rows.map((c) => {
     <i>${esc(c.k)}</i>
     <span class="rs-vs"><b>${esc(c.mineNow)}</b><em>vs ${esc(c.theirs)}</em></span>`;
     return c.play
-        ? `<button type="button" class="rs-cat ${c.state}${c.moved ? ' moved' : ''} inplay" data-inplay="${esc(c.k)}" aria-label="${esc(catName(c.k))} are in play: what flips them">${inner}<span class="rs-tag" aria-hidden="true">In play</span></button>`
+        ? `<button type="button" class="rs-cat ${c.state}${c.moved ? ' moved' : ''} inplay" data-inplay="${esc(c.k)}" aria-label="${esc(catName(c.k))}, ${RECO_WORD}: what flips them">${inner}<span class="rs-tag" aria-hidden="true">${RECO_WORD}</span></button>`
         : `<span class="rs-cat ${c.state}${c.moved ? ' moved' : ''}">${inner}</span>`;
 }).join('');
 const projRow = (d, pr, reset, now = true, home = false) => {
@@ -9194,101 +9284,49 @@ const needsOf = (d, st) => st.needs ?? (d.tracker?.needs.map((n) => n.pos) ?? []
 const catsOfLeague = (d) => (d.cats ?? []).map((c) => c.k);
 const needCatsOf = (d, st) => st.needCats ?? (d.tracker?.cats.map((n) => n.cat) ?? []);
 const isStarred = (d, st, name) => st.stars[name] ?? !!d.tracker?.players.find((p) => p.name === name)?.starred;
+const needWeekday = (n) => /\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day\b/.exec(n.why)?.[1];
+const FA_STAT = { PTS: 'pts', REB: 'reb', AST: 'ast', STL: 'stl', BLK: 'blk', '3PM': 'tpm' };
+function needsFilledBy(d, st) {
+    let pr = null;
+    const posNeeds = needsOf(d, st).map((pos) => {
+        const n = d.tracker?.needs.find((x) => x.pos === pos);
+        return { pos, day: n ? needWeekday(n) : undefined };
+    });
+    const cats = needCatsOf(d, st);
+    return (p) => {
+        const out = posNeeds.filter((n) => p.elig.includes(n.pos)
+            && (!n.day || gamesLeft(p.team).some((g) => weekday(ymd(g.tip, ET)) === n.day))).map((n) => n.pos);
+        const fa = faPool(d)?.find((x) => x.name === p.name);
+        for (const cat of cats) {
+            if (!fa) {
+                if (d.tracker?.players.find((x) => x.name === p.name)?.helps?.includes(cat))
+                    out.push(cat);
+                continue;
+            }
+            const key = FA_STAT[cat];
+            if (!key || !Number.isFinite(fa[key]))
+                continue;
+            pr ??= project(d, st);
+            if (faSim(pr, `${fa[key].toFixed(1)} ${cat}/g`, fa.gp).gain > 0)
+                out.push(cat);
+        }
+        return out;
+    };
+}
+function faOffTeam(d, st) {
+    const pool = faPool(d) ?? [];
+    return (d.tracker?.players ?? []).filter((p) => p.status === 'rostered' && isStarred(d, st, p.name)
+        && !pool.some((x) => x.name === p.name) && !d.roster.some((r) => r.name === p.name));
+}
 const STAR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.7.83-4.13 4.02.98 5.68L12 16.65l-5.1 2.68.98-5.68L3.75 9.63l5.7-.83z"/></svg>';
+const STAR_SM = STAR.replace('width="22" height="22"', 'width="16" height="16" class="fa-tg-star"');
 const starBtn = (on, name) => `
   <button type="button" class="cp-star${on ? ' on' : ''}" data-star="${esc(name)}" aria-pressed="${on}"
           aria-label="${on ? 'Remove' : 'Add'} ${esc(name)} ${on ? 'from' : 'to'} your watchlist" title="${on ? 'On your watchlist: you get his alerts. Tap to stop them.' : 'Add him to your watchlist to get an alert when his status changes.'}">${STAR}</button>`;
 const infoBtn = (st, id, label) => `<button type="button" class="cp-info" data-info="${id}" aria-expanded="${st.tip === id}" aria-controls="tip-${id}" aria-label="${esc(label)}" title="${esc(label)}">i</button>`;
 const tipBox = (st, id, text) => st.tip === id ? `<p class="cp-tip" id="tip-${id}" role="note">${esc(text)}</p>` : '';
 const tipHtml = (st, id, html) => st.tip === id ? `<div class="cp-tip" id="tip-${id}" role="note">${html}</div>` : '';
-function tracked(d) {
-    const all = [...(d.tracker?.players ?? [])];
-    for (const o of d.specialist.options) {
-        if (all.some((p) => p.name === o.name))
-            continue;
-        const c = contribution(o.stat, 1);
-        all.push({ name: o.name, team: o.team || '', elig: [], status: 'fa', line: `${o.stat} · ${o.own}`,
-            news: `Free agent · ${o.cost}.`, at: '', cost: o.cost, worth: o.impact || '', helps: c ? [c[0]] : [] });
-    }
-    return all;
-}
-function trackerView(d, st) {
-    const tr = d.tracker;
-    const needs = needsOf(d, st);
-    const cats = needCatsOf(d, st);
-    const all = tracked(d);
-    const starred = all.filter((p) => isStarred(d, st, p.name));
-    const fills = (p) => [...p.elig.filter((e) => needs.includes(e)), ...(p.helps ?? []).filter((c) => cats.includes(c))];
-    const fits = all.filter((p) => !isStarred(d, st, p.name) && p.status !== 'rostered' && fills(p).length);
-    const q = d.queue[0];
-    const claimed = (n) => !!st.ran[`fa-${n}`] || (!!q && q.fa === n && !!st.ran[q.id]);
-    const held = faHold(d, st);
-    const STATUS = { fa: 'Free agent', waivers: 'Waivers', rostered: 'Rostered' };
-    const row = (p) => {
-        const elig = p.elig.length ? ` <em class="rs-elig">${p.elig.map((e) => `<i class="rs-${posGroup(e)}">${esc(e)}</i>`).join('/')}</em>` : '';
-        const until = p.status === 'waivers' && p.until ? ` Clears ${esc(localStamp(p.until, st.tz))}.` : '';
-        const act = p.status === 'rostered' ? ''
-            : claimed(p.name) ? `<div class="rs"><span class="slab">Claimed</span></div>`
-                : held(p.name) ? `<div class="rs">${held(p.name)}</div>`
-                    : st.saved[`fa-${p.name}`] ? `<div class="rs">${faSaveBtn(st, p.name)}</div>`
-                        : st.trk !== p.name ? ''
-                            : addActs(d, st, p.name);
-        const open = st.trk === p.name;
-        return `
-      <div class="fa-row trk-row${open ? ' on' : ''}">
-        <div class="fa-top">
-          <button type="button" class="fa-head" data-trk="${esc(p.name)}" aria-expanded="${open}">
-            <span class="rs-nm">
-              <b>${esc(p.name)}${elig}${faSavedMark(st, p.name)}</b>
-              <span>${esc(p.team)} · ${esc(p.line)}</span>
-              <span>${esc(gamesShort(p.team))}</span>
-            </span>
-          </button>
-          ${starBtn(isStarred(d, st, p.name), p.name)}
-        </div>
-        <p class="trk-news"><span class="trk-st st-${p.status}">${STATUS[p.status]}</span>${fills(p).map((f) => `<span class="trk-st st-fit" title="Fills your ${esc(f)} need">${esc(f)}</span>`).join('')}${esc(p.news)}${until}${p.at ? ` <i>${esc(ago(p.at, SAMPLE_NOW, st.tz))}</i>` : ''}</p>
-        ${open ? act : ''}
-      </div>`;
-    };
-    const whys = [...tr.needs.filter((n) => needs.includes(n.pos)).map((n) => n.why), ...tr.cats.filter((n) => cats.includes(n.cat)).map((n) => n.why)];
-    const tracking = needs.length + cats.length;
-    return `
-    <div class="cp-band trk-live">
-      <p class="trk-on"><i class="trk-dot" aria-hidden="true"></i>Watching your league around the clock ${infoBtn(st, 'watch', 'How My watch works')}</p>
-      ${tipBox(st, 'watch', `Last check ${ago(tr.checked, SAMPLE_NOW, st.tz)}. You get an alert when a player on your watchlist is dropped, put on waivers or claimed, and when a free agent fills one of your needs, a position or a category. Tap a player’s star, here or in ${FA_MAIN}, to add him to your watchlist; tap it again to stop his alerts.`)}
-    </div>
-
-    ${subTitle(`Your needs ${infoBtn(st, 'needs', 'Why these needs')}`, tracking ? `${tracking} tracked` : 'None set')}
-    ${tipBox(st, 'needs', [...whys, 'The positions and categories you’re short of. You get an alert when a free agent who plays one of those positions, or helps one of those categories, is dropped or comes off waivers.'].join(' '))}
-    <div class="slabs trk-needs">
-      ${needs.map((p) => `<span class="slab">${esc(p)}</span>`).join('')}
-      ${cats.length && needs.length ? '<i class="trk-sep" aria-hidden="true"></i>' : ''}
-      ${cats.map((c) => `<span class="slab">${esc(c)}</span>`).join('')}
-      <button type="button" class="slab panel" data-needs>${tracking ? 'Edit' : 'Add a need'}</button>
-    </div>
-
-    ${fits.length ? `
-    ${subTitle('Fits your needs', 'Free agents and waivers')}
-    <div class="fa-list">${fits.map(row).join('')}</div>` : ''}
-
-    ${starred.length ? `
-    ${subTitle('Watchlist', `${starred.length} player${starred.length === 1 ? '' : 's'}`)}
-    <div class="fa-list">${starred.map(row).join('')}</div>` : ''}
-
-
-    <div class="trk-foot"><button type="button" class="btn sec" data-pushdemo>See what an alert looks like</button></div>`;
-}
-const subTitle = (h, p) => `<div class="sec-title trk-sub"><h3>${h}</h3><p>${p}</p></div>`;
 const FA_MAIN = 'Your picks';
-function watchSection(d, st) {
-    if (!d.tracker)
-        return '';
-    return `
-    <section class="fa-watch" id="fa-watch" aria-labelledby="fa-watch-h">
-      <div class="sec-title"><h2 id="fa-watch-h" tabindex="-1">My watch</h2><p>${st.trkSeen ? '' : '<span class="slab">1 new</span>'}</p></div>
-      ${trackerView(d, st)}
-    </section>`;
-}
 const segBtn = (attr, on, icon, label, badge = '') => `
       <button type="button" class="fa-seg-b${on ? ' on' : ''}" ${attr} aria-pressed="${on}">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>
@@ -9298,7 +9336,10 @@ const segGroup = (label, buttons) => `
     <div class="fa-seg" role="group" aria-label="${esc(label)}">${buttons}
     </div>`;
 function marketScreen(d, st) {
-    const header = headQuiet(`${esc(d.league.platform)}${faPool(d) ? ' · Instant moves' : ' waivers'} · ${movesLeftWord(nextMove(d, st).left)}`, 'Free agents', faLegend(d));
+    const tr = d.tracker;
+    const live = tr ? ` <span class="fa-live"><i class="trk-dot" aria-hidden="true"></i><span class="sr-only">Live: watching your league around the clock.</span>${infoBtn(st, 'watch', 'How the watch works')}</span>` : '';
+    const liveTip = tr ? tipHtml(st, 'watch', `<p><b>Watching your league around the clock.</b> Last check ${esc(ago(tr.checked, SAMPLE_NOW, st.tz))}.</p><p>You get an alert when a player on your Watchlist is dropped, put on waivers or claimed, and when a free agent who fits one of your needs${catsOfLeague(d).length ? ', a position or a category,' : ''} becomes available. Tap a player’s star to add him to your Watchlist; tap it again to stop his alerts.</p>${tr.alert ? '<div class="rs"><button type="button" class="btn sec" data-pushdemo>See what an alert looks like</button></div>' : ''}`) : '';
+    const header = headQuiet(`${esc(d.league.platform)}${faPool(d) ? ` · Instant moves${live}` : ' waivers'} · ${movesLeftWord(nextMove(d, st).left)}`, 'Free agents', faLegend(d)) + liveTip;
     const sp = d.specialist;
     const recos = recoChips(d);
     const sorting = !!faPool(d);
@@ -9356,12 +9397,10 @@ function marketScreen(d, st) {
     return `
     ${header}
 
-    ${scenarioBand(d)}
-
     ${faPool(d) ? secTitle(FA_MAIN, '') : ''}
 
     ${''}
-    <section class="fa-sim fa-one" aria-label="${esc(sim1 ? pickHead : sorting ? 'Our reco' : d.board === 'pace' ? 'What to shop for' : 'Our reco')}">
+    <section class="fa-sim fa-one" aria-label="${esc(sim1 ? pickHead : sorting ? RECO_WORD : d.board === 'pace' ? 'What to shop for' : RECO_WORD)}">
       ${sim1 ? `
       <div class="bug-h"><span>${esc(pickHead)}</span></div>
       <div class="fa-sim-p">
@@ -9376,11 +9415,11 @@ function marketScreen(d, st) {
         <p class="fa-meta">${esc(sim1.meta)}</p>
       </div>` : ''}
       <div class="fa-one-in">
-        ${sorting ? '<p class="micro fa-one-k" id="fa-reco-k">Our reco</p>' : d.board === 'pace' ? '' : '<p class="micro fa-one-k">Our reco</p>'}
-        <div class="fa-cats${sorting ? ' fa-reco' : ''}" role="group" ${sorting ? 'aria-labelledby="fa-reco-k"' : `aria-label="${d.board === 'pace' ? 'What to shop for' : 'Our reco: pick one to shop for'}"`}>
+        ${sorting ? `<p class="micro fa-one-k" id="fa-reco-k">${RECO_WORD}</p>` : d.board === 'pace' ? '' : `<p class="micro fa-one-k">${RECO_WORD}</p>`}
+        <div class="fa-cats${sorting ? ' fa-reco' : ''}" role="group" ${sorting ? 'aria-labelledby="fa-reco-k"' : `aria-label="${d.board === 'pace' ? 'What to shop for' : `${RECO_WORD}: pick one to shop for`}"`}>
           ${(sorting ? recos : sp.chips).map((c) => {
         const on = pressed(c.k);
-        const said = sorting ? `Our reco: ${c.k}, ${(FA_COLS[faId(d)].find((x) => x.k === spSort(d, c.k))?.said ?? catName(c.k)).toLowerCase()}, ${c.need}. ${on ? `Sorted ${faDesc(sortKey, st.faRev) ? 'high to low' : 'low to high'}. ` : ''}Sort the free agents by it` : '';
+        const said = sorting ? `${RECO_WORD}: ${c.k}, ${(FA_COLS[faId(d)].find((x) => x.k === spSort(d, c.k))?.said ?? catName(c.k)).toLowerCase()}, ${c.need}. ${on ? `Sorted ${faDesc(sortKey, st.faRev) ? 'high to low' : 'low to high'}. ` : ''}Sort the free agents by it` : '';
         return `
           <button type="button" class="fa-cat${on ? ' on' : ''}" data-sp="${esc(c.k)}" aria-pressed="${on}"${said ? ` aria-label="${esc(said)}"` : ''}>
             <b>${esc(c.k)}</b><span>${esc(c.need)}</span>
@@ -9427,9 +9466,7 @@ function marketScreen(d, st) {
             </div>` : ''}
         </div>`;
     }).join('')}
-    </div>` : ''}
-
-    ${watchSection(d, st)}`;
+    </div>` : ''}`;
 }
 const faPool = (d) => d.id === 'pop' || d.id === 'pts' ? FREE_AGENTS[d.id] : null;
 const faId = (d) => (d.id === 'pts' ? 'pts' : 'pop');
@@ -9472,10 +9509,14 @@ function faRows(d, st) {
     const pool = faPool(d) ?? [];
     const day = faDayOf(st);
     const { key, rev } = faSortOf(d, st);
+    const fills = st.faFits ? needsFilledBy(d, st) : null;
     const kept = filterFreeAgents(pool, { pos: st.faPos ?? undefined, minGames: st.faMin || undefined })
-        .filter((p) => !day || faPlaysOn(p, day));
+        .filter((p) => !day || faPlaysOn(p, day))
+        .filter((p) => !st.faWatch || isStarred(d, st, p.name))
+        .filter((p) => !fills || fills(p).length > 0);
     return sortFreeAgents(kept, key, faId(d), rev);
 }
+const faFiltered = (st) => !!(st.faPos || st.faMin || faDayOf(st) || st.faWatch || st.faFits);
 const faOption = (d, name) => d.specialist.options.find((o) => o.name === name);
 const faTop = (d) => d.specialist.options.find((o) => o.cost === 'Top claim')?.name;
 const faLegend = (d) => faPool(d) && faTop(d) ? '<span class="fa-legend"><i aria-hidden="true"></i>Top claim</span>' : '';
@@ -9529,7 +9570,7 @@ function faDays(d, st) {
         ${dayWd(x)}${dayNumT(x)}<span class="rs-day-c" aria-hidden="true">${n} open</span>
       </button>`;
     };
-    const plays = day ? faRows(d, { ...st, faPos: null, faMin: 0 }).length : 0;
+    const plays = day ? faRows(d, { ...st, faPos: null, faMin: 0, faWatch: false, faFits: false }).length : 0;
     return `
     <section class="rs-days fa-days" aria-label="Open slots by day">
       <div class="rs-days-list" role="group" aria-label="Days left in week ${SAMPLE_WEEK.n}">${DAYS.map(cell).join('')}</div>
@@ -9546,7 +9587,6 @@ function faList(d, st) {
     const held = faHold(d, st);
     const top = faTop(d);
     const recos = faRecoNames(d, st);
-    const chip = (attr, v, on, label, said = '') => `<button type="button" class="slab${on ? '' : ' panel'}" ${attr}="${v}" aria-pressed="${on}"${said ? ` aria-label="${esc(said)}"` : ''}>${label}</button>`;
     const sortWord = key === 'helps' ? 'Helps your weak category'
         : `${cols.find((c) => c.k === key)?.said ?? key}, ${faDesc(key, rev) ? 'high to low' : 'low to high'}`;
     const head = (c) => {
@@ -9556,47 +9596,104 @@ function faList(d, st) {
           <button type="button" class="fa-th" data-fasort="${c.k}" aria-label="${esc(`${c.h}, ${c.said.toLowerCase()}`)}${on ? `, sorted ${desc ? 'high to low' : 'low to high'}` : ''}. Sort">${esc(c.h)}${on ? `<i aria-hidden="true">${desc ? '▼' : '▲'}</i>` : '<i class="fa-srt" aria-hidden="true">↕︎</i>'}</button>
         </th>`;
     };
+    const ncols = 2 + (id === 'pts' ? 1 : 0) + cols.length;
+    const STATUS_WORD = { fa: 'Free agent', waivers: 'On waivers' };
     const row = (p) => {
         const saved = !!st.saved[`fa-${p.name}`];
-        const status = faClaimed(d, st, p.name) ? '<span class="trk-st fa-mark">Claimed</span>'
+        const claimed = faClaimed(d, st, p.name);
+        const status = claimed ? '<span class="trk-st fa-mark">Claimed</span>'
             : saved ? faSaveBtn(st, p.name)
                 : held(p.name) ? `<span class="trk-st fa-mark">${held(p.name).replace(/<[^>]+>/g, '')}</span>` : '';
+        const watched = !!d.tracker && isStarred(d, st, p.name);
+        const w = watched ? d.tracker.players.find((x) => x.name === p.name) : undefined;
+        const tags = [
+            watched && !claimed ? `<span class="fa-tag st-${p.status}">${STATUS_WORD[p.status]}</span>` : '',
+            ...(d.tracker ? fills(p) : []).map((f) => `<span class="fa-tag fit" title="Fills your ${esc(f)} need">Fits ${esc(f)}</span>`),
+        ].join('');
+        const second = tags + status;
+        const news = w?.news ? `${esc(w.news)}${w.status === 'waivers' && w.until ? ` Clears ${esc(localStamp(w.until, st.tz))}.` : ''}${w.at ? ` <i>${esc(ago(w.at, SAMPLE_NOW, st.tz))}</i>` : ''}` : '';
+        const hi = st.faHi === p.name ? ' hi' : '';
         return `
-      <tr class="fa-tr${p.name === top ? ' top' : ''}" data-farow="${esc(p.name)}">
-        <th scope="row" class="fa-pl">
+      <tr class="fa-tr${p.name === top ? ' top' : ''}${news ? ' has-sub' : ''}${hi}" data-farow="${esc(p.name)}">
+        <th scope="row" class="fa-pl${d.tracker ? ' has-star' : ''}">
+          ${d.tracker ? starBtn(watched, p.name) : ''}
           <button type="button" class="fa-nm" data-fa="${esc(p.name)}" aria-haspopup="dialog" title="${esc(p.full)}">${esc(p.name)}${p.name === top ? '<span class="sr-only">, Top claim</span>' : ''}</button>${recos.has(p.name) ? MINI_CLIP : ''}
-          ${status ? `<span class="fa-st">${status}</span>` : ''}
+          ${second ? `<span class="fa-st">${second}</span>` : ''}
         </th>
         <td class="fa-pos">${esc(p.elig.join('/'))}</td>
         ${id === 'pts' ? `<td class="fa-tm">${esc(p.team)}</td>` : ''}
         ${cols.map((c) => `<td class="fa-n${c.k === key ? ' on' : ''}">${faCell(p, c.k)}</td>`).join('')}
-      </tr>`;
+      </tr>${news ? `
+      <tr class="fa-sub${hi}" data-farow="${esc(p.name)}"><td colspan="${ncols}"><p class="fa-news">${news}</p></td></tr>` : ''}`;
     };
-    return `
+    const fills = needsFilledBy(d, st);
+    const watchN = pool.filter((p) => isStarred(d, st, p.name)).length + faOffTeam(d, st).length;
+    const fitsN = pool.filter((p) => fills(p).length > 0).length;
+    const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+    const toggle = (attr, on, label, n, said) => `<button type="button" class="fa-pill${on ? ' on' : ''}" ${attr} aria-pressed="${on}" aria-label="${esc(said)}">${label}<span class="fa-bdg" aria-hidden="true">${n}</span></button>`;
+    const seg = (attr, v, on, label, said = '') => `<button type="button" class="fa-seg2-b${on ? ' on' : ''}" ${attr}="${v}" aria-pressed="${on}"${said ? ` aria-label="${esc(said)}"` : ''}>${label}</button>`;
+    const watch = d.tracker ? `
+        <div class="fa-pg" role="group" aria-label="Your watch">
+          ${toggle('data-fawatch', st.faWatch, `${STAR_SM}<span>Watchlist</span>`, watchN, `Watchlist, ${plural(watchN, 'player')}`)}
+          ${toggle('data-fafits', st.faFits, '<span>Fits my needs</span>', fitsN, `Fits my needs, ${plural(fitsN, 'free agent')}`)}
+        </div>` : '';
+    const needList = d.tracker ? [...needsOf(d, st), ...needCatsOf(d, st)] : [];
+    const needs = !d.tracker ? '' : `
+    <div class="fa-needs">
+      ${needList.length
+        ? `<button type="button" class="fa-needs-b" data-faneeds aria-label="${esc(`Your needs: ${needList.join(', ')}. Show the free agents who fit them`)}"><span class="fa-needs-k">Your needs:</span> ${needList.map((n) => `<b>${esc(n)}</b>`).join('<i aria-hidden="true"> · </i>')}</button>`
+        : '<p class="fa-needs-b"><span class="fa-needs-k">Your needs:</span> none set</p>'}
+      <button type="button" class="btn link fa-needs-e" data-needs${needList.length ? ' aria-label="Edit your needs"' : ''}>${needList.length ? 'Edit' : 'Add a need'}</button>
+    </div>`;
+    const day = faDayOf(st);
+    const want = st.faPos ? POS_GROUP[st.faPos] ?? [st.faPos] : null;
+    const off = !st.faWatch ? [] : faOffTeam(d, st).filter((p) => (!want || p.elig.some((e) => want.includes(e)))
+        && gamesLeft(p.team).length >= (st.faMin || 0)
+        && (!day || gamesLeft(p.team).some((g) => ymd(g.tip, ET) === day))
+        && (!st.faFits || fills(p).length > 0));
+    const offRow = (p) => {
+        const news = `${esc(p.team)} · ${esc(p.line)}. ${esc(p.news)}${p.at ? ` <i>${esc(ago(p.at, SAMPLE_NOW, st.tz))}</i>` : ''}`;
+        return `
+      <tr class="fa-tr fa-off has-sub">
+        <th scope="row" class="fa-pl has-star">
+          ${starBtn(true, p.name)}
+          <span class="fa-nm">${esc(p.name)}</span>
+          <span class="fa-st"><span class="fa-tag off">On a team</span>${fills(p).map((f) => `<span class="fa-tag fit" title="Fills your ${esc(f)} need">Fits ${esc(f)}</span>`).join('')}</span>
+        </th>
+        <td class="fa-pos">${esc(p.elig.join('/'))}</td>
+        ${id === 'pts' ? `<td class="fa-tm">${esc(p.team)}</td>` : ''}
+        <td colspan="${cols.length}"><span class="sr-only">On a team in your league: not a free agent, so no numbers here.</span></td>
+      </tr>
+      <tr class="fa-sub fa-off"><td colspan="${ncols}"><p class="fa-news">${news}</p></td></tr>`;
+    };
+    const count = rows.length === pool.length ? `${pool.length} free agents` : `${rows.length} of ${pool.length}`;
+    return `${needs}
     <div class="fa-flt">
-      <div class="slabs fa-chips fa-pos-chips" role="group" aria-label="Position">
-        ${chip('data-fapos', '', !st.faPos, 'All', 'All positions')}${POSITIONS.map((x) => chip('data-fapos', x, st.faPos === x, x, x === 'G' ? 'G, guards: PG or SG' : x === 'F' ? 'F, forwards: SF or PF' : '')).join('')}
-      </div>
-      <div class="fa-flt-r">
-        <span class="fa-flt-l" id="fa-gl">Games this week</span>
-        <div class="slabs fa-chips" role="group" aria-labelledby="fa-gl">
-          ${chip('data-famin', '0', !st.faMin, 'Any', 'Any number of games')}${[2, 3, 4].map((n) => chip('data-famin', String(n), st.faMin === n, n < 4 ? `${n}+` : String(n), n < 4 ? `${n} or more games` : `${n} games`)).join('')}
+      <div class="fa-pills">
+        ${watch}
+        <div class="fa-seg2" role="group" aria-label="Position">
+          ${seg('data-fapos', '', !st.faPos, 'All', 'All positions')}${POSITIONS.map((x) => seg('data-fapos', x, st.faPos === x, x, x === 'G' ? 'G, guards: PG or SG' : x === 'F' ? 'F, forwards: SF or PF' : '')).join('')}
+        </div>
+        <div class="fa-seg2" role="group" aria-label="Games this week">
+          <span class="fa-seg2-l" aria-hidden="true">Games</span>
+          ${seg('data-famin', '0', !st.faMin, 'Any', 'Any number of games')}${[2, 3, 4].map((n) => seg('data-famin', String(n), st.faMin === n, n < 4 ? `${n}+` : String(n), n < 4 ? `${n} or more games` : `${n} games`)).join('')}
         </div>
       </div>
-      <div class="fa-flt-r fa-sortrow">
-        <span class="fa-count" aria-live="polite"${rows.length ? ' data-falive' : ''}>${rows.length === pool.length ? `${pool.length} free agents` : `${rows.length} of ${pool.length}`}</span>
+      <div class="fa-cnt">
+        <span class="fa-count" aria-live="polite"${rows.length || off.length ? ' data-falive' : ''}>${count}${off.length ? ` · ${off.length} on a team` : ''}</span>
+        ${faFiltered(st) ? '<button type="button" class="fa-clear" data-faclear aria-label="Clear the filters">Clear<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}
       </div>
     </div>
-    ${rows.length ? `
+    ${rows.length || off.length ? `
     <div class="fa-wrap" role="region" aria-label="Free agents, sorted by ${esc(sortWord)}" tabindex="0">
       <table class="fa-tbl fa-${id}">
         <thead><tr>
-          <th scope="col" class="fa-pl">Player</th>
+          <th scope="col" class="fa-pl${d.tracker ? ' has-star' : ''}">Player</th>
           <th scope="col" class="fa-pos">Pos</th>
           ${id === 'pts' ? '<th scope="col" class="fa-tm">Team</th>' : ''}
           ${cols.map(head).join('')}
         </tr></thead>
-        <tbody>${rows.map(row).join('')}</tbody>
+        <tbody>${rows.map(row).join('')}${off.map(offRow).join('')}</tbody>
       </table>
     </div>` : `
     <div class="cp-band fa-none">
@@ -9654,16 +9751,6 @@ function faRecoNames(d, st) {
     return out;
 }
 const NO_PLAN_LINE = 'No move with him adds games to your week right now, so there is nothing to run.';
-function addActs(d, st, name) {
-    const reco = faReco(d, st, name);
-    if (!reco || reco.own)
-        return `<p class="guard">${esc(NO_PLAN_LINE)}</p>`;
-    const { label, meta, team } = planRun(d, reco.p);
-    return `<div class="rs">
-          <button type="button" class="btn pri grow move" data-run="pw:${esc(reco.p.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}">Run it</button>
-          <button type="button" class="btn sec" data-pwsave="${esc(reco.p.id)}">Save it</button>
-        </div>`;
-}
 function faSheetHtml(d, st, name) {
     const p = faPool(d)?.find((x) => x.name === name);
     if (!p)
@@ -9904,7 +9991,7 @@ async function askCoach(text) {
     void text;
     return null;
 }
-const ASK_STUB = 'Got it. The coach will answer in the app; this prototype doesn’t answer free questions yet.';
+const ASK_STUB = 'Got it. The coach doesn’t answer free questions yet: try one of the suggested questions.';
 function coachScreen(d, st) {
     const losing = (d.cats ?? []).filter((c) => c.state === 'l');
     const prompts = [
