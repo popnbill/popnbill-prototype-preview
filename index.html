@@ -182,6 +182,8 @@
 }
 .cp-app .btn[disabled] { opacity: .4; cursor: not-allowed; transform: none; }
 
+.cp-app .btn[aria-disabled="true"] { opacity: .4; cursor: not-allowed; transform: none; }
+
 
 
 .cp-app .hm-head { display: flex; flex-direction: column; gap: 4px; }
@@ -589,6 +591,24 @@ html:root .cp-app .as-prompts .slab { flex: 0 0 auto; white-space: nowrap; box-s
 .cp-app .cp-sheet .grab::after { content: ''; position: absolute; inset: -8px 0; }
 .cp-app .cp-sheet .grab:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
 .cp-app .cp-sheet.drag { transition: none; }
+
+.cp-app .cp-sheet:is([data-kind="player"], [data-kind="fa"]) .cp-sheet-b { touch-action: pan-y; transition: transform .2s var(--pt-ease); }
+.cp-app .cp-sheet .cp-sheet-b.pc-drag { transition: none; }
+.cp-app .pc-nav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; margin-bottom: -4px; }
+.cp-app .pc-nav-t { min-width: 0; font: 600 12px/16px var(--type-text); color: var(--pt-text-2); text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .cp-app .cp-sheet-b.pc-in-next { animation: pc-in-next .2s var(--pt-ease); }
+  .cp-app .cp-sheet-b.pc-in-prev { animation: pc-in-prev .2s var(--pt-ease); }
+  .cp-app .cp-sheet-b.pc-bounce-l { animation: pc-bounce-l .26s var(--pt-ease); }
+  .cp-app .cp-sheet-b.pc-bounce-r { animation: pc-bounce-r .26s var(--pt-ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-app .cp-sheet:is([data-kind="player"], [data-kind="fa"]) .cp-sheet-b { transition: none; }
+}
+@keyframes pc-in-next { from { transform: translateX(32px); opacity: .3; } }
+@keyframes pc-in-prev { from { transform: translateX(-32px); opacity: .3; } }
+@keyframes pc-bounce-l { 40% { transform: translateX(-14px); } }
+@keyframes pc-bounce-r { 40% { transform: translateX(14px); } }
 .cp-app .cp-sheet-b {
   overflow-y: auto; scrollbar-width: none;
   display: flex; flex-direction: column; gap: 16px;
@@ -2639,6 +2659,25 @@ html:root .cp-app .rs-row.picked .rs-slot { background: var(--c); border-color: 
 html:root .cp-app .rs-row.target { box-shadow: inset 0 0 0 2px var(--pt-move); background: color-mix(in srgb, var(--pt-move) 12%, var(--pt-panel)); }
 html:root .cp-app .rs-row.target .rs-slot { border-width: 3px; background: color-mix(in srgb, var(--c) 18%, transparent); }
 html:root .cp-app .rs-row.target .rs-main { cursor: pointer; }
+
+
+html:root .cp-app { --rs-drag-order: 9; }
+html:root .cp-app .rs-row:has(.rs-drag) { padding-right: 0; }
+html:root .cp-app.cp-app .rs-drag {
+  order: var(--rs-drag-order); flex: 0 0 44px; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0;
+  border: 0; background: none; color: color-mix(in srgb, var(--pt-text) 55%, transparent); cursor: grab; touch-action: none;
+}
+html:root .cp-app .rs-drag:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -4px; }
+html:root .cp-app .rs-drag:disabled { color: color-mix(in srgb, var(--pt-text) 40%, transparent); cursor: not-allowed; }
+html:root .cp-app .rs-dragging { user-select: none; -webkit-user-select: none; }
+html:root .cp-app.cp-app .rs-row.lifted {
+  position: relative; z-index: 5; background: #FFFFFF; cursor: grabbing;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .22); outline: 2px solid var(--pt-move); outline-offset: -2px;
+}
+html:root .cp-app.cp-app[data-theme="dark"] .rs-row.lifted { background: var(--pt-panel); }
+html:root .cp-app .rs-row.drop-ok { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pt-move) 50%, transparent); }
+html:root .cp-app .rs-row.drop-no { opacity: .45; }
+html:root .cp-app .rs-row.drop-ok.drop-over { box-shadow: inset 0 0 0 2px var(--pt-move); background: color-mix(in srgb, var(--pt-move) 12%, var(--pt-panel)); }
 html:root .cp-app .rs-row.off { opacity: .4; }
 
 html:root .cp-app .rs-moving {
@@ -2696,6 +2735,15 @@ html:root .cp-app .pc-pw-for { margin: 0; font-weight: 700; color: var(--pt-text
 html:root .cp-app .pc-pw-net b { font-weight: 700; color: var(--pt-text); }
 html:root .cp-app .pc-pw-net .won { font-weight: 600; color: var(--pt-win); }
 html:root .cp-app .pc-pw-net .lost { font-weight: 600; color: var(--pt-loss); }
+
+html:root .cp-app .pc-pw-in { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--pt-line); }
+html:root .cp-app .pc-call .pc-pw-p.pc-pw-lead { padding: 0; background: none; border: 0; box-shadow: none; }
+html:root .cp-app .pc-pw-notes {
+  display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none;
+  font: 600 15px/20px var(--type-text); color: var(--pt-text);
+}
+html:root .cp-app .pc-plan .pc-pw-top { align-items: flex-start; }
+html:root .cp-app .pc-plan .pc-pw-top h2 { flex: 1; min-width: 0; }
 
 
 html:root .cp-app .rs-days { display: flex; flex-direction: column; gap: 8px; }
@@ -2835,6 +2883,49 @@ html:root .cp-app .wn-days .rs-days-list { list-style: none; margin: 0; padding:
 html:root .cp-app .wn-day { cursor: default; }
 html:root .cp-app .wn-day:hover { border-color: var(--pt-line); }
 html:root .cp-app .wn-why { margin: 0; color: var(--pt-text-2); }
+
+
+html:root .cp-app.cp-app .rs-nm > .rs-line { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+html:root .cp-app .rs-stl { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--pt-text-2); }
+html:root .cp-app .rs-stl .rs-sl { font-style: normal; }
+html:root .cp-app .rs-st { font-weight: 500; color: var(--pt-text); }
+html:root .cp-app .rs-st.up { color: var(--pt-win); }
+html:root .cp-app .rs-st.down { color: var(--pt-loss); }
+html:root .cp-app .rs-st .rs-mk { display: inline-block; width: 7px; height: 6px; margin: 0 0 1px 2px; background: currentColor; vertical-align: middle; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+html:root .cp-app .rs-st.down .rs-mk { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+html:root .cp-app .rs-stl.live .rs-dot { display: inline-block; width: 6px; height: 6px; margin: 0 5px 1px 0; border-radius: 50%; background: var(--pt-win); vertical-align: middle; }
+html:root .cp-app.cp-app .rs-nm .rs-sample { display: inline-block; margin-left: 2px; padding: 0 5px; font: 600 12px/16px var(--type-text); letter-spacing: .02em; vertical-align: 2px; }
+html:root .cp-app .hg-chip.fin { background: var(--pt-panel); }
+html:root .cp-app.cp-app .rs-drag[aria-disabled="true"] { color: color-mix(in srgb, var(--pt-text) 40%, transparent); cursor: not-allowed; }
+html:root .cp-app .sw-drop.locked { opacity: .55; cursor: not-allowed; }
+@media (max-width: 359px) {
+  html:root .cp-app.cp-app .rs-main .rs-nm > .rs-line { font-size: 12px; gap: 4px; }
+  html:root .cp-app .rs-stl .rs-sl { letter-spacing: -.1em; }
+  html:root .cp-app .rs-stl.live .rs-sl { letter-spacing: -.2em; }
+  html:root .cp-app .rs-stl.live .rs-dot { margin-right: 3px; }
+}
+
+
+html:root .cp-app.cp-app.cp-app .rs-nm > b > .rs-nmt { font: inherit; line-height: inherit; letter-spacing: inherit; color: inherit; padding: 0; }
+@container cp-app (max-width: 374px) {
+
+  html:root .cp-app.cp-app.cp-app .rs-list:has(.rs-nmt) { margin-inline: -16px; }
+  html:root .cp-app.cp-app.cp-app .rs-row:has(.rs-nmt) { gap: 6px; }
+  html:root .cp-app.cp-app.cp-app .rs-row .rs-main:has(> .rs-nm > b > .rs-nmt) {
+    display: grid; grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr) auto;
+    column-gap: 0; row-gap: 2px; align-items: center; align-content: center;
+  }
+  html:root .cp-app.cp-app.cp-app .rs-main:has(> .rs-nm > b > .rs-nmt) > .hg-today { margin-left: 4px; }
+  html:root .cp-app.cp-app.cp-app .rs-main > .rs-nm:has(> b > .rs-nmt),
+  html:root .cp-app.cp-app.cp-app .rs-main > .rs-nm > b:has(> .rs-nmt) { display: contents; }
+  html:root .cp-app.cp-app.cp-app .rs-nm > b > .rs-nmt { grid-area: 1 / 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  html:root .cp-app.cp-app.cp-app .rs-nm > b > .rs-elig { grid-area: 1 / 2; margin-left: 4px; }
+  html:root .cp-app.cp-app.cp-app .rs-main:has(> .rs-nm > b > .rs-nmt) > .hg-today { position: static; grid-area: 1 / 4; }
+  html:root .cp-app.cp-app.cp-app .rs-nm > b > .rs-sample { grid-column: 1 / -1; justify-self: start; margin-left: 0; }
+  html:root .cp-app.cp-app.cp-app .rs-nm:has(> b > .rs-nmt) > :not(b) { grid-column: 1 / -1; min-width: 0; }
+  html:root .cp-app.cp-app.cp-app .rs-main:not(:disabled):hover .rs-nmt { text-decoration: underline; text-underline-offset: 3px; }
+}
+html:root .cp-app.cp-app .pc-now .rs-sample { flex: 0 0 auto; padding: 0 5px; font: 600 12px/16px var(--type-text); letter-spacing: .02em; }
 
 
 html:root .cp-app .cp-band {
@@ -3498,7 +3589,12 @@ html:root .cp-app .fa-sh-l b { color: var(--pt-text); font-weight: 700; }
 html:root .cp-app .cp-sheet[data-kind="fa"] .fa-meta { margin: 4px 0 0; color: var(--pt-text-2); }
 html:root .cp-app .cp-sheet[data-kind="fa"] .cp-tip { margin-top: 12px; }
 html:root .cp-app .cp-sheet[data-kind="fa"] .rs { margin-top: 16px; }
+
+
+
 html:root .cp-app { text-wrap: pretty; }
+
+
 html:root .cp-app :is(.hm-head h1, .cp-sheet h3, .cp-sheet .lead, .vs-v b, .rs-col b, .fa-sim-b .now, .wk-gl b) {
   font-family: var(--type-display); font-weight: 400; font-style: normal;
   font-size: 34px; line-height: 38px; letter-spacing: .01em;
@@ -3512,11 +3608,17 @@ html:root .cp-app :is(.lt-tag b, .vs-nm, .vs-pic, .rs-nm b, .pick-n b, .cp-coach
   font-family: var(--type-display); font-weight: 400; font-style: normal;
   font-size: 18px; line-height: 22px; letter-spacing: .02em; text-transform: none;
 }
+
 html:root .cp-app :is(.vs-n, .bug-b b) { font-size: 66px; line-height: 70px; }
 html:root .cp-app[data-coach="pts"] :is(.vs-n, .bug-b b) { font-size: 44px; line-height: 70px; }
+
 html:root .cp-app .rs-row.empty .rs-nm b {
   font-family: var(--type-text); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0;
 }
+
+
+
+
 html:root .cp-app :is(.hm-h, .cp-band > p, .cp-sheet .sub, .fa-need, .rs-days-t b, .rs-active b, .pc-pw-for, .wn-nav-t b, .wn-opp, .cp-composer .in) {
   font-family: var(--type-text); font-size: 16px; line-height: 24px;
 }
@@ -3525,27 +3627,38 @@ html:root .cp-app :is(.btn, .btn.link) { font-size: 16px; line-height: 22px; }
 html:root .cp-app .fa-seg-b {
   font: 700 16px/22px var(--type-text); letter-spacing: 0; text-transform: none;
 }
+
 html:root .cp-app :is(.lt-body p, .hm-b, .fa-sim-p > p, .fa-body > p, .msg .bub,
   .recap-r .v, .ip-list, .tz-r .c, .pick p, .vs-more, .trk-on, .cp-tip, .cp-tip p,
   .trk-news, .rs-moving span, .fact b, .wl-mode button, .cp-clipboard .sub, .pc-links .btn, .hg-active, .pc-done, .pc-more-n,
   .pc-pw-net, .al-t, .rs-days-t span, .rs-likely, .fa-tbl td, .fa-seg2-l, .fa-count, .fa-pill, .fa-seg2-b, .fa-clear, .fa-legend, .fa-needs-b, .wn-nav-t span, .wn-rec, .wn-why, .wn-proj) {
   font-family: var(--type-text); font-size: 14px; line-height: 20px; letter-spacing: 0;
 }
+
 html:root .cp-app .fa-tbl td.on { font-size: 16px; }
+
 html:root .cp-app .as-prompts .slab.panel {
   font: 500 14px/20px var(--type-text); letter-spacing: 0; text-transform: none; padding: 6px 10px;
 }
+
 html:root .cp-app .cp-push-t > span:last-child { font-size: 14px; line-height: 20px; }
+
 html:root .cp-app :is(.rs-nm span, .rs-when, .wk-d .n, .cp-sheet .hint, .cp-sheet .guard, .foot,
   .wk-legend span, .lane .l, .cp-toast span, .cp-coach-btn span, .draft-banner span, .tm b, .pc-pw-s b, .pc-pw-arw, .al-m, .rs-active span, .pc-news-f, .fa-tag, .fa-news, .fa-bdg) {
   font-family: var(--type-text); font-size: 12px; line-height: 16px;
 }
+
 html:root .cp-app .rs-main .rs-nm > span { font-size: 14px; line-height: 20px; }
+
 html:root .cp-app :is(.cp-tab-l, .rs-slot span, .rs-elig, .rs-g, .rs-f, .rs-c, .tm span, .fa-seg-n, .cp-bell-n, .rs-day-c) {
   font-family: var(--type-text); font-size: 11px; line-height: 14px;
 }
+
 html:root .cp-app .wk-d .t { font-family: var(--type-text); font-size: 11px; line-height: 14px; letter-spacing: -.03em; }
+
 html:root .cp-app .wk-d .t sup { font-size: 11px; line-height: 14px; }
+
+
 html:root .cp-app :is(.cp-status, .slab, .micro, .hm-kicker, .sec-title p, .bug-h, .bug-l, .vs-rec, .vs-cap,
   .lt-tag span, .hm-kick, .hm-when, .hm-act, .rs-pos, .rs-cat i, .rs-cat b, .rs-vs b, .rs-scoring,
   .fact span, .wk-cat, .wk-cat .st, .wk-cat .v > i, .wk-saved, .lane .v, .fa-meta, .fa-imp i, .recap-r .l,
@@ -3554,14 +3667,20 @@ html:root .cp-app :is(.cp-status, .slab, .micro, .hm-kicker, .sec-title p, .bug-
   font-size: 12px; line-height: 16px;
 }
 html:root .cp-app .wk-d .d { font-family: var(--type-label); font-weight: 500; font-size: 12px; line-height: 16px; }
+
 html:root .cp-app :is(.rs-tag, .wk-d .tag, .trk-st, .cp-demo, .wk-nums span, .pc-pw-s i, .pc-pw-s em) {
   font-family: var(--type-label); font-style: normal; font-weight: 500;
   font-size: 10px; line-height: 12px; letter-spacing: .06em; text-transform: uppercase;
 }
 html:root .cp-app .trk-st { line-height: 16px; }
+
 html:root .cp-app .rs-vs em { font: 500 10px/14px var(--type-label); font-style: normal; letter-spacing: .02em; }
+
+
 html:root .cp-app .cp-info { font: 700 14px/1 var(--type-text); font-style: normal; }
+
 html:root .cp-app .fa-tag { font-weight: 600; line-height: 18px; }
+
 html:root .cp-app :is(.fa-pill, .fa-seg2-b) { font-weight: 500; }
 html:root .cp-app :is(.fa-pill, .fa-seg2-b).on { font-weight: 600; }
 html:root .cp-app .fa-bdg { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -3951,6 +4070,16 @@ html:root .cp-app .cp-sheet .vt-soon { margin: 12px 0 16px; font: 400 16px/24px 
   html:root .cp-app :is(.vt-card, .vt-side) { transition: none; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html:root .cp-app .vt-box.vt-leave { animation: vt-leave .22s var(--pt-ease) forwards; }
+  html:root .cp-app .vt-box.vt-enter { animation: vt-enter .22s var(--pt-ease); }
+}
+@keyframes vt-leave { to { transform: translateX(-24px); opacity: 0; } }
+@keyframes vt-enter { from { transform: translateX(24px); opacity: 0; } }
+html:root .cp-app .vt-sub { font: 400 12px/16px var(--type-text); color: var(--pt-text-2); }
+html:root .cp-app.cp-app .vt-ask-b { width: 100%; min-height: 44px; border-radius: 22px; }
+html:root .cp-app .vt-nav.vt-nav-end { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+
 
 html:root .cp-app .nh-tag { padding: 2px 8px; box-shadow: inset 0 0 0 1px currentColor; }
 
@@ -3966,6 +4095,8 @@ html:root .cp-app .pn-card {
   display: flex; flex-direction: column; gap: 4px; margin-top: 6px; padding: 12px 0 2px;
   border-top: 1px solid var(--pt-line);
 }
+
+html:root .cp-app .pc-news .pn-card { margin-top: 0; padding-top: 0; border-top: 0; }
 html:root .cp-app .pn-tag { align-self: flex-start; margin-bottom: 4px; padding: 2px 8px; box-shadow: inset 0 0 0 1px currentColor; }
 html:root .cp-app .cp-sheet .pn-hl {
   margin: 0; font: 400 19px/22px var(--type-display); letter-spacing: .02em; text-transform: uppercase; color: var(--pt-text);
@@ -4221,8 +4352,8 @@ const SAMPLE_NOW = '2027-01-06T19:40:00-05:00';
 const SAMPLE_WEEK = { n: 12, start: '2027-01-04', end: '2027-01-10' };
 const SLATE = [
     { date: '2027-01-04', games: 6, first: '19:00' },
-    { date: '2027-01-05', games: 9, first: '19:00' },
-    { date: '2027-01-06', games: 5, first: '19:00' },
+    { date: '2027-01-05', games: 7, first: '19:00' },
+    { date: '2027-01-06', games: 7, first: '17:00' },
     { date: '2027-01-07', games: 12, first: '19:00' },
     { date: '2027-01-08', games: 8, first: '19:00' },
     { date: '2027-01-09', games: 6, first: '17:00' },
@@ -4230,22 +4361,48 @@ const SLATE = [
 ];
 const g = (date, time, opp, home) => ({ tip: `${date}T${time}:00-05:00`, opp, home });
 const GAMES = {
-    ATL: [g('2027-01-04', '19:00', 'PHI', false), g('2027-01-05', '19:00', 'CHA', false), g('2027-01-07', '19:00', 'IND', true), g('2027-01-10', '15:00', 'SAS', true)],
+    ATL: [g('2027-01-04', '19:00', 'PHI', false), g('2027-01-06', '17:00', 'CHA', false), g('2027-01-07', '19:00', 'IND', true), g('2027-01-10', '15:00', 'SAS', true)],
     BKN: [g('2027-01-04', '21:00', 'UTA', false), g('2027-01-06', '20:00', 'UTA', true), g('2027-01-07', '19:30', 'MIA', true), g('2027-01-09', '18:00', 'HOU', true)],
     BOS: [g('2027-01-04', '21:00', 'PHX', false), g('2027-01-07', '22:00', 'LAL', false), g('2027-01-09', '22:30', 'LAC', false)],
     DEN: [g('2027-01-05', '22:00', 'PHX', true), g('2027-01-07', '19:00', 'CHA', false), g('2027-01-09', '17:00', 'CLE', false)],
     GSW: [g('2027-01-06', '20:00', 'NYK', true), g('2027-01-07', '22:00', 'DET', true), g('2027-01-09', '20:30', 'CHI', true)],
-    LAC: [g('2027-01-05', '19:00', 'ORL', false), g('2027-01-07', '20:00', 'MIL', false), g('2027-01-09', '22:30', 'BOS', true)],
+    LAC: [g('2027-01-06', '19:30', 'MEM', true), g('2027-01-07', '20:00', 'MIL', false), g('2027-01-09', '22:30', 'BOS', true)],
     LAL: [g('2027-01-05', '19:00', 'WAS', false), g('2027-01-07', '22:00', 'BOS', true), g('2027-01-08', '22:00', 'DET', true)],
     NYK: [g('2027-01-04', '22:00', 'POR', false), g('2027-01-06', '20:00', 'GSW', false), g('2027-01-08', '22:00', 'SAC', false)],
-    ORL: [g('2027-01-05', '19:00', 'LAC', true), g('2027-01-07', '19:00', 'CLE', true), g('2027-01-08', '20:00', 'NOP', false), g('2027-01-10', '18:00', 'OKC', true)],
+    ORL: [g('2027-01-05', '19:00', 'DAL', true), g('2027-01-07', '19:00', 'CLE', true), g('2027-01-08', '20:00', 'NOP', false), g('2027-01-10', '18:00', 'OKC', true)],
     PHI: [g('2027-01-04', '19:00', 'ATL', true), g('2027-01-06', '20:00', 'OKC', true), g('2027-01-08', '19:00', 'MIA', true), g('2027-01-10', '18:00', 'TOR', false)],
     SAS: [g('2027-01-06', '19:00', 'IND', true), g('2027-01-08', '20:00', 'MEM', true), g('2027-01-10', '15:00', 'ATL', false)],
 };
 const LIVE = {
-    'V. Wembanyama': { team: 'SAS', q: 'Q2', pts: 14, reb: 7, blk: 3 },
+    'V. Wembanyama': { team: 'SAS', q: 'Q2', pts: 14, reb: 7, ast: 2, tpm: 0, stl: 0, blk: 3 },
+    'D. Garland': { team: 'LAC', q: 'Q1', pts: 4, reb: 0, ast: 2, tpm: 1, stl: 0, blk: 0 },
 };
-const liveText = (l) => `${l.q} · ${l.pts} pts ${l.reb} reb ${l.blk} blk`;
+const FINAL = {
+    'J. Johnson': { team: 'ATL', res: 'W 112-104', pts: 12, reb: 11, ast: 7, tpm: 0, stl: 0, blk: 1 },
+    'O. Okongwu': { team: 'ATL', res: 'W 112-104', pts: 15, reb: 9, ast: 1, tpm: 0, stl: 1, blk: 2 },
+};
+const STAT_ORDER = ['pts', 'reb', 'ast', 'tpm', 'stl', 'blk'];
+const STAT_SUFFIX = { pts: 'p', reb: 'r', ast: 'a', tpm: ' 3s', stl: 's', blk: 'b' };
+const STAT_WORD = { pts: 'points', reb: 'rebounds', ast: 'assists', tpm: 'threes', stl: 'steals', blk: 'blocks' };
+function fourStats(l) {
+    const rest = ['reb', 'ast', 'tpm', 'stl', 'blk']
+        .sort((a, b) => l[b] - l[a] || STAT_ORDER.indexOf(a) - STAT_ORDER.indexOf(b));
+    const pick = rest.slice(0, 3);
+    const swaps = rest.slice(3).filter((k) => (k === 'stl' || k === 'blk') && l[k] >= 1);
+    for (const k of swaps) {
+        const weak = pick.filter((x) => (x === 'reb' || x === 'ast') && l[x] < 4).sort((a, b) => l[a] - l[b])[0];
+        if (weak)
+            pick[pick.indexOf(weak)] = k;
+    }
+    return STAT_ORDER.filter((k) => k === 'pts' || pick.includes(k));
+}
+const statNum = (v, k, whole) => (whole ? String(v) : v.toFixed(1)) + STAT_SUFFIX[k];
+const statText = (l, whole = false) => fourStats(l).map((k) => statNum(l[k], k, whole)).join(' / ');
+const liveText = (l) => `${l.q} · ${statText(l, true)}`;
+const lockedToday = (team) => {
+    const g = todaysGame(team);
+    return !!g && new Date(g.tip).getTime() <= new Date(SAMPLE_NOW).getTime();
+};
 const SAMPLE_LAST30 = {
     'D. Garland': { pts: 18.2, ast: 7.8, reb: 4.1, blk: 0.1, stl: 1.3, tpm: 2.4 },
     'A. Simons': { pts: 21.4, ast: 2.9, reb: 3.2, blk: 0.2, stl: 0.7, tpm: 2.9 },
@@ -4260,12 +4417,16 @@ const SAMPLE_LAST30 = {
     'C. Braun': { pts: 15.3, ast: 2.4, reb: 5.9, blk: 0.5, stl: 1.0, tpm: 0.8 },
     'O. Okongwu': { pts: 13.2, ast: 2.3, reb: 8.4, blk: 1.2, stl: 0.9, tpm: 0.2 },
 };
-const LIVE_SUM = Object.values(LIVE).reduce((s, l) => ({ PTS: s.PTS + l.pts, REB: s.REB + l.reb, BLK: s.BLK + l.blk }), { PTS: 0, REB: 0, BLK: 0 });
-const liveCats = (k, done) => String(done + LIVE_SUM[k]);
+const CAT_KEY = { PTS: 'pts', REB: 'reb', AST: 'ast', '3PM': 'tpm', STL: 'stl', BLK: 'blk' };
+const liveSum = (k) => Object.values(LIVE).reduce((s, l) => s + l[CAT_KEY[k]], 0);
+const liveCat = (k, done, theirs) => {
+    const mine = done + liveSum(k), gap = mine - theirs;
+    return { k, mine: String(mine), theirs: String(theirs), gap: gap === 0 ? 'even' : gap > 0 ? `+${gap}` : `−${-gap}` };
+};
 const PTS_SCORING = { reb: 1.2, blk: 3 };
 const PTS_DONE = 1173.6;
 const PTS_NOW = PTS_DONE + Object.values(LIVE).reduce((s, l) => s + l.pts + l.reb * PTS_SCORING.reb + l.blk * PTS_SCORING.blk, 0);
-const PTS_PROJ = PTS_DONE + 56.3 + 31.8 + 38.2 + 672.9;
+const PTS_PROJ = PTS_DONE + 56.3 + 34.2 + 31.8 + 38.2 + 672.9;
 const PTS_THEIRS = 1241.2;
 const PTS_PROJ_THEIRS = 1646.8;
 const fpNum = (n, dp = 1) => (Math.round(n * 10 ** dp) / 10 ** dp).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
@@ -4386,15 +4547,15 @@ const DATA = {
                     stand: 'Free throws are .023 back, but S. Curry shoots .920 and plays three times from tonight. They can swing your way without a move.',
                     start: ['Start S. Curry all three nights: about 5 free throws a game at .920.', 'If they are still close on Sunday, sit J. Johnson: your weakest shooter at the line, and Atlanta plays that night.']
                 } },
-            { k: '3PM', mine: '34', theirs: '31', gap: '+3', state: 'w', dir: 1, lock: .82 },
-            { k: 'PTS', mine: liveCats('PTS', 292), theirs: '292', gap: '+14', state: 'w', dir: 1, lock: .78 },
-            { k: 'REB', mine: liveCats('REB', 91), theirs: '111', gap: '−13', state: 'l', dir: 1, lock: .85 },
-            { k: 'AST', mine: '81', theirs: '58', gap: '+23', state: 'w', dir: 1, lock: .90 },
-            { k: 'STL', mine: '15', theirs: '17', gap: '−2', state: 'l', dir: 1, lock: .46, play: {
+            { ...liveCat('3PM', 34, 31), state: 'w', dir: 1, lock: .82 },
+            { ...liveCat('PTS', 292, 292), state: 'w', dir: 1, lock: .78 },
+            { ...liveCat('REB', 91, 111), state: 'l', dir: 1, lock: .85 },
+            { ...liveCat('AST', 81, 58), state: 'w', dir: 1, lock: .90 },
+            { ...liveCat('STL', 15, 17), state: 'l', dir: 1, lock: .46, play: {
                     stand: 'Steals are 2 back with 4 days left. One add closes the gap.', move: 'q1',
                     start: ['Keep M. Bridges in today: 1.1 a game, and his game hasn’t tipped off yet.', 'Start J. Suggs every night he plays: 1.6 a game, 3 games left.']
                 } },
-            { k: 'BLK', mine: liveCats('BLK', 10), theirs: '8', gap: '+5', state: 'w', dir: 1, lock: .88 },
+            { ...liveCat('BLK', 10, 8), state: 'w', dir: 1, lock: .88 },
             { k: 'TO', mine: '33', theirs: '33', gap: 'even', state: 't', dir: -1, lock: .50, play: {
                     stand: 'Turnovers are level at 33 and up for grabs. The side with fewer takes them, so every extra game is a risk.',
                     start: ['Sit A. Simons on Sunday, the last night, if turnovers are still level.', 'Don’t add a player just for volume this week: one bad night loses them.']
@@ -4503,7 +4664,7 @@ const DATA = {
                 text: 'A. Gordon is doubtful for Thursday in Charlotte: his hamstring tightened again at practice.',
                 player: 'A. Gordon', team: 'DEN', target: { to: 'hot', name: 'M. Thybulle' } },
             { id: 'pop-5', kind: 'schedule', at: '2027-01-06T16:40:00-05:00', read: true,
-                text: 'D. Garland has no game tonight, and nobody on your bench plays either, so your lineup stays as it is.',
+                text: 'D. Garland is back tonight at home to Memphis, so he stays in your lineup at PG.',
                 player: 'D. Garland', team: 'LAC', target: { to: 'lineup' } },
             { id: 'pop-6', kind: 'hot', at: '2027-01-06T17:40:00-05:00', read: true,
                 text: 'M. Thybulle is still on the wire, and the Lakers play Thursday and Friday.',
@@ -4590,8 +4751,8 @@ const DATA = {
             }
         },
         read: {
-            head: 'You’re 36 points behind, and the schedule is on your side.',
-            body: 'Twenty games left against their thirteen, four of yours tonight. That seven-game edge is worth roughly 155 fantasy points on its own, about four times what you’re behind by, and Curry’s three games, Wembanyama’s two and J. Johnson’s assists add another 160 or so. The only way you lose this week is by leaving slots empty.',
+            head: `You’re ${Math.round(PTS_THEIRS - PTS_NOW)} points behind, and the schedule is on your side.`,
+            body: 'Twenty games left against their thirteen, four of yours tonight. That seven-game edge is worth roughly 155 fantasy points on its own, about five times what you’re behind by, and Curry’s three games, Wembanyama’s two and J. Johnson’s assists add another 160 or so. The only way you lose this week is by leaving slots empty.',
             bullets: [
                 ['GP', '+7 games · worth about 155 points', 'go'],
                 ['THU', '12-game slate · Thybulle fills one of your 3 open slots', 'go'],
@@ -4672,7 +4833,7 @@ const DATA = {
                 text: 'A. Gordon is doubtful for Thursday in Charlotte: his hamstring tightened again at practice.',
                 player: 'A. Gordon', team: 'DEN', target: { to: 'hot', name: 'J. Hart' } },
             { id: 'pts-4', kind: 'schedule', at: '2027-01-06T16:40:00-05:00', read: true,
-                text: 'D. Garland has no game tonight, and nobody on your bench plays either, so your lineup stays as it is.',
+                text: 'D. Garland is back tonight at home to Memphis, so he stays in your lineup at PG.',
                 player: 'D. Garland', team: 'LAC', target: { to: 'lineup' } },
             { id: 'pts-5', kind: 'schedule', at: '2027-01-06T11:40:00-05:00', read: true,
                 text: 'After tonight, Saturday is the thinnest night: 6 games, and three of your starters play.',
@@ -5110,6 +5271,8 @@ function evaluate(b, spot, segs, word, strict = true) {
         if (strict && !waiver && mine[0].date !== from)
             return null;
         const prev = segs[s - 1].who.name;
+        if (s === 1 && from === TODAY && lockedToday(spot.team))
+            return null;
         const later = s === 1 ? dates.filter((x) => x >= from && gameOn(spot.team, x)) : [];
         const savedLost = later.filter((x) => b.tmrw.some((t) => t.name === prev && t.date === x)).map(word);
         const benchLost = later.filter((x) => !b.tmrw.some((t) => t.name === prev && t.date === x)).map(word);
@@ -5413,14 +5576,14 @@ const NEWS_IS_SAMPLE = true;
 const newsItem = (time, headline, body, take) => ({ headline, time, source: NEWS_SAMPLE_SOURCE, body, take });
 const SAMPLE_PLAYER_NEWS = {
     'D. Garland': [
-        newsItem('2027-01-05T23:05:00-05:00', 'Back from toe soreness', 'Garland returned Tuesday in Orlando after missing two games with a sore right toe. He played with no minutes limit.', 'Treat him as a full-go starter again. The Clippers play Thursday and Saturday: start him both nights.'),
+        newsItem('2027-01-05T23:05:00-05:00', 'Back from toe soreness', 'Garland is cleared to return Wednesday at home to Memphis after missing two games with a sore right toe. He will have no minutes limit.', 'Treat him as a full-go starter again. The Clippers play Wednesday, Thursday and Saturday: start him all three nights.'),
         newsItem('2027-01-02T18:00:00-05:00', 'Sits with toe soreness', 'Garland will miss the Clippers’ next two games with soreness in his right toe.', 'Use a bench guard while he’s out. He should be back early in Week 12.'),
     ],
     'A. Simons': [
         newsItem('2027-01-06T14:20:00-05:00', 'Probable tonight (left ankle)', 'Simons is listed as probable for tonight’s home game against Oklahoma City with a mild left ankle sprain. He took part in the morning shootaround.', 'Expect him to play, so keep him in tonight. Philadelphia is off Thursday, then plays Friday and Sunday.'),
     ],
     'J. Johnson': [
-        newsItem('2027-01-05T10:30:00-05:00', 'Cleared after hip bruise', 'Johnson left Monday’s game in Philadelphia late with a bruised right hip. He was cleared the next morning and is expected to play Tuesday in Charlotte.', 'No lingering issue. After Tuesday, Atlanta plays Thursday and Sunday: keep him in your lineup both days.'),
+        newsItem('2027-01-05T10:30:00-05:00', 'Cleared after hip bruise', 'Johnson left Monday’s game in Philadelphia late with a bruised right hip. He was cleared the next morning and is expected to play Wednesday in Charlotte.', 'No lingering issue. After Wednesday, Atlanta plays Thursday and Sunday: keep him in your lineup both days.'),
     ],
     'V. Wembanyama': [
         newsItem('2027-01-06T12:45:00-05:00', 'Minutes limit lifted', 'Wembanyama no longer has a minutes limit, three weeks after he came back from a left calf strain.', 'More minutes means more of everything he gives you. After tonight he plays Friday and Sunday: start him every game.'),
@@ -5566,6 +5729,7 @@ function initialState(opts) {
         savedOpen: false,
         hotIdx: 0,
         pollIdx: 0,
+        pollEnd: false,
         pollVote: {},
         pollShow: {},
         asked: [],
@@ -5879,9 +6043,9 @@ function mount(root, opts = {}) {
         if (c.kind === 'swap' && swapView)
             openSwap(swapView);
         else if (c.kind === 'fa')
-            openFa(c.name);
+            openFa(c.name, cardNav);
         else
-            openPlayer(c.name);
+            openPlayer(c.name, false, cardNav);
         (c.sel ? $('.cp-sheet-b').querySelector(c.sel) : null)?.focus();
         return true;
     };
@@ -6088,6 +6252,10 @@ function mount(root, opts = {}) {
             const n = back.dataset.seatback;
             const s = seatsOf(d, st).slice(), synced = syncedSeats(d);
             const i = s.indexOf(n), j = synced.indexOf(n);
+            if (lockedOn(d, n, TODAY) || (j >= 0 && lockedOn(d, s[j], TODAY))) {
+                toast(LOCK_WHY);
+                return;
+            }
             if (i >= 0 && j >= 0 && canSwap(d, s, i, j)) {
                 [s[i], s[j]] = [s[j], s[i]];
                 st.seats = s.every((x, k) => x === synced[k]) ? null : s;
@@ -6097,6 +6265,40 @@ function mount(root, opts = {}) {
             st.rsDone = null;
             closeSheet();
             setTimeout(() => render(true), 200);
+            return;
+        }
+        if (t.closest('[data-locked]')) {
+            if (Date.now() - lockedPress > 600)
+                toast(LOCK_WHY);
+            return;
+        }
+        const dh = t.closest('[data-drag]');
+        if (dh) {
+            if (Date.now() - dragDone < 400)
+                return;
+            const n = dh.dataset.drag;
+            st.moving = n;
+            render(true);
+            root.querySelector(`.cp-screen.on .rs-slot[data-pick="${CSS.escape(n)}"]`)?.focus({ preventScroll: true });
+            return;
+        }
+        if (t.closest('[data-dropundo]')) {
+            const u = dropUndo;
+            if (u && u.league === st.coach) {
+                if (u.date === TODAY)
+                    st.seats = u.seats;
+                else {
+                    for (const k of Object.keys(st.tmrw))
+                        if (k.startsWith(`${u.league}:${u.date}:`))
+                            delete st.tmrw[k];
+                    Object.assign(st.tmrw, u.tmrw);
+                }
+                dropUndo = null;
+                render(true);
+                toast('Undone.', 'The lineup is back as it was.');
+            }
+            else
+                hideToast();
             return;
         }
         const pickUp = t.closest('[data-pick]');
@@ -6138,10 +6340,15 @@ function mount(root, opts = {}) {
             root.querySelector(`.cp-screen.on .rs-main[data-player="${CSS.escape(n)}"]`)?.focus({ preventScroll: true });
             return;
         }
+        const cgo = t.closest('[data-cardgo]');
+        if (cgo) {
+            goCard(cgo.dataset.cardgo === 'prev' ? -1 : 1, true);
+            return;
+        }
         const player = t.closest('[data-player]');
         if (player) {
             st.tip = null;
-            openPlayer(player.dataset.player);
+            openPlayer(player.dataset.player, false, navFrom(player));
             return;
         }
         const wn = t.closest('[data-wknav]');
@@ -6303,7 +6510,7 @@ function mount(root, opts = {}) {
         }
         const fa = t.closest('[data-fa]');
         if (fa) {
-            openFa(fa.dataset.fa);
+            openFa(fa.dataset.fa, navFrom(fa));
             return;
         }
         const fs = t.closest('[data-fasort]');
@@ -6541,9 +6748,9 @@ function mount(root, opts = {}) {
                 const k = v.kind;
                 swapView = null;
                 if (k === 'add')
-                    openFa(v.name);
+                    openFa(v.name, cardNav);
                 else
-                    openPlayer(v.name);
+                    openPlayer(v.name, false, cardNav);
                 return;
             }
         }
@@ -6746,6 +6953,13 @@ function mount(root, opts = {}) {
         const conf = t.closest('[data-confirm]');
         if (conf) {
             const id = conf.dataset.confirm;
+            if (!id.startsWith('pw:')) {
+                const dr = runDrop(id);
+                if (dr && lockedOn(DATA[st.coach], dr, TODAY)) {
+                    toast(LOCK_WHY, `${dr} can be dropped from tomorrow.`);
+                    return;
+                }
+            }
             const before = keepState();
             let waits;
             if (id.startsWith('pw:')) {
@@ -6775,12 +6989,16 @@ function mount(root, opts = {}) {
                     toast('Claim in.', `${waits.drop} goes when ${waits.name} clears. Undo it from his card.`);
                     return;
                 }
+                if (!sw && waits && lockedOn(DATA[st.coach], waits.drop, TODAY)) {
+                    toast(`Set for ${weekday(waits.date)}.`, `Game started: ${waits.drop} is locked until tomorrow. He goes and ${waits.name} comes in ${weekday(waits.date)}. Undo it from his card.`);
+                    return;
+                }
                 if (!sw && waits) {
                     toast(`Set for ${weekday(waits.date)}.`, `${waits.drop} goes and ${waits.name} comes in that day. Undo it from his card.`);
                     return;
                 }
                 if (!sw) {
-                    toast('Done.', 'It’s logged in your history.');
+                    toast('Done.');
                     return;
                 }
                 toast(`${sw.add} is on your roster.`, `${sw.drop} is a free agent now. You can undo it.`, ['Undo', 'data-mvundo']);
@@ -6793,7 +7011,7 @@ function mount(root, opts = {}) {
             const nm = far.querySelector('[data-fa]');
             nm?.focus({ preventScroll: true });
             lastTap = nm ?? lastTap;
-            openFa(far.dataset.farow);
+            openFa(far.dataset.farow, navFrom(far));
             return;
         }
     }, { signal: ac.signal });
@@ -6849,6 +7067,15 @@ function mount(root, opts = {}) {
         if (e.key === 'Escape') {
             closeSheet();
             return;
+        }
+        if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.altKey && !e.ctrlKey && !e.metaKey && cardNav
+            && !document.activeElement?.closest('input, textarea, select, [role="slider"], [role="tablist"], [role="radiogroup"]')) {
+            const k = $('.cp-sheet').dataset.kind;
+            if (k === cardNav.kind) {
+                e.preventDefault();
+                goCard(e.key === 'ArrowLeft' ? -1 : 1, !!document.activeElement?.closest('.pc-nav'));
+                return;
+            }
         }
         if (e.key !== 'Tab')
             return;
@@ -6955,7 +7182,6 @@ function mount(root, opts = {}) {
               ${rows}
               ${/(^|\|)When~/.test(meta || '') ? '' : instant ? recapRow('When', 'Now: instant moves') : d.league.waivers ? recapRow('When', `Before the waiver run, ${stamp(d.league.waivers, st.tz, { ref: true })}`) : ''}
               ${hisPlan || his ? recapRow('His games', hisPlan || his) : ''}
-              ${recapRow('Logged', 'Yes, in your history')}
             </div>
           </div>
         </div>
@@ -6982,18 +7208,93 @@ function mount(root, opts = {}) {
         const open = !!box.querySelector('.pc-more[open]');
         const f = document.activeElement;
         const sel = f && box.contains(f) ? [...f.attributes].find((a) => a.name.startsWith('data-')) : undefined;
-        box.innerHTML = html;
+        box.innerHTML = navHtml('player', cardOf) + html;
         if (open)
             box.querySelector('.pc-more')?.setAttribute('open', '');
         [sh.scrollTop, box.scrollTop] = y;
         (sel && box.querySelector(`[${sel.name}="${CSS.escape(sel.value)}"]`) || box.querySelector('h3'))?.focus({ preventScroll: true });
     }
-    function openPlayer(name, atNews = false) {
+    let cardNav = null;
+    const uniq = (xs) => [...new Set(xs.filter((x) => !!x))];
+    function navFrom(el) {
+        const scr = el.closest('.cp-screen')?.dataset.screen;
+        if (scr === 'roster' && el.closest('.rs-row'))
+            return { kind: 'player', from: 'Your roster',
+                names: uniq([...root.querySelectorAll('.cp-screen.on .rs-row [data-player]')].map((x) => x.dataset.player)) };
+        if (scr === 'market')
+            return { kind: 'fa', from: 'Free agents',
+                names: uniq([...root.querySelectorAll('.cp-screen.on [data-farow]')].map((x) => x.dataset.farow)) };
+        return null;
+    }
+    const ARW = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    function navHtml(kind, name) {
+        const n = cardNav;
+        const i = n && n.kind === kind ? n.names.indexOf(name) : -1;
+        if (!n || i < 0 || n.names.length < 2)
+            return '';
+        const prev = n.names[i - 1], next = n.names[i + 1];
+        return `
+      <div class="pc-nav" role="group" aria-label="${esc(`${n.from}: player ${i + 1} of ${n.names.length}`)}">
+        <button type="button" class="hm-arw pc-nav-b" data-cardgo="prev" aria-label="${esc(prev ? `Previous player: ${prev}` : 'Previous player')}"${prev ? '' : ' disabled'}>${ARW('M15 5l-7 7 7 7')}</button>
+        <span class="pc-nav-t" aria-hidden="true">${esc(n.from)} · ${i + 1} of ${n.names.length}</span>
+        <button type="button" class="hm-arw pc-nav-b" data-cardgo="next" aria-label="${esc(next ? `Next player: ${next}` : 'Next player')}"${next ? '' : ' disabled'}>${ARW('M9 5l7 7-7 7')}</button>
+      </div>`;
+    }
+    const focusPastNav = () => focusables().find((x) => !x.closest('.pc-nav'))?.focus({ preventScroll: true });
+    function goCard(step, arrow = false) {
+        const sh = $('.cp-sheet');
+        const kind = sh.dataset.kind;
+        const cur = kind === 'player' ? cardOf : kind === 'fa' ? faOf : null;
+        const n = cardNav;
+        if (!n || n.kind !== kind || !cur || !sh.classList.contains('on'))
+            return;
+        const i = n.names.indexOf(cur), j = i + step;
+        if (i < 0)
+            return;
+        if (j < 0 || j >= n.names.length) {
+            cardBounce(step);
+            return;
+        }
+        st.tip = null;
+        if (n.kind === 'player')
+            openPlayer(n.names[j], false, n);
+        else
+            openFa(n.names[j], n);
+        const box = $('.cp-sheet-b');
+        if (!reduceMotion()) {
+            box.classList.remove('pc-in-next', 'pc-in-prev');
+            void box.offsetWidth;
+            box.classList.add(step > 0 ? 'pc-in-next' : 'pc-in-prev');
+            box.addEventListener('animationend', () => box.classList.remove('pc-in-next', 'pc-in-prev'), { once: true });
+        }
+        if (arrow)
+            (box.querySelector(`[data-cardgo="${step > 0 ? 'next' : 'prev'}"]:not([disabled])`)
+                ?? box.querySelector(`[data-cardgo="${step > 0 ? 'prev' : 'next'}"]`))?.focus({ preventScroll: true });
+        const live = sh.querySelector('[data-cardlive]');
+        if (live) {
+            live.textContent = '';
+            setTimeout(() => { live.textContent = `${n.names[j]}, ${j + 1} of ${n.names.length}`; }, 60);
+        }
+    }
+    function cardBounce(step) {
+        const box = $('.cp-sheet-b');
+        box.style.transform = '';
+        if (reduceMotion())
+            return;
+        box.classList.remove('pc-bounce-l', 'pc-bounce-r');
+        void box.offsetWidth;
+        box.classList.add(step > 0 ? 'pc-bounce-l' : 'pc-bounce-r');
+        box.addEventListener('animationend', () => box.classList.remove('pc-bounce-l', 'pc-bounce-r'), { once: true });
+    }
+    function openPlayer(name, atNews = false, nav = null) {
         const html = playerHtml(name);
         if (!html)
             return;
         cardOf = name;
-        openSheet(html, 'player');
+        cardNav = nav;
+        openSheet(navHtml('player', name) + html, 'player');
+        if (nav)
+            focusPastNav();
         if (!NEWS_CACHE.has(name))
             void loadNews([name]).then(() => { if (cardOf === name)
                 refreshPlayer(); });
@@ -7024,6 +7325,45 @@ function mount(root, opts = {}) {
         const c = pollCount(p, k);
         const A = pollSide(d, p.a, 'a'), B = pollSide(d, p.b, 'b');
         sayPoll(`Start ${s?.full ?? ''}. Results: ${A?.full} ${c.pa}%, ${B?.full} ${c.pb}%, ${c.total.toLocaleString('en-US')} votes.`);
+        clearTimeout(pollTid);
+        const at = pollIndex(st);
+        pollTid = setTimeout(() => advancePoll(at), POLL_ADVANCE_MS);
+    }
+    let pollTid;
+    function advancePoll(at) {
+        if (st.screen !== 'home' || st.pollEnd || pollIndex(st) !== at)
+            return;
+        const box = root.querySelector('.cp-screen.on .vt-box');
+        if (!box)
+            return;
+        const n = SAMPLE_POLLS.length;
+        const had = !!root.querySelector('.cp-screen.on .vt')?.contains(document.activeElement);
+        const go = () => {
+            if (st.screen !== 'home' || st.pollEnd || pollIndex(st) !== at)
+                return;
+            if (at >= n - 1) {
+                st.pollEnd = true;
+                st.pollShow[SAMPLE_POLLS[at].id] = false;
+            }
+            else
+                st.pollIdx = at + 1;
+            render(true);
+            if (!reduceMotion()) {
+                const nb = root.querySelector('.cp-screen.on .vt-box');
+                nb?.classList.add('vt-enter');
+                nb?.addEventListener('animationend', () => nb.classList.remove('vt-enter'), { once: true });
+            }
+            if (had)
+                focusOn(st.pollEnd ? '[data-pollask]' : '[data-vote="a"]');
+            const p = SAMPLE_POLLS[pollIndex(st)];
+            sayPoll(st.pollEnd ? 'You’re all caught up. Got your own question? Ask the league.' : `Poll ${pollIndex(st) + 1} of ${n}. ${p.asker} asks: ${p.q}`);
+        };
+        if (reduceMotion()) {
+            go();
+            return;
+        }
+        box.classList.add('vt-leave');
+        setTimeout(go, POLL_SLIDE_MS);
     }
     function sayPoll(text) {
         const el = $('[data-pollive]');
@@ -7031,7 +7371,19 @@ function mount(root, opts = {}) {
         setTimeout(() => { el.textContent = text; }, 60);
     }
     function goPoll(step) {
+        clearTimeout(pollTid);
         const n = SAMPLE_POLLS.length;
+        if (st.pollEnd) {
+            if (step > 0)
+                return;
+            st.pollEnd = false;
+            delete st.pollShow[SAMPLE_POLLS[pollIndex(st)].id];
+            render(true);
+            focusOn('[data-pollgo="prev"]:not([disabled])') || focusOn('[data-pollgo="next"]');
+            const p = SAMPLE_POLLS[pollIndex(st)];
+            sayPoll(`Poll ${pollIndex(st) + 1} of ${n}. ${p.asker} asks: ${p.q}`);
+            return;
+        }
         const i = Math.min(n - 1, Math.max(0, pollIndex(st) + step));
         if (i === pollIndex(st))
             return;
@@ -7049,7 +7401,7 @@ function mount(root, opts = {}) {
       <div class="rs"><button type="button" class="btn sec" data-closesheet>Close</button></div>`, 'ask');
     }
     let faOf = null;
-    function openFa(name) {
+    function openFa(name, nav = null) {
         const d = DATA[st.coach];
         const html = faSheetHtml(d, st, name);
         if (!html)
@@ -7064,7 +7416,10 @@ function mount(root, opts = {}) {
             render(true);
         }
         faOf = name;
-        openSheet(html, 'fa');
+        cardNav = nav;
+        openSheet(navHtml('fa', name) + html, 'fa');
+        if (nav)
+            focusPastNav();
         if (!NEWS_CACHE.has(name))
             void loadNews([name]).then(() => { if (faOf === name)
                 refreshFa(); });
@@ -7115,7 +7470,7 @@ function mount(root, opts = {}) {
         const box = $('.cp-sheet-b');
         const f = document.activeElement;
         const sel = f && box.contains(f) ? [...f.attributes].find((a) => a.name.startsWith('data-')) : undefined;
-        box.innerHTML = html;
+        box.innerHTML = navHtml('fa', faOf) + html;
         (sel && box.querySelector(`[${sel.name}="${CSS.escape(sel.value)}"]`) || box.querySelector('h3'))?.focus({ preventScroll: true });
     }
     const focusOn = (sel) => {
@@ -7180,6 +7535,7 @@ function mount(root, opts = {}) {
         const dc = past || call.drop ? NO_CALL : dayCall(d, st, r, date > TODAY ? date : TOMORROW);
         const pw = pathwaySection(d, st, r, past);
         const n = past ? 0 : moveTargets(d, st, r.name).length;
+        const lk = lockedOn(d, r.name, date);
         const head = cardHead(d, r.name, r.team);
         return `
       <div class="pc-head">
@@ -7187,10 +7543,8 @@ function mount(root, opts = {}) {
         ${head.now}
       </div>
       ${head.l30}
-      ${call.html}
-      ${dc.html}
-      ${pw.html}
-      ${rosterNews(d, st, r, past || pw.html ? null : newsCta(call.html + dc.html), call.html + dc.html)}
+      ${recoWithPlan(oneRecoEach([call.html, dc.html]), pw).join('')}
+      ${newsClip(r.name, st.tz)}
       <details class="pc-more">
         <summary><span class="micro">His week</span><span class="pc-more-n">${esc(gms(r.gp))} left</span></summary>
         <div class="recap">
@@ -7201,8 +7555,11 @@ function mount(root, opts = {}) {
         </div>
       </details>
       ${past ? `<p class="guard">${esc(dayLabel(date))} is over: that day’s lineup is locked.</p>`
-            : !n ? `<p class="guard">No slot he can move to ${date === TODAY ? 'today' : weekday(date)}.</p>` : ''}
-      ${cardActs(r.name, `<button type="button" class="btn pri move" data-swap="drop" data-swapfor="${esc(r.name)}"${past ? ' disabled' : ''} aria-label="${esc(`Add/Drop: replace ${r.name} with a free agent`)}">Add/Drop</button>`, `<button type="button" class="btn pri" data-pick="${esc(r.name)}"${n ? '' : ' disabled'}>Move${date === TODAY || past ? '' : ` ${esc(weekday(date))}`}</button>`)}`;
+            : lk ? `<p class="guard">${esc(LOCK_WHY)}</p>`
+                : !n ? `<p class="guard">No slot he can move to ${date === TODAY ? 'today' : weekday(date)}.</p>` : ''}
+      ${cardActs(r.name, lk ? `<button type="button" class="btn pri move" data-locked aria-disabled="true">Add/Drop</button>`
+            : `<button type="button" class="btn pri move" data-swap="drop" data-swapfor="${esc(r.name)}"${past ? ' disabled' : ''} aria-label="${esc(`Add/Drop: replace ${r.name} with a free agent`)}">Add/Drop</button>`, lk ? `<button type="button" class="btn pri" data-locked aria-disabled="true">Move</button>`
+            : `<button type="button" class="btn pri" data-pick="${esc(r.name)}"${n ? '' : ' disabled'}>Move${date === TODAY || past ? '' : ` ${esc(weekday(date))}`}</button>`)}`;
     }
     function setDay(d, date, want) {
         for (const k of Object.keys(st.tmrw))
@@ -7257,7 +7614,7 @@ function mount(root, opts = {}) {
         const p = findPlan(id);
         if (!p)
             return null;
-        p.steps.forEach((s, i) => { s.status = run && i === 0 && (s.kind !== 'add' || (!s.waiver && s.date <= TOMORROW)) ? 'done' : 'saved'; });
+        p.steps.forEach((s, i) => { s.status = run && i === 0 && (s.kind !== 'add' || (!s.waiver && s.date <= TOMORROW && !lockedOn(d, s.drop, TODAY))) ? 'done' : 'saved'; });
         for (const k of Object.keys(st.tmrw))
             if (k.startsWith(`${d.id}:`) && st.tmrw[k].name === spot)
                 delete st.tmrw[k];
@@ -7276,6 +7633,18 @@ function mount(root, opts = {}) {
     }
     const keepState = () => JSON.stringify({ ran: st.ran, saved: st.saved, paths: st.paths, tmrw: st.tmrw, seats: st.seats, rsDone: st.rsDone });
     let swapped = null;
+    function runDrop(id) {
+        const d = DATA[st.coach];
+        const q = d.queue[0];
+        const qq = d.queue.find((x) => x.id === id) ?? (id.startsWith('chat') || (q?.fa && id === `fa-${q.fa}`) ? q : undefined);
+        if (qq?.fa)
+            return /drop (.+)$/.exec(qq.title)?.[1];
+        if (id.startsWith('fa-'))
+            return faDrop(d, st, id.slice(3));
+        if (id.startsWith('sw:'))
+            return id.slice(3).split('|')[1];
+        return undefined;
+    }
     function instantSwap(id, before) {
         const d = DATA[st.coach];
         const list = faPool(d);
@@ -7729,6 +8098,185 @@ function mount(root, opts = {}) {
             e.stopImmediatePropagation();
         }
     }, { capture: true, signal: ac.signal });
+    let dropUndo = null;
+    let dragDone = 0;
+    let lockedPress = 0;
+    function dropOn(n, j) {
+        const d = DATA[st.coach];
+        const date = rosterDay(st);
+        if (date < TODAY)
+            return false;
+        const seats = seatsOn(d, st, date);
+        const i = seats.indexOf(n);
+        const p = dropPlan(d, seats, i, j, date > TODAY ? dayHeld(boardOf(d, st), date) : lockedHeld(d, seats));
+        if ('refuse' in p) {
+            if (p.refuse)
+                toast(p.refuse);
+            return false;
+        }
+        dropUndo = { league: st.coach, date, seats: st.seats,
+            tmrw: Object.fromEntries(Object.entries(st.tmrw).filter(([k]) => k.startsWith(`${d.id}:${date}:`))) };
+        if (date === TODAY) {
+            const synced = syncedSeats(d);
+            st.seats = p.seats.every((x, k) => x === synced[k]) ? null : p.seats;
+        }
+        else
+            setDay(d, date, p.seats);
+        st.rsDone = null;
+        st.moving = null;
+        render(true);
+        const slots = slotsOf(d);
+        const w = (k) => (slots[k] === 'BN' ? 'the bench' : slotName(slots[k]));
+        const [m0, ...rest] = p.moved;
+        toast(`${m0.name} to ${w(m0.slot)}${date === TODAY ? '' : `, ${weekday(date)}`}.`, rest.length ? `${rest.map((m) => `${m.name} to ${w(m.slot)}`).join(' · ')}.` : 'You can undo it.', ['Undo', 'data-dropundo']);
+        root.querySelector(`.cp-screen.on .rs-drag[data-drag="${CSS.escape(n)}"]`)?.focus({ preventScroll: true });
+        return true;
+    }
+    let dg = null;
+    const scroller = (el) => {
+        for (let p = el.parentElement; p; p = p.parentElement) {
+            const o = getComputedStyle(p).overflowY;
+            if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight)
+                return p;
+        }
+        return document.scrollingElement ?? document.documentElement;
+    };
+    root.addEventListener('pointerdown', (e) => {
+        const h = e.target.closest('.rs-drag');
+        if (!h || h.matches(':disabled') || !e.isPrimary || e.button > 0)
+            return;
+        if (h.hasAttribute('data-locked')) {
+            lockedPress = Date.now();
+            toast(LOCK_WHY);
+            return;
+        }
+        const row = h.closest('.rs-row');
+        if (!row)
+            return;
+        const d = DATA[st.coach];
+        const date = rosterDay(st);
+        const n = h.dataset.drag, i = Number(h.dataset.dragseat);
+        const seats = seatsOn(d, st, date);
+        const held = date > TODAY ? dayHeld(boardOf(d, st), date) : lockedHeld(d, seats);
+        const rows = [...root.querySelectorAll('.cp-screen.on .rs-row[data-rowseat]')];
+        for (const r of rows) {
+            const k = Number(r.dataset.rowseat);
+            if (k !== i)
+                r.classList.add('refuse' in dropPlan(d, seats, i, k, held) ? 'drop-no' : 'drop-ok');
+        }
+        const sc = scroller(row);
+        dg = { id: e.pointerId, n, i, row, y0: e.clientY, k: row.getBoundingClientRect().height / (row.offsetHeight || 1) || 1, sc, s0: sc.scrollTop, over: -1, moved: false, rows };
+        try {
+            h.setPointerCapture(e.pointerId);
+        }
+        catch { }
+        row.classList.add('lifted');
+        root.querySelector('.cp-screen.on')?.classList.add('rs-dragging');
+    }, { signal: ac.signal });
+    root.addEventListener('pointermove', (e) => {
+        if (!dg || e.pointerId !== dg.id)
+            return;
+        const g = dg;
+        const sr = g.sc === document.scrollingElement ? { top: 0, bottom: innerHeight } : g.sc.getBoundingClientRect();
+        if (e.clientY < sr.top + 56)
+            g.sc.scrollTop -= 10;
+        else if (e.clientY > sr.bottom - 56)
+            g.sc.scrollTop += 10;
+        const dy = (e.clientY - g.y0) / g.k + (g.sc.scrollTop - g.s0);
+        if (Math.abs(dy) > 4)
+            g.moved = true;
+        g.row.style.transform = `translateY(${dy}px)`;
+        let over = -1;
+        for (const r of g.rows) {
+            if (r === g.row)
+                continue;
+            const b = r.getBoundingClientRect();
+            if (e.clientY >= b.top && e.clientY <= b.bottom) {
+                over = Number(r.dataset.rowseat);
+                r.classList.add('drop-over');
+            }
+            else
+                r.classList.remove('drop-over');
+        }
+        g.over = over;
+    }, { signal: ac.signal });
+    const dragRelease = (e) => {
+        if (!dg || e.pointerId !== dg.id)
+            return;
+        const g = dg;
+        dg = null;
+        for (const r of g.rows)
+            r.classList.remove('drop-ok', 'drop-no', 'drop-over');
+        g.row.classList.remove('lifted');
+        g.row.style.transform = '';
+        root.querySelector('.cp-screen.on')?.classList.remove('rs-dragging');
+        if (!g.moved)
+            return;
+        dragDone = Date.now();
+        if (e.type !== 'pointercancel' && g.over >= 0 && g.over !== g.i)
+            dropOn(g.n, g.over);
+    };
+    root.addEventListener('pointerup', dragRelease, { signal: ac.signal });
+    root.addEventListener('pointercancel', dragRelease, { signal: ac.signal });
+    let cs = null;
+    let cardSwiped = 0;
+    root.addEventListener('pointerdown', (e) => {
+        const sh = $('.cp-sheet');
+        const box = e.target.closest('.cp-sheet-b');
+        if (!box || !sh.classList.contains('on') || !cardNav || sh.dataset.kind !== cardNav.kind || !e.isPrimary || e.button > 0)
+            return;
+        const k = box.getBoundingClientRect().width / (box.offsetWidth || 1) || 1;
+        cs = { id: e.pointerId, x0: e.clientX, y0: e.clientY, k, dx: 0, t: e.timeStamp, v: 0, on: false, end: false };
+    }, { signal: ac.signal });
+    root.addEventListener('pointermove', (e) => {
+        if (!cs || e.pointerId !== cs.id)
+            return;
+        const dx = (e.clientX - cs.x0) / cs.k, dy = (e.clientY - cs.y0) / cs.k;
+        const box = $('.cp-sheet-b');
+        if (!cs.on) {
+            if (Math.abs(dx) < 10 && Math.abs(dy) < 10)
+                return;
+            if (Math.abs(dx) <= Math.abs(dy)) {
+                cs = null;
+                return;
+            }
+            cs.on = true;
+            try {
+                box.setPointerCapture(e.pointerId);
+            }
+            catch { }
+            box.classList.add('pc-drag');
+        }
+        const n = cardNav, i = n.names.indexOf(($('.cp-sheet').dataset.kind === 'player' ? cardOf : faOf) ?? '');
+        cs.end = dx < 0 ? i >= n.names.length - 1 : i <= 0;
+        cs.v = (dx - cs.dx) / Math.max(1, e.timeStamp - cs.t);
+        cs.dx = dx;
+        cs.t = e.timeStamp;
+        box.style.transform = `translateX(${cs.end ? dx / 4 : dx}px)`;
+    }, { signal: ac.signal });
+    const cardRelease = (e) => {
+        if (!cs || e.pointerId !== cs.id)
+            return;
+        const g = cs;
+        cs = null;
+        if (!g.on)
+            return;
+        cardSwiped = Date.now();
+        const box = $('.cp-sheet-b');
+        box.classList.remove('pc-drag');
+        box.style.transform = '';
+        const flick = Math.abs(g.v) > 0.5 && e.timeStamp - g.t < 120 && Math.abs(g.dx) > 24;
+        if (e.type !== 'pointercancel' && (Math.abs(g.dx) > box.offsetWidth * 0.25 || flick))
+            goCard(g.dx < 0 ? 1 : -1);
+    };
+    root.addEventListener('pointerup', cardRelease, { signal: ac.signal });
+    root.addEventListener('pointercancel', cardRelease, { signal: ac.signal });
+    root.addEventListener('click', (e) => {
+        if (Date.now() - cardSwiped < 400 && e.target.closest('.cp-sheet-b')) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+        }
+    }, { capture: true, signal: ac.signal });
     let vd = null;
     let voteSwiped = 0;
     root.addEventListener('pointerdown', (e) => {
@@ -7871,7 +8419,7 @@ const shell = () => `
   </form>
   <div class="cp-tabs" role="tablist"></div>
   <div class="cp-scrim"></div>
-  <div class="cp-sheet" role="dialog" aria-modal="true" aria-label="Confirm move" inert><button type="button" class="grab" data-closesheet tabindex="-1" aria-label="Close"></button><div class="cp-sheet-b"></div></div>
+  <div class="cp-sheet" role="dialog" aria-modal="true" aria-label="Confirm move" inert><button type="button" class="grab" data-closesheet tabindex="-1" aria-label="Close"></button><div class="cp-sheet-b"></div><p class="sr-only" aria-live="polite" data-cardlive></p></div>
   <div class="cp-toast" role="status" aria-live="polite"></div>
   <p class="sr-only" aria-live="polite" data-wklive></p>
   <p class="sr-only" aria-live="polite" data-pollive></p>
@@ -8204,10 +8752,72 @@ function moveTargets(d, st, name) {
     const i = seats.indexOf(name);
     if (i < 0)
         return [];
-    const held = date > TODAY ? dayHeld(boardOf(d, st), date) : { names: new Set(), slots: new Set() };
+    const held = date > TODAY ? dayHeld(boardOf(d, st), date) : lockedHeld(d, seats);
     if (held.names.has(name) || held.slots.has(i))
         return [];
     return seats.map((_, j) => j).filter((j) => canSwap(d, seats, i, j) && !held.slots.has(j) && !(seats[j] && held.names.has(seats[j])));
+}
+const LOCK_WHY = 'Game started: locked until tomorrow.';
+const lockedOn = (d, name, date) => !!name && date === TODAY && lockedToday(whoOn(d, name)?.team);
+function lockedHeld(d, seats) {
+    const names = new Set(), slots = new Set();
+    seats.forEach((n, i) => { if (lockedOn(d, n, TODAY)) {
+        names.add(n);
+        slots.add(i);
+    } });
+    return { names, slots, why: LOCK_WHY };
+}
+function statBaseline(name, stat, state) {
+    void state;
+    return SAMPLE_LAST30[name]?.[stat];
+}
+function gameStats(name, l, state) {
+    return fourStats(l).map((k) => {
+        const b = statBaseline(name, k, state);
+        const v = l[k];
+        const dir = b === undefined || Math.abs(v - b) <= 0.5 ? '' : v > b ? 'up' : 'down';
+        return `<span class="rs-st${dir ? ` ${dir}` : ''}">${v}${esc(STAT_SUFFIX[k])}${dir ? `<i class="rs-mk" aria-hidden="true"></i><span class="sr-only"> (${dir === 'up' ? 'above' : 'below'} his average)</span>` : ''}</span>`;
+    }).join('<i class="rs-sl" aria-hidden="true"> / </i>');
+}
+function dropPlan(d, seats, i, j, held = { names: new Set(), slots: new Set() }) {
+    const slots = slotsOf(d);
+    const who = (n) => (n ? d.roster.find((r) => r.name === n) : undefined);
+    const a = seats[i];
+    if (!a || i === j)
+        return { refuse: '' };
+    const sn = slotName(slots[j]) === 'BN' ? 'the bench' : slotName(slots[j]);
+    if (held.slots.has(i) || held.slots.has(j) || held.names.has(a) || (seats[j] && held.names.has(seats[j])))
+        return { refuse: held.why ?? 'Your saved pathway holds that slot that day.' };
+    if (!fits(who(a), slots[j]))
+        return { refuse: `${a} can’t play ${sn}.` };
+    const s = seats.slice();
+    const b = s[j];
+    s[j] = a;
+    s[i] = null;
+    const moved = [{ name: a, slot: j }];
+    if (!b)
+        return { seats: s, moved };
+    const B = who(b);
+    if (fits(B, slots[i])) {
+        s[i] = b;
+        return { seats: s, moved: [...moved, { name: b, slot: i }] };
+    }
+    const e = B?.elig ?? (B ? [B.pos] : []);
+    const flex = [...(e.some((p) => p === 'PG' || p === 'SG') ? ['G'] : []), ...(e.some((p) => p === 'SF' || p === 'PF') ? ['F'] : [])];
+    const order = [...flex, 'UT', 'BN'];
+    for (const want of order) {
+        for (let k = 0; k < slots.length; k++) {
+            if (slots[k] !== want || k === i || k === j || held.slots.has(k) || !fits(B, slots[k]))
+                continue;
+            const c = s[k];
+            if (c && (held.names.has(c) || !fits(who(c), slots[i])))
+                continue;
+            s[k] = b;
+            s[i] = c;
+            return { seats: s, moved: [...moved, { name: b, slot: k }, ...(c ? [{ name: c, slot: i }] : [])] };
+        }
+    }
+    return { refuse: `No slot left for ${b} if ${a} takes ${sn}.` };
 }
 function dayChip(team, date) {
     const g = (team ? GAMES[team] ?? [] : []).find((x) => ymd(x.tip, ET) === date);
@@ -8249,32 +8859,20 @@ const clipBoard = (inner, label = '', cls = '') => `
             </div>
           </div>
         </figure>`;
-const clipNote = (shown, said, tick = true) => `<li class="pt-clipboard__note${tick ? ' pt-clipboard__note--check' : ''}"><span aria-hidden="true">${esc(shown)}</span><span class="sr-only">${esc(said)}</span></li>`;
 const NEWS_SOURCES = [
     ['B/R', 'Bleacher Report', () => 'https://bleacherreport.com/nba'],
     ['Yahoo', 'Yahoo Sports', () => 'https://sports.yahoo.com/nba'],
     ['ESPN', 'ESPN', () => 'https://www.espn.com/nba'],
     ['X', 'X', (n) => `https://x.com/search?q=${encodeURIComponent(n)}`],
 ];
-function newsCta(html) {
-    for (const k of ['data-run', 'data-tmrw', 'data-seatback']) {
-        const m = new RegExp(`<button[^>]*\\b${k}="[^"]*"[^>]*>([\\s\\S]*?)</button>`).exec(html);
-        if (!m)
-            continue;
-        const attrs = [...m[0].slice(0, m[0].indexOf('>')).matchAll(/\b(data-[a-z]+)="([^"]*)"/g)].map((x) => `${x[1]}="${x[2]}"`).join(' ');
-        const text = m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-        const date = /\bdata-date="([^"]*)"/.exec(m[0])?.[1];
-        const verb = k === 'data-run' ? 'Move' : /^Bench\b/.test(text) ? 'Bench' : 'Start';
-        return { attrs, text, verb, date, move: k === 'data-run' };
-    }
-    return null;
-}
 function cardHead(d, name, team) {
     const live = LIVE[name];
     const g = team ? gamesLeft(team)[0] : undefined;
+    const fin = !live ? FINAL[name] : undefined;
     const now = live
-        ? `<p class="pc-now live"><span class="hg-chip live"><i aria-hidden="true"></i>Live</span><b>${esc(liveText(live))}</b></p>`
-        : `<p class="pc-now"><span class="sr-only">Next game: </span>${esc(g ? `${ymd(g.tip, ET) === TODAY ? 'Tonight' : weekday(ymd(g.tip, ET))} ${g.home ? 'vs' : '@'} ${g.opp}` : 'No game left this week')}</p>`;
+        ? `<p class="pc-now live"><span class="hg-chip live"><i aria-hidden="true"></i>Live</span><b>${esc(liveText(live))}</b><span class="slab panel nh-tag rs-sample">Sample</span></p>`
+        : fin ? `<p class="pc-now live"><span class="hg-chip fin">${esc(fin.res)}</span><b>Final · ${esc(statText(fin, true))}</b><span class="slab panel nh-tag rs-sample">Sample</span></p>`
+            : `<p class="pc-now"><span class="sr-only">Next game: </span>${esc(g ? `${ymd(g.tip, ET) === TODAY ? 'Tonight' : weekday(ymd(g.tip, ET))} ${g.home ? 'vs' : '@'} ${g.opp}` : 'No game left this week')}</p>`;
     const fa = FIRST_FA.get(`${faId(d)}:${name}`) ?? faPool(d)?.find((x) => x.name === name);
     const s = SAMPLE_LAST30[name] ?? (fa ? { pts: fa.pts, ast: fa.ast, reb: fa.reb, blk: fa.blk, stl: fa.stl, tpm: fa.tpm } : null);
     if (!s)
@@ -8292,87 +8890,16 @@ const cardActs = (name, act, move) => `
         ${move}
         <button type="button" class="btn sec" data-askmore="${esc(name)}" aria-label="${esc(`Ask more about ${name}`)}">Ask more</button>
       </div>`;
-function newsClip(name, summary, cta = null, tz = '') {
-    const said = summary
-        ? `News summary, sample: written by PopnBill from the real schedule and our sample numbers. ${summary}`
-        : `News on ${name}`;
+function newsClip(name, tz = '') {
     return `
       <div class="pc-pw-p pc-pw-clip pc-news">
         ${clipBoard(`
               <section class="pn" aria-labelledby="pn-h" data-pnfor="${esc(name)}">
-              <div class="pc-pw-top"><h4 class="micro pn-h" id="pn-h" tabindex="-1">${summary ? 'News summary' : NEWS_WORD}</h4>${summary ? '<span class="slab panel pc-news-tag" title="Written by PopnBill from the real schedule and our sample numbers">Sample</span>' : ''}</div>
-              ${summary ? `<p class="pc-news-s">${esc(summary)}</p>` : ''}
-              ${cta ? `<div class="pc-news-act"><button type="button" class="btn pri${cta.move ? ' move' : ''} pc-news-cta" ${cta.attrs}>${esc(cta.text.replace(/\s*→$/, ''))} →</button></div>` : ''}
+              <h4 class="sr-only pn-h" id="pn-h" tabindex="-1">${esc(`${NEWS_WORD} on ${name}`)}</h4>
               ${NEWS_IS_SAMPLE ? '' : `<p class="pc-news-src">Sources: ${NEWS_SOURCES.map(([s, full, url]) => `<a href="${esc(url(name))}" target="_blank" rel="noopener" aria-label="${esc(`${full}${s === 'X' ? `, posts about ${name}` : ', NBA'} (opens in a new tab)`)}">${esc(s)}</a>`).join('<i aria-hidden="true">·</i>')}</p>`}
               ${newsItems(name, tz)}
-              </section>`, said, 'pc-news-b')}
+              </section>`, `${NEWS_WORD} on ${name}`, 'pc-news-b')}
       </div>`;
-}
-const dayGap = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
-function scheduleLine(team, name = '') {
-    const left = gamesLeft(team).map((g) => ({ g, date: ymd(g.tip, ET) }));
-    const live = LIVE[name];
-    if (live)
-        return left.length ? `On now in ${live.q}, then ${scheduleLine(team)}` : `On now in ${live.q}, his last game this week.`;
-    if (!left.length)
-        return 'No games left this week.';
-    const day = (x) => (x === TODAY ? 'tonight' : weekday(x));
-    const parts = [];
-    for (let k = 0; k < left.length; k++) {
-        const nx = left[k + 1];
-        if (nx && dayGap(left[k].date, nx.date) === 1) {
-            parts.push(left[k].date === TODAY ? `tonight and ${day(nx.date)}, back-to-back` : `${day(left[k].date)}–${day(nx.date)} back-to-back`);
-            k++;
-        }
-        else
-            parts.push(day(left[k].date));
-    }
-    const home = left.filter((x) => x.g.home).length;
-    const where = left.length === 1 ? (home ? 'at home' : 'on the road')
-        : home === left.length ? 'all at home' : !home ? 'all on the road' : `${home} at home`;
-    return `${games(left.length)} left (${parts.join(', ')}), ${where}.`;
-}
-const ROLE_SKILL = [['STL', 'Steals-first'], ['BLK', 'Shot-blocking'], ['AST', 'Pass-first'], ['REB', 'Rebounding'], ['3PM', 'Sharpshooting'], ['PTS', 'Scoring']];
-function roleWord(elig, me, base, tag = '') {
-    const kind = elig.includes('C') ? 'big' : elig.every((e) => e === 'PG' || e === 'SG') ? 'guard' : 'wing';
-    const own = ROLE_SKILL.find(([k]) => k !== 'PTS' && new RegExp(`\\s${k.replace('%', '\\%')}$`).test(tag));
-    if (own)
-        return `${own[1]} ${kind}`;
-    const avg = (k) => {
-        const v = base.map((x) => x[k]).filter((x) => Number.isFinite(x));
-        return v.length ? v.reduce((s, x) => s + x, 0) / v.length : NaN;
-    };
-    const above = (k) => (Number.isFinite(me[k]) && avg(k) > 0 ? me[k] / avg(k) : 0);
-    const top = ROLE_SKILL.map(([k, w]) => ({ w, r: above(k) })).filter((x) => x.r >= 1.15).sort((a, b) => b.r - a.r)[0];
-    return top ? `${top.w} ${kind}` : `All-round ${kind}`;
-}
-const minutesWord = (mpg) => (!Number.isFinite(mpg) ? ''
-    : mpg >= 30 ? 'a starter’s minutes' : mpg >= 20 ? 'in the rotation' : 'spot-duty minutes');
-const faLine = (p) => ({ PTS: p.pts, REB: p.reb, AST: p.ast, STL: p.stl, BLK: p.blk, '3PM': p.tpm });
-function faNews(d, st, p) {
-    const all = faPool(d) ?? [];
-    const mins = minutesWord(p.mpg);
-    const role = `${roleWord(p.elig, faLine(p), all.map(faLine))}${mins ? `, ${mins}` : ''} in this sample.`;
-    return newsClip(p.name, [p.team ? scheduleLine(p.team) : '', role].filter(Boolean).join(' '), null, st.tz);
-}
-function rosterNews(d, st, r, cta, cardCalls = '') {
-    if (!r.team)
-        return newsClip(r.name, '', null, st.tz);
-    const lines = d.roster.filter((x) => x.team).map((x) => parseLine(x.line, x.tag));
-    const tag = Object.values(DATA).map((x) => x.roster.find((y) => y.name === r.name)?.tag ?? '').find((t) => !/FP$/.test(t)) ?? r.tag;
-    const role = roleWord(r.elig ?? [r.pos], parseLine(r.line, r.tag), lines, tag);
-    const i = syncedSeats(d).indexOf(r.name);
-    const starter = i >= 0 && isStartSlot(slotsOf(d)[i]);
-    const when = (x) => (!x ? 'tonight' : x === TODAY ? 'today' : weekdayLong(x));
-    const off = (x) => !!x && !gameOn(r.team, x);
-    const second = !gamesLeft(r.team).length ? `${role}.`
-        : cta?.verb === 'Bench' ? (off(cta.date) ? `${role} with no game ${when(cta.date)}: bench him.` : `${role}: bench him ${when(cta.date)}.`)
-            : cta?.verb === 'Start' ? `${role} who plays ${when(cta.date)}: start him.`
-                : cta?.verb === 'Move' ? `${role}: PopnBill has a move for him.`
-                    : starter ? `${role}, worth starting every night.` : `${role}, a bench piece this week.`;
-    const act = cta?.attrs.match(/\bdata-(?:run|tmrw|seatback)="[^"]*"/)?.[0];
-    const onCard = !!act && cardCalls.includes(act);
-    return newsClip(r.name, `${scheduleLine(r.team, r.name)} ${second}`, onCard ? null : cta, st.tz);
 }
 function faClip(d, st, p, own, name) {
     const b = boardOf(d, st);
@@ -8394,29 +8921,30 @@ function faClip(d, st, p, own, name) {
     };
     const unusedWords = (s) => { const u = unused(s); return u.length ? ` (no open slot he fits ${u.map(dayWord).join(', ')})` : ''; };
     const notes = p.steps.flatMap((s) => s.kind === 'start'
-        ? [clipNote(`${stepDays(s)} — Play ${p.spot}`, `${p.spot} plays ${dayWord(s.date)}`)]
-        : [s.waiver ? clipNote(`When he clears — Drop ${s.drop}`, `Drop ${s.drop} when the claim clears`)
-                : clipNote(`${dayWord(s.date)} — Drop ${s.drop}`, `Drop ${s.drop} ${dayWord(s.date)}`),
-            clipNote(stepNote(s), `Add ${s.name}, who plays ${s.fills.map((f) => dayWord(f.date)).join(', ')}${unusedWords(s)}${s.status ? `, ${stepState(s)}` : ''}`)]);
+        ? [planNote(`${stepDays(s)} — Play ${p.spot}`, `${p.spot} plays ${dayWord(s.date)}`)]
+        : [s.waiver ? planNote(`When he clears — Drop ${s.drop}`, `Drop ${s.drop} when the claim clears`)
+                : planNote(`${dayWord(s.date)} — Drop ${s.drop}`, `Drop ${s.drop} ${dayWord(s.date)}`),
+            planNote(stepNote(s), `Add ${s.name}, who plays ${s.fills.map((f) => dayWord(f.date)).join(', ')}${unusedWords(s)}${s.status ? `, ${stepState(s)}` : ''}`)]);
     const acts = own
         ? (p.steps.some((s) => s.status === 'saved' || (s.status === 'done' && s.kind === 'start'))
             ? `<button type="button" class="btn sec" data-pwundo="${esc(p.spot)}">${p.steps.some((s) => s.status === 'done' && s.kind === 'add') ? 'Undo the rest' : 'Undo'}</button>` : '')
         : `<button type="button" class="btn pri grow move" data-run="pw:${esc(p.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}">Run it</button>
        <button type="button" class="btn sec" data-pwsave="${esc(p.id)}">Save it</button>`;
+    const tag = own ? 'Your pathway' : 'Pick-up plan';
     return `
-      <div class="pc-pw-p pc-pw-clip">
-        ${clipBoard(`
-              <div class="pc-pw-top">
-                <span class="micro pc-pw-t">${own ? 'Your pathway' : 'Pick-up plan'}</span>
-                <span class="micro">${esc(movesWord(p.moves))}</span>
-                ${infoBtn(st, tip, 'Why this pick-up plan')}
-              </div>
-              ${forDrop ? `<p class="pc-pw-for">${esc(forTitle(name, forDrop))}</p>` : ''}
-              <ol class="pt-clipboard__notes">${notes.join('')}</ol>
-              <p class="pc-pw-net">${cardNet(d, st, p)}</p>
-              ${tipHtml(st, tip, why.map((w) => `<p>${esc(w)}</p>`).join(''))}`, own ? 'Your pathway' : 'Pick-up plan')}
+    <section class="lt pc-call pc-plan" aria-label="Our call: ${esc(tag)}">
+      <div class="lt-tag"><b>${esc(tag)}</b><span>${esc(movesWord(p.moves))}</span></div>
+      <div class="lt-body">
+        <div class="pc-pw-top">
+          ${forDrop ? `<h2>${esc(forTitle(name, forDrop))}</h2>` : ''}
+          ${infoBtn(st, tip, 'Why this pick-up plan')}
+        </div>
+        <ol class="pc-pw-notes">${notes.join('')}</ol>
+        <p class="pc-pw-net">${cardNet(d, st, p)}</p>
+        ${tipHtml(st, tip, why.map((w) => `<p>${esc(w)}</p>`).join(''))}
         ${acts ? `<div class="rs">${acts}</div>` : ''}
-      </div>`;
+      </div>
+    </section>`;
 }
 const lastAdd = (p) => p.steps.filter((s) => s.kind === 'add').pop()?.name;
 const forTitle = (add, drop, il = false) => (il ? `Move ${drop} to IL, add ${add}` : `${add} for ${drop}`);
@@ -8538,13 +9066,12 @@ function pathwaySection(d, st, r, viewOnly = false) {
         const rs = acts && !viewOnly ? `<div class="rs">${acts}</div>` : '';
         if (i === 0)
             return `
-      <div class="pc-pw-p pc-pw-clip">
-        ${clipBoard(`
-              ${top}
-              <ol class="pt-clipboard__notes">
-                ${p.steps.map((s) => clipNote(stepNote(s), `${stepWords(s)}${s.status ? `, ${stepState(s)}` : ''}`)).join('')}
-              </ol>
-              ${net}`)}
+      <div class="pc-pw-p pc-pw-lead">
+        ${top}
+        <ol class="pc-pw-notes">
+          ${p.steps.map((s) => planNote(stepNote(s), `${stepWords(s)}${s.status ? `, ${stepState(s)}` : ''}`)).join('')}
+        </ol>
+        ${net}
         ${rs}
       </div>`;
         return `
@@ -8559,9 +9086,35 @@ function pathwaySection(d, st, r, viewOnly = false) {
     };
     return { html: `
     <section class="pc-pw" aria-label="Pathways">
-      <div class="micro pc-pw-h">${own ? 'Your pathway' : list.length > 1 ? 'Pathways' : 'Pathway'}</div>
       ${list.map(plan).join('')}
-    </section>`, act: !!own };
+    </section>`, act: !!own, tag: own ? 'Your pathway' : list.length > 1 ? 'Pathways' : 'Pathway' };
+}
+const CTA_RE = /\bdata-(?:seatback|tmrw|tmrwundo|run|pwrun|save|unsave|pwsave|pwundo)="/;
+const callVerb = (html) => /<div class="lt-tag"><b>(\w+)/.exec(html)?.[1] ?? '';
+function oneRecoEach(blocks) {
+    return blocks.map((b, i) => (!b || CTA_RE.test(b) || !callVerb(b)
+        || !blocks.some((o, j) => j !== i && CTA_RE.test(o) && callVerb(o) === callVerb(b)) ? b : ''));
+}
+const planNote = (shown, said) => `<li><span aria-hidden="true">${esc(shown)}</span><span class="sr-only">${esc(said)}</span></li>`;
+function recoWithPlan(blocks, pw) {
+    if (!pw.html)
+        return blocks;
+    const tag = pw.tag ?? 'Pathway';
+    const i = blocks.findIndex(Boolean);
+    if (i < 0)
+        return [`
+    <section class="lt pc-call pc-plan" aria-label="Our call: ${esc(tag)}">
+      <div class="lt-tag"><b>${esc(tag)}</b></div>
+      <div class="lt-body">${pw.html}</div>
+    </section>`];
+    const inner = `
+        <div class="pc-pw-in">
+          <div class="micro pc-pw-h">${esc(tag)}</div>
+          ${pw.html}
+        </div>`;
+    return blocks.map((b, k) => (k === i ? b.replace(/<\/div>\s*<\/section>\s*$/, `${inner}
+      </div>
+    </section>`) : b));
 }
 function planRun(d, p) {
     const later = p.steps.filter((s, k) => k > 0 && s.kind === 'add').length;
@@ -8772,20 +9325,19 @@ function loadNews(ids) {
 }
 const NEWS_CARD_TAG = 'Sample — not real news';
 function newsItems(name, tz) {
-    const items = NEWS_CACHE.get(name);
-    const card = (x) => `
+    const x = NEWS_CACHE.get(name)?.[0];
+    return !NEWS_CACHE.has(name) ? '<p class="pn-none">Loading news…</p>'
+        : !x ? '<p class="pn-none">No news on him in this sample.</p>'
+            : `
                 <article class="pn-card">
                   <span class="slab panel pn-tag">${esc(NEWS_CARD_TAG)}</span>
                   <h5 class="pn-hl">${esc(x.headline)}</h5>
                   <p class="pn-meta">${esc(ago(x.time, SAMPLE_NOW, tz))} · ${esc(x.source)}</p>
-                  <p class="pn-body">${esc(x.body)}</p>
                   <p class="pn-take"><b>Coach’s take:</b> ${esc(x.take)}</p>
                 </article>`;
-    return !items ? '<p class="pn-none">Loading news…</p>'
-        : !items.length ? '<p class="pn-none">No news on him in this sample.</p>'
-            : items.map(card).join('');
 }
 const HOME_HEADLINES = 4;
+const HOME_NEWS_ROWS = 4;
 const sameMinute = (a, b) => Math.floor(Date.parse(a) / 60000) === Math.floor(Date.parse(b) / 60000);
 function homeHeadItems(d, st, shown, max = HOME_HEADLINES) {
     return d.roster
@@ -8838,6 +9390,8 @@ function pollSide(d, short, k) {
     return { k, short, full, pos, team, next, gp: left.length, proj, projLabel, projSay };
 }
 const pollIndex = (st) => Math.min(Math.max(0, st.pollIdx), SAMPLE_POLLS.length - 1);
+const POLL_ADVANCE_MS = 1200;
+const POLL_SLIDE_MS = 220;
 function pollCount(p, mine) {
     const a = p.votes[0] + (mine === 'a' ? 1 : 0), b = p.votes[1] + (mine === 'b' ? 1 : 0);
     const pa = Math.round((a * 100) / (a + b));
@@ -8871,6 +9425,23 @@ function voteCard(d, st) {
     const voted = Object.keys(st.pollVote).length > 0;
     const foot = [esc(A.projLabel), show ? `${num(c.total)} votes` : '',
         voted ? '' : '<span class="vt-hint">Tap a player or swipe to pick</span>'].filter(Boolean).join(' · ');
+    const prevBtn = (on) => `<button type="button" class="hm-arw vt-arw" data-pollgo="prev" aria-label="Previous poll"${on ? '' : ' disabled'}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>`;
+    const nextBtn = (on) => `<button type="button" class="hm-arw vt-arw" data-pollgo="next" aria-label="Next poll"${on ? '' : ' disabled'}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+    if (st.pollEnd)
+        return `
+    <section class="vt" aria-labelledby="vt-h" data-poll="end">
+      <div class="sec-title"><h2 id="vt-h">Who would you start? <span class="slab panel news-tag">Sample poll</span></h2></div>
+      <div class="vt-box vt-end">
+        <p class="vt-ask"><span class="vt-q">You’re all caught up.</span><span class="vt-sub">Got your own question?</span></p>
+        <button type="button" class="btn pri vt-ask-b" data-pollask>Ask the league</button>
+        ${res}
+        <div class="vt-nav vt-nav-end">
+          ${prevBtn(true)}
+          <button type="button" class="btn sec vt-btn" data-pollshow aria-pressed="${show}" aria-label="${esc(`${show ? 'Hide' : 'See'} the results of the last poll: ${p.q}`)}">${show ? 'Hide results' : 'See results'}</button>
+          ${nextBtn(false)}
+        </div>
+      </div>
+    </section>`;
     return `
     <section class="vt" aria-labelledby="vt-h" data-poll="${esc(p.id)}">
       <div class="sec-title"><h2 id="vt-h">Who would you start? <span class="slab panel news-tag">Sample poll</span></h2></div>
@@ -8884,10 +9455,10 @@ function voteCard(d, st) {
         ${res}
         <p class="vt-foot">${foot}</p>
         <div class="vt-nav">
-          <button type="button" class="hm-arw vt-arw" data-pollgo="prev" aria-label="Previous poll"${i === 0 ? ' disabled' : ''}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          ${prevBtn(i > 0)}
           <button type="button" class="btn sec vt-btn" data-pollshow aria-pressed="${show}">${show ? 'Hide results' : 'See results'}</button>
           <button type="button" class="btn sec vt-btn" data-pollask>Ask the league</button>
-          <button type="button" class="hm-arw vt-arw" data-pollgo="next" aria-label="Next poll"${i === n - 1 ? ' disabled' : ''}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          ${nextBtn(i < n - 1)}
         </div>
       </div>
     </section>`;
@@ -9080,13 +9651,14 @@ function homeScreen(d, st) {
             : detailBlock(d, st, project(d, st), { reset: false, foot: seeWeek, likely: true, home: true, act });
         const list = inboxOf(d);
         const cards = hotCards(d, st, next, movesLeft);
-        const top = list.slice(0, 3);
-        const owners = chipOwners(d, st, top, cards);
-        const rows = [...top.map((a) => ({ at: a.at, html: newsRow(d, st, a, cards, owners.has(a.id)) })), ...homeHeadItems(d, st, top)]
+        const heads = homeHeadItems(d, st, list, Infinity);
+        const shown = [...list.map((a) => ({ at: a.at, a, html: '' })), ...heads.map((h) => ({ at: h.at, a: null, html: h.html }))]
             .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
-            .map((x) => x.html).join('');
+            .slice(0, HOME_NEWS_ROWS);
+        const owners = chipOwners(d, st, shown.flatMap((x) => (x.a ? [x.a] : [])), cards);
+        const rows = shown.map((x) => (x.a ? newsRow(d, st, x.a, cards, owners.has(x.a.id)) : x.html)).join('');
         const unread = unreadOf(d, st);
-        const allN = list.length + homeHeadItems(d, st, list, Infinity).length;
+        const allN = list.length + heads.length;
         const allBtn = list.length
             ? `<button type="button" class="hg-all" data-alerts aria-label="See all ${allN} ${NEWS_WORD.toLowerCase()} items${unread ? `, ${unread} unread` : ''}">See all ${allN} →</button>`
             : '';
@@ -9121,8 +9693,8 @@ const TEAM_THEMES = [
     { id: 'det', city: 'Detroit', colors: 'blue & red', dark: '#173A7A', accent: '#D4253F' },
     { id: 'hou', city: 'Houston', colors: 'red & gold', dark: '#C41230', accent: '#F5B335' },
     { id: 'ind', city: 'Indiana', colors: 'navy & yellow', dark: '#0E2A5A', accent: '#F7B92E' },
-    { id: 'lac', city: 'LA Clippers', colors: 'navy & red', dark: '#12305F', accent: '#D42B40' },
-    { id: 'lal', city: 'LA Lakers', colors: 'purple & gold', dark: '#3D2170', accent: '#E8B64A' },
+    { id: 'lal', city: 'LA Gold', colors: 'purple & gold', dark: '#3D2170', accent: '#E8B64A' },
+    { id: 'lac', city: 'LA Red', colors: 'navy & red', dark: '#12305F', accent: '#D42B40' },
     { id: 'mem', city: 'Memphis', colors: 'navy & sky', dark: '#1E2B4A', accent: '#7FA0CA' },
     { id: 'mia', city: 'Miami', colors: 'black & red', dark: '#1B1B1B', accent: '#E5503B' },
     { id: 'mil', city: 'Milwaukee', colors: 'green & cream', dark: '#1E4630', accent: '#E8DDC3' },
@@ -9241,7 +9813,9 @@ function todayChip(team, tz, swap = '', name = '') {
         return `<span class="hg-when">Sits tonight</span>`;
     if (g) {
         if (new Date(g.tip).getTime() <= new Date(SAMPLE_NOW).getTime())
-            return LIVE[name] ? `<span class="hg-chip live"><i aria-hidden="true"></i>Live</span>` : `<span class="hg-chip">Tipped off</span>`;
+            return LIVE[name] ? `<span class="hg-chip live"><i aria-hidden="true"></i>Live</span>`
+                : FINAL[name] ? `<span class="hg-chip fin" aria-label="${esc(`Final, ${FINAL[name].res.replace(/^W /, 'won ').replace(/^L /, 'lost ')}, sample`)}">${esc(FINAL[name].res)}</span>`
+                    : `<span class="hg-chip">Tipped off</span>`;
         return `<span class="hg-chip on">${swap === 'in' ? 'Starts ' : 'Today '}${esc(clock(g.tip, tz).replace(':00 ', ' '))}</span>`;
     }
     if (!left.length)
@@ -9539,25 +10113,38 @@ function rosterScreen(d, st) {
             ? `<em class="rs-elig">${r.elig.map((p) => `<i class="rs-${posGroup(p)}">${esc(p)}</i>`).join('/')}</em>` : '';
         const swap = r && isToday ? (sw.in.has(r.name) ? 'in' : sw.out.has(r.name) ? 'out' : '') : '';
         const note = r && !fa && hasReco(d, st, r);
+        const live = isToday && r ? LIVE[r.name] : undefined;
+        const fin = isToday && r && !live ? FINAL[r.name] : undefined;
+        const avg = r ? SAMPLE_LAST30[r.name] : undefined;
+        const sample = '<span class="slab panel nh-tag rs-sample">Sample</span>';
+        const statLine = !r ? '' : fa ? 'Added in your pathway'
+            : live ? `<span class="rs-stl live"><i class="rs-dot" aria-hidden="true"></i><span class="sr-only">Live, </span>${esc(live.q)}<i class="rs-sl" aria-hidden="true"> · </i>${gameStats(r.name, live, 'live')}</span>`
+                : fin ? `<span class="rs-stl">${gameStats(r.name, fin, 'final')}</span>`
+                    : avg ? `<span class="rs-stl">${esc(statText(avg)).replace(/ \/ /g, '<i class="rs-sl" aria-hidden="true"> / </i>')}</span>`
+                        : esc(r.line);
         const main = r
             ? `<span class="rs-nm">
-          <b>${esc(r.name)} ${elig}</b>
-          <span>${fa ? `Added in your pathway` : `${esc(r.line)} · <em class="v1">${esc(r.tag)}</em>`}</span>
-          ${isToday && LIVE[r.name] ? `<span class="rs-live">${esc(liveText(LIVE[r.name]))}</span>` : ''}
+          <b><span class="rs-nmt">${esc(r.name)}</span> ${elig}${live || fin ? ` ${sample}` : ''}</b>
+          <span class="rs-line">${statLine}</span>
         </span>
         <span class="hg-today">${isToday ? todayChip(r.team, st.tz, swap, r.name) : dayChip(r.team, date)}</span>
         ${note ? MINI_CLIP : ''}`
             : `<span class="rs-nm"><b>Empty</b></span>`;
         const open = !!r && !fa;
+        const locked = open && lockedOn(d, r.name, date);
+        const drag = open && !past && from < 0 ? `
+      <button type="button" class="rs-drag" ${locked ? `data-locked aria-disabled="true"` : `data-drag="${esc(r.name)}" data-dragseat="${i}"`} aria-label="${esc(`Move ${r.name}${locked ? ': game started, locked until tomorrow' : ''}`)}">
+        <svg viewBox="0 0 18 14" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16"/></svg>
+      </button>` : '';
         return `
-    <div class="rs-row${mode}${moved}${r ? '' : ' empty'}${note ? ' noted' : ''}">
+    <div class="rs-row${mode}${moved}${r ? '' : ' empty'}${note ? ' noted' : ''}" data-rowseat="${i}">
       <button type="button" class="rs-slot rs-${grp}" ${slotAttr}>
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v14M3.5 14.5 7 18l3.5-3.5M17 20V6M13.5 9.5 17 6l3.5 3.5"/></svg>
         <span>${esc(sn)}</span>
       </button>
       <button type="button" class="rs-main" data-seat="${i}"${open ? ` data-player="${esc(r.name)}"` : ''}${from >= 0 ? (!target && i !== from ? ' disabled' : '') : !open ? ' disabled' : ''}>
         ${main}
-      </button>
+      </button>${drag}
     </div>`;
     };
     const idx = (want) => slots.map((s, i) => (want(s) ? i : -1)).filter((i) => i >= 0);
@@ -9597,7 +10184,7 @@ function rosterScreen(d, st) {
       ${secTitle('Bench', today(bench))}
       <div class="rs-list${past ? ' past' : ''}">${bench.map(row).join('')}</div>` : ''}`;
 }
-const NEED_POS = ['PG', 'SG', 'SF', 'PF', 'C'];
+const NEED_POS = [...POSITIONS];
 const needsOf = (d, st) => st.needs ?? (d.tracker?.needs.map((n) => n.pos) ?? []);
 const catsOfLeague = (d) => (d.cats ?? []).map((c) => c.k);
 const needCatsOf = (d, st) => st.needCats ?? (d.tracker?.cats.map((n) => n.cat) ?? []);
@@ -9612,7 +10199,7 @@ function needsFilledBy(d, st) {
     });
     const cats = needCatsOf(d, st);
     return (p) => {
-        const out = posNeeds.filter((n) => p.elig.includes(n.pos)
+        const out = posNeeds.filter((n) => (POS_GROUP[n.pos] ?? [n.pos]).some((x) => p.elig.includes(x))
             && (!n.day || gamesLeft(p.team).some((g) => weekday(ymd(g.tip, ET)) === n.day))).map((n) => n.pos);
         const fa = faPool(d)?.find((x) => x.name === p.name);
         for (const cat of cats) {
@@ -9657,7 +10244,9 @@ function marketScreen(d, st) {
     const tr = d.tracker;
     const live = tr ? ` <span class="fa-live"><i class="trk-dot" aria-hidden="true"></i><span class="sr-only">Live: watching your league around the clock.</span>${infoBtn(st, 'watch', 'How the watch works')}</span>` : '';
     const liveTip = tr ? tipHtml(st, 'watch', `<p><b>Watching your league around the clock.</b> Last check ${esc(ago(tr.checked, SAMPLE_NOW, st.tz))}.</p><p>You get an alert when a player on your Watchlist is dropped, put on waivers or claimed, and when a free agent who fits one of your needs${catsOfLeague(d).length ? ', a position or a category,' : ''} becomes available. Tap a player’s star to add him to your Watchlist; tap it again to stop his alerts.</p>${tr.alert ? '<div class="rs"><button type="button" class="btn sec" data-pushdemo>See what an alert looks like</button></div>' : ''}`) : '';
-    const header = headQuiet(`${esc(d.league.platform)}${faPool(d) ? ` · Instant moves${live}` : ' waivers'} · ${movesLeftWord(nextMove(d, st).left)}`, 'Free agents', faLegend(d)) + liveTip;
+    const header = (FA_LEAGUE_LINE
+        ? headQuiet(`${esc(d.league.platform)}${faPool(d) ? ` · Instant moves${live}` : ' waivers'} · ${movesLeftWord(nextMove(d, st).left)}`, 'Free agents', faLegend(d))
+        : headQuiet(tr ? `<span class="fa-watching">Watching your league</span>${live}` : '', 'Free agents')) + liveTip;
     const sp = d.specialist;
     const recos = recoChips(d);
     const sorting = !!faPool(d);
@@ -9706,7 +10295,7 @@ function marketScreen(d, st) {
         meta: [ptsFa && Number.isFinite(ptsFa.own) ? `${ptsFa.own}% rostered` : '', gamesShort(ptsFa?.team)].filter(Boolean).join(' · '),
     }
         : d.board === 'pace' && faPool(d) ? null
-            : top && strip ? { name: top.o.name, drop: faDropOf(d, st, top.o.name), strip, meta: `${top.o.cost} · ${top.o.own} · ${top.o.team ? gamesShort(top.o.team) : top.o.gp}` } : null;
+            : top && strip ? { name: top.o.name, drop: faDropOf(d, st, top.o.name), strip, meta: `${FA_LEAGUE_LINE ? `${top.o.cost} · ` : ''}${top.o.own} · ${top.o.team ? gamesShort(top.o.team) : top.o.gp}` } : null;
     const pickHead = sim1 ? (sim1.drop ? forTitle(sim1.name, sim1.drop) : `Add ${sim1.name}`) : '';
     const verdict = ptsPick && chip?.k === 'GP'
         ? `Buying games is the quickest gain this week: ${ptsPick.name}, above, is the best one.`
@@ -9836,6 +10425,7 @@ function faRows(d, st) {
 }
 const faFiltered = (st) => !!(st.faPos || st.faMin || faDayOf(st) || st.faWatch || st.faFits);
 const faOption = (d, name) => d.specialist.options.find((o) => o.name === name);
+const FA_LEAGUE_LINE = false;
 const faTop = (d) => d.specialist.options.find((o) => o.cost === 'Top claim')?.name;
 const faLegend = (d) => faPool(d) && faTop(d) ? '<span class="fa-legend"><i aria-hidden="true"></i>Top claim</span>' : '';
 const faClaimed = (d, st, name) => {
@@ -10081,7 +10671,7 @@ function faSheetHtml(d, st, name) {
     const onHome = mine?.own ? undefined : homePlans(d, st).find((x) => x.steps.some((s) => s.kind === 'add' && s.name === p.name));
     const reco = onHome ? { p: onHome, own: false } : mine;
     const clip = reco ? faClip(d, st, reco.p, reco.own, p.name) : '';
-    const board = `${clip}${faNews(d, st, p)}`;
+    const board = `${clip}${newsClip(p.name, st.tz)}`;
     const acts = cardActs(p.name, `<button type="button" class="btn pri move" data-swap="add" data-swapfor="${esc(p.name)}"${faClaimed(d, st, p.name) ? ' disabled' : ''} aria-label="${esc(`Add/Drop: add ${p.name}, pick who to drop`)}">Add/Drop</button>`, '<button type="button" class="btn pri" disabled aria-label="Move: he isn’t on your roster">Move</button>');
     return `
     <div class="fa-sh-h">
@@ -10128,8 +10718,9 @@ function swapHtml(d, st, v) {
       <p class="sub">Pick the player to drop for him. Nothing changes until you confirm.</p>
       <ul class="rs-list sw-drops">${rows.map((r) => {
             const slot = slotsOf(d)[seats.indexOf(r.name)] ?? r.pos;
+            const lk = lockedOn(d, r.name, TODAY);
             return `
-        <li><button type="button" class="rs-row sw-drop" data-swapdrop="${esc(r.name)}" aria-label="${esc(`Drop ${r.name} for ${v.name}${r.name === ours ? ', PopnBill’s pick' : ''}`)}">
+        <li><button type="button" class="rs-row sw-drop${lk ? ' locked' : ''}" ${lk ? 'data-locked aria-disabled="true"' : `data-swapdrop="${esc(r.name)}"`} aria-label="${esc(lk ? `${r.name}: game started, locked until tomorrow` : `Drop ${r.name} for ${v.name}${r.name === ours ? ', PopnBill’s pick' : ''}`)}">
           <span class="rs-pos">${esc(slotName(slot))}</span>
           <span class="rs-nm"><b>${esc(r.name)}</b><span>${esc(`${(r.elig ?? [r.pos]).join('/')} · ${r.line} · ${r.tag}`)}</span></span>
           ${r.name === ours ? '<span class="slab sw-ours">Our pick</span>' : ''}
