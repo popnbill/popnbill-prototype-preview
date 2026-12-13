@@ -3311,18 +3311,25 @@ html:root .cp-app .hm-quiet + .cp-tip { margin-top: 8px; }
 html:root .cp-app .hm-quiet + .cp-tip .rs { margin-top: 10px; }
 
 
-html:root .cp-app .fa-needs { display: flex; align-items: center; gap: 4px; min-height: 44px; }
+
+html:root .cp-app .fa-needs {
+  display: flex; flex-direction: column; gap: 8px; margin: 16px 0 8px; padding: 12px;
+  background: var(--pt-panel); border: 1px solid var(--pt-line);
+}
+html:root .cp-app .fa-needs-t { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; }
+html:root .cp-app .fa-needs-t h2 { margin: 0; }
+html:root .cp-app.cp-app .fa-needs-e {
+  min-height: 44px; min-width: 64px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
 html:root .cp-app .fa-needs-b {
-  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0;
   background: none; border: 0; color: var(--pt-text); cursor: pointer; text-align: left;
 }
-html:root .cp-app p.fa-needs-b { cursor: default; }
-html:root .cp-app .fa-needs-k { color: var(--pt-text-2); }
-html:root .cp-app .fa-needs-b b { font-weight: 700; }
-html:root .cp-app .fa-needs-b i { font-style: normal; color: var(--pt-text-2); }
-html:root .cp-app button.fa-needs-b:hover b { text-decoration: underline; text-underline-offset: 3px; }
+
+html:root .cp-app.cp-app.cp-app .fa-needs-b .slab { min-height: 36px; min-width: 44px; padding: 0 12px; justify-content: center; font-size: 16px; line-height: 20px; }
+html:root .cp-app button.fa-needs-b:hover .slab { text-decoration: underline; text-underline-offset: 3px; }
 html:root .cp-app .fa-needs-b:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
-html:root .cp-app .fa-needs-e { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+html:root .cp-app .fa-needs-none { margin: 0; color: var(--pt-text-2); }
 
 
 html:root .cp-app .fa-flt { display: flex; flex-direction: column; gap: 0; }
@@ -3338,6 +3345,57 @@ html:root .cp-app .fa-pills::-webkit-scrollbar { display: none; }
 
 html:root .cp-app .fa-pills::after { content: ''; flex: 0 0 12px; }
 html:root .cp-app .fa-pg { display: flex; gap: 8px; flex: none; }
+
+html:root .cp-app .fa-search {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line); color: var(--pt-text);
+}
+html:root .cp-app .fa-search:hover { box-shadow: inset 0 0 0 1px var(--pt-text-2); }
+html:root .cp-app .fa-search:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+
+
+html:root .cp-app .fa-sortpill { font-weight: 700; }
+html:root .cp-app .fs-list { list-style: none; margin: 8px 0 0; padding: 0; }
+html:root .cp-app .fs-list li + li { border-top: 1px solid var(--pt-line); }
+html:root .cp-app .fs-opt {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; margin: 0; padding: 0 4px;
+  background: none; border: 0; color: var(--pt-text); font: inherit; text-align: left; cursor: pointer;
+}
+html:root .cp-app .fs-opt b { flex: 0 0 52px; font-size: 16px; }
+html:root .cp-app .fs-opt span { flex: 1; font-size: 14px; color: var(--pt-text-2); }
+html:root .cp-app .fs-opt i { font-style: normal; font-weight: 700; color: var(--fa-blue, var(--pt-move)); }
+html:root .cp-app .fs-opt.on b { color: var(--fa-blue, var(--pt-move)); }
+html:root .cp-app .fs-opt:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
+
+
+html:root .cp-app .ps-search { position: sticky; display: flex; align-items: center; }
+html:root .cp-app .ps-search .ps-field { padding-right: 48px; }
+html:root .cp-app .ps-clear {
+  position: absolute; right: 22px; top: 18px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: 0; background: none; color: var(--pt-text-2); cursor: pointer;
+}
+html:root .cp-app .ps-clear[hidden] { display: none; }
+html:root .cp-app .ps-clear:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -4px; }
+html:root .cp-app .ps-hint { margin: 8px 0 4px; color: var(--pt-text-2); }
+html:root .cp-app .ps-list { list-style: none; margin: 0; padding: 0; }
+html:root .cp-app .ps-row {
+  position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "nm where" "meta where";
+  align-items: center; gap: 2px 12px; width: 100%; min-height: 56px; padding: 8px 4px;
+  background: none; border: 0; border-bottom: 1px solid var(--pt-line); color: var(--pt-text); text-align: left; cursor: pointer;
+}
+html:root .cp-app .ps-row:hover .ps-nm b { text-decoration: underline; text-underline-offset: 3px; }
+html:root .cp-app .ps-row:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
+html:root .cp-app .ps-nm { grid-area: nm; display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+html:root .cp-app .ps-nm b { font-family: var(--type-display); font-weight: 400; font-size: 18px; line-height: 22px; letter-spacing: .02em; }
+html:root .cp-app .ps-nm .rs-clip { position: static; flex: none; }
+html:root .cp-app .ps-meta { grid-area: meta; color: var(--pt-text-2); }
+html:root .cp-app .ps-where { grid-area: where; display: inline-flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; max-width: 140px; }
+html:root .cp-app .ps-where.mine { font-weight: 700; }
+html:root .cp-app .ps-sample { padding: 0 6px; }
+html:root .cp-app .ps-none { margin: 16px 4px; font-weight: 700; }
+html:root .cp-app .ps-owner { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+html:root .cp-app .ps-back { margin-bottom: 4px; }
 
 html:root .cp-app :is(.fa-pill, .fa-seg2-b) {
   position: relative; isolation: isolate; flex: none;
@@ -3486,33 +3544,20 @@ html:root .cp-app .fa-tag {
   display: inline-flex; align-items: center; padding: 0 5px; white-space: nowrap;
   border: 1px solid var(--pt-text); color: var(--pt-text);
 }
-html:root .cp-app .fa-tag.st-waivers { border-style: dashed; }
-html:root .cp-app .fa-tag.fit { background: var(--pt-text); color: var(--pt-panel); }
 
-html:root .cp-app .fa-wrap { container-type: inline-size; }
-html:root .cp-app .fa-tr.has-sub :is(th, td) { border-bottom: 0; }
-html:root .cp-app .fa-tbl .fa-sub td { height: auto; padding: 0; white-space: normal; overflow: visible; }
-html:root .cp-app .fa-news {
-  position: sticky; left: 0; box-sizing: border-box; width: 100cqw; margin: -2px 0 0; padding: 0 12px 10px 44px;
-  color: var(--pt-text-2); white-space: normal;
-}
-html:root .cp-app .fa-news i { font-style: normal; color: var(--pt-text-2); white-space: nowrap; }
 
 
 html:root .cp-app .fa-tbl .fa-off :is(th, td), html:root .cp-app .fa-tbl .fa-off .fa-nm { color: var(--pt-text-2); cursor: default; }
 html:root .cp-app .fa-tbl .fa-off .fa-nm { display: block; min-height: 28px; padding-top: 6px; text-decoration: none; }
-html:root .cp-app .fa-tbl tr.fa-off:not(.fa-sub) :is(th, td) { background-color: color-mix(in srgb, var(--pt-text) 4%, var(--pt-panel)); }
-html:root .cp-app .fa-tbl tr.fa-sub.fa-off td { background-color: color-mix(in srgb, var(--pt-text) 4%, var(--pt-panel)); }
+html:root .cp-app .fa-tbl tr.fa-off :is(th, td) { background-color: color-mix(in srgb, var(--pt-text) 4%, var(--pt-panel)); }
 html:root .cp-app .fa-tag.off { border-color: var(--pt-text-2); color: var(--pt-text-2); }
-html:root .cp-app .fa-off .fa-tag.fit { border-color: var(--pt-text-2); background: var(--pt-text-2); color: var(--pt-panel); }
 html:root .cp-app .fa-tbl .fa-tr.fa-off:hover .fa-nm { text-decoration: none; }
 html:root .cp-app .fa-tbl tr.fa-off { cursor: default; }
 
 
-html:root .cp-app .fa-tbl :is(.fa-tr, .fa-sub).hi > :is(th, td) { background-color: color-mix(in srgb, var(--pt-text) 8%, var(--pt-panel)); }
+html:root .cp-app .fa-tbl .fa-tr.hi > :is(th, td) { background-color: color-mix(in srgb, var(--pt-text) 8%, var(--pt-panel)); }
 html:root .cp-app .fa-tbl .fa-tr.hi .fa-pl { box-shadow: inset 4px 0 0 var(--pt-text), inset -1px 0 0 var(--pt-line), -1px 0 0 var(--pt-panel); }
 html:root .cp-app .fa-tbl .fa-tr.top.hi .fa-pl { box-shadow: inset 3px 0 0 var(--pt-move), inset 6px 0 0 var(--pt-text), inset -1px 0 0 var(--pt-line), -1px 0 0 var(--pt-panel); }
-html:root .cp-app .fa-tbl .fa-sub.hi td { box-shadow: inset 4px 0 0 var(--pt-text); }
 
 
 html:root .cp-app .fa-none { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -3528,8 +3573,8 @@ html:root .cp-app .cp-sheet[data-kind="scenario"] .pc-pw-clip { margin-top: 16px
 
 
 html:root .cp-app .fa-tr:has(.rs-clip) .fa-nm { padding-right: 20px; max-width: 204px; }
-html:root .cp-app .fa-pl .rs-clip { right: 8px; top: 22px; bottom: auto; transform: translateY(-50%); }
-html:root .cp-app .fa-tr:has(.fa-st) .fa-pl .rs-clip { top: 17px; }
+
+html:root .cp-app .fa-pl .rs-clip { right: 4px; bottom: 4px; top: auto; transform: none; }
 
 
 html:root .cp-app .pc-news .pc-pw-top { flex-wrap: wrap; gap: 8px; }
@@ -3543,6 +3588,14 @@ html:root .cp-app .fa-one-k { margin: 0 4px; color: var(--pt-text-2); }
 html:root .cp-app .fa-one .fa-cats { gap: 8px; }
 html:root .cp-app .fa-one .fa-cat { padding: 8px; }
 html:root .cp-app .fa-one .fa-need { padding: 0 4px; }
+
+html:root .cp-app .fa-sim-p.fa-sim-cta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+html:root .cp-app .fa-sim-c { flex: 1 1 170px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+html:root .cp-app .fa-sim-c p { margin: 0; }
+html:root .cp-app .fa-sim-go { flex: 1 0 auto; max-width: 100%; display: flex; flex-direction: column; align-items: stretch; }
+html:root .cp-app .fa-sim-go .fa-sim-add { min-height: 44px; padding: 0 20px; justify-content: center; white-space: nowrap; }
+html:root .cp-app .fa-sim-go .fa-sim-save { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+html:root .cp-app .fa-sim-go .slab { align-self: flex-end; }
 
 html:root .cp-app .fa-one .fa-cats.fa-reco { grid-template-columns: repeat(auto-fill, minmax(72px, 96px)); }
 
@@ -4226,6 +4279,31 @@ html:root .cp-app.cp-app .rs-main .rs-nm > b { white-space: normal; text-wrap: w
 }
 
 html:root .cp-app.cp-app .cp-logo-mark { flex: none; }
+html:root .cp-app.cp-app.cp-app .fa-cols :is(th, td) { padding: 0 3px; }
+html:root .cp-app.cp-app.cp-app .fa-cols .fa-pl { padding-left: 6px; padding-right: 2px; }
+html:root .cp-app.cp-app.cp-app .fa-cols .fa-pl.has-star { padding-left: 44px; }
+html:root .cp-app.cp-app.cp-app .fa-cols :is(th, td).fa-pl.has-star { min-width: 137px; box-sizing: border-box; }
+html:root .cp-app.cp-app.cp-app .fa-cols .fa-pl .cp-star.cp-star { width: 44px; height: 44px; margin: 0; }
+html:root .cp-app.cp-app.cp-app .fa-cols .fa-nm { font-size: 16px; line-height: 20px; letter-spacing: .01em; max-width: 100px; }
+html:root .cp-app.cp-app.cp-app .fa-cols .fa-nm.nm-l { font-size: 14px; }
+html:root .cp-app.cp-app.cp-app .fa-cols .fa-nm.nm-xl { font-size: 12px; letter-spacing: 0; }
+html:root .cp-app.cp-app.cp-app .fa-cols .fa-tr:has(.rs-clip) .fa-nm { padding-right: 0; padding-bottom: 6px; max-width: 100px; }
+html:root .cp-app.cp-app.cp-app .fa-cols .fa-pl .rs-clip { right: 3px; bottom: 3px; }
+html:root .cp-app.cp-app.cp-app .fa-cols :is(.fa-pos, .fa-tm) {
+  width: 32px; font-size: 12px; line-height: 14px; white-space: normal; text-overflow: clip;
+}
+html:root .cp-app.cp-app.cp-app .fa-cols td.fa-pos { overflow-wrap: normal; }
+html:root .cp-app.cp-app.cp-app .fa-cols.fa-pop .fa-pos { width: 26px; padding: 0 1px; }
+html:root .cp-app.cp-app.cp-app .fa-cols.fa-pop .fa-n { width: 32px; }
+html:root .cp-app.cp-app.cp-app .fa-cols.fa-pts .fa-n { width: 44px; }
+html:root .cp-app.cp-app.cp-app .fa-cols td.fa-n { padding: 0 2px; }
+html:root .cp-app.cp-app.cp-app .fa-cols thead th.fa-n { padding: 0; }
+html:root .cp-app.cp-app.cp-app .fa-cols .fa-th {
+  min-width: 0; width: 100%; flex-direction: column; align-items: flex-end; justify-content: center; gap: 0; padding: 0 2px; cursor: default;
+}
+html:root .cp-app.cp-app.cp-app .fa-cols .fa-th i { width: auto; font-size: 12px; line-height: 12px; }
+html:root .cp-app.cp-app.cp-app .fa-cols td.fa-n.on { font-size: 14px; }
+html:root .cp-app.cp-app.cp-app .fa-cols.fa-pop td.fa-n { padding: 0 1px; }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -4426,7 +4504,7 @@ const liveCat = (k, done, theirs) => {
 const PTS_SCORING = { reb: 1.2, blk: 3 };
 const PTS_DONE = 1173.6;
 const PTS_NOW = PTS_DONE + Object.values(LIVE).reduce((s, l) => s + l.pts + l.reb * PTS_SCORING.reb + l.blk * PTS_SCORING.blk, 0);
-const PTS_PROJ = PTS_DONE + 56.3 + 34.2 + 31.8 + 38.2 + 672.9;
+const PTS_PROJ = PTS_DONE + 56.3 + 34.2 + 31.8 + 38.2 + 646.8;
 const PTS_THEIRS = 1241.2;
 const PTS_PROJ_THEIRS = 1646.8;
 const fpNum = (n, dp = 1) => (Math.round(n * 10 ** dp) / 10 ** dp).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
@@ -4505,12 +4583,14 @@ const ELIG = {
 const SAMPLE_SLOTS = ['PG', 'SG', 'G', 'SF', 'PF', 'F', 'C', 'UT', 'BN', 'BN', 'BN', 'BN'];
 const player = (pos, name, team, line, tag, status = '') => ({ pos, name, team, line, tag, gp: gamesLeft(team).length, status, elig: ELIG[name] });
 const SLOTS = 8;
-function weekDays(roster, slots) {
+const pastSeats = (platform, before) => platform.map((n) => (n && before?.[n]) || n);
+function weekDays(roster, slots, before) {
     const lu = tonightLineup(roster, slots);
     const today = TODAY;
+    const past = pastSeats(lu.platform, before);
     const on = (seats) => roster.filter((r) => { const i = seats.indexOf(r.name); return i >= 0 && isStartSlot(slots[i]); });
     return SLATE.map((s) => {
-        const starters = on(s.date === today ? lu.tonight : lu.platform);
+        const starters = on(s.date === today ? lu.tonight : s.date < today ? past : lu.platform);
         const plays = (r) => (GAMES[r.team ?? ''] ?? []).some((x) => x.tip.startsWith(s.date));
         const mine = starters.filter(plays).length;
         const tipped = starters.filter((r) => (GAMES[r.team ?? ''] ?? [])
@@ -4545,7 +4625,7 @@ const DATA = {
             { k: 'FG%', mine: '.482', theirs: '.471', gap: '+.011', state: 'w', dir: 1, lock: .74 },
             { k: 'FT%', mine: '.789', theirs: '.812', gap: '−.023', state: 'l', dir: 1, lock: .45, play: {
                     stand: 'Free throws are .023 back, but S. Curry shoots .920 and plays three times from tonight. They can swing your way without a move.',
-                    start: ['Start S. Curry all three nights: about 5 free throws a game at .920.', 'If they are still close on Sunday, sit J. Johnson: your weakest shooter at the line, and Atlanta plays that night.']
+                    start: ['Keep S. Curry in all three nights: about 5 free throws a game at .920.', 'If they are still close on Sunday, sit J. Johnson: your weakest shooter at the line, and Atlanta plays that night.']
                 } },
             { ...liveCat('3PM', 34, 31), state: 'w', dir: 1, lock: .82 },
             { ...liveCat('PTS', 292, 292), state: 'w', dir: 1, lock: .78 },
@@ -4553,7 +4633,7 @@ const DATA = {
             { ...liveCat('AST', 81, 58), state: 'w', dir: 1, lock: .90 },
             { ...liveCat('STL', 15, 17), state: 'l', dir: 1, lock: .46, play: {
                     stand: 'Steals are 2 back with 4 days left. One add closes the gap.', move: 'q1',
-                    start: ['Keep M. Bridges in today: 1.1 a game, and his game hasn’t tipped off yet.', 'Start J. Suggs every night he plays: 1.6 a game, 3 games left.']
+                    start: ['Keep M. Bridges in today: 1.1 a game, and his game hasn’t tipped off yet.', 'Start J. Suggs on Friday and Sunday: 1.6 a game.']
                 } },
             { ...liveCat('BLK', 10, 8), state: 'w', dir: 1, lock: .88 },
             { k: 'TO', mine: '33', theirs: '33', gap: 'even', state: 't', dir: -1, lock: .50, play: {
@@ -4563,7 +4643,7 @@ const DATA = {
         ],
         read: {
             head: 'Steals are the only losing category still in reach.',
-            body: 'You’re 2 steals back with 4 days left and 20 games still to come from your starters. One add closes the gap, and no other losing category is reachable this week. Rebounds need +13 and their center plays 3 more games, so leave them.',
+            body: 'You’re 2 steals back with 4 days left and 19 games still to come from your starters. One add closes the gap, and no other losing category is reachable this week. Rebounds need +13 and their center plays 3 more games, so leave them.',
             bullets: [
                 ['STL', '−2 · one add closes the gap', 'go'],
                 ['FT%', '−.023 · Curry’s three games can swing them back', 'hold'],
@@ -4581,20 +4661,21 @@ const DATA = {
             player('SF', 'M. Bridges', 'NYK', '16.9p / 6.4r / 3.1a', '1.1 STL'),
             player('PF', 'J. Johnson', 'ATL', '14.2p / 9.8r / 6.5a', '1.1 BLK'),
             player('C', 'V. Wembanyama', 'SAS', '24.6p / 11.4r / 3.6a', '3.6 BLK'),
-            player('G', 'J. Suggs', 'ORL', '13.6p / 2.8r / 5.2a', '1.6 STL'),
+            player('G', 'S. Curry', 'GSW', '26.4p / 4.5r / 6.2a', '4.5 3PM'),
             player('F', 'M. Porter Jr.', 'BKN', '22.6p / 7.4r / 2.8a', '3.1 3PM'),
-            player('UT', 'S. Curry', 'GSW', '26.4p / 4.5r / 6.2a', '4.5 3PM'),
+            player('UT', 'O. Okongwu', 'ATL', '13.2p / 8.4r / 2.3a', '1.2 BLK'),
             player('BN', 'A. Gordon', 'DEN', '11.4p / 7.1r / 1.9a', '.512 FG%', 'drop'),
             player('BN', 'P. Pritchard', 'BOS', '14.1p / 3.8r / 3.6a', '2.6 3PM'),
             player('BN', 'C. Braun', 'DEN', '15.3p / 5.9r / 2.4a', '.551 FG%'),
-            player('BN', 'O. Okongwu', 'ATL', '13.2p / 8.4r / 2.3a', '1.2 BLK'),
+            player('BN', 'J. Suggs', 'ORL', '13.6p / 2.8r / 5.2a', '1.6 STL'),
         ],
+        seatsBefore: { 'S. Curry': 'J. Suggs', 'O. Okongwu': 'S. Curry', 'J. Suggs': 'O. Okongwu' },
         pathways: [],
         week: {
             days: [],
-            gpMine: 20, gpTheirs: 15, gpTheirsAll: 22,
+            gpMine: 19, gpTheirs: 15, gpTheirsAll: 22,
             lanes: [
-                { label: 'Empty slots you can fill', value: '16 across Thu 7 – Sun 10', tone: 'go' },
+                { label: 'Empty slots you can fill', value: '17 across Thu 7 – Sun 10', tone: 'go' },
                 { label: 'Opponent empty slots', value: '2 · near-capped', tone: 'n' }
             ],
             note: 'Thursday is the big night: twelve games, and five of your starters play. The weekend is where your open slots are.'
@@ -4683,7 +4764,7 @@ const DATA = {
             { at: '2027-01-06T18:40:00-05:00', sev: 'auto', head: 'A. Gordon is doubtful for Thursday', body: 'His hamstring tightened again at practice. He was already the one to drop from your bench: M. Thybulle plays Thursday and Friday.', act: '', kind: 'injury' },
             { at: '2027-01-06T17:40:00-05:00', sev: 'ok', head: 'M. Thybulle is still on the wire', body: '31% rostered and nobody has claimed him. The Lakers play Thursday and Friday, and his steals flip STL.', act: '', kind: 'wire', pin: true },
             { at: '2027-01-06T16:40:00-05:00', sev: 'info', head: 'Rookie Get Cookie’s center plays 3 more games this week', body: 'Rebounds stay out of reach at −13. PopnBill isn’t spending a move on them.', act: '', kind: 'trend' },
-            { at: '2027-01-06T14:40:00-05:00', sev: 'warn', head: 'S. Curry and J. Suggs play 3 more games each', body: 'Golden State plays tonight, Thursday and Saturday; Orlando Thursday, Friday and Sunday. They carry more of your points, threes and assists from here than anyone else.', act: '', kind: 'star' },
+            { at: '2027-01-06T14:40:00-05:00', sev: 'warn', head: 'S. Curry and M. Porter Jr. play 3 more games each', body: 'Golden State and Brooklyn both play tonight, Thursday and Saturday. They carry more of your points and threes from here than anyone else.', act: '', kind: 'star' },
             { at: '2027-01-06T11:40:00-05:00', sev: 'info', head: 'Thursday is the big night: 12 games', body: 'Five of your starters play. With Thybulle, six of your eight slots are full.', act: '', kind: 'trend' },
             { at: '2027-01-05T18:10:00-05:00', sev: 'ok', head: 'Waiver claim processed: you won M. Bridges', body: 'Claim placed Sunday. Two other managers were in on him, and you had the higher waiver priority.', act: '', kind: 'wire' },
             { at: '2027-01-05T11:30:00-05:00', sev: 'ok', head: 'Two managers have claims in on K. Dunn', body: 'That’s why PopnBill has him third, behind two players you can actually get.', act: '', kind: 'wire' },
@@ -4714,7 +4795,7 @@ const DATA = {
         pace: {
             mine: fpNum(PTS_NOW), theirs: fpNum(PTS_THEIRS), margin: fpSigned(PTS_NOW - PTS_THEIRS),
             proj: fpSigned(PTS_PROJ - PTS_PROJ_THEIRS, 0), projMine: fpNum(PTS_PROJ, 0), projTheirs: fpNum(PTS_PROJ_THEIRS, 0),
-            gpMine: 20, gpTheirs: 13, slots: 3,
+            gpMine: 19, gpTheirs: 13, slots: 3,
             tiles: [
                 { l: 'Margin now', v: fpSigned(PTS_NOW - PTS_THEIRS), n: '', tone: PTS_NOW >= PTS_THEIRS ? 'go' : 'no' }
             ]
@@ -4752,11 +4833,11 @@ const DATA = {
         },
         read: {
             head: `You’re ${Math.round(PTS_THEIRS - PTS_NOW)} points behind, and the schedule is on your side.`,
-            body: 'Twenty games left against their thirteen, four of yours tonight. That seven-game edge is worth roughly 155 fantasy points on its own, about five times what you’re behind by, and Curry’s three games, Wembanyama’s two and J. Johnson’s assists add another 160 or so. The only way you lose this week is by leaving slots empty.',
+            body: 'Nineteen games left against their thirteen, four of yours tonight. That six-game edge is worth roughly 135 fantasy points on its own, about four times what you’re behind by, and Curry’s three games, Wembanyama’s two and J. Johnson’s assists add another 160 or so. The only way you lose this week is by leaving slots empty.',
             bullets: [
-                ['GP', '+7 games · worth about 155 points', 'go'],
+                ['GP', '+6 games · worth about 135 points', 'go'],
                 ['THU', '12-game slate · Thybulle fills one of your 3 open slots', 'go'],
-                ['FRI', '8 games · you have 4 open slots', 'go'],
+                ['FRI', '8 games · you have 5 open slots', 'go'],
                 ['SAT', '6 games · 5 open slots', 'watch']
             ]
         },
@@ -4769,20 +4850,21 @@ const DATA = {
             player('SF', 'M. Bridges', 'NYK', '16.9p / 6.4r / 3.1a', '29.4 FP'),
             player('PF', 'J. Johnson', 'ATL', '14.2p / 9.8r / 6.5a', '37.8 FP'),
             player('C', 'V. Wembanyama', 'SAS', '24.6p / 11.4r / 3.6a', '56.3 FP'),
-            player('G', 'J. Suggs', 'ORL', '13.6p / 2.8r / 5.2a', '26.9 FP'),
+            player('G', 'S. Curry', 'GSW', '26.4p / 4.5r / 6.2a', '45.6 FP'),
             player('F', 'M. Porter Jr.', 'BKN', '22.6p / 7.4r / 2.8a', '38.2 FP'),
-            player('UT', 'S. Curry', 'GSW', '26.4p / 4.5r / 6.2a', '45.6 FP'),
+            player('UT', 'O. Okongwu', 'ATL', '13.2p / 8.4r / 2.3a', '27.3 FP'),
             player('BN', 'A. Gordon', 'DEN', '11.4p / 7.1r / 1.9a', '24.8 FP', 'drop'),
             player('BN', 'P. Pritchard', 'BOS', '14.1p / 3.8r / 3.6a', '24.7 FP'),
             player('BN', 'C. Braun', 'DEN', '15.3p / 5.9r / 2.4a', '26.1 FP'),
-            player('BN', 'O. Okongwu', 'ATL', '13.2p / 8.4r / 2.3a', '27.3 FP'),
+            player('BN', 'J. Suggs', 'ORL', '13.6p / 2.8r / 5.2a', '26.9 FP'),
         ],
+        seatsBefore: { 'S. Curry': 'J. Suggs', 'O. Okongwu': 'S. Curry', 'J. Suggs': 'O. Okongwu' },
         pathways: [],
         week: {
             days: [],
-            gpMine: 20, gpTheirs: 13, gpTheirsAll: 20,
+            gpMine: 19, gpTheirs: 13, gpTheirsAll: 20,
             lanes: [
-                { label: 'Empty slots you can still fill', value: '16 across Thu 7 – Sun 10', tone: 'go' },
+                { label: 'Empty slots you can still fill', value: '17 across Thu 7 – Sun 10', tone: 'go' },
                 { label: 'Opponent moves left', value: '0 · out of moves', tone: 'n' },
                 { label: 'Points per extra game', value: 'about 22', tone: 'go' }
             ],
@@ -4791,7 +4873,7 @@ const DATA = {
         specialist: {
             intro: 'Points leagues are won on volume, not names. Pick what you actually want to buy and PopnBill weighs it before you use a move.',
             chips: [
-                { k: 'GP', need: '+7 games', verdict: 'Buying games is the quickest gain this week.', tone: 'go' },
+                { k: 'GP', need: '+6 games', verdict: 'Buying games is the quickest gain this week.', tone: 'go' },
                 { k: 'THU', need: '3 slots', verdict: 'Twelve games, three open slots, and an opponent out of moves.', tone: 'go' },
                 { k: 'MIN', need: '+6 mpg', verdict: 'Real, but slower than buying games.', tone: 'hold' },
                 { k: 'NAME', need: 'a star', verdict: 'A top-30 player for 8 more points a game.', tone: 'no' }
@@ -4846,7 +4928,7 @@ const DATA = {
             { at: '2027-01-06T19:26:00-05:00', sev: 'warn', head: 'M. Bridges plays three times this week', body: 'Monday, tonight and Friday. At 29.4 points a game, he’s a big part of your games edge.', act: '', kind: 'star' },
             { at: '2027-01-06T19:00:00-05:00', sev: 'ok', head: 'M. Thybulle is still on the wire', body: 'Uncontested, and the Lakers play Thursday and Friday, both nights you have an open slot.', act: '', kind: 'wire' },
             { at: '2027-01-06T18:40:00-05:00', sev: 'auto', head: 'A. Gordon is doubtful for Thursday', body: 'His hamstring tightened again at practice. He was already the one to drop from your bench: J. Hart plays tonight and Friday.', act: '', kind: 'injury' },
-            { at: '2027-01-06T17:40:00-05:00', sev: 'warn', head: 'J. Suggs plays 3 more games', body: 'Orlando has Thursday, Friday and Sunday. At 26.9 a game, he’s worth about 80 points to you from here.', act: '', kind: 'star' },
+            { at: '2027-01-06T17:40:00-05:00', sev: 'warn', head: 'S. Curry plays 3 more games', body: 'Golden State has tonight, Thursday and Saturday. At 45.6 a game, he’s worth about 137 points to you from here.', act: '', kind: 'star' },
             { at: '2027-01-06T16:40:00-05:00', sev: 'info', head: 'Desert Foxes are out of waiver moves', body: 'They used their last add this morning. Their 13 games are locked, so anything you add from here is a straight gain.', act: '', kind: 'trend' },
             { at: '2027-01-06T14:40:00-05:00', sev: 'ok', head: 'K. Ellis is free on the wire', body: '8% rostered. Added now, he plays tonight, Thursday and Saturday for you. He’s the backup if Thybulle goes.', act: '', kind: 'wire' },
             { at: '2027-01-06T11:40:00-05:00', sev: 'warn', head: 'V. Wembanyama plays Friday and Sunday', body: 'Memphis at home Friday, Atlanta away Sunday. At 56.3 a game, that’s about 113 points.', act: '', kind: 'star' },
@@ -4863,7 +4945,7 @@ const DATA = {
 };
 for (const id of ['pop', 'pts']) {
     const d = DATA[id];
-    d.week.days = weekDays(d.roster, d.league.slots ?? d.roster.map((r) => r.pos));
+    d.week.days = weekDays(d.roster, d.league.slots ?? d.roster.map((r) => r.pos), d.seatsBefore);
     for (const a of d.alerts)
         if (a.at && !a.t)
             a.t = ago(a.at, SAMPLE_NOW, ET);
@@ -5202,16 +5284,32 @@ function activeSeats(b, date, seats) {
             kept.add(home);
         }
     }
-    const tryIt = (r, seen, shift) => {
-        for (const i of order(r)) {
-            if (seen.has(i) || (!shift && kept.has(i)))
-                continue;
-            seen.add(i);
+    const tryIt = (r, _seen, shift) => {
+        const from = new Map();
+        const queue = [];
+        const ok = (i) => !from.has(i) && (shift || !kept.has(i));
+        for (const i of order(r))
+            if (ok(i)) {
+                from.set(i, null);
+                queue.push(i);
+            }
+        while (queue.length) {
+            const i = queue.shift();
             const o = owner.get(i);
-            if (!o || tryIt(o, seen, shift)) {
-                owner.set(i, r);
+            if (!o) {
+                let cur = i;
+                for (let p = from.get(cur); p != null; p = from.get(cur)) {
+                    owner.set(cur, owner.get(p));
+                    cur = p;
+                }
+                owner.set(cur, r);
                 return true;
             }
+            for (const j of order(o))
+                if (ok(j)) {
+                    from.set(j, i);
+                    queue.push(j);
+                }
         }
         return false;
     };
@@ -5605,6 +5703,66 @@ const SAMPLE_PLAYER_NEWS = {
 async function getPlayerNews(playerId) {
     return (SAMPLE_PLAYER_NEWS[playerId] ?? []).map((x) => ({ ...x }));
 }
+
+const ROSTER_FULL = {
+    'D. Garland': 'Darius Garland',
+    'A. Simons': 'Anfernee Simons',
+    'M. Bridges': 'Mikal Bridges',
+    'J. Johnson': 'Jalen Johnson',
+    'V. Wembanyama': 'Victor Wembanyama',
+    'S. Curry': 'Stephen Curry',
+    'M. Porter Jr.': 'Michael Porter Jr.',
+    'O. Okongwu': 'Onyeka Okongwu',
+    'A. Gordon': 'Aaron Gordon',
+    'P. Pritchard': 'Payton Pritchard',
+    'C. Braun': 'Christian Braun',
+    'J. Suggs': 'Jalen Suggs',
+};
+const LEAGUE_OWNERS = {
+    pop: ['', 'Glass Cleaners', 'Zone Defense', 'Triple Double Trouble'],
+    pts: ['', 'Fast Break Club', 'Pick and Roll Call', 'Glass Cleaners'],
+};
+const LEAGUE_OTHERS = [
+    { name: 'T. Young', full: 'Trae Young', team: 'ATL', elig: ['PG'], owner: 0 },
+    { name: 'D. Daniels', full: 'Dyson Daniels', team: 'ATL', elig: ['SG', 'SF'], owner: 1 },
+    { name: 'K. Porziņģis', full: 'Kristaps Porziņģis', team: 'ATL', elig: ['C'], owner: 2 },
+    { name: 'N. Alexander-Walker', full: 'Nickeil Alexander-Walker', team: 'ATL', elig: ['SG'], owner: 3 },
+    { name: 'C. Thomas', full: 'Cam Thomas', team: 'BKN', elig: ['SG'], owner: 1 },
+    { name: 'N. Claxton', full: 'Nic Claxton', team: 'BKN', elig: ['C'], owner: 3 },
+    { name: 'N. Clowney', full: 'Noah Clowney', team: 'BKN', elig: ['PF', 'C'], owner: 2 },
+    { name: 'J. Tatum', full: 'Jayson Tatum', team: 'BOS', elig: ['SF', 'PF'], owner: 0 },
+    { name: 'J. Brown', full: 'Jaylen Brown', team: 'BOS', elig: ['SG', 'SF'], owner: 2 },
+    { name: 'D. White', full: 'Derrick White', team: 'BOS', elig: ['PG', 'SG'], owner: 3 },
+    { name: 'N. Jokić', full: 'Nikola Jokić', team: 'DEN', elig: ['C'], owner: 1 },
+    { name: 'J. Murray', full: 'Jamal Murray', team: 'DEN', elig: ['PG'], owner: 0 },
+    { name: 'C. Johnson', full: 'Cameron Johnson', team: 'DEN', elig: ['SF', 'PF'], owner: 3 },
+    { name: 'J. Butler', full: 'Jimmy Butler', team: 'GSW', elig: ['SF', 'PF'], owner: 2 },
+    { name: 'D. Green', full: 'Draymond Green', team: 'GSW', elig: ['PF', 'C'], owner: 1 },
+    { name: 'B. Podziemski', full: 'Brandin Podziemski', team: 'GSW', elig: ['SG'], owner: 0 },
+    { name: 'K. Leonard', full: 'Kawhi Leonard', team: 'LAC', elig: ['SF', 'PF'], owner: 3 },
+    { name: 'J. Harden', full: 'James Harden', team: 'LAC', elig: ['PG', 'SG'], owner: 1 },
+    { name: 'I. Zubac', full: 'Ivica Zubac', team: 'LAC', elig: ['C'], owner: 0 },
+    { name: 'L. Dončić', full: 'Luka Dončić', team: 'LAL', elig: ['PG', 'SG'], owner: 2 },
+    { name: 'L. James', full: 'LeBron James', team: 'LAL', elig: ['SF', 'PF'], owner: 0 },
+    { name: 'A. Reaves', full: 'Austin Reaves', team: 'LAL', elig: ['SG'], owner: 3 },
+    { name: 'D. Ayton', full: 'Deandre Ayton', team: 'LAL', elig: ['C'], owner: 1 },
+    { name: 'J. Brunson', full: 'Jalen Brunson', team: 'NYK', elig: ['PG'], owner: 1 },
+    { name: 'K. Towns', full: 'Karl-Anthony Towns', team: 'NYK', elig: ['PF', 'C'], owner: 0 },
+    { name: 'OG Anunoby', full: 'OG Anunoby', team: 'NYK', elig: ['SF', 'PF'], owner: 2 },
+    { name: 'M. Robinson', full: 'Mitchell Robinson', team: 'NYK', elig: ['C'], owner: 3 },
+    { name: 'P. Banchero', full: 'Paolo Banchero', team: 'ORL', elig: ['PF'], owner: 3 },
+    { name: 'F. Wagner', full: 'Franz Wagner', team: 'ORL', elig: ['SF', 'PF'], owner: 0 },
+    { name: 'D. Bane', full: 'Desmond Bane', team: 'ORL', elig: ['SG', 'SF'], owner: 1 },
+    { name: 'J. Embiid', full: 'Joel Embiid', team: 'PHI', elig: ['C'], owner: 2 },
+    { name: 'T. Maxey', full: 'Tyrese Maxey', team: 'PHI', elig: ['PG', 'SG'], owner: 0 },
+    { name: 'P. George', full: 'Paul George', team: 'PHI', elig: ['SF', 'PF'], owner: 3 },
+    { name: 'D. Fox', full: 'De’Aaron Fox', team: 'SAS', elig: ['PG'], owner: 2 },
+    { name: 'S. Castle', full: 'Stephon Castle', team: 'SAS', elig: ['PG', 'SG'], owner: 1 },
+    { name: 'D. Vassell', full: 'Devin Vassell', team: 'SAS', elig: ['SG', 'SF'], owner: 3 },
+];
+const SEARCH_TWO = ['og', 'rj', 'tj', 'cj', 'pj', 'kj', 'aj', 'dj', 'jj', 'jt', 'ja', 'ty', 'bo', 'al', 'mo'];
+const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’'.]/g, '').replace(/\s+/g, ' ').trim();
+
 
 
 
@@ -6518,6 +6676,22 @@ function mount(root, opts = {}) {
             faSortBy(fs.dataset.fasort, `[data-fasort="${fs.dataset.fasort}"]`);
             return;
         }
+        if (t.closest('[data-fasortopen]')) {
+            openSheet(faSortSheet(DATA[st.coach], st), 'fasort');
+            const b = $('.cp-sheet-b');
+            (b.querySelector('.fs-opt.on') ?? b.querySelector('.fs-opt'))?.focus({ preventScroll: true });
+            return;
+        }
+        const fso = t.closest('[data-fasortset]');
+        if (fso) {
+            st.faSort = fso.dataset.fasortset;
+            st.faRev = false;
+            st.tip = null;
+            closeSheet();
+            faRedraw('[data-fasortopen]');
+            faShowSorted();
+            return;
+        }
         const fp = t.closest('[data-fapos]');
         if (fp) {
             st.faPos = fp.dataset.fapos || null;
@@ -6707,6 +6881,31 @@ function mount(root, opts = {}) {
                 faSortBy(col, `[data-sp="${k}"]`);
             else
                 faRedraw(`[data-sp="${k}"]`);
+            return;
+        }
+        if (t.closest('[data-psearch]')) {
+            openSearch();
+            return;
+        }
+        if (t.closest('[data-psclear]')) {
+            refreshSearch('');
+            const f = $('.cp-sheet-b').querySelector('[data-psq]');
+            if (f) {
+                f.value = '';
+                f.focus();
+            }
+            return;
+        }
+        const psOpen = t.closest('[data-psopen]');
+        if (psOpen) {
+            const names = [...$('.cp-sheet-b').querySelectorAll('[data-psopen]')].map((x) => x.dataset.psopen);
+            openAny(psOpen.dataset.psopen, { kind: 'search', from: 'Search', names });
+            return;
+        }
+        if (t.closest('[data-psback]')) {
+            const n = cardName($('.cp-sheet').dataset.kind) ?? '';
+            cardNav = null;
+            openSearch(n);
             return;
         }
         const swapBtn = t.closest('[data-swap]');
@@ -7050,6 +7249,8 @@ function mount(root, opts = {}) {
         const f = e.target;
         if (f && f.matches('[data-zonesearch]'))
             $('.tz-list').innerHTML = zoneRows(f.value);
+        if (f && f.matches('[data-psq]'))
+            refreshSearch(f.value);
     }, { signal: ac.signal });
     const onKey = (e) => {
         const tgt = e.target;
@@ -7071,7 +7272,7 @@ function mount(root, opts = {}) {
         if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.altKey && !e.ctrlKey && !e.metaKey && cardNav
             && !document.activeElement?.closest('input, textarea, select, [role="slider"], [role="tablist"], [role="radiogroup"]')) {
             const k = $('.cp-sheet').dataset.kind;
-            if (k === cardNav.kind) {
+            if (navOn(k)) {
                 e.preventDefault();
                 goCard(e.key === 'ArrowLeft' ? -1 : 1, !!document.activeElement?.closest('.pc-nav'));
                 return;
@@ -7096,7 +7297,7 @@ function mount(root, opts = {}) {
     document.addEventListener('keydown', onKey, { signal: ac.signal });
     let opener = null;
     let refocus = null;
-    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick'];
+    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick'];
     const twinOf = (el) => {
         const a = TWIN_ATTRS.find((n) => el.hasAttribute(n));
         return a ? `[${a}="${CSS.escape(el.getAttribute(a) || '')}"]` : '';
@@ -7215,6 +7416,8 @@ function mount(root, opts = {}) {
         (sel && box.querySelector(`[${sel.name}="${CSS.escape(sel.value)}"]`) || box.querySelector('h3'))?.focus({ preventScroll: true });
     }
     let cardNav = null;
+    const navOn = (kind) => !!cardNav && (cardNav.kind === kind || (cardNav.kind === 'search' && (kind === 'player' || kind === 'fa' || kind === 'other')));
+    const cardName = (kind) => (kind === 'player' ? cardOf : kind === 'fa' ? faOf : kind === 'other' ? otherOf : null);
     const uniq = (xs) => [...new Set(xs.filter((x) => !!x))];
     function navFrom(el) {
         const scr = el.closest('.cp-screen')?.dataset.screen;
@@ -7229,11 +7432,12 @@ function mount(root, opts = {}) {
     const ARW = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
     function navHtml(kind, name) {
         const n = cardNav;
-        const i = n && n.kind === kind ? n.names.indexOf(name) : -1;
+        const i = n && navOn(kind) ? n.names.indexOf(name) : -1;
+        const back = n?.kind === 'search' && i >= 0 ? '<button type="button" class="btn link sw-back ps-back" data-psback>← Search results</button>' : '';
         if (!n || i < 0 || n.names.length < 2)
-            return '';
+            return back;
         const prev = n.names[i - 1], next = n.names[i + 1];
-        return `
+        return `${back}
       <div class="pc-nav" role="group" aria-label="${esc(`${n.from}: player ${i + 1} of ${n.names.length}`)}">
         <button type="button" class="hm-arw pc-nav-b" data-cardgo="prev" aria-label="${esc(prev ? `Previous player: ${prev}` : 'Previous player')}"${prev ? '' : ' disabled'}>${ARW('M15 5l-7 7 7 7')}</button>
         <span class="pc-nav-t" aria-hidden="true">${esc(n.from)} · ${i + 1} of ${n.names.length}</span>
@@ -7244,9 +7448,9 @@ function mount(root, opts = {}) {
     function goCard(step, arrow = false) {
         const sh = $('.cp-sheet');
         const kind = sh.dataset.kind;
-        const cur = kind === 'player' ? cardOf : kind === 'fa' ? faOf : null;
+        const cur = cardName(kind);
         const n = cardNav;
-        if (!n || n.kind !== kind || !cur || !sh.classList.contains('on'))
+        if (!n || !navOn(kind) || !cur || !sh.classList.contains('on'))
             return;
         const i = n.names.indexOf(cur), j = i + step;
         if (i < 0)
@@ -7256,7 +7460,9 @@ function mount(root, opts = {}) {
             return;
         }
         st.tip = null;
-        if (n.kind === 'player')
+        if (n.kind === 'search')
+            openAny(n.names[j], n);
+        else if (n.kind === 'player')
             openPlayer(n.names[j], false, n);
         else
             openFa(n.names[j], n);
@@ -7423,6 +7629,65 @@ function mount(root, opts = {}) {
         if (!NEWS_CACHE.has(name))
             void loadNews([name]).then(() => { if (faOf === name)
                 refreshFa(); });
+    }
+    let psQ = '';
+    let otherOf = null;
+    function openSearch(focusName = '') {
+        openSheet(searchHtml(DATA[st.coach], st, psQ), 'search');
+        const f = $('.cp-sheet-b').querySelector('[data-psq]');
+        const row = focusName ? $('.cp-sheet-b').querySelector(`[data-psopen="${CSS.escape(focusName)}"]`) : null;
+        if (row)
+            row.focus();
+        else if (f) {
+            f.focus({ preventScroll: true });
+            f.setSelectionRange(f.value.length, f.value.length);
+        }
+    }
+    function refreshSearch(q) {
+        psQ = q;
+        const box = $('.cp-sheet-b');
+        const r = searchRows(DATA[st.coach], st, q);
+        const list = box.querySelector('#ps-list');
+        if (list)
+            list.innerHTML = r.html;
+        const clr = box.querySelector('[data-psclear]');
+        if (clr)
+            clr.hidden = !q;
+        const hint = box.querySelector('#ps-hint');
+        if (hint)
+            hint.textContent = searchHint(r.short);
+        clearTimeout(psTid);
+        const live = box.querySelector('[data-pslive]');
+        psTid = setTimeout(() => { if (live) {
+            live.textContent = '';
+            setTimeout(() => { live.textContent = r.said; }, 60);
+        } }, 400);
+    }
+    let psTid;
+    function openAny(name, nav) {
+        const d = DATA[st.coach];
+        if (d.roster.some((r) => r.name === name))
+            openPlayer(name, false, nav);
+        else if (faPool(d)?.some((p) => p.name === name))
+            openFa(name, nav);
+        else
+            openOther(name, nav);
+    }
+    function openOther(name, nav = null) {
+        const html = otherHtml(DATA[st.coach], st, name);
+        if (!html)
+            return;
+        otherOf = name;
+        cardNav = nav;
+        openSheet(navHtml('other', name) + html, 'other');
+        if (nav)
+            focusPastNav();
+        if (!NEWS_CACHE.has(name))
+            void loadNews([name]).then(() => {
+                const sh = $('.cp-sheet');
+                if (otherOf === name && sh.dataset.kind === 'other' && sh.classList.contains('on'))
+                    $('.cp-sheet-b').innerHTML = navHtml('other', name) + otherHtml(DATA[st.coach], st, name);
+            });
     }
     function openSwap(v) {
         swapView = v;
@@ -8223,7 +8488,7 @@ function mount(root, opts = {}) {
     root.addEventListener('pointerdown', (e) => {
         const sh = $('.cp-sheet');
         const box = e.target.closest('.cp-sheet-b');
-        if (!box || !sh.classList.contains('on') || !cardNav || sh.dataset.kind !== cardNav.kind || !e.isPrimary || e.button > 0)
+        if (!box || !sh.classList.contains('on') || !cardNav || !navOn(sh.dataset.kind) || !e.isPrimary || e.button > 0)
             return;
         const k = box.getBoundingClientRect().width / (box.offsetWidth || 1) || 1;
         cs = { id: e.pointerId, x0: e.clientX, y0: e.clientY, k, dx: 0, t: e.timeStamp, v: 0, on: false, end: false };
@@ -8247,7 +8512,7 @@ function mount(root, opts = {}) {
             catch { }
             box.classList.add('pc-drag');
         }
-        const n = cardNav, i = n.names.indexOf(($('.cp-sheet').dataset.kind === 'player' ? cardOf : faOf) ?? '');
+        const n = cardNav, i = n.names.indexOf(cardName($('.cp-sheet').dataset.kind) ?? '');
         cs.end = dx < 0 ? i >= n.names.length - 1 : i <= 0;
         cs.v = (dx - cs.dx) / Math.max(1, e.timeStamp - cs.t);
         cs.dx = dx;
@@ -8730,7 +8995,7 @@ function dayCall(d, st, r, date) {
 const rosterDay = (st) => st.rsDay ?? TODAY;
 function seatsOn(d, st, date) {
     if (date < TODAY)
-        return lineupOf(d).platform;
+        return pastSeats(lineupOf(d).platform, d.seatsBefore);
     if (date === TODAY)
         return seatsOf(d, st);
     return daySeats(boardOf(d, st), date);
@@ -8843,7 +9108,7 @@ function hasReco(d, st, r) {
         || (date > TODAY && dayCall(d, st, r, date).act)
         || boardOf(d, st).plans.some((p) => p.spot === r.name);
 }
-const MINI_CLIP = `<span class="rs-clip" role="img" aria-label="Has a recommendation"><svg viewBox="0 0 14 18" width="12" height="15" aria-hidden="true" focusable="false">
+const miniClip = (label) => `<span class="rs-clip" role="img" aria-label="${esc(label)}"><svg viewBox="0 0 14 18" width="12" height="15" aria-hidden="true" focusable="false">
   <rect class="rs-clip-b" x=".6" y="2.1" width="12.8" height="15.3" rx="2.2" fill="#2E9BFF" stroke="#0B63CE" stroke-width=".9"/>
   <path class="rs-clip-h" d="M1.6 3.6a1.6 1.6 0 0 1 1.6-1.4h7.6a1.6 1.6 0 0 1 1.6 1.4" fill="none" stroke="#9CCFFF" stroke-width=".6"/>
   <rect x="2.4" y="4.2" width="9.2" height="11.6" rx=".5" fill="#FFFFFF"/>
@@ -8852,6 +9117,13 @@ const MINI_CLIP = `<span class="rs-clip" role="img" aria-label="Has a recommenda
   <path d="M4.6 1.4h4.8" stroke="#FFFFFF" stroke-width=".5" stroke-linecap="round" opacity=".9"/>
   <rect x="5.2" y="2.5" width="3.6" height="2.5" rx=".8" fill="#16181B"/>
 </svg></span>`;
+const MINI_CLIP = miniClip('Has a recommendation');
+function faNote(d, st, name) {
+    const w = d.tracker?.players.find((x) => x.name === name && x.status !== 'rostered');
+    if (!w?.news)
+        return null;
+    return { text: `${w.news}${w.status === 'waivers' && w.until ? ` Clears ${localStamp(w.until, st.tz)}.` : ''}`, at: w.at };
+}
 const clipBoard = (inner, label = '', cls = '') => `
         <figure class="pt-clipboard cp-clipboard cp-pclip${cls ? ` ${cls}` : ''}"${label ? ` aria-label="${esc(label)}"` : ''}>
           <div class="pt-clipboard__board">${CLIP_HTML}
@@ -8890,14 +9162,20 @@ const cardActs = (name, act, move) => `
         ${move}
         <button type="button" class="btn sec" data-askmore="${esc(name)}" aria-label="${esc(`Ask more about ${name}`)}">Ask more</button>
       </div>`;
-function newsClip(name, tz = '') {
+function newsClip(name, tz = '', note = null) {
     return `
       <div class="pc-pw-p pc-pw-clip pc-news">
         ${clipBoard(`
               <section class="pn" aria-labelledby="pn-h" data-pnfor="${esc(name)}">
               <h4 class="sr-only pn-h" id="pn-h" tabindex="-1">${esc(`${NEWS_WORD} on ${name}`)}</h4>
               ${NEWS_IS_SAMPLE ? '' : `<p class="pc-news-src">Sources: ${NEWS_SOURCES.map(([s, full, url]) => `<a href="${esc(url(name))}" target="_blank" rel="noopener" aria-label="${esc(`${full}${s === 'X' ? `, posts about ${name}` : ', NBA'} (opens in a new tab)`)}">${esc(s)}</a>`).join('<i aria-hidden="true">·</i>')}</p>`}
-              ${newsItems(name, tz)}
+              ${note ? `
+                <article class="pn-card pn-note">
+                  <span class="slab panel pn-tag">Sample</span>
+                  <h5 class="pn-hl">${esc(note.text)}</h5>
+                  <p class="pn-meta">${note.at ? `${esc(ago(note.at, SAMPLE_NOW, tz))} · ` : ''}Your league</p>
+                </article>` : ''}
+              ${note && !NEWS_CACHE.get(name)?.[0] ? '' : newsItems(name, tz)}
               </section>`, `${NEWS_WORD} on ${name}`, 'pc-news-b')}
       </div>`;
 }
@@ -10184,10 +10462,12 @@ function rosterScreen(d, st) {
       ${secTitle('Bench', today(bench))}
       <div class="rs-list${past ? ' past' : ''}">${bench.map(row).join('')}</div>` : ''}`;
 }
-const NEED_POS = [...POSITIONS];
-const needsOf = (d, st) => st.needs ?? (d.tracker?.needs.map((n) => n.pos) ?? []);
-const catsOfLeague = (d) => (d.cats ?? []).map((c) => c.k);
-const needCatsOf = (d, st) => st.needCats ?? (d.tracker?.cats.map((n) => n.cat) ?? []);
+const NEED_POS = ['PG', 'SG', 'G', 'SF', 'PF', 'F', 'C'].filter((p) => POSITIONS.includes(p));
+const NEED_CAT_ORDER = ['PTS', 'REB', 'AST', 'STL', 'BLK', '3PM', 'TO', 'FG%', 'FT%'];
+const byOrder = (order) => (a, b) => (order.indexOf(a) < 0 ? order.length : order.indexOf(a)) - (order.indexOf(b) < 0 ? order.length : order.indexOf(b));
+const needsOf = (d, st) => [...(st.needs ?? (d.tracker?.needs.map((n) => n.pos) ?? []))].sort(byOrder(NEED_POS));
+const catsOfLeague = (d) => (d.cats ?? []).map((c) => c.k).sort(byOrder(NEED_CAT_ORDER));
+const needCatsOf = (d, st) => [...(st.needCats ?? (d.tracker?.cats.map((n) => n.cat) ?? []))].sort(byOrder(NEED_CAT_ORDER));
 const isStarred = (d, st, name) => st.stars[name] ?? !!d.tracker?.players.find((p) => p.name === name)?.starred;
 const needWeekday = (n) => /\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day\b/.exec(n.why)?.[1];
 const FA_STAT = { PTS: 'pts', REB: 'reb', AST: 'ast', STL: 'stl', BLK: 'blk', '3PM': 'tpm' };
@@ -10297,6 +10577,23 @@ function marketScreen(d, st) {
         : d.board === 'pace' && faPool(d) ? null
             : top && strip ? { name: top.o.name, drop: faDropOf(d, st, top.o.name), strip, meta: `${FA_LEAGUE_LINE ? `${top.o.cost} · ` : ''}${top.o.own} · ${top.o.team ? gamesShort(top.o.team) : top.o.gp}` } : null;
     const pickHead = sim1 ? (sim1.drop ? forTitle(sim1.name, sim1.drop) : `Add ${sim1.name}`) : '';
+    const pickCta = (() => {
+        if (!sim1)
+            return '';
+        const name = sim1.name;
+        if (faClaimed(d, st, name))
+            return '<span class="slab">Claimed</span>';
+        const reco = ptsPick?.name === name ? { p: ptsPick.p, own: false } : faReco(d, st, name);
+        if (reco?.own)
+            return '<span class="slab">In your plan</span>';
+        const add = reco?.p.steps.find((s) => s.kind === 'add' && s.name === name);
+        if (reco && add?.drop && add.drop === sim1.drop && !(add.date <= TODAY && lockedOn(d, add.drop, TODAY))) {
+            const { label, meta, team } = planRun(d, reco.p);
+            return `<button type="button" class="btn pri move fa-sim-add" data-run="pw:${esc(reco.p.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}" aria-label="${esc(`Add him: add ${name}, drop ${add.drop}`)}">Add him</button>
+          <button type="button" class="btn link fa-sim-save" data-pwsave="${esc(reco.p.id)}" aria-label="${esc(`Save it: add ${name}, drop ${add.drop}, for later`)}">Save it</button>`;
+        }
+        return `<button type="button" class="btn pri move fa-sim-add" data-swap="add" data-swapfor="${esc(name)}" aria-label="${esc(`Add him: add ${name}, pick who to drop`)}">Add him</button>`;
+    })();
     const verdict = ptsPick && chip?.k === 'GP'
         ? `Buying games is the quickest gain this week: ${ptsPick.name}, above, is the best one.`
         : chip?.verdict || sp.intro;
@@ -10310,16 +10607,19 @@ function marketScreen(d, st) {
     <section class="fa-sim fa-one" aria-label="${esc(sim1 ? pickHead : sorting ? RECO_WORD : d.board === 'pace' ? 'What to shop for' : RECO_WORD)}">
       ${sim1 ? `
       <div class="bug-h"><span>${esc(pickHead)}</span></div>
-      <div class="fa-sim-p">
-        <div class="fa-sim-b">
-          <span class="was">${esc(sim1.strip.was)}</span>
-          <span class="arw" aria-hidden="true">→</span>
-          <span class="now">${esc(sim1.strip.now)}</span>
-          ${sim1.strip.unit ? `<span class="micro">${esc(sim1.strip.unit)}</span>` : ''}
-          ${sim1.strip.gain ? `<span class="slab">${esc(sim1.strip.gain)}</span>` : ''}
+      <div class="fa-sim-p fa-sim-cta">
+        <div class="fa-sim-c">
+          <div class="fa-sim-b">
+            <span class="was">${esc(sim1.strip.was)}</span>
+            <span class="arw" aria-hidden="true">→</span>
+            <span class="now">${esc(sim1.strip.now)}</span>
+            ${sim1.strip.unit ? `<span class="micro">${esc(sim1.strip.unit)}</span>` : ''}
+            ${sim1.strip.gain ? `<span class="slab">${esc(sim1.strip.gain)}</span>` : ''}
+          </div>
+          <p>${esc(sim1.strip.line)}</p>
+          <p class="fa-meta">${esc(sim1.meta)}</p>
         </div>
-        <p>${esc(sim1.strip.line)}</p>
-        <p class="fa-meta">${esc(sim1.meta)}</p>
+        ${pickCta ? `<div class="fa-sim-go">${pickCta}</div>` : ''}
       </div>` : ''}
       <div class="fa-one-in">
         ${sorting ? `<p class="micro fa-one-k" id="fa-reco-k">${RECO_WORD}</p>` : d.board === 'pace' ? '' : `<p class="micro fa-one-k">${RECO_WORD}</p>`}
@@ -10410,6 +10710,26 @@ const faCell = (p, k) => k !== 'helps' && k !== 'gp' && !Number.isFinite(p[k]) ?
             : k === 'helps' ? '' : (p[k] ?? 0).toFixed(1);
 const faSortOf = (d, st) => ({ key: st.faSort ?? DEFAULT_SORT[faId(d)], rev: st.faRev });
 const faDesc = (key, rev) => (key === 'to') === rev;
+const faSortName = (d, key) => FA_COLS[faId(d)].find((c) => c.k === key) ?? { k: key, h: 'Fit', said: 'Helps your weak category' };
+function faSortPill(d, st) {
+    const { key, rev } = faSortOf(d, st);
+    const c = faSortName(d, key);
+    const way = key === 'helps' ? '' : `, ${faDesc(key, rev) ? 'high to low' : 'low to high'}`;
+    return `<button type="button" class="fa-pill fa-sortpill" data-fasortopen aria-haspopup="dialog" aria-label="${esc(`Sorted by ${c.said.toLowerCase()}${way}. Change the sort`)}">Sort: ${esc(c.h)}</button>`;
+}
+function faSortSheet(d, st) {
+    const { key } = faSortOf(d, st);
+    const opt = (c) => {
+        const on = c.k === key;
+        const way = faDesc(c.k, false) ? 'high to low' : 'low to high';
+        return `<li><button type="button" class="fs-opt${on ? ' on' : ''}" data-fasortset="${c.k}" aria-pressed="${on}" aria-label="${esc(`${c.h}, ${c.said.toLowerCase()}, ${way}`)}">
+          <b>${esc(c.h)}</b><span>${esc(c.said)} · ${way}</span>${on ? '<i aria-hidden="true">✓</i>' : ''}
+        </button></li>`;
+    };
+    return `
+      <h3>Sort free agents</h3>
+      <ul class="fs-list" aria-label="Sort by">${FA_COLS[faId(d)].map(opt).join('')}</ul>`;
+}
 const faDayOf = (st) => (st.faDay && DAYS.includes(st.faDay) ? st.faDay : null);
 const faPlaysOn = (p, date) => gamesLeft(p.team).some((g) => ymd(g.tip, ET) === date);
 function faRows(d, st) {
@@ -10486,6 +10806,93 @@ function faDays(d, st) {
       <p class="rs-days-u"><button type="button" class="btn link" data-faday="">All days</button></p>` : ''}
     </section>`;
 }
+function leaguePlayers(d, st) {
+    const id = faId(d);
+    const recos = faRecoNames(d, st);
+    const news = (n) => !!NEWS_CACHE.get(n)?.[0];
+    const mine = new Set(d.roster.map((r) => r.name));
+    return [
+        ...d.roster.map((r) => ({ name: r.name, full: ROSTER_FULL[r.name] ?? faPool(d)?.find((p) => p.name === r.name)?.full ?? r.name,
+            team: r.team ?? '', elig: r.elig ?? [r.pos], where: 'mine', owner: '', info: news(r.name) || hasReco(d, st, r) })),
+        ...(faPool(d) ?? []).filter((p) => !mine.has(p.name)).map((p) => ({ name: p.name, full: p.full, team: p.team, elig: p.elig,
+            where: 'fa', owner: '', info: recos.has(p.name) || !!faNote(d, st, p.name) || news(p.name) })),
+        ...LEAGUE_OTHERS.filter((p) => !mine.has(p.name)).map((p) => ({ name: p.name, full: p.full, team: p.team, elig: p.elig,
+            where: 'other', owner: p.owner === 0 ? d.opponent.name : LEAGUE_OWNERS[id][p.owner], info: news(p.name) })),
+    ];
+}
+const foldSp = (s) => fold(s.replace(/[’'.-]/g, ' '));
+const nameKeys = (p) => {
+    const words = [p.full, p.name].flatMap((s) => fold(s).split(' ')).flatMap((w) => (w.includes('-') ? [w, ...w.split('-')] : [w]));
+    const sp = foldSp(p.full).split(' ');
+    return [fold(p.full), fold(p.name), ...words, foldSp(p.name), ...sp.map((_, i) => sp.slice(i).join(' '))];
+};
+function searchShort(q, all) {
+    const f = fold(q);
+    if (f.length >= 3)
+        return false;
+    if (f.length < 2)
+        return true;
+    return !SEARCH_TWO.includes(f) && !all.some((p) => fold(p.full).split(' ').includes(f));
+}
+function searchPlayers(q, all) {
+    const fs = [...new Set([fold(q), foldSp(q)])].filter(Boolean);
+    const rank = { mine: 0, fa: 1, other: 2 };
+    const last = (p) => fold(p.full).split(' ').slice(-1)[0];
+    return all
+        .map((p) => { const k = nameKeys(p); return { p, exact: fs.some((f) => k.includes(f)), hit: k.some((w) => fs.some((f) => w.startsWith(f))) }; })
+        .filter((x) => x.hit)
+        .sort((a, b) => Number(b.exact) - Number(a.exact) || rank[a.p.where] - rank[b.p.where] || last(a.p).localeCompare(last(b.p)))
+        .map((x) => x.p);
+}
+const SEARCH_HINT = 'Type 3 letters, or initials like OG, RJ';
+const searchWhere = (p) => (p.where === 'mine' ? 'Your roster' : p.where === 'fa' ? 'Free agent' : p.owner);
+const SEARCH_SCOPE = 'Every player in your league: yours, the free agents and the other teams’.';
+const searchHint = (short) => (short ? `${SEARCH_HINT}. ${SEARCH_SCOPE}` : SEARCH_SCOPE);
+function searchRows(d, st, q) {
+    const all = leaguePlayers(d, st);
+    if (searchShort(q, all))
+        return { html: '', said: q.trim() ? SEARCH_HINT : '', short: true };
+    const hits = searchPlayers(q, all);
+    if (!hits.length)
+        return { html: '<li class="ps-none">No player found</li>', said: 'No player found', short: false };
+    return {
+        html: hits.map((p) => `
+        <li><button type="button" class="ps-row" data-psopen="${esc(p.name)}" aria-label="${esc(`${p.name}, ${p.team}, ${p.elig.join(' ')}, ${p.where === 'other' ? `on ${p.owner}, sample team` : searchWhere(p)}${p.info ? ', has news or a recommendation' : ''}`)}">
+          <span class="ps-nm"><b>${esc(p.name)}</b>${p.info ? miniClip('Has news or a recommendation') : ''}</span>
+          <span class="ps-meta">${esc(p.team)} · ${esc(p.elig.join('/'))}</span>
+          <span class="ps-where${p.where === 'mine' ? ' mine' : ''}">${esc(searchWhere(p))}${p.where === 'other' ? '<span class="slab panel ps-sample">Sample</span>' : ''}</span>
+        </button></li>`).join(''),
+        said: `${hits.length} player${hits.length === 1 ? '' : 's'} found`,
+        short: false,
+    };
+}
+function searchHtml(d, st, q) {
+    const r = searchRows(d, st, q);
+    return `
+      <h3>Search players</h3>
+      <div class="tz-search ps-search">
+        <label class="sr-only" for="ps-q">Player name</label>
+        <input id="ps-q" class="tz-field ps-field" type="search" data-psq value="${esc(q)}" placeholder="A name, or initials like OG" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-describedby="ps-hint" aria-controls="ps-list">
+        <button type="button" class="ps-clear" data-psclear aria-label="Clear the search"${q ? '' : ' hidden'}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="ps-hint" id="ps-hint">${esc(searchHint(r.short))}</p>
+      <p class="sr-only" aria-live="polite" data-pslive>${esc(r.said)}</p>
+      <ul class="ps-list" id="ps-list" aria-label="Players found">${r.html}</ul>`;
+}
+function otherHtml(d, st, name) {
+    const p = leaguePlayers(d, st).find((x) => x.name === name && x.where === 'other');
+    if (!p)
+        return '';
+    return `
+      <div class="fa-sh-h"><h3>${esc(p.name)}</h3></div>
+      <p class="sub fa-sh-l">${esc(p.full)} · ${esc(gamesShort(p.team))}</p>
+      <p class="fa-meta">${esc(p.elig.join('/'))} · ${esc(p.team)}</p>
+      <p class="ps-owner">On <b>${esc(p.owner)}</b> in your league <span class="slab panel ps-sample">Sample</span></p>
+      ${newsClip(p.name, st.tz)}
+      <div class="rs pc-acts"><button type="button" class="btn sec" data-askmore="${esc(p.name)}" aria-label="${esc(`Ask more about ${p.name}`)}">Ask more</button></div>`;
+}
+const faNmSize = (name) => (name.length > 15 ? ' nm-xl' : name.length > 12 ? ' nm-l' : '');
+const faPosCell = (elig) => elig.map(esc).join('/<wbr>');
 function faList(d, st) {
     const id = faId(d);
     const pool = faPool(d) ?? [];
@@ -10500,12 +10907,10 @@ function faList(d, st) {
     const head = (c) => {
         const on = c.k === key;
         const desc = faDesc(c.k, on && rev);
-        return `<th scope="col" class="fa-n${on ? ' on' : ''}"${on ? ` aria-sort="${desc ? 'descending' : 'ascending'}"` : ''}>
-          <button type="button" class="fa-th" data-fasort="${c.k}" aria-label="${esc(`${c.h}, ${c.said.toLowerCase()}`)}${on ? `, sorted ${desc ? 'high to low' : 'low to high'}` : ''}. Sort">${esc(c.h)}${on ? `<i aria-hidden="true">${desc ? '▼' : '▲'}</i>` : '<i class="fa-srt" aria-hidden="true">↕︎</i>'}</button>
+        return `<th scope="col" class="fa-n${on ? ' on' : ''}"${on ? ` aria-sort="${desc ? 'descending' : 'ascending'}"` : ''} aria-label="${esc(`${c.h}, ${c.said.toLowerCase()}`)}">
+          <span class="fa-th">${esc(c.h)}${on ? `<i aria-hidden="true">${desc ? '▼' : '▲'}</i>` : ''}</span>
         </th>`;
     };
-    const ncols = 2 + (id === 'pts' ? 1 : 0) + cols.length;
-    const STATUS_WORD = { fa: 'Free agent', waivers: 'On waivers' };
     const row = (p) => {
         const saved = !!st.saved[`fa-${p.name}`];
         const claimed = faClaimed(d, st, p.name);
@@ -10513,26 +10918,21 @@ function faList(d, st) {
             : saved ? faSaveBtn(st, p.name)
                 : held(p.name) ? `<span class="trk-st fa-mark">${held(p.name).replace(/<[^>]+>/g, '')}</span>` : '';
         const watched = !!d.tracker && isStarred(d, st, p.name);
-        const w = watched ? d.tracker.players.find((x) => x.name === p.name) : undefined;
-        const tags = [
-            watched && !claimed ? `<span class="fa-tag st-${p.status}">${STATUS_WORD[p.status]}</span>` : '',
-            ...(d.tracker ? fills(p) : []).map((f) => `<span class="fa-tag fit" title="Fills your ${esc(f)} need">Fits ${esc(f)}</span>`),
-        ].join('');
-        const second = tags + status;
-        const news = w?.news ? `${esc(w.news)}${w.status === 'waivers' && w.until ? ` Clears ${esc(localStamp(w.until, st.tz))}.` : ''}${w.at ? ` <i>${esc(ago(w.at, SAMPLE_NOW, st.tz))}</i>` : ''}` : '';
+        const note = !!faNote(d, st, p.name);
+        const clip = recos.has(p.name) ? (note ? miniClip('Has a recommendation and a note') : MINI_CLIP)
+            : note ? miniClip('Has a note on his card') : '';
         const hi = st.faHi === p.name ? ' hi' : '';
         return `
-      <tr class="fa-tr${p.name === top ? ' top' : ''}${news ? ' has-sub' : ''}${hi}" data-farow="${esc(p.name)}">
+      <tr class="fa-tr${p.name === top ? ' top' : ''}${hi}" data-farow="${esc(p.name)}">
         <th scope="row" class="fa-pl${d.tracker ? ' has-star' : ''}">
           ${d.tracker ? starBtn(watched, p.name) : ''}
-          <button type="button" class="fa-nm" data-fa="${esc(p.name)}" aria-haspopup="dialog" title="${esc(p.full)}">${esc(p.name)}${p.name === top ? '<span class="sr-only">, Top claim</span>' : ''}</button>${recos.has(p.name) ? MINI_CLIP : ''}
-          ${second ? `<span class="fa-st">${second}</span>` : ''}
+          <button type="button" class="fa-nm${faNmSize(p.name)}" data-fa="${esc(p.name)}" aria-haspopup="dialog" title="${esc(p.full)}">${esc(p.name)}${p.name === top ? '<span class="sr-only">, Top claim</span>' : ''}</button>${clip}
+          ${status ? `<span class="fa-st">${status}</span>` : ''}
         </th>
-        <td class="fa-pos">${esc(p.elig.join('/'))}</td>
+        <td class="fa-pos">${faPosCell(p.elig)}</td>
         ${id === 'pts' ? `<td class="fa-tm">${esc(p.team)}</td>` : ''}
         ${cols.map((c) => `<td class="fa-n${c.k === key ? ' on' : ''}">${faCell(p, c.k)}</td>`).join('')}
-      </tr>${news ? `
-      <tr class="fa-sub${hi}" data-farow="${esc(p.name)}"><td colspan="${ncols}"><p class="fa-news">${news}</p></td></tr>` : ''}`;
+      </tr>`;
     };
     const fills = needsFilledBy(d, st);
     const watchN = pool.filter((p) => isStarred(d, st, p.name)).length + faOffTeam(d, st).length;
@@ -10547,37 +10947,38 @@ function faList(d, st) {
         </div>` : '';
     const needList = d.tracker ? [...needsOf(d, st), ...needCatsOf(d, st)] : [];
     const needs = !d.tracker ? '' : `
-    <div class="fa-needs">
+    <section class="fa-needs" aria-labelledby="fa-needs-h">
+      <div class="sec-title fa-needs-t">
+        <h2 id="fa-needs-h">Your needs</h2>
+        <button type="button" class="btn sec fa-needs-e" data-needs${needList.length ? ' aria-label="Edit your needs"' : ''}>${needList.length ? 'Edit' : 'Add a need'}</button>
+      </div>
       ${needList.length
-        ? `<button type="button" class="fa-needs-b" data-faneeds aria-label="${esc(`Your needs: ${needList.join(', ')}. Show the free agents who fit them`)}"><span class="fa-needs-k">Your needs:</span> ${needList.map((n) => `<b>${esc(n)}</b>`).join('<i aria-hidden="true"> · </i>')}</button>`
-        : '<p class="fa-needs-b"><span class="fa-needs-k">Your needs:</span> none set</p>'}
-      <button type="button" class="btn link fa-needs-e" data-needs${needList.length ? ' aria-label="Edit your needs"' : ''}>${needList.length ? 'Edit' : 'Add a need'}</button>
-    </div>`;
+        ? `<button type="button" class="fa-needs-b" data-faneeds aria-label="${esc(`Your needs: ${needList.join(', ')}. Show the free agents who fit them`)}">${needList.map((n) => `<span class="slab">${esc(n)}</span>`).join('')}</button>`
+        : '<p class="fa-needs-none">None set. Add one to hear when a free agent who fills it comes free.</p>'}
+    </section>`;
     const day = faDayOf(st);
     const want = st.faPos ? POS_GROUP[st.faPos] ?? [st.faPos] : null;
     const off = !st.faWatch ? [] : faOffTeam(d, st).filter((p) => (!want || p.elig.some((e) => want.includes(e)))
         && gamesLeft(p.team).length >= (st.faMin || 0)
         && (!day || gamesLeft(p.team).some((g) => ymd(g.tip, ET) === day))
         && (!st.faFits || fills(p).length > 0));
-    const offRow = (p) => {
-        const news = `${esc(p.team)} · ${esc(p.line)}. ${esc(p.news)}${p.at ? ` <i>${esc(ago(p.at, SAMPLE_NOW, st.tz))}</i>` : ''}`;
-        return `
-      <tr class="fa-tr fa-off has-sub">
+    const offRow = (p) => `
+      <tr class="fa-tr fa-off">
         <th scope="row" class="fa-pl has-star">
           ${starBtn(true, p.name)}
-          <span class="fa-nm">${esc(p.name)}</span>
-          <span class="fa-st"><span class="fa-tag off">On a team</span>${fills(p).map((f) => `<span class="fa-tag fit" title="Fills your ${esc(f)} need">Fits ${esc(f)}</span>`).join('')}</span>
+          <span class="fa-nm${faNmSize(p.name)}">${esc(p.name)}</span>
+          <span class="fa-st"><span class="fa-tag off">On a team · ${esc(p.team)}</span></span>
         </th>
-        <td class="fa-pos">${esc(p.elig.join('/'))}</td>
+        <td class="fa-pos">${faPosCell(p.elig)}</td>
         ${id === 'pts' ? `<td class="fa-tm">${esc(p.team)}</td>` : ''}
         <td colspan="${cols.length}"><span class="sr-only">On a team in your league: not a free agent, so no numbers here.</span></td>
-      </tr>
-      <tr class="fa-sub fa-off"><td colspan="${ncols}"><p class="fa-news">${news}</p></td></tr>`;
-    };
+      </tr>`;
     const count = rows.length === pool.length ? `${pool.length} free agents` : `${rows.length} of ${pool.length}`;
     return `${needs}
     <div class="fa-flt">
       <div class="fa-pills">
+        ${faSortPill(d, st)}
+        <button type="button" class="fa-search" data-psearch aria-label="Search players" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
         ${watch}
         <div class="fa-seg2" role="group" aria-label="Position">
           ${seg('data-fapos', '', !st.faPos, 'All', 'All positions')}${POSITIONS.map((x) => seg('data-fapos', x, st.faPos === x, x, x === 'G' ? 'G, guards: PG or SG' : x === 'F' ? 'F, forwards: SF or PF' : '')).join('')}
@@ -10594,7 +10995,7 @@ function faList(d, st) {
     </div>
     ${rows.length || off.length ? `
     <div class="fa-wrap" role="region" aria-label="Free agents, sorted by ${esc(sortWord)}" tabindex="0">
-      <table class="fa-tbl fa-${id}">
+      <table class="fa-tbl fa-cols fa-${id}">
         <thead><tr>
           <th scope="col" class="fa-pl${d.tracker ? ' has-star' : ''}">Player</th>
           <th scope="col" class="fa-pos">Pos</th>
@@ -10671,7 +11072,7 @@ function faSheetHtml(d, st, name) {
     const onHome = mine?.own ? undefined : homePlans(d, st).find((x) => x.steps.some((s) => s.kind === 'add' && s.name === p.name));
     const reco = onHome ? { p: onHome, own: false } : mine;
     const clip = reco ? faClip(d, st, reco.p, reco.own, p.name) : '';
-    const board = `${clip}${newsClip(p.name, st.tz)}`;
+    const board = `${clip}${newsClip(p.name, st.tz, faNote(d, st, p.name))}`;
     const acts = cardActs(p.name, `<button type="button" class="btn pri move" data-swap="add" data-swapfor="${esc(p.name)}"${faClaimed(d, st, p.name) ? ' disabled' : ''} aria-label="${esc(`Add/Drop: add ${p.name}, pick who to drop`)}">Add/Drop</button>`, '<button type="button" class="btn pri" disabled aria-label="Move: he isn’t on your roster">Move</button>');
     return `
     <div class="fa-sh-h">
@@ -10709,7 +11110,8 @@ function swapHtml(d, st, v) {
     const back = `<button type="button" class="btn link sw-back" data-swapback>← ${esc(v.name)}’s card</button>`;
     if (v.kind === 'add') {
         const reco = homePlans(d, st).find((x) => x.steps.some((s) => s.kind === 'add' && s.name === v.name)) ?? faReco(d, st, v.name)?.p;
-        const ours = reco?.steps.find((s) => s.kind === 'add' && s.name === v.name)?.drop ?? faDrop(d, st, v.name);
+        const ours0 = reco?.steps.find((s) => s.kind === 'add' && s.name === v.name)?.drop ?? faDrop(d, st, v.name);
+        const ours = ours0 && !lockedOn(d, ours0, TODAY) ? ours0 : undefined;
         const seats = syncedSeats(d);
         const rows = [...d.roster].sort((a, b) => Number(b.name === ours) - Number(a.name === ours));
         return `
