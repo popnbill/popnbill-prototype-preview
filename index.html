@@ -2527,9 +2527,55 @@ html:root .cp-app .cp-clipboard .recap-r:last-child { border-bottom: 0; }
 }
 
 
-
-
-
+html:root .cp-app .cp-clipboard .cp-clip-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; }
+html:root .cp-app .cp-clipboard .cp-clip-move { font-size: 22px; }
+html:root .cp-app .cp-clipboard .cp-clip-i { display: contents; }
+html:root .cp-app .cp-clipboard .cp-clip-i > summary { list-style: none; cursor: pointer; flex: none; }
+html:root .cp-app .cp-clipboard .cp-clip-i > summary::-webkit-details-marker { display: none; }
+html:root .cp-app .cp-clipboard .cp-clip-i > .sub { flex: 1 0 100%; margin: 6px 0 0; }
+html:root .cp-app .cp-clipboard .recap-r { padding: 10px 0; }
+html:root .cp-app .cp-clipboard .recap-r .l { font-size: 15px; line-height: 20px; }
+html:root .cp-app .cp-clipboard .recap-r .v { font-size: 18px; line-height: 24px; font-weight: 600; }
+html:root .cp-app .as-week {
+  display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; padding: 12px;
+  background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line);
+}
+html:root .cp-app .as-week .micro { margin: 0; }
+html:root .cp-app .as-week-l { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
+html:root .cp-app .as-week-l b { font: 400 28px/30px var(--type-display); color: var(--pt-text); }
+html:root .cp-app .as-week-l span { font: 500 14px/20px var(--type-text); color: var(--pt-text-2); }
+html:root .cp-app .as-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+html:root .cp-app .as-chip {
+  display: inline-flex; align-items: baseline; gap: 6px; min-height: 44px; padding: 0 12px; margin: 0;
+  border: 2px dashed var(--pt-text); background: var(--pt-ground); color: var(--pt-text); cursor: pointer;
+}
+html:root .cp-app .as-chip b { font: 400 18px/40px var(--type-display); }
+html:root .cp-app .as-chip span { font: 500 13px/40px var(--type-text); color: var(--pt-text-2); }
+html:root .cp-app .as-chip.l b { color: var(--pt-loss); }
+html:root .cp-app .as-chip.w b { color: var(--pt-win); }
+html:root .cp-app .as-chip:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+html:root .cp-app.cp-app .as-prompts {
+  position: static; flex-wrap: wrap; overflow: visible; gap: 8px; margin: 0 0 16px; padding: 0; background: none;
+}
+html:root .cp-app.cp-app .as-prompts .slab {
+  flex: 0 1 auto; white-space: normal; min-height: 44px; display: inline-flex; align-items: center; text-align: left;
+  cursor: pointer;
+}
+html:root .cp-app.cp-app .as-prompts .slab.asked { box-shadow: inset 0 0 0 2px var(--pt-move); }
+html:root .cp-app .msg.as-card { display: block; width: 100%; max-width: 100%; align-self: stretch; }
+html:root .cp-app .as-clip { margin: 4px 0 8px; }
+html:root .cp-app .as-clip .pt-clipboard__sheet { text-align: left; }
+html:root .cp-app .as-verdict { margin: 0 0 10px; font: 700 19px/25px var(--type-text); color: #16181D; }
+html:root .cp-app .as-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+html:root .cp-app .as-stats .slab { font: 600 13px/18px var(--type-text); letter-spacing: 0; text-transform: none; }
+html:root .cp-app .as-pts { margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 6px; }
+html:root .cp-app .as-pts li { font: 400 15px/21px var(--type-text); color: #3A3D45; }
+html:root .cp-app .as-acts { margin-top: 12px; }
+html:root .cp-app.cp-app .as-stats { justify-content: flex-start; align-self: stretch; width: 100%; }
+html:root .cp-app.cp-app .as-stats .slab { background: #ECE8DE; color: #16181D; box-shadow: none; }
+html:root .cp-app.cp-app .as-pts, html:root .cp-app.cp-app .as-verdict { align-self: stretch; width: 100%; text-align: left; }
+html:root .cp-app.cp-app .as-acts { align-self: stretch; }
+html:root .cp-app.cp-app.cp-app .as-prompts { background: none; box-shadow: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
 html:root .cp-app {
   --rs-g: #6B45C9;
   --rs-f: #8F6408;
@@ -2538,16 +2584,13 @@ html:root .cp-app {
   --rs-b: var(--pt-text-dim);
 }
 html:root .cp-app[data-theme="dark"] { --rs-g: #A98BFF; --rs-f: #E3B341; --rs-c: #EE7AC0; }
-
 html:root .cp-app .rs-list { gap: 6px; }
-
 html:root .cp-app .rs-cats-h { margin-bottom: -4px; }
 html:root .cp-app .rs-vs { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
 html:root .cp-app .rs-vs em {
   font: 500 11px/14px var(--type-label); font-style: normal; letter-spacing: .02em;
   text-transform: none; opacity: .85; white-space: nowrap;
 }
-
 html:root .cp-app .rs-cats { gap: 8px; }
 html:root .cp-app .rs-cat.inplay {
   position: relative; font: inherit; text-align: left; cursor: pointer;
@@ -2560,15 +2603,11 @@ html:root .cp-app .rs-tag {
   font: 600 8.5px/11px var(--type-label); letter-spacing: .06em; text-transform: uppercase;
   background: var(--pt-text); color: var(--pt-panel);
 }
-
 html:root .cp-app .ip-h { margin-top: 4px; }
 html:root .cp-app .ip-list { margin: 0; padding-left: 18px; list-style: disc; display: flex; flex-direction: column; gap: 6px; font: 400 14px/20px var(--type-text); color: var(--pt-text); }
-
 html:root .cp-app .rs-when { display: block; font: 400 12px/16px var(--type-text); color: var(--pt-text-dim); }
 html:root .cp-app .rs-when.on { color: var(--pt-text); }
 html:root .cp-app .rs-today { font: inherit; font-weight: 700; }
-
-
 html:root .cp-app .rs-opp {
   display: flex; flex-direction: column; gap: 8px;
   padding-top: 12px; border-top: 1px solid var(--pt-line);
@@ -2576,22 +2615,17 @@ html:root .cp-app .rs-opp {
 html:root .cp-app .rs-opp-n { display: flex; align-items: baseline; gap: 8px; margin: 0; color: var(--pt-text); }
 html:root .cp-app .rs-opp-n .micro { color: var(--pt-text-2); }
 html:root .cp-app .rs-gm b { color: var(--pt-text); }
-
 html:root .cp-app .rs-gl { gap: 2px; }
 html:root .cp-app .rs-gl b { white-space: nowrap; }
 html:root .cp-app .rs-gl i { font-style: normal; color: var(--pt-text-2); }
 html:root .cp-app .rs-gl em { font-style: normal; color: var(--pt-text-2); }
 html:root .cp-app .rs-gl em.up { color: var(--pt-win); }
 html:root .cp-app .rs-gl em.down { color: var(--pt-loss); }
-
 html:root .cp-app .rs-gl em.same { color: var(--pt-text); }
 html:root .cp-app .rs-rec { align-items: center; }
-
 html:root .cp-app .rs-likely { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; color: var(--pt-text); }
 html:root .cp-app .rs-likely b { font-weight: 600; }
 html:root .cp-app .rs-likely .cp-info { flex: none; }
-
-
 html:root .cp-app .wk-gl { display: flex; flex-direction: column; gap: 2px; }
 html:root .cp-app .wk-gl .micro { color: var(--pt-text-2); }
 html:root .cp-app .wk-gl b { color: var(--pt-text); white-space: nowrap; }
@@ -2599,14 +2633,12 @@ html:root .cp-app .wk-gl i { font-style: normal; color: var(--pt-text-2); }
 html:root .cp-app .wk-gl em { font-style: normal; color: var(--pt-text-2); }
 html:root .cp-app .wk-gl em.up { color: var(--pt-win); }
 html:root .cp-app .wk-gl em.down { color: var(--pt-loss); }
-
 html:root .cp-app .wk-nums { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 2px; }
 html:root .cp-app .wk-nums b { color: var(--pt-text); }
 html:root .cp-app .wk-nums span { margin-bottom: 4px; color: var(--pt-text-2); }
 html:root .cp-app .wk-nums .zero { opacity: .35; }
 html:root .cp-app .wk-d.today .wk-nums b { color: var(--pt-on-slab); }
 html:root .cp-app .wk-d.today .wk-nums span { color: var(--pt-on-slab-2); }
-
 html:root .cp-app .msg.alert .bub { display: flex; flex-direction: column; gap: 4px; border-left: 3px solid var(--pt-text); }
 html:root .cp-app .rs-row {
   display: flex; align-items: center; gap: 10px;
@@ -2614,8 +2646,6 @@ html:root .cp-app .rs-row {
   background: var(--pt-panel); box-shadow: 0 1px 0 var(--pt-line);
 }
 html:root .cp-app .rs-row.moved { box-shadow: inset 3px 0 0 var(--pt-text), 0 1px 0 var(--pt-line); }
-
-
 html:root .cp-app .rs-slot {
   --c: var(--rs-b);
   flex: 0 0 44px; height: 44px; margin: 8px 0; border-radius: 50%;
@@ -2630,7 +2660,6 @@ html:root .cp-app .rs-slot.rs-f { --c: var(--rs-f); }
 html:root .cp-app .rs-slot.rs-c { --c: var(--rs-c); }
 html:root .cp-app .rs-slot.rs-u { --c: var(--rs-u); }
 html:root .cp-app .rs-slot:not(:disabled):hover { background: color-mix(in srgb, var(--c) 12%, transparent); }
-
 html:root .cp-app .rs-main {
   flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px;
   padding: 10px 0; background: none; border: 0; color: inherit; font: inherit;
@@ -2638,8 +2667,6 @@ html:root .cp-app .rs-main {
 }
 html:root .cp-app .rs-main:disabled { cursor: default; }
 html:root .cp-app .rs-main:not(:disabled):hover .rs-nm > b { text-decoration: underline; text-underline-offset: 3px; }
-
-
 html:root .cp-app .rs-elig {
   margin-left: 4px; font: 600 11px/1 var(--type-text); font-style: normal;
   letter-spacing: .02em; color: var(--pt-text-dim); white-space: nowrap;
@@ -2648,19 +2675,13 @@ html:root .cp-app .rs-elig i { font-style: normal; }
 html:root .cp-app .rs-elig .rs-g { color: var(--rs-g); }
 html:root .cp-app .rs-elig .rs-f { color: var(--rs-f); }
 html:root .cp-app .rs-elig .rs-c { color: var(--rs-c); }
-
-
 html:root .cp-app .rs-row.empty { box-shadow: none; outline: 1px dashed var(--pt-text-dim); outline-offset: -1px; }
 html:root .cp-app .rs-row.empty .rs-nm b { font-family: var(--type-text); font-size: 14px; font-weight: 500; color: var(--pt-text-dim); }
-
-
 html:root .cp-app .rs-row.picked { box-shadow: inset 0 0 0 2px var(--pt-move); }
 html:root .cp-app .rs-row.picked .rs-slot { background: var(--c); border-color: var(--c); color: var(--pt-panel); }
 html:root .cp-app .rs-row.target { box-shadow: inset 0 0 0 2px var(--pt-move); background: color-mix(in srgb, var(--pt-move) 12%, var(--pt-panel)); }
 html:root .cp-app .rs-row.target .rs-slot { border-width: 3px; background: color-mix(in srgb, var(--c) 18%, transparent); }
 html:root .cp-app .rs-row.target .rs-main { cursor: pointer; }
-
-
 html:root .cp-app { --rs-drag-order: 9; }
 html:root .cp-app .rs-row:has(.rs-drag) { padding-right: 0; }
 html:root .cp-app.cp-app .rs-drag {
@@ -2679,7 +2700,6 @@ html:root .cp-app .rs-row.drop-ok { box-shadow: inset 0 0 0 2px color-mix(in srg
 html:root .cp-app .rs-row.drop-no { opacity: .45; }
 html:root .cp-app .rs-row.drop-ok.drop-over { box-shadow: inset 0 0 0 2px var(--pt-move); background: color-mix(in srgb, var(--pt-move) 12%, var(--pt-panel)); }
 html:root .cp-app .rs-row.off { opacity: .4; }
-
 html:root .cp-app .rs-moving {
   position: sticky; top: 0; z-index: 2;
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -2687,8 +2707,6 @@ html:root .cp-app .rs-moving {
   background: var(--pt-move); color: var(--pt-on-move); font: 500 13px/18px var(--type-text);
 }
 html:root .cp-app .rs-moving b { font-weight: 700; }
-
-
 html:root .cp-app .pc-call .lt-body { gap: 8px; }
 html:root .cp-app .pc-links { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
 html:root .cp-app .pc-links .btn.link { white-space: normal; text-align: left; }
@@ -2699,16 +2717,12 @@ html:root .cp-app .pc-more > summary {
   padding: 12px 0; cursor: pointer; list-style: none; color: var(--pt-text);
 }
 html:root .cp-app .pc-more > summary::-webkit-details-marker { display: none; }
-html:root .cp-app .pc-more > summary::after { content: '▾'; margin-left: -6px; color: var(--pt-text-2); }
-html:root .cp-app .pc-more[open] > summary::after { content: '▴'; }
+html:root .cp-app .pc-more[open] > summary .more-ico { transform: rotate(180deg); }
 html:root .cp-app .pc-more-n { margin-left: auto; }
 html:root .cp-app .pc-more .recap { padding-bottom: 4px; }
 html:root .cp-app .pc-more .recap-r:last-child { border-bottom: 0; }
-
-
 html:root .cp-app .pc-gain b { font-weight: 700; color: var(--pt-text); }
 html:root .cp-app .pc-tm-saved { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-
 html:root .cp-app .pc-pw { display: flex; flex-direction: column; gap: 8px; }
 html:root .cp-app .pc-pw-p {
   display: flex; flex-direction: column; gap: 10px; padding: 12px;
@@ -2730,12 +2744,10 @@ html:root .cp-app .pc-pw-s.done :is(i, em) { color: var(--pt-on-slab); }
 html:root .cp-app .pc-pw-s.saved { border: 1px dashed var(--pt-text); }
 html:root .cp-app .pc-pw-arw { color: var(--pt-text-2); }
 html:root .cp-app .pc-pw-net { margin: 0; color: var(--pt-text-2); }
-
 html:root .cp-app .pc-pw-for { margin: 0; font-weight: 700; color: var(--pt-text); }
 html:root .cp-app .pc-pw-net b { font-weight: 700; color: var(--pt-text); }
 html:root .cp-app .pc-pw-net .won { font-weight: 600; color: var(--pt-win); }
 html:root .cp-app .pc-pw-net .lost { font-weight: 600; color: var(--pt-loss); }
-
 html:root .cp-app .pc-pw-in { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--pt-line); }
 html:root .cp-app .pc-call .pc-pw-p.pc-pw-lead { padding: 0; background: none; border: 0; box-shadow: none; }
 html:root .cp-app .pc-pw-notes {
@@ -2744,8 +2756,6 @@ html:root .cp-app .pc-pw-notes {
 }
 html:root .cp-app .pc-plan .pc-pw-top { align-items: flex-start; }
 html:root .cp-app .pc-plan .pc-pw-top h2 { flex: 1; min-width: 0; }
-
-
 html:root .cp-app .rs-days { display: flex; flex-direction: column; gap: 8px; }
 html:root .cp-app .rs-days-list { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding-bottom: 8px; }
 html:root .cp-app .rs-day {
@@ -2761,28 +2771,20 @@ html:root .cp-app .rs-day.on { background: var(--pt-slab); border-color: var(--p
 html:root .cp-app .rs-day.on :is(.rs-day-d, .rs-day-c) { color: var(--pt-on-slab); }
 html:root .cp-app .rs-day.past:not(.on) { background: var(--pt-ground); }
 html:root .cp-app .rs-day.past:not(.on) :is(.rs-day-d, .rs-day-n, .rs-day-c) { color: var(--pt-text-2); }
-
-
 html:root .cp-app .rs-day-t { font: 700 12px/14px var(--type-text); letter-spacing: 0; color: var(--pt-text); }
 html:root .cp-app .rs-day.on .rs-day-t { color: var(--pt-on-slab); }
 html:root .cp-app .rs-day.today::after {
   content: ''; position: absolute; left: 30%; right: 30%; bottom: -8px; height: 3px; background: var(--pt-move);
 }
-
 html:root .cp-app .rs-days-t { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; }
 html:root .cp-app .rs-days-t b { color: var(--pt-text); font-weight: 600; }
 html:root .cp-app .rs-days-t span { color: var(--pt-text-2); white-space: nowrap; }
-
 html:root .cp-app :is(.rs-days-u, .rs-undo-all) { margin: 0; }
 html:root .cp-app :is(.rs-days-u, .rs-undo-all) .btn.link { min-height: 44px; display: inline-flex; align-items: center; }
-
 html:root .cp-app .hg-when.on { color: var(--pt-text); }
-
 html:root .cp-app .rs-list.past .rs-row { background: var(--pt-ground); }
 html:root .cp-app .rs-list.past :is(.rs-nm b, .rs-nm span, .v1, .hg-when, .hg-chip) { color: var(--pt-text-2); }
 html:root .cp-app .rs-list.past .rs-slot { --c: var(--pt-text-2); }
-
-
 html:root .cp-app .rs-st { align-items: center; }
 html:root .cp-app.cp-app .rs-active {
   flex: 0 1 auto; min-height: 48px; padding: 6px 16px;
@@ -2790,19 +2792,14 @@ html:root .cp-app.cp-app .rs-active {
 }
 html:root .cp-app .rs-active b { font-weight: 700; }
 html:root .cp-app .rs-active span { font-weight: 400; }
-
-
 html:root .cp-app .rs-clip {
   position: absolute; right: -6px; bottom: 6px; width: 12px; height: 15px;
   line-height: 0; pointer-events: none;
 }
 html:root .cp-app .rs-clip svg { display: block; }
-
 html:root .cp-app .rs-clip .rs-clip-b { fill: var(--pt-move); stroke: #0B63CE; }
 html:root .cp-app[data-theme="dark"] .rs-clip .rs-clip-b { stroke: #9CCFFF; }
 html:root .cp-app .rs-row.noted .rs-nm > span { padding-right: 12px; }
-
-
 html:root .cp-app .pc-pw-p.pc-pw-clip { padding: 0; gap: 12px; background: none; border: 0; box-shadow: none; }
 html:root .cp-app .cp-pclip { --ptc-clip: 96px; }
 html:root .cp-app .cp-pclip .pt-clipboard__sheet {
@@ -2813,8 +2810,6 @@ html:root .cp-app .cp-pclip .pt-clipboard__notes { gap: 6px; }
 html:root .cp-app .cp-pclip .pt-clipboard__note { font-size: 18px; line-height: 1.25; }
 html:root .cp-app .cp-pclip .pc-pw-net { color: var(--pt-text-2); }
 html:root .cp-app .cp-pclip .pc-pw-net b { color: var(--pt-text); }
-
-
 html:root .cp-app .cp-toast.act {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center;
   padding-block: 6px;
@@ -2825,9 +2820,6 @@ html:root .cp-app .cp-toast-act {
   color: var(--pt-on-slab); pointer-events: none;
 }
 html:root .cp-app .cp-toast.on .cp-toast-act { pointer-events: auto; }
-
-
-
 html:root .cp-app .wn-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; }
 html:root .cp-app .wn-pill {
   display: inline-flex; align-items: stretch; flex: 0 0 auto;
@@ -2848,7 +2840,6 @@ html:root .cp-app :is(.wn-nav-b, .wn-pick):focus-visible { outline: 2px solid va
 html:root .cp-app .wn-nav-t { margin: 0; display: flex; flex-direction: column; align-items: flex-end; text-align: right; min-width: 0; }
 html:root .cp-app .wn-nav-t span { color: var(--pt-text-2); white-space: nowrap; }
 html:root .cp-app .wn-nav-t span + span { color: var(--pt-text); font-weight: 600; }
-
 html:root .cp-app .wn-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; }
 html:root .cp-app .wn-li {
   width: 100%; min-height: 52px; display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 12px;
@@ -2883,8 +2874,6 @@ html:root .cp-app .wn-days .rs-days-list { list-style: none; margin: 0; padding:
 html:root .cp-app .wn-day { cursor: default; }
 html:root .cp-app .wn-day:hover { border-color: var(--pt-line); }
 html:root .cp-app .wn-why { margin: 0; color: var(--pt-text-2); }
-
-
 html:root .cp-app.cp-app .rs-nm > .rs-line { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
 html:root .cp-app .rs-stl { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--pt-text-2); }
 html:root .cp-app .rs-stl .rs-sl { font-style: normal; }
@@ -2904,11 +2893,8 @@ html:root .cp-app .sw-drop.locked { opacity: .55; cursor: not-allowed; }
   html:root .cp-app .rs-stl.live .rs-sl { letter-spacing: -.2em; }
   html:root .cp-app .rs-stl.live .rs-dot { margin-right: 3px; }
 }
-
-
 html:root .cp-app.cp-app.cp-app .rs-nm > b > .rs-nmt { font: inherit; line-height: inherit; letter-spacing: inherit; color: inherit; padding: 0; }
 @container cp-app (max-width: 374px) {
-
   html:root .cp-app.cp-app.cp-app .rs-list:has(.rs-nmt) { margin-inline: -16px; }
   html:root .cp-app.cp-app.cp-app .rs-row:has(.rs-nmt) { gap: 6px; }
   html:root .cp-app.cp-app.cp-app .rs-row .rs-main:has(> .rs-nm > b > .rs-nmt) {
@@ -3642,6 +3628,70 @@ html:root .cp-app .fa-sh-l b { color: var(--pt-text); font-weight: 700; }
 html:root .cp-app .cp-sheet[data-kind="fa"] .fa-meta { margin: 4px 0 0; color: var(--pt-text-2); }
 html:root .cp-app .cp-sheet[data-kind="fa"] .cp-tip { margin-top: 12px; }
 html:root .cp-app .cp-sheet[data-kind="fa"] .rs { margin-top: 16px; }
+html:root .cp-app .fa-cnt { justify-content: flex-start; }
+html:root .cp-app .fa-qbox {
+  flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; padding: 0 14px;
+  border: 0; border-radius: 0; cursor: text; text-align: left;
+  background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line); color: var(--pt-text-2);
+  font: 400 16px/22px var(--type-text);
+}
+html:root .cp-app .fa-qbox svg { flex: none; color: var(--pt-text); }
+html:root .cp-app .fa-qbox span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html:root .cp-app .fa-qbox:hover { box-shadow: inset 0 0 0 1px var(--pt-text-2); }
+html:root .cp-app .fa-qbox:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+html:root .cp-app .fa-cnt .fa-clear { flex: none; }
+html:root .cp-app .more-ico { flex: none; display: inline-block; vertical-align: middle; color: var(--pt-move); }
+html:root .cp-app .more-ico.more-up { transform: rotate(180deg); }
+html:root .cp-app .more-ico.more-right { transform: rotate(-90deg); }
+html:root .cp-app .more-row { display: flex; justify-content: center; margin: 12px 0 0; }
+html:root .cp-app .more-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;
+}
+html:root .cp-app .more-btn .more-ico { width: 36px; height: 36px; }
+html:root .cp-app .more-btn:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+html:root .cp-app .wk-saved { display: flex; align-items: center; justify-content: space-between; }
+html:root .cp-app.cp-app .hg-all { display: inline-flex; align-items: center; gap: 6px; }
+html:root .cp-app.cp-app .hg-all .more-ico { width: 22px; height: 22px; }
+html:root .cp-app .rs-wk-btn .more-ico { width: 18px; height: 18px; color: currentColor; }
+html:root .cp-app .pc-more > summary .more-ico { width: 24px; height: 24px; }
+html:root .cp-app .ta-open-row { margin: 0 0 12px; }
+html:root .cp-app .ta-open {
+  display: inline-flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 10px 18px;
+  font: 700 17px/22px var(--type-text);
+}
+html:root .cp-app .ta-open span { font: 500 14px/20px var(--type-text); opacity: .85; }
+html:root .cp-app .ta-sub { margin: 4px 0 12px; color: var(--pt-text-2); font: 400 15px/21px var(--type-text); }
+html:root .cp-app .ta-pos { margin: 0 0 12px; overflow-x: auto; }
+html:root .cp-app .ta-sec { margin: 0 0 14px; }
+html:root .cp-app .ta-h { margin: 0 0 6px; font: 700 13px/18px var(--type-text); letter-spacing: .04em; color: var(--pt-text-2); }
+html:root .cp-app .ta-list { list-style: none; margin: 0; padding: 0; background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line); }
+html:root .cp-app .ta-list li + li { border-top: 1px solid var(--pt-line); }
+html:root .cp-app .ta-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px;
+  margin: 0; padding: 8px 12px; border: 0; background: none; color: var(--pt-text); cursor: pointer; text-align: left;
+}
+html:root .cp-app .ta-row:focus-visible { outline: 2px solid var(--pt-text); outline-offset: -2px; }
+html:root .cp-app .ta-nm { display: flex; flex-direction: column; min-width: 0; }
+html:root .cp-app .ta-nm b { font: 700 16px/20px var(--type-text); }
+html:root .cp-app .ta-nm span { font: 400 13px/18px var(--type-text); color: var(--pt-text-2); }
+html:root .cp-app .ta-v { flex: none; display: flex; align-items: baseline; gap: 6px; font: 700 18px/22px var(--type-text); font-variant-numeric: tabular-nums; }
+html:root .cp-app .ta-v i { font: 500 12px/16px var(--type-text); font-style: normal; color: var(--pt-text-2); }
+html:root .cp-app .ta-none { margin: 0; padding: 10px 12px; color: var(--pt-text-2); background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line); }
+html:root .cp-app .sw-cnt { flex-direction: column; align-items: stretch; gap: 8px; }
+html:root .cp-app .sw-q {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px;
+  background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line); color: var(--pt-text);
+}
+html:root .cp-app .sw-q:focus-within { box-shadow: inset 0 0 0 2px var(--pt-text); }
+html:root .cp-app .sw-q svg { flex: none; }
+html:root .cp-app .sw-q input {
+  flex: 1 1 auto; min-width: 0; height: 42px; margin: 0; padding: 0; border: 0; outline: 0; background: none;
+  color: var(--pt-text); font: 400 16px/22px var(--type-text);
+}
+html:root .cp-app .sw-q input::placeholder { color: var(--pt-text-2); opacity: 1; }
+html:root .cp-app .fa-tbl th .sw-th { min-height: 44px; width: 100%; justify-content: flex-end; }
+html:root .cp-app .cp-sheet[data-kind="swap"] .sw-cnt { flex-shrink: 0; margin-top: -4px; padding-bottom: 12px; }
 
 
 
@@ -4159,6 +4209,19 @@ html:root .cp-app .pn-body { margin: 6px 0 0; font: 400 15px/21px var(--type-tex
 html:root .cp-app .pn-take { margin: 6px 0 0; font: 400 15px/21px var(--type-text); color: var(--pt-text-2); }
 html:root .cp-app .pn-take b { font-weight: 600; color: var(--pt-text); }
 html:root .cp-app .pn-none { margin: 0; font: 400 14px/20px var(--type-text); color: var(--pt-text-2); }
+html:root .cp-app.cp-app .vt-side { position: relative; }
+html:root .cp-app.cp-app .vt-side.on { background: var(--pt-ground); box-shadow: inset 0 0 0 2px var(--pt-win); }
+html:root .cp-app .vt-stamp {
+  position: absolute; left: 6px; right: 6px; top: 50%; z-index: 1;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 4px 6px; transform: translateY(-50%) rotate(-5deg);
+  background: var(--pt-win); color: var(--pt-on-win); box-shadow: 0 0 0 2px var(--pt-ground);
+  font: 400 14px/16px var(--type-display); letter-spacing: .02em; text-transform: uppercase; text-align: center;
+  pointer-events: none; animation: vt-stamp .22s ease-out both;
+}
+html:root .cp-app .vt-stamp svg { flex: 0 0 auto; color: currentColor; }
+@keyframes vt-stamp { from { opacity: 0; transform: translateY(-50%) rotate(-5deg) scale(1.35); } to { opacity: 1; transform: translateY(-50%) rotate(-5deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { html:root .cp-app .vt-stamp { animation: none; } }
 
 
 
@@ -4622,12 +4685,13 @@ const DATA = {
         clock: 'Wed 7:40 pm · 4 days left',
         score: { mine: 5, theirs: 3, ties: 1 },
         cats: [
-            { k: 'FG%', mine: '.482', theirs: '.471', gap: '+.011', state: 'w', dir: 1, lock: .74 },
+            { k: 'FG%', mine: '.482', theirs: '.476', gap: '+.006', state: 'w', dir: 1, lock: .58 },
             { k: 'FT%', mine: '.789', theirs: '.812', gap: '−.023', state: 'l', dir: 1, lock: .45, play: {
                     stand: 'Free throws are .023 back, but S. Curry shoots .920 and plays three times from tonight. They can swing your way without a move.',
-                    start: ['Keep S. Curry in all three nights: about 5 free throws a game at .920.', 'If they are still close on Sunday, sit J. Johnson: your weakest shooter at the line, and Atlanta plays that night.']
+                    start: ['Keep S. Curry in all three nights: about 5 free throws a game at .920.', 'If they are still close on Sunday, sit J. Johnson: your weakest shooter at the line, and Atlanta plays that night.'],
+                    sit: [{ name: 'J. Johnson', day: 'Sun' }]
                 } },
-            { ...liveCat('3PM', 34, 31), state: 'w', dir: 1, lock: .82 },
+            { ...liveCat('3PM', 34, 34), state: 'w', dir: 1, lock: .56 },
             { ...liveCat('PTS', 292, 292), state: 'w', dir: 1, lock: .78 },
             { ...liveCat('REB', 91, 111), state: 'l', dir: 1, lock: .85 },
             { ...liveCat('AST', 81, 58), state: 'w', dir: 1, lock: .90 },
@@ -4638,7 +4702,8 @@ const DATA = {
             { ...liveCat('BLK', 10, 8), state: 'w', dir: 1, lock: .88 },
             { k: 'TO', mine: '33', theirs: '33', gap: 'even', state: 't', dir: -1, lock: .50, play: {
                     stand: 'Turnovers are level at 33 and up for grabs. The side with fewer takes them, so every extra game is a risk.',
-                    start: ['Sit A. Simons on Sunday, the last night, if turnovers are still level.', 'Don’t add a player just for volume this week: one bad night loses them.']
+                    start: ['Sit A. Simons on Sunday, the last night, if turnovers are still level.', 'Don’t add a player just for volume this week: one bad night loses them.'],
+                    sit: [{ name: 'A. Simons', day: 'Sun' }]
                 } }
         ],
         read: {
@@ -4684,6 +4749,8 @@ const DATA = {
             intro: 'Pick the category you want to take. PopnBill weighs each one before you use a move on it.',
             chips: [
                 { k: 'STL', need: '3 to lead', verdict: 'Only flip worth a claim.', tone: 'go' },
+                { k: '3PM', need: '1 ahead', verdict: 'Threes can swing either way: an add with 2 a game keeps them yours.', tone: 'swing' },
+                { k: 'FG%', need: '.006 ahead', verdict: 'Field goals are close: a big who shoots well keeps them, a volume guard could cost them.', tone: 'swing' },
                 { k: 'FT%', need: '.023 back', verdict: 'Free throws are volatile. They can swing back on their own, so don’t spend a move on them.', tone: 'hold' },
                 { k: 'REB', need: '13 back', verdict: '13 back takes about 3 moves. Bigs would help FG% too, but steals flip with one.', tone: 'no' },
                 { k: 'TO', need: 'level', verdict: 'Free: bench Simons on Sunday.', tone: 'go' }
@@ -4692,11 +4759,11 @@ const DATA = {
             headline: 'You need 3 more steals to lead: you are 2 back with 4 days left.',
             sub: 'That is one player, not a rebuild. Three candidates are available in your league right now.',
             options: [
-                { name: 'M. Thybulle', elig: ['SG', 'SF'], team: 'LAL', stat: '1.5 STL/g', mins: '26 mpg', gp: `${gamesLeft('LAL').length} GP left`, own: '31% rostered', cost: 'Top claim', why: 'Best steal rate per minute of anyone available, and he plays Thursday and Friday. Costs you .004 of FG%, and you lead field goals by .011, so your lead holds.', best: true },
+                { name: 'M. Thybulle', elig: ['SG', 'SF'], team: 'LAL', stat: '1.5 STL/g', mins: '26 mpg', gp: `${gamesLeft('LAL').length} GP left`, own: '31% rostered', cost: 'Top claim', why: 'Best steal rate per minute of anyone available, and he plays Thursday and Friday. Costs you .004 of FG%, and you lead field goals by .006, so your lead still holds.', best: true },
                 { name: 'K. Ellis', elig: ['SG'], team: 'BKN', stat: '1.4 STL/g', mins: '19 mpg', gp: `${gamesLeft('BKN').length} GP left`, own: '8% rostered', cost: 'Uncontested', why: 'Flips steals on paper too, and nobody else is after him. But he only gets spot-duty minutes in this sample. Take him if Thybulle is claimed ahead of you.' },
                 { name: 'K. Dunn', elig: ['SG', 'SF'], team: 'LAC', stat: '1.2 STL/g', mins: '31 mpg', gp: `${gamesLeft('LAC').length} GP left`, own: '44% rostered', cost: 'Contested', why: 'More minutes, but his 2.4 steals only draw you level. Two other managers are in on him too.' }
             ],
-            compare: 'Rebounds would need +13 in four days, roughly three moves. Free throws can swing on their own. Steals are the only category here that one move decides.'
+            compare: 'Rebounds would need +13 in four days, roughly three moves. Free throws can swing on their own. Steals are the only losing category one move decides; threes and field goals are close enough to swing either way.'
         },
         tracker: {
             checked: '2027-01-06T19:38:00-05:00',
@@ -5875,6 +5942,8 @@ function initialState(opts) {
         faDay: null,
         faWatch: false,
         faFits: false,
+        faAll: false,
+        taPos: null,
         faHi: null,
         stars: {},
         needs: null,
@@ -6738,6 +6807,27 @@ function mount(root, opts = {}) {
             faSay();
             return;
         }
+        if (t.closest('[data-topadds]')) {
+            openSheet(topAddsHtml(DATA[st.coach], st), 'topadds');
+            return;
+        }
+        const taPos = t.closest('[data-tapos]');
+        if (taPos) {
+            st.taPos = taPos.dataset.tapos || null;
+            $('.cp-sheet-b').innerHTML = topAddsHtml(DATA[st.coach], st);
+            $('.cp-sheet-b').querySelector(`[data-tapos="${CSS.escape(taPos.dataset.tapos ?? '')}"]`)?.focus();
+            return;
+        }
+        const taOpen = t.closest('[data-taopen]');
+        if (taOpen) {
+            openFa(taOpen.dataset.taopen, null);
+            return;
+        }
+        if (t.closest('[data-faall]')) {
+            st.faAll = !st.faAll;
+            faRedraw('[data-faall]');
+            return;
+        }
         if (t.closest('[data-faclear]')) {
             st.faPos = null;
             st.faMin = 0;
@@ -6842,7 +6932,7 @@ function mount(root, opts = {}) {
             }
             render(true);
             const last = root.querySelectorAll('.cp-screen.on .msg.ans');
-            const a = last[last.length - 1];
+            const a = root.querySelector(`.cp-screen.on .msg.ans[data-q="${CSS.escape(ask.dataset.ask)}"]`) ?? last[last.length - 1];
             if (a) {
                 const b = body(), ar = a.getBoundingClientRect(), br = b.getBoundingClientRect();
                 b.scrollTop = Math.max(0, b.scrollTop + ar.top + ar.height / 2 - (br.top + b.clientHeight / 2));
@@ -6920,7 +7010,25 @@ function mount(root, opts = {}) {
             const v = swapView;
             const pos = t.closest('[data-swappos]');
             const min = t.closest('[data-swapmin]');
+            const srt = t.closest('[data-swapsort]');
+            if (srt) {
+                const k = srt.dataset.swapsort;
+                if (v.sort === k)
+                    v.rev = !v.rev;
+                else {
+                    v.sort = k;
+                    v.rev = false;
+                }
+                refreshSwap(`[data-swapsort="${CSS.escape(k)}"]`);
+                return;
+            }
             if (pos || min) {
+                if (pos && min) {
+                    v.q = '';
+                    const f = $('.cp-sheet-b').querySelector('[data-swapq]');
+                    if (f)
+                        f.value = '';
+                }
                 if (pos) {
                     const x = pos.dataset.swappos || null;
                     v.pos = x && v.pos !== x ? x : null;
@@ -7251,6 +7359,10 @@ function mount(root, opts = {}) {
             $('.tz-list').innerHTML = zoneRows(f.value);
         if (f && f.matches('[data-psq]'))
             refreshSearch(f.value);
+        if (f && f.matches('[data-swapq]') && swapView) {
+            swapView.q = f.value;
+            refreshSwap('[data-swapq]');
+        }
     }, { signal: ac.signal });
     const onKey = (e) => {
         const tgt = e.target;
@@ -7377,8 +7489,13 @@ function mount(root, opts = {}) {
         <div class="pt-clipboard__board">${CLIP_HTML}
           <div class="pt-clipboard__sheet">
             <h3 class="pt-clipboard__title">Run this?${CLIP_RULE}</h3>
-            <p class="pt-clipboard__line cp-clip-move">${esc(label)}</p>
-            <p class="sub">${esc(d.name)} will make the move on ${esc(d.league.platform)} for you. Nothing is sent until you confirm.</p>
+            ${''}
+            <div class="cp-clip-hd">
+              <p class="pt-clipboard__line cp-clip-move">${esc(label)}</p>
+              <details class="cp-clip-i"><summary class="cp-info" aria-label="How the move is sent" title="How the move is sent">i</summary>
+                <p class="sub">${esc(d.name)} will make the move on ${esc(d.league.platform)} for you. Nothing is sent until you confirm.</p>
+              </details>
+            </div>
             <div class="recap">
               ${rows}
               ${/(^|\|)When~/.test(meta || '') ? '' : instant ? recapRow('When', 'Now: instant moves') : d.league.waivers ? recapRow('When', `Before the waiver run, ${stamp(d.league.waivers, st.tz, { ref: true })}`) : ''}
@@ -7603,7 +7720,7 @@ function mount(root, opts = {}) {
         openSheet(`
       <h3>Ask the league</h3>
       <p class="sub">Coming soon</p>
-      <p class="vt-soon">You’ll post your own “Who would you start?” and see what your league mates pick. It’s on its way.</p>
+      <p class="vt-soon">You’ll post your own “Who’s your starter?” and see what your league mates pick. It’s on its way.</p>
       <div class="rs"><button type="button" class="btn sec" data-closesheet>Close</button></div>`, 'ask');
     }
     let faOf = null;
@@ -7811,7 +7928,7 @@ function mount(root, opts = {}) {
       ${recoWithPlan(oneRecoEach([call.html, dc.html]), pw).join('')}
       ${newsClip(r.name, st.tz)}
       <details class="pc-more">
-        <summary><span class="micro">His week</span><span class="pc-more-n">${esc(gms(r.gp))} left</span></summary>
+        <summary><span class="micro">His week</span><span class="pc-more-n">${esc(gms(r.gp))} left</span>${moreIco('down')}</summary>
         <div class="recap">
           ${recapRow('Can play', [...new Set(slotsOf(d).filter((s) => isStartSlot(s) && fits(r, s)))].join(' · '))}
           ${LIVE[r.name] ? recapRow('Live now', liveText(LIVE[r.name])) : ''}
@@ -7840,31 +7957,34 @@ function mount(root, opts = {}) {
         const slots = slotsOf(d);
         const on = (seats) => new Set(seats.filter((n, i) => !!n && isStartSlot(slots[i])));
         const ins = (a, b) => { const was = on(a); return [...on(b)].filter((n) => !was.has(n)).length; };
+        void ins;
         const days = [];
+        const sits = recoSits(d);
         const cur = seatsOf(d, st);
-        const want = activeSeats(boardOf(d, st), TODAY, cur);
-        const nT = ins(cur, want);
-        if (nT) {
+        const want = sitSeats(d, boardOf(d, st), TODAY, cur, sits.get(TODAY));
+        const cT = lineupChange(d, cur, want, sits.get(TODAY));
+        if (cT.n || cT.sits.length) {
             const syn = syncedSeats(d);
             st.seats = want.every((x, k) => x === syn[k]) ? null : want;
-            days.push({ date: TODAY, n: nT });
+            days.push({ date: TODAY, ...cT });
         }
         for (const date of WEEK.filter((x) => x > TODAY)) {
             const before = daySeats(boardOf(d, st), date);
-            const after = activeSeats(boardOf(d, st), date, before);
-            const n = ins(before, after);
-            if (!n)
+            const after = sitSeats(d, boardOf(d, st), date, before, sits.get(date));
+            const c = lineupChange(d, before, after, sits.get(date));
+            if (!c.n && !c.sits.length)
                 continue;
             setDay(d, date, after);
-            days.push({ date, n });
+            days.push({ date, ...c });
         }
-        const moves = days.reduce((n, x) => n + x.n, 0);
+        const starts = days.reduce((n, x) => n + x.n, 0), nSits = days.reduce((n, x) => n + x.sits.length, 0);
+        const moves = starts + nSits;
         st.rsDone = moves ? { league: st.coach, moves, days, undo } : null;
         st.moving = null;
         if (moves)
-            toast(`${moves} start${moves === 1 ? '' : 's'} set`, days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${x.n}`).join(' · '), ['Undo', 'data-rsundo']);
+            toast(`${applyWord(starts, nSits)} set`, days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${[x.n ? `+${x.n}` : '', ...x.sits.map((s) => `sit ${s}`)].filter(Boolean).join(', ')}`).join(' · '), ['Undo', 'data-rsundo']);
         else
-            toast('Nothing to change.', 'Everyone who plays already starts, every day left.');
+            toast('Nothing to change.', 'Your lineups already follow every recommendation, every day left.');
     }
     function findPlan(id) {
         const d = DATA[st.coach];
@@ -9690,8 +9810,10 @@ function voteCard(d, st) {
     const side = (s) => `
         <button type="button" class="vt-side vt-${s.k}${mine === s.k ? ' on' : mine ? ' off' : ''}" data-vote="${s.k}" aria-pressed="${mine === s.k}"
             aria-label="${esc(`Start ${s.full}. ${s.pos}, ${s.team}. Next: ${s.next}, ${games(s.gp)} left. Projected ${s.projSay}.`)}">
-          <span class="vt-nm">${mine === s.k ? CHECK : ''}${esc(s.full)}</span>
+          <span class="vt-nm">${esc(s.full)}</span>
           <span class="vt-ln"><b class="vt-proj">${esc(s.proj)}</b><span class="vt-meta">${esc(s.pos)} · ${esc(s.team)}</span></span>
+          ${''}
+          ${mine === s.k ? `<span class="vt-stamp" aria-hidden="true">${CHECK}<span>Start ${esc(s.full)}</span></span>` : ''}
         </button>`;
     const res = show ? `
         <div class="vt-res">
@@ -9708,7 +9830,7 @@ function voteCard(d, st) {
     if (st.pollEnd)
         return `
     <section class="vt" aria-labelledby="vt-h" data-poll="end">
-      <div class="sec-title"><h2 id="vt-h">Who would you start? <span class="slab panel news-tag">Sample poll</span></h2></div>
+      <div class="sec-title"><h2 id="vt-h">Who’s your starter? <span class="slab panel news-tag">Sample poll</span></h2></div>
       <div class="vt-box vt-end">
         <p class="vt-ask"><span class="vt-q">You’re all caught up.</span><span class="vt-sub">Got your own question?</span></p>
         <button type="button" class="btn pri vt-ask-b" data-pollask>Ask the league</button>
@@ -9722,7 +9844,7 @@ function voteCard(d, st) {
     </section>`;
     return `
     <section class="vt" aria-labelledby="vt-h" data-poll="${esc(p.id)}">
-      <div class="sec-title"><h2 id="vt-h">Who would you start? <span class="slab panel news-tag">Sample poll</span></h2></div>
+      <div class="sec-title"><h2 id="vt-h">Who’s your starter? <span class="slab panel news-tag">Sample poll</span></h2></div>
       <div class="vt-box">
         <p class="vt-ask"><span class="vt-who"><b>${esc(p.asker)} asks</b><span class="vt-count"><span aria-hidden="true">${i + 1} / ${n}</span><span class="sr-only">, poll ${i + 1} of ${n}:</span></span></span><span class="vt-q">${esc(p.q)}</span></p>
         <div class="vt-card" data-vtcard role="group" aria-label="${esc(`${p.q} ${A.full} or ${B.full}`)}">
@@ -9777,31 +9899,79 @@ function hotKeyFor(d, st, name) {
         .map((p) => p.steps.find((s) => s.kind === 'add')).filter((s) => !!s).map((s) => `${s.name}|${s.drop}`);
     return keys.find((k) => k.split('|').includes(name)) ?? null;
 }
+const APPLY_ALL = 'Apply all recommendations';
+function recoSits(d) {
+    const m = new Map();
+    for (const c of d.cats ?? [])
+        for (const s of c.play?.sit ?? []) {
+            const date = WEEK.find((x) => x >= TODAY && weekday(x) === s.day);
+            if (!date || !d.roster.some((x) => x.name === s.name))
+                continue;
+            if (!m.has(date))
+                m.set(date, new Set());
+            m.get(date).add(s.name);
+        }
+    return m;
+}
+const withSits = (b, out) => !out?.size ? b : { ...b, d: { ...b.d, roster: b.d.roster.map((x) => (out.has(x.name) ? { ...x, status: 'out' } : x)) } };
+function sitSeats(d, b, date, seats, out) {
+    const want = activeSeats(withSits(b, out), date, seats);
+    if (!out?.size)
+        return want;
+    const slots = slotsOf(d);
+    for (const n of out) {
+        const i = want.indexOf(n);
+        if (i < 0 || !isStartSlot(slots[i]))
+            continue;
+        const free = want.findIndex((x, k) => x === null && slots[k] === 'BN');
+        if (free >= 0) {
+            want[free] = n;
+            want[i] = null;
+            continue;
+        }
+        const j = want.findIndex((x, k) => slots[k] === 'BN' && !!x && !out.has(x) && fits(d.roster.find((y) => y.name === x), slots[i]));
+        if (j >= 0) {
+            want[i] = want[j];
+            want[j] = n;
+        }
+    }
+    return want;
+}
+function lineupChange(d, before, after, out) {
+    const slots = slotsOf(d);
+    const on = (seats) => new Set(seats.filter((n, i) => !!n && isStartSlot(slots[i])));
+    const was = on(before), now = on(after);
+    return { n: [...now].filter((x) => !was.has(x)).length, sits: [...(out ?? [])].filter((x) => was.has(x) && !now.has(x)) };
+}
+const applyWord = (starts, sits) => [starts ? `${starts} start${starts === 1 ? '' : 's'}` : '', sits ? `${sits} sit${sits === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ');
 function activePreview(d, st) {
     const slots = slotsOf(d);
     const on = (seats) => new Set(seats.filter((n, i) => !!n && isStartSlot(slots[i])));
     const ins = (a, b) => { const was = on(a); return [...on(b)].filter((n) => !was.has(n)).length; };
+    void ins;
     const sim = { ...st, tmrw: { ...st.tmrw } };
     const days = [];
+    const sits = recoSits(d);
     const cur = seatsOf(d, sim);
-    const want = activeSeats(boardOf(d, sim), TODAY, cur);
-    const nT = ins(cur, want);
-    if (nT) {
+    const want = sitSeats(d, boardOf(d, sim), TODAY, cur, sits.get(TODAY));
+    const cT = lineupChange(d, cur, want, sits.get(TODAY));
+    if (cT.n || cT.sits.length) {
         sim.seats = want;
-        days.push({ date: TODAY, n: nT });
+        days.push({ date: TODAY, ...cT });
     }
     for (const date of WEEK.filter((x) => x > TODAY)) {
         const before = daySeats(boardOf(d, sim), date);
-        const after = activeSeats(boardOf(d, sim), date, before);
-        const n = ins(before, after);
-        if (!n)
+        const after = sitSeats(d, boardOf(d, sim), date, before, sits.get(date));
+        const c = lineupChange(d, before, after, sits.get(date));
+        const n = c.n;
+        if (!n && !c.sits.length)
             continue;
         for (const k of Object.keys(sim.tmrw))
             if (k.startsWith(`${d.id}:${date}:`))
                 delete sim.tmrw[k];
         for (const t of placementsFor(boardOf(d, sim), date, after))
             sim.tmrw[`${d.id}:${date}:${t.name}`] = t;
-        days.push({ date, n });
+        days.push({ date, n, sits: c.sits });
     }
     return days;
 }
@@ -9809,11 +9979,11 @@ function activeTop(d, st) {
     if (!d.queue.some((x) => x.fa))
         return '';
     const days = activePreview(d, st);
-    const n = days.reduce((s, x) => s + x.n, 0);
-    const say = n
-        ? `${n} start${n === 1 ? '' : 's'} this week: ${days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${x.n}`).join(', ')}`
-        : 'everyone who plays already starts';
-    return `<button type="button" class="btn pri move hg-active" data-rsactive aria-label="${esc(`Start active players: ${say}.`)}">Start active players</button>`;
+    const n = days.reduce((s, x) => s + x.n, 0), k = days.reduce((s, x) => s + x.sits.length, 0);
+    const say = n || k
+        ? `${applyWord(n, k)} this week, no adds or drops: ${days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${applyWord(x.n, x.sits.length)}`).join(', ')}`
+        : 'your lineups already follow every recommendation';
+    return `<button type="button" class="btn pri move hg-active" data-rsactive aria-label="${esc(`${APPLY_ALL}: ${say}.`)}">${APPLY_ALL}</button>`;
 }
 function hotCards(d, st, next, movesLeft) {
     const cards = [];
@@ -9938,7 +10108,7 @@ function homeScreen(d, st) {
         const unread = unreadOf(d, st);
         const allN = list.length + heads.length;
         const allBtn = list.length
-            ? `<button type="button" class="hg-all" data-alerts aria-label="See all ${allN} ${NEWS_WORD.toLowerCase()} items${unread ? `, ${unread} unread` : ''}">See all ${allN} →</button>`
+            ? `<button type="button" class="hg-all" data-alerts aria-label="See all ${allN} ${NEWS_WORD.toLowerCase()} items${unread ? `, ${unread} unread` : ''}">See all ${allN} ${moreIco('right')}</button>`
             : '';
         const live = d.roster.filter((r) => LIVE[r.name]).map((r) => `
       <button type="button" class="hg-live" data-player="${esc(r.name)}" aria-label="Live: ${esc(r.name)}, ${esc(liveText(LIVE[r.name]))}. Open his card">
@@ -10219,7 +10389,7 @@ function weekChip(d, st) {
     }
     const txt = `${d.score.mine}–${d.score.theirs}–${d.score.ties}`;
     const said = `This week against ${d.opponent.name}: ${d.score.mine} categories won, ${d.score.theirs} lost, ${d.score.ties} tied. ${state}. ${st.rsCats ? 'Hide' : 'Show'} the categories`;
-    return `<button type="button" class="slab rs-wk rs-wk-btn ${tone}" data-rscats aria-expanded="${st.rsCats}" aria-label="${esc(said)}">${esc(txt)} <span aria-hidden="true">${st.rsCats ? '▴' : '▾'}</span></button>`;
+    return `<button type="button" class="slab rs-wk rs-wk-btn ${tone}" data-rscats aria-expanded="${st.rsCats}" aria-label="${esc(said)}">${esc(txt)} ${moreIco(st.rsCats ? 'up' : 'down')}</button>`;
 }
 function startersOnDay(d, st, x) {
     const slots = slotsOf(d);
@@ -10253,7 +10423,7 @@ function dayStrip(d, st) {
     </section>`;
 }
 const activeBtn = () => `<button type="button" class="btn pri move rs-active" data-rsactive>
-      <b>Start active players</b><span>for all days this week</span>
+      <b>${APPLY_ALL}</b><span>lineups for all days this week · no adds or drops</span>
     </button>`;
 const seasonOf = (d) => SEASON[d.id === 'pts' ? 'pts' : 'pop'];
 function shownWeek(d, st) {
@@ -10455,7 +10625,7 @@ function rosterScreen(d, st) {
 
     ${moving}
     <div class="sec-title rs-st"><h2>Starters</h2>${past ? '' : activeBtn()}</div>
-    ${!past && st.rsDone?.league === st.coach ? `<p class="rs-undo-all"><button type="button" class="btn link" data-rsundo>Undo Start active players</button></p>` : ''}
+    ${!past && st.rsDone?.league === st.coach ? `<p class="rs-undo-all"><button type="button" class="btn link" data-rsundo>Undo all recommendations</button></p>` : ''}
     <div class="rs-list${past ? ' past' : ''}">${starters.map(row).join('')}</div>
 
     ${bench.length ? `
@@ -10601,6 +10771,8 @@ function marketScreen(d, st) {
     return `
     ${header}
 
+    ${faPool(d) ? `<p class="ta-open-row"><button type="button" class="btn pri ta-open" data-topadds aria-haspopup="dialog">Top adds<span>today</span></button></p>` : ''}
+
     ${faPool(d) ? secTitle(FA_MAIN, '') : ''}
 
     ${''}
@@ -10615,9 +10787,10 @@ function marketScreen(d, st) {
             <span class="now">${esc(sim1.strip.now)}</span>
             ${sim1.strip.unit ? `<span class="micro">${esc(sim1.strip.unit)}</span>` : ''}
             ${sim1.strip.gain ? `<span class="slab">${esc(sim1.strip.gain)}</span>` : ''}
+            ${''}
+            ${infoBtn(st, 'fa-pick', 'Why this pick')}
           </div>
-          <p>${esc(sim1.strip.line)}</p>
-          <p class="fa-meta">${esc(sim1.meta)}</p>
+          ${tipHtml(st, 'fa-pick', `<p>${esc(sim1.strip.line)}</p><p>${esc(sim1.meta)}</p>`)}
         </div>
         ${pickCta ? `<div class="fa-sim-go">${pickCta}</div>` : ''}
       </div>` : ''}
@@ -10686,8 +10859,8 @@ function spSort(d, k) {
 }
 function recoChips(d) {
     const sp = d.specialist;
-    const needs = d.board === 'pace' ? sp.chips.filter((c) => c.tone === 'go').map((c) => c.k) : weakCats(faId(d));
-    return sp.chips.filter((c) => needs.includes(c.k) && spSort(d, c.k)).slice(0, 2);
+    const needs = d.board === 'pace' ? sp.chips.filter((c) => c.tone === 'go').map((c) => c.k) : [...weakCats(faId(d)), ...sp.chips.filter((c) => c.tone === 'swing').map((c) => c.k)];
+    return sp.chips.filter((c) => needs.includes(c.k) && spSort(d, c.k)).slice(0, 3);
 }
 const FA_COLS = {
     pts: [
@@ -10974,11 +11147,12 @@ function faList(d, st) {
         <td colspan="${cols.length}"><span class="sr-only">On a team in your league: not a free agent, so no numbers here.</span></td>
       </tr>`;
     const count = rows.length === pool.length ? `${pool.length} free agents` : `${rows.length} of ${pool.length}`;
+    const hiAt = st.faHi ? rows.findIndex((p) => p.name === st.faHi) : -1;
+    const shown = st.faAll || hiAt >= FA_FIRST ? rows : rows.slice(0, FA_FIRST);
     return `${needs}
     <div class="fa-flt">
       <div class="fa-pills">
         ${faSortPill(d, st)}
-        <button type="button" class="fa-search" data-psearch aria-label="Search players" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
         ${watch}
         <div class="fa-seg2" role="group" aria-label="Position">
           ${seg('data-fapos', '', !st.faPos, 'All', 'All positions')}${POSITIONS.map((x) => seg('data-fapos', x, st.faPos === x, x, x === 'G' ? 'G, guards: PG or SG' : x === 'F' ? 'F, forwards: SF or PF' : '')).join('')}
@@ -10989,7 +11163,8 @@ function faList(d, st) {
         </div>
       </div>
       <div class="fa-cnt">
-        <span class="fa-count" aria-live="polite"${rows.length || off.length ? ' data-falive' : ''}>${count}${off.length ? ` · ${off.length} on a team` : ''}</span>
+        ${FA_QBOX}
+        <span class="fa-count sr-only" aria-live="polite"${rows.length || off.length ? ' data-falive' : ''}>${count}${off.length ? ` · ${off.length} on a team` : ''}</span>
         ${faFiltered(st) ? '<button type="button" class="fa-clear" data-faclear aria-label="Clear the filters">Clear<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}
       </div>
     </div>
@@ -11002,14 +11177,70 @@ function faList(d, st) {
           ${id === 'pts' ? '<th scope="col" class="fa-tm">Team</th>' : ''}
           ${cols.map(head).join('')}
         </tr></thead>
-        <tbody>${rows.map(row).join('')}${off.map(offRow).join('')}</tbody>
+        <tbody>${shown.map(row).join('')}${off.map(offRow).join('')}</tbody>
       </table>
-    </div>` : `
+    </div>
+    ${rows.length > FA_FIRST ? moreBtn(st.faAll, 'data-faall', st.faAll ? 'Show fewer free agents' : `Show all ${rows.length} free agents`) : ''}` : `
     <div class="cp-band fa-none">
       <p aria-live="polite" data-falive>No free agent fits these filters.</p>
       <button type="button" class="btn link" data-faclear>Show everyone</button>
     </div>`}`;
 }
+const TA_CATS = [
+    { k: 'pts', h: 'PTS', said: 'Points' }, { k: 'reb', h: 'REB', said: 'Rebounds' }, { k: 'ast', h: 'AST', said: 'Assists' },
+    { k: 'stl', h: 'STL', said: 'Steals' }, { k: 'blk', h: 'BLK', said: 'Blocks' }, { k: 'tpm', h: '3PM', said: 'Threes' },
+    { k: 'fgp', h: 'FG%', said: 'Field goal percentage' }, { k: 'ftp', h: 'FT%', said: 'Free throw percentage' },
+    { k: 'to', h: 'TO', said: 'Turnovers, fewest first', low: true },
+];
+const TA_POS = ['PG', 'SG', 'SF', 'PF', 'C'];
+const TA_N = 3;
+const taToday = (p) => gamesLeft(p.team).some((g) => ymd(g.tip, ET) === TODAY);
+function topAddsHtml(d, st) {
+    const pool = (faPool(d) ?? []).filter(taToday);
+    const pts = d.board === 'pace';
+    const fits = (p, pos) => p.elig.some((e) => (POS_GROUP[pos] ?? [pos]).includes(e));
+    const val = (p, k) => (k === 'fpts' ? (p.fpts ?? fptsOf(p)) : Number(p[k]));
+    const shownVal = (p, k) => (k === 'fpts' ? (p.fpts ?? fptsOf(p)).toFixed(1) : faCell(p, k));
+    const rowOf = (p, k, h) => `
+        <li><button type="button" class="ta-row" data-taopen="${esc(p.name)}" aria-label="${esc(`${p.name}, ${p.team}, ${p.elig.join(' ')}: ${shownVal(p, k).replace(/<[^>]+>/g, '')} ${h}. Open his card`)}">
+          <span class="ta-nm"><b>${esc(p.name)}</b><span>${esc(p.team)} · ${esc(p.elig.join('/'))}</span></span>
+          <span class="ta-v">${shownVal(p, k)}<i>${esc(h)}</i></span>
+        </button></li>`;
+    const block = (title, list, k, h, said) => `
+      <section class="ta-sec" aria-label="${esc(said)}">
+        <h3 class="ta-h">${esc(title)}</h3>
+        ${list.length ? `<ol class="ta-list">${list.map((p) => rowOf(p, k, h)).join('')}</ol>` : '<p class="ta-none">No free agent here plays today.</p>'}
+      </section>`;
+    let body;
+    if (pts) {
+        body = TA_POS.map((pos) => {
+            const list = pool.filter((p) => fits(p, pos)).sort((a, b) => val(b, 'fpts') - val(a, 'fpts')).slice(0, TA_N);
+            return block(pos, list, 'fpts', 'FPTS/G', `${pos}: best adds by fantasy points a game`);
+        }).join('');
+    }
+    else {
+        const inPos = st.taPos ? pool.filter((p) => fits(p, st.taPos)) : pool;
+        const seg = (val, label, said) => `<button type="button" class="fa-seg2-b${(st.taPos ?? '') === val ? ' on' : ''}" data-tapos="${val}" aria-pressed="${(st.taPos ?? '') === val}"${said ? ` aria-label="${esc(said)}"` : ''}>${label}</button>`;
+        body = `
+      <div class="fa-seg2 ta-pos" role="group" aria-label="Position">
+        ${seg('', 'All', 'All positions')}${POSITIONS.map((x) => seg(x, x, x === 'G' ? 'G, guards: PG or SG' : x === 'F' ? 'F, forwards: SF or PF' : '')).join('')}
+      </div>
+      ${TA_CATS.map((c) => {
+            const list = inPos.filter((p) => Number.isFinite(val(p, c.k))).sort((a, b) => (c.low ? val(a, c.k) - val(b, c.k) : val(b, c.k) - val(a, c.k))).slice(0, TA_N);
+            return block(c.h, list, c.k, c.h, `${c.said}: best adds`);
+        }).join('')}`;
+    }
+    return `
+    <div class="ta">
+      <h3>Top adds today</h3>
+      <p class="ta-sub">${pts ? 'The best free agents at each position, by fantasy points a game.' : 'The best free agents in each category.'} Only players who play today. <span class="slab panel">Sample</span></p>
+      ${body}
+    </div>`;
+}
+const FA_FIRST = 25;
+const FA_QBOX = `<button type="button" class="fa-qbox" data-psearch aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search a player by name</span></button>`;
+const moreIco = (dir) => `<svg class="more-ico more-${dir}" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="M9.5 9.5l4.5 4 4.5-4M9.5 14.5l4.5 4 4.5-4"/></svg>`;
+const moreBtn = (open, attr, said) => `<p class="more-row"><button type="button" class="more-btn" ${attr} aria-expanded="${open}" aria-label="${esc(said)}">${moreIco(open ? 'up' : 'down')}</button></p>`;
 const RECOS = new Map();
 function planKey(d, st) {
     const on = (o) => Object.keys(o).filter((k) => o[k]).sort();
@@ -11135,8 +11366,16 @@ function swapHtml(d, st, v) {
     const oursName = homePlans(d, st).flatMap((x) => x.steps).find((s) => s.kind === 'add' && s.drop === v.name)?.name;
     const ours = oursName ? pool.find((p) => p.name === oursName) : undefined;
     const kept = faRows(d, { ...st, faPos: v.pos, faMin: v.min, faDay: null, faWatch: false, faFits: false, faSort: null, faRev: false });
-    const rows = ours ? [ours, ...kept.filter((p) => p !== ours)] : kept;
+    const q = (v.q ?? '').trim().toLowerCase();
+    const hit = (p) => !q || p.name.toLowerCase().includes(q) || p.full.toLowerCase().includes(q);
+    const sorted = v.sort ? sortFreeAgents(kept, v.sort, id, !!v.rev) : kept;
+    const rows = (ours && !v.sort ? [ours, ...sorted.filter((p) => p !== ours)] : sorted).filter(hit);
     const cols = FA_COLS[id];
+    const head = (c) => {
+        const on = v.sort === c.k;
+        const desc = faDesc(c.k, on && !!v.rev);
+        return `<th scope="col" class="fa-n${on ? ' on' : ''}"${on ? ` aria-sort="${desc ? 'descending' : 'ascending'}"` : ''}><button type="button" class="fa-th sw-th" data-swapsort="${c.k}" aria-label="${esc(`Sort by ${c.said.toLowerCase()}${on ? `, sorted ${desc ? 'high to low' : 'low to high'}` : ''}`)}">${esc(c.h)}<i aria-hidden="true"${on ? '' : ' class="fa-srt"'}>${on ? (desc ? '▼' : '▲') : '↕\uFE0E'}</i></button></th>`;
+    };
     const seg = (attr, val, on, label, said = '') => `<button type="button" class="fa-seg2-b${on ? ' on' : ''}" ${attr}="${val}" aria-pressed="${on}"${said ? ` aria-label="${esc(said)}"` : ''}>${label}</button>`;
     const posSaid = (x) => (x === 'G' ? 'G, guards: PG or SG' : x === 'F' ? 'F, forwards: SF or PF' : '');
     const count = rows.length === pool.length ? `${pool.length} free agents` : `${rows.length} of ${pool.length} free agents`;
@@ -11163,7 +11402,10 @@ function swapHtml(d, st, v) {
           ${seg('data-swapmin', '0', !v.min, 'Any', 'Any number of games')}${[2, 3, 4].map((n) => seg('data-swapmin', String(n), v.min === n, n < 4 ? `${n}+` : String(n), n < 4 ? `${n} or more games` : `${n} games`)).join('')}
         </div>
       </div>
-      <div class="fa-cnt"><span class="fa-count" aria-live="polite" data-swaplive>${count}</span></div>
+      <div class="fa-cnt sw-cnt">
+        <label class="sw-q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="sr-only">Search free agents by name</span><input type="search" data-swapq placeholder="Player name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="${esc(v.q ?? '')}"></label>
+        <span class="fa-count" aria-live="polite" data-swaplive>${count}</span>
+      </div>
       ${rows.length ? `
       <div class="fa-wrap" role="region" aria-label="${esc(`Free agents who can replace ${v.name}`)}" tabindex="0">
         <table class="fa-tbl fa-${id}">
@@ -11171,13 +11413,13 @@ function swapHtml(d, st, v) {
             <th scope="col" class="fa-pl">Player</th>
             <th scope="col" class="fa-pos">Pos</th>
             ${id === 'pts' ? '<th scope="col" class="fa-tm">Team</th>' : ''}
-            ${cols.map((c) => `<th scope="col" class="fa-n"><abbr title="${esc(c.said)}">${esc(c.h)}</abbr></th>`).join('')}
+            ${cols.map(head).join('')}
           </tr></thead>
           <tbody>${rows.map(row).join('')}</tbody>
         </table>
       </div>` : `
       <div class="cp-band fa-none">
-        <p>No free agent fits these filters.</p>
+        <p>${q ? 'No free agent by that name here.' : 'No free agent fits these filters.'}</p>
         <button type="button" class="btn link" data-swappos="" data-swapmin="0">Show everyone</button>
       </div>`}`;
 }
@@ -11356,7 +11598,7 @@ function weekScreen(d, st) {
             })}
       <div class="cp-band wk-saved-box">
       <button type="button" class="wk-saved" data-savedtoggle aria-expanded="${st.savedOpen}">
-        <span>Saved moves (${savedIds.length + planned.n})</span><span>${st.savedOpen ? '−' : '+'}</span>
+        <span>Saved moves (${savedIds.length + planned.n})</span>${moreIco(st.savedOpen ? 'up' : 'down')}
       </button>
       ${st.savedOpen ? `
         <div class="wk-saved-b">
@@ -11430,8 +11672,52 @@ function coachScreen(d, st) {
                 line: esc(planLine(d, next.p)), actions: planActs(d, st, next.p),
             }) : '');
     };
+    const pr = d.board === 'pace' ? null : project(d, st);
+    const inPlay = (d.cats ?? []).filter((c) => c.play);
+    const week = d.board === 'pace' && d.pace ? `
+    <section class="as-week" aria-label="This week">
+      <p class="micro">This week</p>
+      <p class="as-week-l"><b>${esc(d.pace.mine)} – ${esc(d.pace.theirs)}</b><span>Proj. ${esc(d.pace.projMine)} – ${esc(d.pace.projTheirs)} (${esc(d.pace.proj)})</span></p>
+    </section>` : pr ? `
+    <section class="as-week" aria-label="This week">
+      <p class="micro">This week</p>
+      <p class="as-week-l"><b>${d.score.mine}–${d.score.theirs}–${d.score.ties}</b><span>Proj. ${esc(pr.record)}</span></p>
+      ${inPlay.length ? `<div class="as-chips" role="group" aria-label="Categories in play: ask about one">${inPlay.map((c) => `<button type="button" class="as-chip ${c.state}" data-ask="${esc(`Can I still win ${c.k}?`)}" aria-label="${esc(`${catName(c.k)}, ${c.mine} against ${c.theirs}: can I still win it?`)}"><b>${esc(c.k)}</b><span>${esc(c.gap)}</span></button>`).join('')}</div>` : ''}
+    </section>` : '';
+    const askedAll = new Set(asked);
+    const quick = `
+    <div class="as-prompts" role="group" aria-label="Quick questions">
+      ${prompts.map((p) => `<button type="button" class="slab panel${askedAll.has(p) ? ' asked' : ''}" data-ask="${esc(p)}"${askedAll.has(p) ? ' aria-describedby="as-asked-h"' : ''}>${esc(p)}</button>`).join('')}
+      <span class="sr-only" id="as-asked-h">Asked: shows its answer</span>
+    </div>`;
+    void open;
+    const p0 = firstPlan(d, st, next);
+    const moveActs = next.kind === 'plan' ? planActs(d, st, next.p)
+        : next.kind === 'hot' && q && !st.ran[q.id] ? `
+          <button type="button" class="btn pri move" data-run="${esc(q.id)}" data-label="${esc(q.title)}" data-meta="${moveMeta(q.cost, q.impact)}" data-team="${esc(q.team || '')}">Run it</button>
+          ${saveBtn(st, q.id)}` : '';
+    const aboutMove = (ask) => !!p0 && !!moveActs && ask !== 'Who should I start tonight?'
+        && (!/^Can I still win /.test(ask) || !!(d.cats ?? []).find((c) => `Can I still win ${c.k}?` === ask)?.play?.move);
+    const card = (ask, parts) => {
+        const chips = askChips(d, st, ask);
+        return `
+        <div class="msg coach ans as-card" tabindex="-1" data-q="${esc(ask)}">
+          <figure class="pt-clipboard cp-clipboard as-clip">
+            <div class="pt-clipboard__board">${CLIP_HTML}
+              <div class="pt-clipboard__sheet">
+                <p class="as-verdict">${esc(parts[0] ?? '')}</p>
+                ${chips.length ? `<p class="as-stats">${chips.map((c) => `<span class="slab panel">${esc(c)}</span>`).join('')}</p>` : ''}
+                ${parts.length > 1 ? `<ul class="as-pts">${parts.slice(1).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+                ${aboutMove(ask) ? `<div class="rs as-acts">${moveActs}</div>` : ''}
+              </div>
+            </div>
+          </figure>
+        </div>`;
+    };
     return `
     ${head('Reads your roster, matchup and the wire', 'Assistant', '', false)}
+    ${week}
+    ${quick}
 
     <div class="chat">
       ${idle}
@@ -11459,16 +11745,34 @@ function coachScreen(d, st) {
         const r = m.typed ? (m.a === undefined ? null : [m.a]) : askAnswer(d, st, m.q);
         return `
         <div class="msg me"><div class="bub">${esc(m.q)}</div></div>
-        ${r ? r.map((p, i) => `<div class="msg coach${i === 0 && !m.typed ? ' ans" tabindex="-1' : ''}${m.typed ? ' typed' : ''}"><div class="bub">${esc(p)}</div></div>`).join('')
+        ${r && !m.typed ? card(m.q, r) : r ? r.map((p, i) => `<div class="msg coach${i === 0 && !m.typed ? ' ans" tabindex="-1' : ''}${m.typed ? ' typed' : ''}"><div class="bub">${esc(p)}</div></div>`).join('')
             : '<div class="msg coach typed"><div class="bub" aria-label="The coach is answering">…</div></div>'}`;
     }).join('')}
-      ${!asked.length || linkInChat ? '' : hotLink}
-    </div>` : ''}
-
-    ${open.length ? `
-    <div class="as-prompts">
-      ${open.map((p) => `<button type="button" class="slab panel" data-ask="${esc(p)}">${esc(p)}</button>`).join('')}
+      ${!asked.length || linkInChat || moveActs ? '' : hotLink}
     </div>` : ''}`;
+}
+function askChips(d, st, ask) {
+    const cat = /^Can I still win (.+)\?$/.exec(ask)?.[1];
+    if (cat) {
+        const c = d.cats?.find((x) => x.k === cat);
+        return c ? [`${c.k} ${c.mine} vs ${c.theirs}`, c.gap === 'even' ? 'Level' : `Gap ${c.gap}`] : [];
+    }
+    if (ask === 'How does the week finish?') {
+        const g = d.week.gpTheirsAll == null ? [] : [`Games ${rosterGp(d, st)} vs ${d.week.gpTheirsAll}`];
+        if (d.board === 'pace' && d.pace)
+            return [`Now ${d.pace.margin}`, `Proj. ${d.pace.proj}`, ...g];
+        return [`Now ${d.score.mine}–${d.score.theirs}–${d.score.ties}`, `Proj. ${project(d, st).record}`, ...g];
+    }
+    if (ask === 'Who should I start tonight?') {
+        const later = d.roster.filter((r) => playsLaterToday(r.team));
+        return later.length ? [`${later.length} play tonight`] : [];
+    }
+    if (ask === 'What does that move cost me?') {
+        const { next } = nextMove(d, st);
+        const add = firstPlan(d, st, next)?.steps.find((s) => s.kind === 'add');
+        return add ? [`Add ${add.name}`, `Drop ${add.drop}`] : [];
+    }
+    return [];
 }
 function askAnswer(d, st, ask) {
     const pace = d.board === 'pace' ? d.pace : undefined;
