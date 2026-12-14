@@ -4387,6 +4387,31 @@ html:root .cp-app.cp-app.cp-app .vt-btn { white-space: nowrap; padding: 0 12px; 
 html:root .cp-app.cp-app.cp-app :is(.rs-top, .as-week, .hg-live) { padding: 16px; }
 html:root .cp-app.cp-app.cp-app .cp-screen > :is(.fa-sim.fa-one, .more-row, .as-prompts, .chat) { margin-block: 0; }
 html:root .cp-app.cp-app.cp-app .cp-screen > :is(.ta-open-row, .as-week) { margin-block: 0; }
+html:root .cp-app.cp-app.cp-app .btn.pri.ta-open { background: var(--pt-slab); color: var(--pt-on-slab); box-shadow: none; }
+html:root .cp-app.cp-app.cp-app .btn.pri.ta-open:hover { background: var(--pt-slab); filter: brightness(1.08); }
+html:root .cp-app.cp-app.cp-app .slab.panel:is(.nh-tag, .news-tag, .rs-sample, .pn-tag, .ps-sample, .al-sample) { display: none; }
+html:root .cp-app.cp-app.cp-app .cp-info { width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--pt-move); font: inherit; }
+html:root .cp-app.cp-app.cp-app .cp-info[aria-expanded="true"] { background: transparent; color: var(--pt-move); }
+html:root .cp-app.cp-app.cp-app .cp-info .more-ico { width: 28px; height: 28px; color: inherit; }
+html:root .cp-app .rh { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: 8px; }
+html:root .cp-app .rh-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+html:root .cp-app .rh-arr {
+  display: grid; place-items: center; width: 56px; height: 56px; padding: 0;
+  border: 2px solid var(--pt-text); border-radius: 50%; background: none; color: var(--pt-text); cursor: pointer;
+}
+html:root .cp-app .rh-arr:disabled { opacity: .3; cursor: default; }
+html:root .cp-app.cp-app.cp-app .rh .rs-wk { font: 400 44px/1 var(--type-head, Anton), Anton, sans-serif; padding: 8px 18px; letter-spacing: .02em; white-space: nowrap; }
+html:root .cp-app.cp-app.cp-app .rh .rs-wk .more-ico { width: 24px; height: 24px; }
+html:root .cp-app .rh-wk { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--pt-text); font: 700 16px/20px var(--type-text); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+html:root .cp-app .rh-wk span { font-weight: 400; color: var(--pt-dim, currentColor); }
+html:root .cp-app .pk-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+html:root .cp-app .pk-day { display: inline-flex; align-items: stretch; border: 2px solid var(--pt-text); background: var(--pt-panel); }
+html:root .cp-app .pk-arr { display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--pt-text); cursor: pointer; }
+html:root .cp-app .pk-arr:disabled { opacity: .3; cursor: default; }
+html:root .cp-app .pk-lbl { min-height: 44px; padding: 0 10px; border: 0; border-inline: 1px solid var(--pt-line); background: none; color: var(--pt-text); font: 600 15px/20px var(--type-text); white-space: nowrap; cursor: pointer; }
+html:root .cp-app .pk-rng { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 14px; border: 2px solid var(--pt-text); background: var(--pt-panel); color: var(--pt-text); font: 600 15px/20px var(--type-text); white-space: nowrap; cursor: pointer; }
+html:root .cp-app .pk-t { margin: 0; }
+html:root .cp-app :is(.pk-lbl, .pk-rng, .pk-arr, .rh-arr, .rh-wk):focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -5991,6 +6016,7 @@ function initialState(opts) {
         pushed: false,
         idled: false,
         rsCats: false,
+        rsRange: 'tdt',
         tip: null,
         weekView: 'total',
         savedOpen: false,
@@ -6654,6 +6680,29 @@ function mount(root, opts = {}) {
             sayWeek();
             return;
         }
+        if (t.closest('[data-fadaypick]')) {
+            openSheet(faDayList(DATA[st.coach], st), 'weeks');
+            $('.cp-sheet-b').querySelector('[aria-current]')?.focus({ preventScroll: true });
+            return;
+        }
+        if (t.closest('[data-daypick]')) {
+            openSheet(dayList(DATA[st.coach], st), 'weeks');
+            $('.cp-sheet-b').querySelector('[aria-current]')?.focus({ preventScroll: true });
+            return;
+        }
+        if (t.closest('[data-rngpick]')) {
+            openSheet(rangeList(st), 'weeks');
+            $('.cp-sheet-b').querySelector('[aria-current]')?.focus({ preventScroll: true });
+            return;
+        }
+        const rg = t.closest('[data-rng]');
+        if (rg) {
+            st.rsRange = rg.dataset.rng;
+            closeSheet();
+            render(true);
+            root.querySelector('.cp-screen.on [data-rngpick]')?.focus({ preventScroll: true });
+            return;
+        }
         const rd = t.closest('[data-rsday]');
         if (rd) {
             const x = rd.dataset.rsday;
@@ -6661,7 +6710,14 @@ function mount(root, opts = {}) {
                 return;
             st.rsDay = x === TODAY ? null : x;
             st.moving = null;
+            const inSheet = !!rd.closest('.cp-sheet');
+            if (inSheet)
+                closeSheet();
             render(true);
+            if (inSheet) {
+                root.querySelector('.cp-screen.on [data-daypick]')?.focus({ preventScroll: true });
+                return;
+            }
             root.querySelector(`.cp-screen.on .rs-day[data-rsday="${x}"]`)?.focus({ preventScroll: true });
             return;
         }
@@ -6820,6 +6876,15 @@ function mount(root, opts = {}) {
         const fd = t.closest('[data-faday]');
         if (fd) {
             const x = fd.dataset.faday || null, prev = st.faDay;
+            if (fd.hasAttribute('data-faset')) {
+                st.faDay = x;
+                st.faHi = null;
+                closeSheet();
+                render(true);
+                root.querySelector('.cp-screen.on [data-fadaypick]')?.focus({ preventScroll: true });
+                faSay();
+                return;
+            }
             st.faDay = x && x !== st.faDay ? x : null;
             st.faHi = null;
             faRedraw(`.rs-day[data-faday="${x ?? prev}"]`, '.fa-days .rs-day');
@@ -7455,7 +7520,7 @@ function mount(root, opts = {}) {
     document.addEventListener('keydown', onKey, { signal: ac.signal });
     let opener = null;
     let refocus = null;
-    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick', 'data-topadds', 'data-faall', 'data-ask'];
+    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick', 'data-topadds', 'data-faall', 'data-ask', 'data-daypick', 'data-rngpick', 'data-fadaypick'];
     const twinOf = (el) => {
         const a = TWIN_ATTRS.find((n) => el.hasAttribute(n));
         return a ? `[${a}="${CSS.escape(el.getAttribute(a) || '')}"]` : '';
@@ -9221,21 +9286,21 @@ function statBaseline(name, stat, state) {
     return SAMPLE_LAST30[name]?.[stat];
 }
 const STAT_LABEL = { pts: 'PTS', reb: 'REB', ast: 'AST', tpm: '3PM', stl: 'STL', blk: 'BLK' };
-function fullStats(name, l, state, cat9 = false) {
+function fullStats(name, l, state, cat9 = false, opt = {}) {
     const counting = (k) => {
         const v = l[k];
         const b = state ? statBaseline(name, k, state) : undefined;
         const dir = !state || b === undefined || Math.abs(v - b) <= 0.5 ? '' : v > b ? 'up' : 'down';
-        return `<span class="rs-st${dir ? ` ${dir}` : ''}">${state ? v : v.toFixed(1)} ${STAT_LABEL[k]}${dir ? `<i class="rs-mk" aria-hidden="true"></i><span class="sr-only"> (${dir === 'up' ? 'above' : 'below'} his average)</span>` : ''}</span>`;
+        return `<span class="rs-st${dir ? ` ${dir}` : ''}">${state ? v : opt.total ? Math.round(v) : v.toFixed(1)} ${STAT_LABEL[k]}${dir ? `<i class="rs-mk" aria-hidden="true"></i><span class="sr-only"> (${dir === 'up' ? 'above' : 'below'} his average)</span>` : ''}</span>`;
     };
     const plain = (t) => `<span class="rs-st">${esc(t)}</span>`;
     const g = state ? GAME_SHOOT[name] : undefined;
-    const sh = SAMPLE_SHOOT[name];
+    const sh = opt.sh ?? SAMPLE_SHOOT[name];
     const items = !cat9 ? STAT_ORDER.map(counting) : [
         state ? (g ? plain(`${g.fgm}/${g.fga} FG`) : '') : sh ? plain(`${pct3(sh.fgp)} FG%`) : '',
         state ? (g ? plain(`${g.ftm}/${g.fta} FT`) : '') : sh ? plain(`${pct3(sh.ftp)} FT%`) : '',
         ...['tpm', 'pts', 'reb', 'ast', 'stl', 'blk'].map(counting),
-        state ? (g ? plain(`${g.to} TO`) : '') : sh ? plain(`${sh.to.toFixed(1)} TO`) : '',
+        state ? (g ? plain(`${g.to} TO`) : '') : sh ? plain(`${opt.total ? Math.round(sh.to) : sh.to.toFixed(1)} TO`) : '',
     ].filter(Boolean);
     return `<span class="rs-tk"><span class="rs-tk-in">${items.join('<i class="rs-sl" aria-hidden="true">, </i>')}</span></span>`;
 }
@@ -10502,7 +10567,7 @@ function dayStrip(d, st) {
     const n = startersOn(date);
     const saved = date > TODAY && Object.keys(st.tmrw).some((key) => key.startsWith(`${d.id}:${date}:`));
     const word = `${dayLabel(date)}${isToday ? ' · today' : past ? ' · view only' : ''}`;
-    const plays = n ? `${n} play${past ? 'ed' : n === 1 ? 's' : ''} ${isToday ? 'today' : weekday(date)}` : `Nobody plays ${weekday(date)}`;
+    const plays = n ? `${n} game${n === 1 ? '' : 's'} ${isToday ? 'today' : weekday(date)}` : `No games ${weekday(date)}`;
     return `
     <section class="rs-days" aria-label="Lineup by day">
       <div class="rs-days-list" role="group" aria-label="Days of week ${SAMPLE_WEEK.n}">${WEEK.map(cell).join('')}</div>
@@ -10652,15 +10717,16 @@ function rosterScreen(d, st) {
         const live = isToday && r ? LIVE[r.name] : undefined;
         const fin = isToday && r && !live ? FINAL[r.name] : undefined;
         const avg = r ? SAMPLE_LAST30[r.name] : undefined;
-        const sample = '<span class="slab panel nh-tag rs-sample">Sample</span>';
+        const rng = st.rsRange !== 'tdt' && r && !fa ? rangeLine(r, st.rsRange, date) : null;
         const statLine = !r ? '' : fa ? 'Added in your pathway'
-            : live ? `<span class="rs-stl live"><i class="rs-dot" aria-hidden="true"></i><span class="sr-only">Live, </span>${esc(live.q)}<i class="rs-sl" aria-hidden="true"> · </i>${fullStats(r.name, live, 'live', d.board !== 'pace')}</span>`
-                : fin ? `<span class="rs-stl">${fullStats(r.name, fin, 'final', d.board !== 'pace')}</span>`
-                    : avg ? `<span class="rs-stl">${fullStats(r.name, avg, undefined, d.board !== 'pace')}</span>`
-                        : esc(r.line);
+            : rng ? (rng.none ? `<span class="rs-stl">${esc(rng.none)}</span>` : `<span class="rs-stl">${fullStats(r.name, rng.l, undefined, d.board !== 'pace', { total: rng.total, sh: rng.sh })}</span>`)
+                : live ? `<span class="rs-stl live"><i class="rs-dot" aria-hidden="true"></i><span class="sr-only">Live, </span>${esc(live.q)}<i class="rs-sl" aria-hidden="true"> · </i>${fullStats(r.name, live, 'live', d.board !== 'pace')}</span>`
+                    : fin ? `<span class="rs-stl">${fullStats(r.name, fin, 'final', d.board !== 'pace')}</span>`
+                        : avg ? `<span class="rs-stl">${fullStats(r.name, avg, undefined, d.board !== 'pace')}</span>`
+                            : esc(r.line);
         const main = r
             ? `<span class="rs-nm">
-          <b><span class="rs-nmt">${esc(r.name)}</span> ${elig}${live || fin ? ` ${sample}` : ''}</b>
+          <b><span class="rs-nmt">${esc(r.name)}</span> ${elig}</b>
           <span class="rs-line">${statLine}</span>
         </span>
         <span class="hg-today">${isToday ? todayChip(r.team, st.tz, swap, r.name) : dayChip(r.team, date)}</span>
@@ -10687,7 +10753,7 @@ function rosterScreen(d, st) {
     const starters = idx(isStartSlot), bench = idx((s) => s === 'BN');
     const today = (ix) => {
         const n = ix.filter((i) => playsOnDay(byName(seats[i])?.team, date)).length;
-        return n ? `${n} play${past ? 'ed' : n === 1 ? 's' : ''} ${isToday ? 'today' : day}` : '';
+        return n ? `${n} game${n === 1 ? '' : 's'} ${isToday ? 'today' : day}` : '';
     };
     const moving = st.moving && from >= 0 ? `
     <div class="rs-moving" role="status">
@@ -10701,13 +10767,13 @@ function rosterScreen(d, st) {
       ${st.rsCats ? `<p class="rs-opp-n"><span class="micro">vs</span>${esc(d.opponent.name)}</p><div class="rs-cats">${catCells(pr)}</div>` : ''}
     </section>` : '';
     return `
-    ${headQuiet(`${esc(d.league.platform)} · ${esc(d.league.name)}`, 'Roster', weekChip(d, st))}
+    ${headQuiet(`${esc(d.league.platform)} · ${esc(d.league.name)}`, 'Roster')}
 
-    ${weekNav(d, st)}
+    ${rosterHero(d, st)}
 
     ${pace ? '' : rosterTop}
 
-    ${dayStrip(d, st)}
+    ${dayCtl(d, st)}
 
     ${pace ? rosterTop : ''}
 
@@ -10766,7 +10832,7 @@ const STAR_SM = STAR.replace('width="22" height="22"', 'width="16" height="16" c
 const starBtn = (on, name) => `
   <button type="button" class="cp-star${on ? ' on' : ''}" data-star="${esc(name)}" aria-pressed="${on}"
           aria-label="${on ? 'Remove' : 'Add'} ${esc(name)} ${on ? 'from' : 'to'} your watchlist" title="${on ? 'On your watchlist: you get his alerts. Tap to stop them.' : 'Add him to your watchlist to get an alert when his status changes.'}">${STAR}</button>`;
-const infoBtn = (st, id, label) => `<button type="button" class="cp-info" data-info="${id}" aria-expanded="${st.tip === id}" aria-controls="tip-${id}" aria-label="${esc(label)}" title="${esc(label)}">i</button>`;
+const infoBtn = (st, id, label) => `<button type="button" class="cp-info" data-info="${id}" aria-expanded="${st.tip === id}" aria-controls="tip-${id}" aria-label="${esc(label)}" title="${esc(label)}">${moreIco(st.tip === id ? 'up' : 'down')}</button>`;
 const tipBox = (st, id, text) => st.tip === id ? `<p class="cp-tip" id="tip-${id}" role="note">${esc(text)}</p>` : '';
 const tipHtml = (st, id, html) => st.tip === id ? `<div class="cp-tip" id="tip-${id}" role="note">${html}</div>` : '';
 const segBtn = (attr, on, icon, label, badge = '') => `
@@ -10783,7 +10849,7 @@ function marketScreen(d, st) {
     const liveTip = tr ? tipHtml(st, 'watch', `<p><b>Watching your league around the clock.</b> Last check ${esc(ago(tr.checked, SAMPLE_NOW, st.tz))}.</p><p>You get an alert when a player on your Watchlist is dropped, put on waivers or claimed, and when a free agent who fits one of your needs${catsOfLeague(d).length ? ', a position or a category,' : ''} becomes available. Tap a player’s star to add him to your Watchlist; tap it again to stop his alerts.</p>${tr.alert ? '<div class="rs"><button type="button" class="btn sec" data-pushdemo>See what an alert looks like</button></div>' : ''}`) : '';
     const header = (FA_LEAGUE_LINE
         ? headQuiet(`${esc(d.league.platform)}${faPool(d) ? ` · Instant moves${live}` : ' waivers'} · ${movesLeftWord(nextMove(d, st).left)}`, 'Free agents', faLegend(d))
-        : headQuiet(tr ? `<span class="fa-watching">Watching your league</span>${live}` : '', 'Free agents')) + liveTip;
+        : headQuiet(tr ? `<span class="sr-only">Watching your league</span>${live}` : '', 'Free agents')) + liveTip;
     const sp = d.specialist;
     const recos = recoChips(d);
     const sorting = !!faPool(d);
@@ -10863,7 +10929,7 @@ function marketScreen(d, st) {
     ${''}
     <section class="fa-sim fa-one fa-v9" aria-label="${esc(sorting ? RECO_WORD : d.board === 'pace' ? 'What to shop for' : RECO_WORD)}">
       <div class="fa-one-in">
-        ${sorting ? `<p class="micro fa-one-k" id="fa-reco-k">${RECO_WORD}</p>` : d.board === 'pace' ? '' : `<p class="micro fa-one-k">${RECO_WORD}</p>`}
+        ${sorting ? `<p class="sr-only" id="fa-reco-k">${RECO_WORD}</p>` : ''}
         <div class="fa-cats${sorting ? ' fa-reco' : ''}" role="group" ${sorting ? 'aria-labelledby="fa-reco-k"' : `aria-label="${d.board === 'pace' ? 'What to shop for' : `${RECO_WORD}: pick one to shop for`}"`}>
           ${(sorting ? recos : sp.chips).map((c) => {
         const on = pressed(c.k);
@@ -10873,10 +10939,6 @@ function marketScreen(d, st) {
             <b>${esc(c.k)}</b><span>${esc(c.need)}</span>
           </button>`;
     }).join('')}
-        </div>
-        <div class="fa-need">
-          <p>${esc(verdict)} ${shown.length ? infoBtn(st, 'fa-key', 'Why this category, and how to read the list') : ''}</p>
-          ${!shown.length ? '' : keyTip}
         </div>
       </div>
       ${pick ? lowerThird({
@@ -10888,7 +10950,7 @@ function marketScreen(d, st) {
     }) : ''}
     </section>
 
-    ${faPool(d) ? faDays(d, st) + faList(d, st) : shown.length ? `
+    ${faPool(d) ? faDayCtl(d, st) + faList(d, st) : shown.length ? `
     <div class="fa-list">
       ${shown.map((r) => {
         const { o } = r;
@@ -11114,6 +11176,134 @@ function faDays(d, st) {
       ${day ? `<p class="rs-days-t"><b>${esc(dayLabel(day))}${day === TODAY ? ' · today' : ''} · ${openOnDay(d, st, day)} open</b><span>${plays} free agent${plays === 1 ? '' : 's'} play${plays === 1 ? 's' : ''}</span></p>
       <p class="rs-days-u"><button type="button" class="btn link" data-faday="">All days</button></p>` : ''}
     </section>`;
+}
+const CHEV = (k, s = 28) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${k < 0 ? 'M14.5 6 8.5 12l6 6' : 'M9.5 6l6 6-6 6'}"/></svg>`;
+const TICK = '<svg class="wn-li-ok" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const CARET = '<svg class="pk-caret" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+function rosterHero(d, st) {
+    const n = shownWeek(d, st);
+    const { first, last } = weekRange(d.id === 'pts' ? 'pts' : 'pop');
+    const state = n === SAMPLE_WEEK.n ? 'This week' : n < SAMPLE_WEEK.n ? 'Final' : 'Upcoming';
+    const arrow = (k) => {
+        const to = n + k, off = to < first || to > last;
+        return `<button type="button" class="rh-arr" data-wknav="${k}" aria-label="${k < 0 ? 'Previous' : 'Next'} week${off ? '' : `, Week ${to}`}"${off ? ' disabled' : ''}>${CHEV(k, 32)}</button>`;
+    };
+    return `
+    <nav class="rh" aria-label="This week's score and weeks">
+      ${arrow(-1)}
+      <div class="rh-mid">
+        ${weekChip(d, st)}
+        <button type="button" class="rh-wk" data-wkpick aria-haspopup="dialog" aria-label="Week ${n}, ${esc(state)}. Choose a week">Week ${n} <span>· ${esc(weekSpan(n))}</span></button>
+      </div>
+      ${arrow(1)}
+    </nav>`;
+}
+const RANGES = [
+    { id: 'n14p', label: 'Next 14 days (proj)', total: true, games: 7, proj: true },
+    { id: 'n7p', label: 'Next 7 days (proj)', total: true, games: 4, proj: true },
+    { id: 'tdp', label: 'Today (proj)', total: false, games: 1, proj: true },
+    { id: 'tdt', label: 'Today (total)', total: false, games: 1 },
+    { id: 'l7a', label: 'Last 7 days (average)', total: false, games: 3 },
+    { id: 'l7t', label: 'Last 7 days (total)', total: true, games: 3 },
+    { id: 'l14a', label: 'Last 14 days (average)', total: false, games: 7 },
+    { id: 'l14t', label: 'Last 14 days (total)', total: true, games: 7 },
+    { id: 'l30a', label: 'Last 30 days (average)', total: false, games: 14 },
+    { id: 'l30t', label: 'Last 30 days (total)', total: true, games: 14 },
+    { id: 'sa', label: 'Season (average)', total: false, games: 27 },
+    { id: 'stt', label: 'Season (total)', total: true, games: 27 },
+    { id: 'lsa', label: 'Last season (average)', total: false, games: 68 },
+    { id: 'lst', label: 'Last season (total)', total: true, games: 68 },
+];
+const rangeOf = (id) => RANGES.find((r) => r.id === id) ?? RANGES[3];
+function rangeLine(r, id, date) {
+    const rg = rangeOf(id);
+    const base = SAMPLE_LAST30[r.name];
+    const sh0 = SAMPLE_SHOOT[r.name] ?? { fgp: .46, ftp: .78, to: 1.5 };
+    if (!base)
+        return { l: { pts: 0, ast: 0, reb: 0, blk: 0, stl: 0, tpm: 0 }, total: false, sh: sh0, none: r.line };
+    if (id === 'tdp' && !playsOnDay(r.team, date))
+        return { l: base, total: false, sh: sh0, none: 'No game' };
+    let h = 0;
+    for (const c of r.name + id)
+        h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const f = id === 'l30a' || id === 'l30t' ? 1 : 1 + ((h % 21) - 10) / 100;
+    const m = (rg.total ? rg.games : 1) * f;
+    const l = { pts: base.pts * m, ast: base.ast * m, reb: base.reb * m, blk: base.blk * m, stl: base.stl * m, tpm: base.tpm * m };
+    const sh = { fgp: Math.min(.7, sh0.fgp * (1 + ((h % 7) - 3) / 200)), ftp: Math.min(.98, sh0.ftp * (1 + ((h % 5) - 2) / 200)), to: sh0.to * m };
+    return { l, total: rg.total, sh };
+}
+function dayCtl(d, st) {
+    const date = rosterDay(st);
+    const i = WEEK.indexOf(date);
+    const past = date < TODAY, isToday = date === TODAY;
+    const n = startersOnDay(d, st, date);
+    const saved = date > TODAY && Object.keys(st.tmrw).some((key) => key.startsWith(`${d.id}:${date}:`));
+    const step = (k) => {
+        const to = WEEK[i + k];
+        return `<button type="button" class="pk-arr" ${to ? `data-rsday="${to}" aria-label="${k < 0 ? 'Previous' : 'Next'} day, ${esc(dayLabel(to))}"` : `disabled aria-label="${k < 0 ? 'Previous' : 'Next'} day"`}>${CHEV(k, 20)}</button>`;
+    };
+    const rg = rangeOf(st.rsRange);
+    const plays = n ? `${n} game${n === 1 ? '' : 's'} ${isToday ? 'today' : weekday(date)}` : `No games ${weekday(date)}`;
+    return `
+    <section class="pk-row" aria-label="Day and stats">
+      <div class="pk-day">
+        ${step(-1)}
+        <button type="button" class="pk-lbl" data-daypick aria-haspopup="dialog" aria-label="${esc(dayLabel(date))}${isToday ? ', today' : ''}. Choose a day">${esc(dayLabel(date))}</button>
+        ${step(1)}
+      </div>
+      <button type="button" class="pk-rng" data-rngpick aria-haspopup="dialog" aria-label="Stats: ${esc(rg.label)}. Choose the stats">${esc(rg.label)} ${CARET}</button>
+    </section>
+    <p class="rs-days-t pk-t"><b>${esc(isToday ? 'Today' : past ? 'View only' : weekday(date))}</b><span>${esc(plays)}</span></p>
+    ${saved ? `<p class="rs-days-u"><button type="button" class="btn link" data-rsclear="${date}">Undo ${esc(weekday(date))}’s changes</button></p>` : ''}`;
+}
+function dayList(d, st) {
+    const date = rosterDay(st);
+    return `
+      <h3>Select day</h3>
+      <ul class="wn-list">
+        ${WEEK.map((x) => {
+        const n = startersOnDay(d, st, x);
+        return `<li><button type="button" class="wn-li${x === date ? ' on' : ''}" data-rsday="${x}"${x === date ? ' aria-current="true"' : ''}>
+          <span class="wn-li-n"><b>${esc(dayLabel(x))}</b>${x === TODAY ? '<span>Today</span>' : x < TODAY ? '<span>View only</span>' : ''}</span>
+          <span class="wn-li-d">${n} game${n === 1 ? '' : 's'}</span>
+          ${x === date ? TICK : ''}
+        </button></li>`;
+    }).join('')}
+      </ul>`;
+}
+function rangeList(st) {
+    return `
+      <h3>Stats</h3>
+      <ul class="wn-list">
+        ${RANGES.map((r) => `<li><button type="button" class="wn-li${r.id === st.rsRange ? ' on' : ''}" data-rng="${r.id}"${r.id === st.rsRange ? ' aria-current="true"' : ''}>
+          <span class="wn-li-n"><b>${esc(r.label)}</b></span>
+          ${r.id === st.rsRange ? TICK : ''}
+        </button></li>`).join('')}
+      </ul>`;
+}
+function faDayCtl(d, st) {
+    const day = faDayOf(st);
+    const plays = day ? faRows(d, { ...st, faPos: null, faMin: 0, faWatch: false, faFits: false, faQ: '' }).length : 0;
+    const lbl = day ? `${dayLabel(day)} · ${openOnDay(d, st, day)} open` : 'All days';
+    return `
+    <section class="pk-row fa-days" aria-label="Open slots by day">
+      <button type="button" class="pk-rng pk-faday" data-fadaypick aria-haspopup="dialog" aria-label="Day: ${esc(lbl)}. Choose a day">${esc(lbl)} ${CARET}</button>
+    </section>
+    ${day ? `<p class="rs-days-t pk-t"><b>${day === TODAY ? 'Today' : esc(weekday(day))}</b><span>${plays} free agent${plays === 1 ? '' : 's'} play${plays === 1 ? 's' : ''}</span></p>` : ''}`;
+}
+function faDayList(d, st) {
+    const day = faDayOf(st);
+    const li = (x) => {
+        const on = x === day, n = x ? openOnDay(d, st, x) : 0;
+        return `<li><button type="button" class="wn-li${on ? ' on' : ''}" data-faday="${x ?? ''}" data-faset${on ? ' aria-current="true"' : ''}>
+          <span class="wn-li-n"><b>${x ? esc(dayLabel(x)) : 'All days'}</b>${x === TODAY ? '<span>Today</span>' : ''}</span>
+          <span class="wn-li-d">${x ? `${n} open` : ''}</span>
+          ${on ? TICK : ''}
+        </button></li>`;
+    };
+    return `
+      <h3>Select day</h3>
+      <ul class="wn-list">${li(null)}${DAYS.map(li).join('')}</ul>`;
 }
 function leaguePlayers(d, st) {
     const id = faId(d);
@@ -11367,7 +11557,7 @@ function topAddsHtml(d, st) {
     return `
     <div class="ta">
       <h3>Today’s best</h3>
-      <p class="ta-sub">${pts ? 'The best free agents at each position, by fantasy points a game.' : 'The best free agents in each category.'} Only players who play today. <span class="slab panel">Sample</span></p>
+      <p class="ta-sub">${pts ? 'The best free agents at each position, by fantasy points a game.' : 'The best free agents in each category.'} Only players who play today.</p>
       ${body}
     </div>`;
 }
