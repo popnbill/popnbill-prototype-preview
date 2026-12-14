@@ -2902,6 +2902,23 @@ html:root .cp-app.cp-app.cp-app .rs-nm > b > .rs-nmt { font: inherit; line-heigh
   html:root .cp-app.cp-app.cp-app .rs-main:not(:disabled):hover .rs-nmt { text-decoration: underline; text-underline-offset: 3px; }
 }
 html:root .cp-app.cp-app .pc-now .rs-sample { flex: 0 0 auto; padding: 0 5px; font: 600 12px/16px var(--type-text); letter-spacing: .02em; }
+html:root .cp-app .rs-stl { display: flex; align-items: center; flex: 1 1 0%; min-width: 0; text-overflow: clip; }
+html:root .cp-app.cp-app .rs-nm > .rs-line { width: 100%; }
+html:root .cp-app .rs-tk { flex: 1 1 auto; min-width: 0; overflow: hidden; container-type: inline-size;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent); }
+html:root .cp-app .rs-tk-in { display: inline-block; white-space: nowrap; will-change: transform; animation: rs-tick 11s linear infinite; }
+html:root .cp-app .rs-tk-in .rs-st { white-space: nowrap; }
+html:root .cp-app .rs-tk-in .rs-sl { font-style: normal; }
+@keyframes rs-tick {
+  0%, 18% { transform: translateX(0); }
+  72%, 100% { transform: translateX(min(0px, calc(100cqw - 100% - 2px))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root .cp-app .rs-tk-in { animation: none; }
+  html:root .cp-app .rs-tk { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
+}
+html:root .cp-app.cp-app .rs-stl.live > .rs-sl { letter-spacing: 0; margin: 0 4px 0 2px; }
+html:root .cp-app.cp-app .rs-tk-in .rs-sl { letter-spacing: 0; }
 
 
 html:root .cp-app .cp-band {
@@ -4550,6 +4567,26 @@ const SAMPLE_LAST30 = {
     'P. Pritchard': { pts: 14.1, ast: 3.6, reb: 3.8, blk: 0.1, stl: 0.9, tpm: 2.6 },
     'C. Braun': { pts: 15.3, ast: 2.4, reb: 5.9, blk: 0.5, stl: 1.0, tpm: 0.8 },
     'O. Okongwu': { pts: 13.2, ast: 2.3, reb: 8.4, blk: 1.2, stl: 0.9, tpm: 0.2 },
+};
+const SAMPLE_SHOOT = {
+    'D. Garland': { fgp: .463, ftp: .861, to: 2.6 },
+    'A. Simons': { fgp: .441, ftp: .902, to: 2.1 },
+    'M. Bridges': { fgp: .468, ftp: .816, to: 1.6 },
+    'J. Johnson': { fgp: .502, ftp: .784, to: 2.4 },
+    'V. Wembanyama': { fgp: .478, ftp: .826, to: 3.2 },
+    'J. Suggs': { fgp: .445, ftp: .780, to: 2.0 },
+    'M. Porter Jr.': { fgp: .487, ftp: .811, to: 1.3 },
+    'S. Curry': { fgp: .452, ftp: .917, to: 3.0 },
+    'A. Gordon': { fgp: .552, ftp: .662, to: 1.4 },
+    'P. Pritchard': { fgp: .461, ftp: .839, to: 1.1 },
+    'C. Braun': { fgp: .512, ftp: .776, to: 0.9 },
+    'O. Okongwu': { fgp: .611, ftp: .772, to: 1.2 },
+};
+const GAME_SHOOT = {
+    'V. Wembanyama': { fgm: 6, fga: 11, ftm: 2, fta: 2, to: 1 },
+    'D. Garland': { fgm: 1, fga: 3, ftm: 1, fta: 2, to: 0 },
+    'J. Johnson': { fgm: 5, fga: 9, ftm: 2, fta: 3, to: 2 },
+    'O. Okongwu': { fgm: 6, fga: 9, ftm: 3, fta: 4, to: 1 },
 };
 const CAT_KEY = { PTS: 'pts', REB: 'reb', AST: 'ast', '3PM': 'tpm', STL: 'stl', BLK: 'blk' };
 const liveSum = (k) => Object.values(LIVE).reduce((s, l) => s + l[CAT_KEY[k]], 0);
@@ -9173,6 +9210,25 @@ function statBaseline(name, stat, state) {
     void state;
     return SAMPLE_LAST30[name]?.[stat];
 }
+const STAT_LABEL = { pts: 'PTS', reb: 'REB', ast: 'AST', tpm: '3PM', stl: 'STL', blk: 'BLK' };
+function fullStats(name, l, state, cat9 = false) {
+    const counting = (k) => {
+        const v = l[k];
+        const b = state ? statBaseline(name, k, state) : undefined;
+        const dir = !state || b === undefined || Math.abs(v - b) <= 0.5 ? '' : v > b ? 'up' : 'down';
+        return `<span class="rs-st${dir ? ` ${dir}` : ''}">${state ? v : v.toFixed(1)} ${STAT_LABEL[k]}${dir ? `<i class="rs-mk" aria-hidden="true"></i><span class="sr-only"> (${dir === 'up' ? 'above' : 'below'} his average)</span>` : ''}</span>`;
+    };
+    const plain = (t) => `<span class="rs-st">${esc(t)}</span>`;
+    const g = state ? GAME_SHOOT[name] : undefined;
+    const sh = SAMPLE_SHOOT[name];
+    const items = !cat9 ? STAT_ORDER.map(counting) : [
+        state ? (g ? plain(`${g.fgm}/${g.fga} FG`) : '') : sh ? plain(`${pct3(sh.fgp)} FG%`) : '',
+        state ? (g ? plain(`${g.ftm}/${g.fta} FT`) : '') : sh ? plain(`${pct3(sh.ftp)} FT%`) : '',
+        ...['tpm', 'pts', 'reb', 'ast', 'stl', 'blk'].map(counting),
+        state ? (g ? plain(`${g.to} TO`) : '') : sh ? plain(`${sh.to.toFixed(1)} TO`) : '',
+    ].filter(Boolean);
+    return `<span class="rs-tk"><span class="rs-tk-in">${items.join('<i class="rs-sl" aria-hidden="true">, </i>')}</span></span>`;
+}
 function gameStats(name, l, state) {
     return fourStats(l).map((k) => {
         const b = statBaseline(name, k, state);
@@ -10588,9 +10644,9 @@ function rosterScreen(d, st) {
         const avg = r ? SAMPLE_LAST30[r.name] : undefined;
         const sample = '<span class="slab panel nh-tag rs-sample">Sample</span>';
         const statLine = !r ? '' : fa ? 'Added in your pathway'
-            : live ? `<span class="rs-stl live"><i class="rs-dot" aria-hidden="true"></i><span class="sr-only">Live, </span>${esc(live.q)}<i class="rs-sl" aria-hidden="true"> · </i>${gameStats(r.name, live, 'live')}</span>`
-                : fin ? `<span class="rs-stl">${gameStats(r.name, fin, 'final')}</span>`
-                    : avg ? `<span class="rs-stl">${esc(statText(avg)).replace(/ \/ /g, '<i class="rs-sl" aria-hidden="true"> / </i>')}</span>`
+            : live ? `<span class="rs-stl live"><i class="rs-dot" aria-hidden="true"></i><span class="sr-only">Live, </span>${esc(live.q)}<i class="rs-sl" aria-hidden="true"> · </i>${fullStats(r.name, live, 'live', d.board !== 'pace')}</span>`
+                : fin ? `<span class="rs-stl">${fullStats(r.name, fin, 'final', d.board !== 'pace')}</span>`
+                    : avg ? `<span class="rs-stl">${fullStats(r.name, avg, undefined, d.board !== 'pace')}</span>`
                         : esc(r.line);
         const main = r
             ? `<span class="rs-nm">
