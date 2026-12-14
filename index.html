@@ -4377,6 +4377,19 @@ html:root .cp-app.cp-app.cp-app .fa-cols .fa-th {
 html:root .cp-app.cp-app.cp-app .fa-cols .fa-th i { width: auto; font-size: 12px; line-height: 12px; }
 html:root .cp-app.cp-app.cp-app .fa-cols td.fa-n.on { font-size: 14px; }
 html:root .cp-app.cp-app.cp-app .fa-cols.fa-pop td.fa-n { padding: 0 1px; }
+html:root .cp-app.cp-app.cp-app :is(.btn.pri, .btn.sec):not(.vt-btn) {
+  font: 700 16px/20px var(--type-text); min-height: 48px; padding: 0 20px; border-radius: 0; text-transform: none; letter-spacing: 0;
+}
+html:root .cp-app.cp-app.cp-app .btn.pri.move { background: var(--pt-move); color: var(--pt-on-move); }
+html:root .cp-app.cp-app.cp-app :is(.btn.sec, .btn.pri.ta-open) { background: transparent; color: var(--pt-text); box-shadow: inset 0 0 0 2px var(--pt-text); border: 0; }
+html:root .cp-app.cp-app.cp-app .btn.pri.ta-open:hover { background: color-mix(in srgb, var(--pt-text) 8%, transparent); }
+html:root .cp-app.cp-app.cp-app .btn.pri.move.rs-active { padding: 8px 16px; }
+html:root .cp-app.cp-app.cp-app .btn.pri.move.rs-active :is(small, span) { font: 500 13px/17px var(--type-text); }
+html:root .cp-app.cp-app.cp-app :is(.vt-btn, .news-chip) { font: 600 14px/18px var(--type-text); min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; }
+html:root .cp-app.cp-app.cp-app :is(.btn.link, .hg-all) { font: 600 14px/20px var(--type-text); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+html:root .cp-app .hg-live-t .rs-stl { display: flex; min-width: 0; color: var(--pt-text-2); }
+html:root .cp-app.cp-app.cp-app .vt-btn { white-space: nowrap; padding: 0 12px; }
+@media (max-width: 359px) { html:root .cp-app.cp-app.cp-app .vt-btn { white-space: normal; padding: 0 8px; line-height: 16px; min-width: 0; flex: 1 1 0; } }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -10191,7 +10204,7 @@ function homeScreen(d, st) {
         const live = d.roster.filter((r) => LIVE[r.name]).map((r) => `
       <button type="button" class="hg-live" data-player="${esc(r.name)}" aria-label="Live: ${esc(r.name)}, ${esc(liveText(LIVE[r.name]))}. Open his card">
         <span class="hg-chip live"><i aria-hidden="true"></i>Live</span>
-        <span class="hg-live-t"><b>${esc(r.name)}</b><span>${esc(liveText(LIVE[r.name]))}</span></span>
+        <span class="hg-live-t"><b>${esc(r.name)}</b><span class="rs-stl live">${esc(LIVE[r.name].q)}<i class="rs-sl" aria-hidden="true"> · </i>${fullStats(r.name, LIVE[r.name], 'live', d.board !== 'pace')}</span></span>
         <span class="hg-live-go" aria-hidden="true">›</span>
       </button>`).join('');
         return `
@@ -11303,7 +11316,7 @@ function faList(d, st) {
         <tbody>${shown.map(row).join('')}${off.map(offRow).join('')}</tbody>
       </table>
     </div>
-    ${rows.length > FA_FIRST && hiAt < FA_FIRST ? moreBtn(faOpen, 'data-faall', faOpen ? 'Show fewer free agents' : `Show all ${rows.length} free agents`) : ''}` : `
+    ${rows.length > FA_FIRST && hiAt < FA_FIRST ? moreBtn(faOpen, 'data-faall', faOpen ? 'Show fewer free agents' : `See all ${rows.length} free agents`) : ''}` : `
     <div class="cp-band fa-none">
       <p aria-live="polite" data-falive>${st.faQ.trim() ? 'No free agent by that name.' : 'No free agent fits these filters.'}</p>
       <button type="button" class="btn link" data-faclear>Show everyone</button>
@@ -11779,7 +11792,7 @@ function coachScreen(d, st) {
     const pick = pickHot(d, st);
     const first = firstPlan(d, st, next)?.steps.find((s) => s.kind === 'add');
     const hotLink = first && faPool(d) ? `
-        <p class="as-hot"><button type="button" class="btn link" data-tohot="${esc(`${first.name}|${first.drop}`)}" aria-label="${esc(`See the Hot move on Home: ${first.waiver ? 'claim' : 'add'} ${first.name}, drop ${first.drop}`)}">See the Hot move on Home →</button></p>` : '';
+        <p class="as-hot"><button type="button" class="btn link" data-tohot="${esc(`${first.name}|${first.drop}`)}" aria-label="${esc(`See the Hot move on Home: ${first.waiver ? 'claim' : 'add'} ${first.name}, drop ${first.drop}`)}">See the Hot move →</button></p>` : '';
     const ranHere = (i) => !!st.ran[`chat${i}`] || (!!q && !!st.ran[q.id]);
     const linkInChat = !!hotLink && d.chat.some((m, i) => m.card && !ranHere(i));
     const idle = d.idle && next.kind === 'hot' && !(q && st.saved[q.id]) && !Object.keys(st.ran).some((k) => k.startsWith('chat'))
@@ -11838,7 +11851,7 @@ function coachScreen(d, st) {
         </div>`;
     };
     return `
-    ${head('Reads your roster, matchup and the wire', 'Assistant', '', false)}
+    ${''}${headQuiet('', 'Assistant')}
     ${week}
     ${quick}
 
