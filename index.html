@@ -4427,11 +4427,28 @@ html:root .cp-app.cp-app .nw-row .al-t { font: 600 16px/22px var(--type-text); }
 html:root .cp-app .cp-clipboard .nw-m { margin: 4px 0 8px; font: 400 14px/20px var(--type-text); color: var(--pt-text-2, inherit); }
 html:root .cp-app .cp-clipboard .nw-t { margin: 0 0 8px; font: 400 16px/23px var(--type-text); }
 html:root .cp-app .cp-clipboard .nw-k { margin: 0; font: 400 16px/23px var(--type-text); }
-html:root .cp-app .hm-guide { margin: 8px 0 0; text-align: center; }
+html:root .cp-app.cp-app .gd-logo .cp-logo-mark { width: 26px; height: 25px; }
+html:root .cp-app.cp-app .gd-logo { color: var(--pt-text); }
 html:root .cp-app .gd-h { margin: 16px 0 8px; font: 400 22px/26px var(--type-display, Anton), Anton, sans-serif; text-transform: uppercase; }
 html:root .cp-app .gd-list { margin: 0; }
 html:root .cp-app .gd-list dt { margin-top: 12px; font: 700 16px/22px var(--type-text); }
 html:root .cp-app .gd-list dd { margin: 2px 0 0; font: 400 15px/22px var(--type-text); }
+html:root .cp-app :is(.ap-days, .ap-sw) { margin: 8px 0 0; padding: 0; list-style: none; }
+html:root .cp-app :is(.ap-days, .ap-sw) li { padding: 8px 0; border-bottom: 1px solid var(--pt-line); font: 400 16px/22px var(--type-text); }
+html:root .cp-app .ap-days li b { display: inline-block; min-width: 52px; }
+html:root .cp-app .ap-sw li span { color: var(--pt-text-2, inherit); font-size: 14px; }
+html:root .cp-app .ap-eff { margin: 8px 0 0; font: 400 16px/22px var(--type-text); }
+html:root .cp-app .ap-eff b { font-size: 22px; color: var(--pt-win); }
+html:root .cp-app.cp-app.cp-app .vt-nm { font-size: 19px; line-height: 22px; }
+html:root .cp-app.cp-app.cp-app .vt-proj { font: 600 13px/17px var(--type-text); }
+html:root .cp-app.cp-app.cp-app .vt-meta { font-size: 12px; line-height: 16px; }
+html:root .cp-app.cp-app.cp-app .vt-side { padding: 6px 10px; gap: 2px; }
+html:root .cp-app.cp-app .as-week-b { width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; align-items: center; }
+html:root .cp-app.cp-app .as-week-b .more-ico { margin-left: auto; width: 28px; height: 28px; }
+html:root .cp-app .as-week-b:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+html:root .cp-app .as-cats { margin-top: 8px; }
+html:root .cp-app.cp-app .as-cats .rs-cat { cursor: pointer; font: inherit; border: 0; }
+html:root .cp-app.cp-app .as-cats .rs-cat.asked { outline: 2px solid var(--pt-text); outline-offset: -2px; }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -6076,6 +6093,7 @@ function initialState(opts) {
         idled: false,
         rsCats: false,
         rsRange: 'tdt',
+        asWeek: false,
         tip: null,
         weekView: 'total',
         savedOpen: false,
@@ -6533,6 +6551,12 @@ function mount(root, opts = {}) {
             openAsk();
             return;
         }
+        if (t.closest('[data-asweek]')) {
+            st.asWeek = !st.asWeek;
+            render(true);
+            root.querySelector('.cp-screen.on [data-asweek]')?.focus({ preventScroll: true });
+            return;
+        }
         if (t.closest('[data-guide]')) {
             openSheet(guideSheet(), 'weeks');
             return;
@@ -6795,6 +6819,17 @@ function mount(root, opts = {}) {
                 return;
             }
             root.querySelector(`.cp-screen.on .rs-day[data-rsday="${x}"]`)?.focus({ preventScroll: true });
+            return;
+        }
+        if (t.closest('[data-rsactive="reco"]')) {
+            openSheet(recoSheet(DATA[st.coach], st), 'weeks');
+            return;
+        }
+        if (t.closest('[data-rsapply]')) {
+            closeSheet();
+            startActive(true);
+            render(true);
+            root.querySelector('.cp-screen.on [data-rsactive="reco"]')?.focus({ preventScroll: true });
             return;
         }
         const ra = t.closest('[data-rsactive]');
@@ -7597,7 +7632,7 @@ function mount(root, opts = {}) {
     document.addEventListener('keydown', onKey, { signal: ac.signal });
     let opener = null;
     let refocus = null;
-    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick', 'data-topadds', 'data-faall', 'data-ask', 'data-daypick', 'data-rngpick', 'data-fadaypick', 'data-newsopen', 'data-guide'];
+    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick', 'data-topadds', 'data-faall', 'data-ask', 'data-daypick', 'data-rngpick', 'data-fadaypick', 'data-newsopen', 'data-guide', 'data-rsapply', 'data-asweek'];
     const twinOf = (el) => {
         const a = TWIN_ATTRS.find((n) => el.hasAttribute(n));
         return a ? `[${a}="${CSS.escape(el.getAttribute(a) || '')}"]` : '';
@@ -10024,8 +10059,7 @@ function voteCard(d, st) {
           <span class="sr-only">${esc(`${A.full} ${c.pa}%, ${num(c.a)} votes${mine === 'a' ? ', your pick' : ''}. ${B.full} ${c.pb}%, ${num(c.b)} votes${mine === 'b' ? ', your pick' : ''}.`)}</span>
         </div>` : '';
     const voted = Object.keys(st.pollVote).length > 0;
-    const foot = [esc(A.projLabel), show ? `${num(c.total)} votes` : '',
-        voted ? '' : '<span class="vt-hint">Tap a player or swipe to pick</span>'].filter(Boolean).join(' · ');
+    const foot = show ? `${num(c.total)} votes` : '';
     const prevBtn = (on) => `<button type="button" class="hm-arw vt-arw" data-pollgo="prev" aria-label="Previous poll"${on ? '' : ' disabled'}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>`;
     const nextBtn = (on) => `<button type="button" class="hm-arw vt-arw" data-pollgo="next" aria-label="Next poll"${on ? '' : ' disabled'}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
     if (st.pollEnd)
@@ -10054,7 +10088,7 @@ function voteCard(d, st) {
           ${side(B)}
         </div>
         ${res}
-        <p class="vt-foot">${foot}</p>
+        ${foot ? `<p class="vt-foot">${foot}</p>` : ''}
         <div class="vt-nav">
           ${prevBtn(i > 0)}
           <button type="button" class="btn sec vt-btn" data-pollshow aria-pressed="${show}">${show ? 'Hide results' : 'See results'}</button>
@@ -10151,13 +10185,14 @@ function lineupChange(d, before, after, out, date) {
     const on = (seats) => new Set(seats.filter((n, i) => !!n && isStartSlot(slots[i])));
     const was = on(before), now = on(after);
     const plays = (x) => { const rr = d.roster.find((y) => y.name === x); return !rr || playsOnDay(rr.team, date); };
-    return { n: [...now].filter((x) => !was.has(x) && plays(x)).length, sits: [...(out ?? [])].filter((x) => was.has(x) && !now.has(x)) };
+    const starts = [...now].filter((x) => !was.has(x) && plays(x));
+    return { n: starts.length, starts, sits: [...(out ?? [])].filter((x) => was.has(x) && !now.has(x)) };
 }
 const applyWord = (starts, sits) => [starts ? `${starts} start${starts === 1 ? '' : 's'}` : '', sits ? `${sits} sit${sits === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ');
-function activePreview(d, st) {
+function activePreview(d, st, withSits = true) {
     const sim = { ...st, tmrw: { ...st.tmrw } };
     const days = [];
-    const sits = recoSits(d);
+    const sits = withSits ? recoSits(d) : new Map();
     const cur = seatsOf(d, sim);
     const want = sitSeats(d, boardOf(d, sim), TODAY, cur, sits.get(TODAY));
     const cT = lineupChange(d, cur, want, sits.get(TODAY), TODAY);
@@ -10177,9 +10212,56 @@ function activePreview(d, st) {
                 delete sim.tmrw[k];
         for (const t of placementsFor(boardOf(d, sim), date, after))
             sim.tmrw[`${d.id}:${date}:${t.name}`] = t;
-        days.push({ date, n, sits: c.sits });
+        days.push({ date, n, starts: c.starts, sits: c.sits });
     }
     return days;
+}
+function recoSheet(d, st) {
+    const days = activePreview(d, st);
+    if (!days.length)
+        return `<h3>Apply recos</h3><p class="sub">Your lineups already follow every recommendation, every day left.</p>`;
+    const KEY = { PTS: 'pts', REB: 'reb', AST: 'ast', '3PM': 'tpm', STL: 'stl', BLK: 'blk', TO: 'to' };
+    const add = {};
+    const count = (name, sign) => {
+        const a = SAMPLE_LAST30[name];
+        if (!a)
+            return;
+        for (const [k, f] of Object.entries(KEY))
+            add[k] = (add[k] ?? 0) + sign * (f === 'to' ? SAMPLE_SHOOT[name]?.to ?? 0 : a[f]);
+    };
+    for (const x of days) {
+        x.starts.forEach((n) => count(n, 1));
+        x.sits.forEach((n) => count(n, -1));
+    }
+    let effect;
+    if (d.board === 'pace') {
+        const w = FPTS_WEIGHTS;
+        const pts = (add.PTS ?? 0) * w.pts + (add.REB ?? 0) * w.reb + (add.AST ?? 0) * w.ast + (add['3PM'] ?? 0) * w.tpm + (add.STL ?? 0) * w.stl + (add.BLK ?? 0) * w.blk - (add.TO ?? 0);
+        effect = `<p class="ap-eff"><b>${pts >= 0 ? '+' : ''}${pts.toFixed(1)}</b> fantasy points this week</p>`;
+    }
+    else {
+        const st3 = (diff) => (Math.abs(diff) < 0.05 ? 't' : diff > 0 ? 'w' : 'l');
+        const RANK = { l: 0, t: 1, w: 2 };
+        const swings = (d.cats ?? []).filter((c) => !isPct(c) && KEY[c.k] && add[c.k]).map((c) => {
+            const before = st3(c.dir * (numOf(c.mine) - numOf(c.theirs)));
+            const mine = numOf(c.mine) + add[c.k];
+            const after = st3(c.dir * (mine - numOf(c.theirs)));
+            return { c, before, after, mine };
+        }).filter((x) => RANK[x.after] > RANK[x.before]);
+        const WORD = { w: 'win', l: 'loss', t: 'tie' };
+        effect = swings.length
+            ? `<ul class="ap-sw">${swings.map((x) => `<li><b>${esc(x.c.k)}</b> ${WORD[x.before]} → <b>${WORD[x.after]}</b> <span>(${esc(x.c.mine)} → ${x.mine.toFixed(0)} vs ${esc(x.c.theirs)})</span></li>`).join('')}</ul>`
+            : '<p class="ap-eff">No category swings, but more games in your lineup.</p>';
+    }
+    const dayLine = (x) => `<li><b>${x.date === TODAY ? 'Today' : esc(weekday(x.date))}</b> ${[x.starts.length ? `Start ${x.starts.map((n) => esc(surname(n))).join(', ')}` : '', x.sits.length ? `Sit ${x.sits.map((n) => esc(surname(n))).join(', ')}` : ''].filter(Boolean).join(' · ')}</li>`;
+    const starts = days.reduce((n, x) => n + x.n, 0), sits = days.reduce((n, x) => n + x.sits.length, 0);
+    return `
+      <h3>Apply recos</h3>
+      <p class="sub">${esc(applyWord(starts, sits))}, this week. No adds or drops.</p>
+      <ul class="ap-days">${days.map(dayLine).join('')}</ul>
+      <h4 class="gd-h">What it wins you</h4>
+      ${effect}
+      <div class="rs"><button type="button" class="btn pri move" data-rsapply>Do it</button></div>`;
 }
 function activeTop(d, st) {
     if (!d.queue.some((x) => x.fa))
@@ -10333,7 +10415,13 @@ function homeScreen(d, st) {
     ${secTitle(`${NEWS_WORD} ${NEWS_SAMPLE_TAG}`, allBtn)}
     ${rows ? `<ul class="hg-alerts al-list hg-news">${rows}</ul>` : `<p class="cp-band foot">No ${NEWS_WORD.toLowerCase()}. ${esc(d.name)} only posts here when something changes on your roster.</p>`}
     ${''}
-    <p class="hm-guide"><button type="button" class="btn link" data-guide aria-haspopup="dialog">Guide: how PopnBill works</button></p>`;
+    <div class="sec-title"><h2>Guide</h2></div>
+    <ul class="hg-alerts al-list hg-news hm-guide"><li><div class="news-split nw-row">
+      <button type="button" class="al-row news-act news-open" data-guide aria-haspopup="dialog">
+        <span class="al-ic gd-logo" aria-hidden="true">${(/<svg[\s\S]*?<\/svg>/.exec(BRAND) ?? [''])[0]}</span>
+        <span class="al-tx"><span class="al-t">How PopnBill works</span></span>
+      </button>
+    </div></li></ul>`;
     }
 }
 function guideSheet() {
@@ -12060,7 +12148,6 @@ function coachScreen(d, st) {
     };
     const askedAll = new Set(asked);
     const pr = d.board === 'pace' ? null : project(d, st);
-    const inPlay = (d.cats ?? []).filter((c) => c.play);
     const week = d.board === 'pace' && d.pace ? `
     <section class="as-week" aria-labelledby="as-week-h">
       <p class="micro" id="as-week-h">This week</p>
@@ -12068,8 +12155,10 @@ function coachScreen(d, st) {
     </section>` : pr ? `
     <section class="as-week" aria-labelledby="as-week-h">
       <p class="micro" id="as-week-h">This week</p>
-      <p class="as-week-l"><b>${d.score.mine}–${d.score.theirs}–${d.score.ties}</b><span>Proj. ${esc(pr.record)}</span></p>
-      ${inPlay.length ? `<div class="as-chips" role="group" aria-label="Categories in play: ask about one">${inPlay.map((c) => `<button type="button" class="as-chip ${c.state}${askedAll.has(`Can I still win ${c.k}?`) ? ' asked' : ''}" data-ask="${esc(`Can I still win ${c.k}?`)}" aria-label="${esc(`${catName(c.k)}, ${c.mine} against ${c.theirs}: can I still win it?`)}"><b>${esc(c.k)}</b><span>${esc(c.gap)}</span></button>`).join('')}</div>` : ''}
+      ${''}
+      <button type="button" class="as-week-l as-week-b" data-asweek aria-expanded="${st.asWeek}" aria-controls="as-cats"><b>${d.score.mine}–${d.score.theirs}–${d.score.ties}</b><span>Proj. ${esc(pr.record)}</span>${moreIco(st.asWeek ? 'up' : 'down')}</button>
+      ${st.asWeek ? `<p class="rs-opp-n"><span class="micro">vs</span>${esc(d.opponent.name)}</p>
+      <div class="rs-cats as-cats" id="as-cats" role="group" aria-label="Categories: tap one to ask how to improve it">${pr.rows.map((c) => `<button type="button" class="rs-cat ${c.state}${askedAll.has(`How can I improve ${c.k}?`) ? ' asked' : ''}" data-ask="${esc(`How can I improve ${c.k}?`)}" aria-label="${esc(`${catName(c.k)}, ${c.mineNow} against ${c.theirs}: how can I improve it?`)}"><i>${esc(c.k)}</i><span class="rs-vs"><b>${esc(c.mineNow)}</b><em>vs ${esc(c.theirs)}</em></span></button>`).join('')}</div>` : ''}
     </section>` : '';
     const quick = `
     <div class="as-prompts" role="group" aria-label="Quick questions">
@@ -12082,7 +12171,7 @@ function coachScreen(d, st) {
           <button type="button" class="btn pri move" data-run="${esc(q.id)}" data-label="${esc(q.title)}" data-meta="${moveMeta(q.cost, q.impact)}" data-team="${esc(q.team || '')}">Do it</button>
           ${saveBtn(st, q.id)}` : '';
     const aboutMove = (ask) => !!p0 && !!moveActs && ask !== 'Who should I start tonight?'
-        && (!/^Can I still win /.test(ask) || !!(d.cats ?? []).find((c) => `Can I still win ${c.k}?` === ask)?.play?.move);
+        && (!/^(?:Can I still win|How can I improve) /.test(ask) || !!(d.cats ?? []).find((c) => `Can I still win ${c.k}?` === ask || `How can I improve ${c.k}?` === ask)?.play?.move);
     const card = (ask, parts) => {
         const chips = askChips(d, st, ask);
         return `
@@ -12137,7 +12226,7 @@ function coachScreen(d, st) {
     </div>` : ''}`;
 }
 function askChips(d, st, ask) {
-    const cat = /^Can I still win (.+)\?$/.exec(ask)?.[1];
+    const cat = /^(?:Can I still win|How can I improve) (.+)\?$/.exec(ask)?.[1];
     if (cat) {
         const c = d.cats?.find((x) => x.k === cat);
         return c ? [`${c.k} ${c.mine} vs ${c.theirs}`, c.gap === 'even' ? 'Level' : `Gap ${c.gap}`] : [];
@@ -12169,11 +12258,13 @@ function askAnswer(d, st, ask) {
         : next.kind === 'hot' && q?.gain ? `${add.waiver ? 'Claim' : 'Add'} ${add.name}, drop ${add.drop}: ${q.gain}.`
             : planLine(d, p);
     const list = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] ?? '');
-    const cat = /^Can I still win (.+)\?$/.exec(ask)?.[1];
+    const cat = /^(?:Can I still win|How can I improve) (.+)\?$/.exec(ask)?.[1];
     if (cat) {
         const c = d.cats?.find((x) => x.k === cat);
         if (!c)
             return ['That category isn’t in this league.'];
+        if (!c.play && c.state === 'w' && /^How can/.test(ask))
+            return [`You lead ${catName(c.k)}: ${c.mine} against ${c.theirs}${c.gap && c.gap !== 'even' ? ` (${c.gap})` : ''}.`, 'Keep your lineup full every night and it should hold. No move needed.'];
         const chip = d.specialist.chips.find((x) => x.k === c.k);
         return [c.play?.stand ?? `${catName(c.k)}: ${c.mine} against ${c.theirs}${c.gap && c.gap !== 'even' ? ` (${c.gap})` : ''}.`, ...(c.play?.start ?? (chip ? [chip.verdict] : []))];
     }
