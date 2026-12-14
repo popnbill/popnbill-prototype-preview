@@ -4605,6 +4605,24 @@ const GAMES = {
     PHI: [g('2027-01-04', '19:00', 'ATL', true), g('2027-01-06', '20:00', 'OKC', true), g('2027-01-08', '19:00', 'MIA', true), g('2027-01-10', '18:00', 'TOR', false)],
     SAS: [g('2027-01-06', '19:00', 'IND', true), g('2027-01-08', '20:00', 'MEM', true), g('2027-01-10', '15:00', 'ATL', false)],
 };
+const AHEAD = {
+    ATL: [g('2027-01-12', '20:00', 'ORL', false), g('2027-01-13', '21:00', 'BOS', false), g('2027-01-15', '19:00', 'GSW', true), g('2027-01-16', '19:30', 'LAC', false), g('2027-01-18', '22:00', 'BOS', false), g('2027-01-19', '19:30', 'LAC', true), g('2027-01-22', '18:00', 'NYK', true)],
+    BKN: [g('2027-01-11', '21:00', 'TOR', true), g('2027-01-13', '19:30', 'ORL', true), g('2027-01-15', '19:30', 'SAS', true), g('2027-01-18', '20:00', 'NOP', true), g('2027-01-20', '21:00', 'GSW', true), g('2027-01-21', '19:30', 'LAC', false), g('2027-01-23', '22:30', 'NYK', false)],
+    BOS: [g('2027-01-13', '21:00', 'ATL', true), g('2027-01-14', '22:00', 'DEN', true), g('2027-01-17', '20:00', 'NOP', true), g('2027-01-18', '22:00', 'ATL', true), g('2027-01-20', '20:00', 'NYK', true), g('2027-01-22', '22:00', 'DEN', false), g('2027-01-24', '18:00', 'GSW', true)],
+    DEN: [g('2027-01-13', '19:30', 'GSW', false), g('2027-01-14', '22:00', 'BOS', false), g('2027-01-16', '20:00', 'POR', true), g('2027-01-17', '19:30', 'LAL', true), g('2027-01-19', '18:00', 'GSW', false), g('2027-01-20', '22:30', 'ORL', true), g('2027-01-22', '22:00', 'BOS', true)],
+    GSW: [g('2027-01-12', '22:00', 'LAL', true), g('2027-01-13', '19:30', 'DEN', true), g('2027-01-15', '19:00', 'ATL', false), g('2027-01-19', '18:00', 'DEN', true), g('2027-01-20', '21:00', 'BKN', false), g('2027-01-22', '22:30', 'LAL', false), g('2027-01-24', '18:00', 'BOS', false)],
+    LAC: [g('2027-01-13', '18:00', 'PHI', true), g('2027-01-14', '21:00', 'LAL', true), g('2027-01-16', '19:30', 'ATL', true), g('2027-01-17', '18:00', 'NOP', true), g('2027-01-19', '19:30', 'ATL', false), g('2027-01-21', '19:30', 'BKN', true), g('2027-01-22', '19:00', 'SAS', false), g('2027-01-24', '20:00', 'PHX', true)],
+    LAL: [g('2027-01-12', '22:00', 'GSW', false), g('2027-01-14', '21:00', 'LAC', false), g('2027-01-16', '21:00', 'NYK', false), g('2027-01-17', '19:30', 'DEN', false), g('2027-01-19', '22:30', 'TOR', false), g('2027-01-20', '21:00', 'DAL', true), g('2027-01-22', '22:30', 'GSW', true)],
+    NYK: [g('2027-01-12', '19:30', 'IND', false), g('2027-01-16', '21:00', 'LAL', true), g('2027-01-17', '20:00', 'PHI', false), g('2027-01-19', '22:30', 'SAS', true), g('2027-01-20', '20:00', 'BOS', false), g('2027-01-22', '18:00', 'ATL', false), g('2027-01-23', '22:30', 'BKN', true)],
+    ORL: [g('2027-01-12', '20:00', 'ATL', true), g('2027-01-13', '19:30', 'BKN', false), g('2027-01-15', '18:00', 'IND', true), g('2027-01-18', '19:00', 'SAS', false), g('2027-01-20', '22:30', 'DEN', false), g('2027-01-22', '22:00', 'PHI', false)],
+    PHI: [g('2027-01-12', '19:30', 'UTA', true), g('2027-01-13', '18:00', 'LAC', false), g('2027-01-16', '19:00', 'PHX', true), g('2027-01-17', '20:00', 'NYK', true), g('2027-01-19', '18:00', 'TOR', true), g('2027-01-21', '21:00', 'OKC', true), g('2027-01-22', '22:00', 'ORL', true)],
+    SAS: [g('2027-01-11', '18:00', 'CHA', true), g('2027-01-12', '19:30', 'DAL', true), g('2027-01-15', '19:30', 'BKN', false), g('2027-01-18', '19:00', 'ORL', true), g('2027-01-19', '22:30', 'NYK', false), g('2027-01-21', '22:00', 'MIA', true), g('2027-01-22', '19:00', 'LAC', true)],
+};
+const AHEAD_WEEKS = [
+    { n: SAMPLE_WEEK.n + 1, start: '2027-01-11', end: '2027-01-17' },
+    { n: SAMPLE_WEEK.n + 2, start: '2027-01-18', end: '2027-01-24' },
+];
+const teamGames = (team) => (team ? [...(GAMES[team] ?? []), ...(AHEAD[team] ?? [])] : []);
 const LIVE = {
     'V. Wembanyama': { team: 'SAS', q: 'Q2', pts: 14, reb: 7, ast: 2, tpm: 0, stl: 0, blk: 3 },
     'D. Garland': { team: 'LAC', q: 'Q1', pts: 4, reb: 0, ast: 2, tpm: 1, stl: 0, blk: 0 },
@@ -5250,8 +5268,8 @@ const nextDay = (date) => {
 const DAYS = (() => { const o = []; for (let x = TODAY; x <= SAMPLE_WEEK.end; x = nextDay(x))
     o.push(x); return o; })();
 const TOMORROW = DAYS[1];
-const gameOn = (team, date) => (team ? GAMES[team] ?? [] : []).find((g) => ymd(g.tip, ET) === date && new Date(g.tip).getTime() > NOW);
-const playsOn = (team, date) => (team ? GAMES[team] ?? [] : []).some((g) => ymd(g.tip, ET) === date);
+const gameOn = (team, date) => teamGames(team).find((g) => ymd(g.tip, ET) === date && new Date(g.tip).getTime() > NOW);
+const playsOn = (team, date) => teamGames(team).some((g) => ymd(g.tip, ET) === date);
 const asRow = (w) => ({ pos: 'BN', name: w.name, line: '', tag: '', gp: 1, status: '', team: w.team, elig: w.elig });
 function pool(d) {
     const out = new Map();
@@ -5359,6 +5377,8 @@ function dayPairs(b, date) {
         ...[...owner].map(([slot, r]) => ({ date, name: r.name, out: b.week[slot] ?? '', slot, saved: false })),
     ];
 }
+const AHEAD_DAYS = (() => { const o = []; for (let x = AHEAD_WEEKS[0].start; x <= AHEAD_WEEKS[AHEAD_WEEKS.length - 1].end; x = nextDay(x))
+    o.push(x); return o; })();
 const WEEK = (() => { const o = []; for (let x = SAMPLE_WEEK.start; x <= SAMPLE_WEEK.end; x = nextDay(x))
     o.push(x); return o; })();
 const playsOnDay = (team, date) => playsOn(team, date);
@@ -5947,7 +5967,7 @@ const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().rep
 const GUIDE_HOW = [
     { name: 'Do it', text: 'Makes the move on your league’s platform for you, after you confirm it. In an instant-moves league it happens at once; with waivers, the claim goes in before the waiver run. You can undo it.' },
     { name: 'Save it', text: 'Keeps the move in your plan without making it. It shows Saved on its card, where you can do it or undo it.' },
-    { name: 'Start active', text: 'Sets your lineups for this week and next: every player with a game starts, as far as your slots and positions allow, and players without a game sit. No adds or drops. Undo puts every day back.' },
+    { name: 'Start active', text: 'Sets your lineups for this week and the next two (Weeks 13 and 14 are on the Roster, with ‹ ›): every player with a game starts, as far as your slots and positions allow, and players without a game sit. No adds or drops. Undo puts every day back.' },
     { name: 'Apply recos', text: 'Makes our recommended moves (adds and drops, as many as your moves left allow), then does what Start active does, plus our sit calls: a player we would sit if the matchup is still close that day. First it shows every move and what it changes, the categories it wins and any it costs, then Do it. Undo, right after, puts your roster and every day back.' },
     { name: 'Today’s best', text: 'The best free agents who play today: by category in a category league, by position in a points league.' },
     { name: 'Category boxes (STL, 3PM, FG%…)', text: 'The categories worth chasing this week, the most useful first. Tap one to see the best free agent to add for it, and who he replaces.' },
@@ -6102,6 +6122,7 @@ function initialState(opts) {
         idled: false,
         rsCats: false,
         rsRange: 'tdt',
+        aheadDay: null,
         asWeek: false,
         tip: null,
         weekView: 'total',
@@ -6832,6 +6853,13 @@ function mount(root, opts = {}) {
         }
         if (t.closest('[data-rsactive="reco"]')) {
             openSheet(recoSheet(DATA[st.coach], st), 'weeks');
+            return;
+        }
+        const ad = t.closest('[data-aheadday]');
+        if (ad) {
+            st.aheadDay = ad.dataset.aheadday;
+            render(true);
+            root.querySelector(`.cp-screen.on [data-aheadday="${ad.dataset.aheadday}"]`)?.focus({ preventScroll: true });
             return;
         }
         if (t.closest('[data-rsapply]')) {
@@ -7666,7 +7694,7 @@ function mount(root, opts = {}) {
     document.addEventListener('keydown', onKey, { signal: ac.signal });
     let opener = null;
     let refocus = null;
-    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick', 'data-topadds', 'data-faall', 'data-ask', 'data-daypick', 'data-rngpick', 'data-fadaypick', 'data-newsopen', 'data-guide', 'data-rsapply', 'data-asweek', 'data-applyundo'];
+    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick', 'data-topadds', 'data-faall', 'data-ask', 'data-daypick', 'data-rngpick', 'data-fadaypick', 'data-newsopen', 'data-guide', 'data-rsapply', 'data-asweek', 'data-applyundo', 'data-aheadday'];
     const twinOf = (el) => {
         const a = TWIN_ATTRS.find((n) => el.hasAttribute(n));
         return a ? `[${a}="${CSS.escape(el.getAttribute(a) || '')}"]` : '';
@@ -8264,7 +8292,7 @@ function mount(root, opts = {}) {
             st.seats = want.every((x, k) => x === syn[k]) ? null : want;
             days.push({ date: TODAY, ...cT });
         }
-        for (const date of WEEK.filter((x) => x > TODAY)) {
+        for (const date of LINEUP_DAYS.filter((x) => x > TODAY)) {
             const before = daySeats(boardOf(d, st), date);
             const after = sitSeats(d, boardOf(d, st), date, before, sits.get(date));
             const c = lineupChange(d, before, after, sits.get(date), date);
@@ -8281,7 +8309,7 @@ function mount(root, opts = {}) {
         if (quiet)
             return moves ? `${applyWord(starts, nSits)} set` : '';
         if (moves)
-            toast(`${applyWord(starts, nSits)} set`, days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${[x.n ? `+${x.n}` : '', ...x.sits.map((s) => `sit ${s}`)].filter(Boolean).join(', ')}`).join(' · ') + (nSits ? '. Sits are for if it is still close: undo them on the day if not.' : ''), ['Undo', 'data-rsundo']);
+            toast(`${applyWord(starts, nSits)} set`, byWeek(days).map((x) => `${x.label} ${[x.n ? `+${x.n}` : '', ...x.sits.map((s) => `sit ${s}`)].filter(Boolean).join(', ')}`).join(' · ') + (nSits ? '. Sits are for if it is still close: undo them on the day if not.' : ''), ['Undo', 'data-rsundo']);
         else
             toast('Nothing to change.', withSits ? 'Your lineups already follow every recommendation, every day left.' : 'Every player with a game already starts, every day left.');
         return '';
@@ -9524,7 +9552,7 @@ function dropPlan(d, seats, i, j, held = { names: new Set(), slots: new Set() })
     return { refuse: `No slot left for ${b} if ${a} takes ${sn}.` };
 }
 function dayChip(team, date) {
-    const g = (team ? GAMES[team] ?? [] : []).find((x) => ymd(x.tip, ET) === date);
+    const g = teamGames(team).find((x) => ymd(x.tip, ET) === date);
     if (!g)
         return `<span class="hg-when">No game</span>`;
     return `<span class="hg-when on">${esc(weekday(date))} ${g.home ? 'vs' : '@'} ${esc(g.opp)}</span>`;
@@ -10249,6 +10277,24 @@ function lineupChange(d, before, after, out, date) {
     return { n: starts.length, starts, sits: [...(out ?? [])].filter((x) => was.has(x) && !now.has(x)) };
 }
 const applyWord = (starts, sits) => [starts ? `${starts} start${starts === 1 ? '' : 's'}` : '', sits ? `${sits} sit${sits === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ');
+const LINEUP_DAYS = [...WEEK, ...AHEAD_DAYS];
+const aheadWeekOf = (date) => AHEAD_WEEKS.find((w) => date >= w.start && date <= w.end);
+function byWeek(days) {
+    const out = [];
+    for (const x of days) {
+        const w = aheadWeekOf(x.date);
+        const label = w ? `Week ${w.n}` : x.date === TODAY ? 'Today' : weekday(x.date);
+        const last = out[out.length - 1];
+        if (w && last?.label === label) {
+            last.n += x.n;
+            last.starts.push(...(x.starts ?? []));
+            last.sits.push(...x.sits);
+            continue;
+        }
+        out.push({ label, n: x.n, starts: [...(x.starts ?? [])], sits: [...x.sits], week: !!w });
+    }
+    return out;
+}
 function activePreview(d, st, withSits = true) {
     const sim = { ...st, tmrw: { ...st.tmrw } };
     const days = [];
@@ -10260,7 +10306,7 @@ function activePreview(d, st, withSits = true) {
         sim.seats = want;
         days.push({ date: TODAY, ...cT });
     }
-    for (const date of WEEK.filter((x) => x > TODAY)) {
+    for (const date of LINEUP_DAYS.filter((x) => x > TODAY)) {
         const before = daySeats(boardOf(d, sim), date);
         const after = sitSeats(d, boardOf(d, sim), date, before, sits.get(date));
         const c = lineupChange(d, before, after, sits.get(date), date);
@@ -10309,7 +10355,7 @@ function recoSheet(d, st) {
         for (const [k, f] of Object.entries(KEY))
             add[k] = (add[k] ?? 0) + sign * (f === 'to' ? SAMPLE_SHOOT[name]?.to ?? 0 : a[f]);
     };
-    for (const x of days) {
+    for (const x of days.filter((y) => y.date <= SAMPLE_WEEK.end)) {
         x.starts.forEach((n) => count(n, 1));
         x.sits.forEach((n) => count(n, -1));
     }
@@ -10338,13 +10384,13 @@ function recoSheet(d, st) {
             ? `<ul class="ap-sw">${swings.map((x) => `<li class="${RANK[x.after] > RANK[x.before] ? 'gain' : 'cost'}"><b>${esc(x.c.k)}</b> ${WORD[x.before]} → <b>${WORD[x.after]}</b> <span>(${esc(x.c.mine)} → ${x.mine.toFixed(0)} vs ${esc(x.c.theirs)})</span></li>`).join('')}</ul>`
             : '<p class="ap-eff">No category swings, but more games in your lineup.</p>';
     }
-    const dayLine = (x) => `<li><b>${x.date === TODAY ? 'Today' : esc(weekday(x.date))}</b> ${[x.starts.length ? `Start ${x.starts.map((n) => esc(surname(n))).join(', ')}` : '', x.sits.length ? `Sit ${x.sits.map((n) => esc(surname(n))).join(', ')}` : ''].filter(Boolean).join(' · ')}</li>`;
+    const dayLine = (x) => `<li><b>${esc(x.label)}</b> ${x.week ? `${x.n} start${x.n === 1 ? '' : 's'}${x.sits.length ? `, ${x.sits.length} sit${x.sits.length === 1 ? '' : 's'}` : ''}, players with a game each day` : [x.starts.length ? `Start ${x.starts.map((n) => esc(surname(n))).join(', ')}` : '', x.sits.length ? `Sit ${x.sits.map((n) => esc(surname(n))).join(', ')}` : ''].filter(Boolean).join(' · ')}</li>`;
     const starts = days.reduce((n, x) => n + x.n, 0), sits = days.reduce((n, x) => n + x.sits.length, 0);
     return `
       <h3>Apply recos</h3>
-      <p class="sub">${esc([mvs.length ? `${mvs.length} move${mvs.length === 1 ? '' : 's'}` : '', applyWord(starts, sits)].filter(Boolean).join(' · '))}, this week.</p>
+      <p class="sub">${esc([mvs.length ? `${mvs.length} move${mvs.length === 1 ? '' : 's'}` : '', applyWord(starts, sits)].filter(Boolean).join(' · '))}, this week and the next two.</p>
       ${mvs.length ? `<ul class="ap-days ap-mv">${mvs.map((p) => { const a = p.steps.find((x) => x.kind === 'add'); const t = a ? forTitle(a.name, a.drop ?? '') : planRun(d, p).title; const ln = planLine(d, p).replace(t, '').replace(/ · \d+ moves?\.?$/, '').split(' · ').slice(0, 2).join(' · ').trim(); return `<li><b>${esc(t)}</b><span>${esc(ln)}</span></li>`; }).join('')}</ul>` : ''}
-      ${days.length ? `<ul class="ap-days">${days.map(dayLine).join('')}</ul>` : ''}
+      ${days.length ? `<ul class="ap-days">${byWeek(days).map(dayLine).join('')}</ul>` : ''}
       <h4 class="gd-h">What it changes</h4>
       ${effect}
       <div class="rs"><button type="button" class="btn pri move" data-rsapply>Do it</button></div>`;
@@ -10356,7 +10402,7 @@ function activeTop(d, st) {
     const n = days.reduce((s, x) => s + x.n, 0), k = days.reduce((s, x) => s + x.sits.length, 0);
     const mv = recoMoves(d, st).length;
     const say = n || k || mv
-        ? `${[mv ? `${mv} move${mv === 1 ? '' : 's'}` : '', applyWord(n, k)].filter(Boolean).join(' · ')} this week: ${days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${applyWord(x.n, x.sits.length)}`).join(', ')}`
+        ? `${[mv ? `${mv} move${mv === 1 ? '' : 's'}` : '', applyWord(n, k)].filter(Boolean).join(' · ')} this week and the next two: ${byWeek(days).map((x) => `${x.label} ${applyWord(x.n, x.sits.length)}`).join(', ')}`
         : 'your lineups already follow every recommendation';
     return `<button type="button" class="btn pri move hg-active" data-rsactive="reco" aria-haspopup="dialog" aria-label="${esc(`${APPLY_ALL}: ${say}. Shows the summary first.`)}">${APPLY_ALL}</button>`;
 }
@@ -10913,8 +10959,65 @@ function otherWeek(d, n) {
     </section>
     <p class="guard wn-why">No moves yet: Week ${n} starts ${esc(dayLabel(dates[0]))}. Do it, Save it and the lineup open that day.</p>`;
 }
+function aheadWeek(d, st, w) {
+    const f = seasonOf(d).next.find((x) => x.n === w.n);
+    const dates = weekDates(w.n);
+    const date = st.aheadDay && st.aheadDay >= w.start && st.aheadDay <= w.end ? st.aheadDay : dates[0];
+    const slots = slotsOf(d);
+    const plays = (n, x) => !!n && playsOnDay(whoOn(d, n)?.team, x);
+    const starts = (x) => { const se = seatsOn(d, st, x); return slots.reduce((k, s, i) => k + (isStartSlot(s) && plays(se[i], x) ? 1 : 0), 0); };
+    const per = dates.map(starts);
+    const mine = per.reduce((a, b) => a + b, 0);
+    const proj = !f ? '' : 'w' in f.proj
+        ? `<b>${rec(f.proj, true)}</b>`
+        : `<b>${esc(f.proj.mine.toLocaleString('en-US'))} – ${esc(f.proj.theirs.toLocaleString('en-US'))}</b>`;
+    const tile = (x, k) => `
+      <li><button type="button" class="rs-day wn-day aw-day${x === date ? ' on' : ''}" data-aheadday="${x}" aria-pressed="${x === date}" aria-label="${esc(`${dayLabel(x)}: ${games(per[k])} for your starters`)}">
+        <span class="rs-day-d" aria-hidden="true">${esc(weekday(x))}</span><span class="rs-day-n" aria-hidden="true">${esc(dayNum(x))}</span><span class="rs-day-c" aria-hidden="true">${esc(gms(per[k]))}</span>
+      </button></li>`;
+    const seats = seatsOn(d, st, date);
+    const row = (i) => {
+        const r = whoOn(d, seats[i]);
+        const sn = slotName(slots[i]);
+        const open = !!r && r.status !== 'fa';
+        const elig = r?.elig?.length ? `<em class="rs-elig">${r.elig.map((p) => `<i class="rs-${posGroup(p)}">${esc(p)}</i>`).join('/')}</em>` : '';
+        return `
+    <div class="rs-row aw-row${r ? '' : ' empty'}">
+      <span class="rs-slot rs-${posGroup(slots[i])}" aria-hidden="true"><span>${esc(sn)}</span></span>
+      <button type="button" class="rs-main"${open ? ` data-player="${esc(r.name)}"` : ' disabled'} aria-label="${esc(`${sn}: ${r ? r.name : 'empty'}`)}">
+        ${r ? `<span class="rs-nm"><b><span class="rs-nmt">${esc(r.name)}</span> ${elig}</b></span><span class="hg-today">${dayChip(r.team, date)}</span>` : '<span class="rs-nm"><b>Empty</b></span>'}
+      </button>
+    </div>`;
+    };
+    const idx = (want) => slots.map((s, i) => (want(s) ? i : -1)).filter((i) => i >= 0);
+    const st0 = idx(isStartSlot), bn = idx((s) => s === 'BN');
+    const benchGames = bn.filter((i) => plays(seats[i], date)).length;
+    return `
+    <section class="cp-band wn-week" aria-label="Week ${w.n}, upcoming">
+      <p class="wn-res"><span class="slab panel">Upcoming</span>${proj ? `<span class="wn-proj">Projected ${proj}</span>` : ''}</p>
+      ${f ? `<p class="wn-opp"><span class="micro">vs</span> ${esc(f.opp)}</p>
+      <p class="wn-rec">Starts ${mine} vs ${f.theirGames} (${esc(sgn(mine - f.theirGames, 0))})</p>` : ''}
+    </section>
+    <section class="rs-days wn-days" aria-label="Games per day, Week ${w.n}">
+      <ul class="rs-days-list">${dates.map(tile).join('')}</ul>
+    </section>
+    <div class="rs aw-acts">${activeBtn()}</div>
+    <section class="rs-sec aw-lineup" aria-label="${esc(`Lineup, ${dayLabel(date)}`)}">
+      <h3 class="rs-h">${esc(dayLabel(date))} · Starters <span class="micro">${per[dates.indexOf(date)]} with a game</span></h3>
+      ${st0.map(row).join('')}
+      <h3 class="rs-h">Bench${benchGames ? ` <span class="micro">${benchGames} with a game</span>` : ''}</h3>
+      ${bn.map(row).join('')}
+    </section>
+    <p class="guard wn-why">Week ${w.n} starts ${esc(dayLabel(dates[0]))}. Start active and Apply recos set its lineups now; adds and drops open that week.</p>`;
+}
 function rosterScreen(d, st) {
     const wkN = shownWeek(d, st);
+    const aw = AHEAD_WEEKS.find((w) => w.n === wkN);
+    if (aw)
+        return `
+    ${headQuiet(`${esc(d.league.platform)} · ${esc(d.league.name)}`, 'Roster')}
+    ${weekNav(d, st)}
+    ${aheadWeek(d, st, aw)}`;
     if (wkN !== SAMPLE_WEEK.n)
         return `
     ${headQuiet(`${esc(d.league.platform)} · ${esc(d.league.name)}`, 'Roster')}
