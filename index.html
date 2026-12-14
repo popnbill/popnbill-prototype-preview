@@ -4453,6 +4453,11 @@ html:root .cp-app .ap-sw li.gain > b:nth-of-type(2) { color: var(--pt-win); }
 html:root .cp-app .ap-sw li.cost > b:nth-of-type(2) { color: var(--pt-loss); }
 html:root .cp-app .ap-mv li { display: flex; flex-direction: column; gap: 2px; }
 html:root .cp-app .ap-mv li span { font-size: 14px; color: var(--pt-text-2, inherit); }
+html:root .cp-app.cp-app.cp-app .btn.sec.rs-act { min-height: 44px; }
+html:root .cp-app.cp-app.cp-app .cp-info { position: relative; }
+html:root .cp-app.cp-app.cp-app .cp-info::after { content: ''; position: absolute; inset: -8px; }
+html:root .cp-app .cp-clip-i[open] .cp-info .more-ico { transform: rotate(180deg); }
+html:root .cp-app .rs-tk:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -5941,9 +5946,9 @@ const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().rep
 
 const GUIDE_HOW = [
     { name: 'Do it', text: 'Makes the move on your league’s platform for you, after you confirm it. In an instant-moves league it happens at once; with waivers, the claim goes in before the waiver run. You can undo it.' },
-    { name: 'Save it', text: 'Keeps the move in your plan without making it. Your saved moves are on the Assistant page, under Saved moves, ready to do or undo.' },
+    { name: 'Save it', text: 'Keeps the move in your plan without making it. It shows Saved on its card, where you can do it or undo it.' },
     { name: 'Start active', text: 'Sets your lineups for this week and next: every player with a game starts, as far as your slots and positions allow, and players without a game sit. No adds or drops. Undo puts every day back.' },
-    { name: 'Apply recos', text: 'Makes our recommended moves (adds and drops, as many as your moves left allow), then does what Start active does, plus our sit calls: a player we would sit if the matchup is still close that day. First it shows every move and what it changes, the categories it wins and any it costs, then Do it. Undo puts every day back.' },
+    { name: 'Apply recos', text: 'Makes our recommended moves (adds and drops, as many as your moves left allow), then does what Start active does, plus our sit calls: a player we would sit if the matchup is still close that day. First it shows every move and what it changes, the categories it wins and any it costs, then Do it. Undo, right after, puts your roster and every day back.' },
     { name: 'Today’s best', text: 'The best free agents who play today: by category in a category league, by position in a points league.' },
     { name: 'Category boxes (STL, 3PM, FG%…)', text: 'The categories worth chasing this week, the most useful first. Tap one to see the best free agent to add for it, and who he replaces.' },
     { name: 'My needs', text: 'Shows only the free agents who fill a position or a category you need. The pencil changes your needs.' },
@@ -6832,18 +6837,50 @@ function mount(root, opts = {}) {
         if (t.closest('[data-rsapply]')) {
             closeSheet();
             const d0 = DATA[st.coach];
+            applyUndo = { league: st.coach, state: keepState(), roster: d0.roster.map((r) => ({ ...r })), fas: [...(FREE_AGENTS[faId(d0)] ?? [])] };
             const ids = recoMoves(d0, st).map((p) => p.id);
-            let made = 0;
+            let made = 0, later = 0, missed = 0;
             for (const id of ids) {
-                if (!findPlan(id))
+                if (!findPlan(id)) {
+                    missed++;
                     continue;
-                doRun(`pw:${id}`);
-                made++;
+                }
+                const r = doRun(`pw:${id}`);
+                if (r.waits)
+                    later++;
+                else
+                    made++;
             }
-            startActive(true);
+            const lu = startActive(true, true);
             render(true);
-            if (made)
-                toast(`${made} move${made === 1 ? '' : 's'} made, lineups set.`, 'Undo a move from its player’s card.');
+            const parts = [made ? `${made} move${made === 1 ? '' : 's'} made` : '', later ? `${later} set for ${later === 1 ? 'its day' : 'their days'}` : '', lu].filter(Boolean);
+            toast(parts.length ? `${parts.join(' · ')}.` : 'Nothing to change.', missed ? `${missed} move${missed === 1 ? '' : 's'} could not be made any more.` : 'You can undo it all.', ['Undo', 'data-applyundo']);
+            $('.cp-toast .cp-toast-act')?.focus({ preventScroll: true });
+            return;
+            root.querySelector('.cp-screen.on [data-rsactive="reco"]')?.focus({ preventScroll: true });
+            return;
+        }
+        if (t.closest('[data-applyundo]')) {
+            const u = applyUndo;
+            hideToast();
+            if (u && u.league === st.coach) {
+                const d = DATA[st.coach];
+                d.roster = u.roster;
+                FREE_AGENTS[faId(d)] = u.fas;
+                const o = JSON.parse(u.state);
+                st.ranBy[st.coach] = o.ran;
+                st.savedBy[st.coach] = o.saved;
+                bindLeague();
+                st.paths = o.paths;
+                st.tmrw = o.tmrw;
+                st.seats = o.seats;
+                st.rsDone = o.rsDone;
+                applyUndo = null;
+                swapped = null;
+                RECOS.clear();
+                render(true);
+                toast('Undone.', 'Your roster and lineups are back as they were.');
+            }
             root.querySelector('.cp-screen.on [data-rsactive="reco"]')?.focus({ preventScroll: true });
             return;
         }
@@ -7629,7 +7666,7 @@ function mount(root, opts = {}) {
     document.addEventListener('keydown', onKey, { signal: ac.signal });
     let opener = null;
     let refocus = null;
-    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick', 'data-topadds', 'data-faall', 'data-ask', 'data-daypick', 'data-rngpick', 'data-fadaypick', 'data-newsopen', 'data-guide', 'data-rsapply', 'data-asweek'];
+    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick', 'data-topadds', 'data-faall', 'data-ask', 'data-daypick', 'data-rngpick', 'data-fadaypick', 'data-newsopen', 'data-guide', 'data-rsapply', 'data-asweek', 'data-applyundo'];
     const twinOf = (el) => {
         const a = TWIN_ATTRS.find((n) => el.hasAttribute(n));
         return a ? `[${a}="${CSS.escape(el.getAttribute(a) || '')}"]` : '';
@@ -8212,7 +8249,8 @@ function mount(root, opts = {}) {
         const sw = instantSwap(id, before);
         return { sw, waits };
     }
-    function startActive(withSits = true) {
+    let applyUndo = null;
+    function startActive(withSits = true, quiet = false) {
         const d = DATA[st.coach];
         const pre = `${d.id}:`;
         const undo = { seats: st.seats, tmrw: Object.fromEntries(Object.entries(st.tmrw).filter(([k]) => k.startsWith(pre))) };
@@ -8240,10 +8278,13 @@ function mount(root, opts = {}) {
         if (moves)
             st.rsDone = { league: st.coach, moves, days, undo };
         st.moving = null;
+        if (quiet)
+            return moves ? `${applyWord(starts, nSits)} set` : '';
         if (moves)
             toast(`${applyWord(starts, nSits)} set`, days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${[x.n ? `+${x.n}` : '', ...x.sits.map((s) => `sit ${s}`)].filter(Boolean).join(', ')}`).join(' · ') + (nSits ? '. Sits are for if it is still close: undo them on the day if not.' : ''), ['Undo', 'data-rsundo']);
         else
             toast('Nothing to change.', withSits ? 'Your lineups already follow every recommendation, every day left.' : 'Every player with a game already starts, every day left.');
+        return '';
     }
     function findPlan(id) {
         const d = DATA[st.coach];
@@ -10252,8 +10293,11 @@ function recoMoves(d, st) {
     return out;
 }
 function recoSheet(d, st) {
-    const days = activePreview(d, st);
     const mvs = recoMoves(d, st);
+    const gone = new Map(mvs.flatMap((p) => p.steps.filter((x) => x.drop).map((x) => [x.drop, x.date])));
+    const kept = (n, date) => !gone.has(n) || date < gone.get(n);
+    const days = activePreview(d, st).map((x) => ({ ...x, starts: x.starts.filter((n) => kept(n, x.date)), sits: x.sits.filter((n) => kept(n, x.date)) }))
+        .map((x) => ({ ...x, n: x.starts.length })).filter((x) => x.n || x.sits.length);
     if (!days.length && !mvs.length)
         return `<h3>Apply recos</h3><p class="sub">Your lineups already follow every recommendation, every day left.</p>`;
     const KEY = { PTS: 'pts', REB: 'reb', AST: 'ast', '3PM': 'tpm', STL: 'stl', BLK: 'blk', TO: 'to' };
@@ -10310,10 +10354,11 @@ function activeTop(d, st) {
         return '';
     const days = activePreview(d, st);
     const n = days.reduce((s, x) => s + x.n, 0), k = days.reduce((s, x) => s + x.sits.length, 0);
-    const say = n || k
-        ? `${applyWord(n, k)} this week, no adds or drops: ${days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${applyWord(x.n, x.sits.length)}`).join(', ')}`
+    const mv = recoMoves(d, st).length;
+    const say = n || k || mv
+        ? `${[mv ? `${mv} move${mv === 1 ? '' : 's'}` : '', applyWord(n, k)].filter(Boolean).join(' · ')} this week: ${days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${applyWord(x.n, x.sits.length)}`).join(', ')}`
         : 'your lineups already follow every recommendation';
-    return `<button type="button" class="btn pri move hg-active" data-rsactive="reco" aria-label="${esc(`${APPLY_ALL}: ${say}.`)}">${APPLY_ALL}</button>`;
+    return `<button type="button" class="btn pri move hg-active" data-rsactive="reco" aria-haspopup="dialog" aria-label="${esc(`${APPLY_ALL}: ${say}. Shows the summary first.`)}">${APPLY_ALL}</button>`;
 }
 function hotCards(d, st, next, movesLeft) {
     const cards = [];
@@ -11434,7 +11479,8 @@ function dayCtl(d, st) {
         const to = WEEK[i + k];
         return `<button type="button" class="pk-arr" ${to ? `data-rsday="${to}" aria-label="${k < 0 ? 'Previous' : 'Next'} day, ${esc(dayLabel(to))}"` : `disabled aria-label="${k < 0 ? 'Previous' : 'Next'} day"`}>${CHEV(k, 20)}</button>`;
     };
-    const rg = rangeOf(st.rsRange);
+    const rg0 = rangeOf(st.rsRange);
+    const rg = rg0.id === 'tdt' && !isToday ? { ...rg0, label: 'Averages' } : rg0;
     const plays = n ? `${n} game${n === 1 ? '' : 's'} ${isToday ? 'today' : weekday(date)}` : `No games ${weekday(date)}`;
     return `
     <section class="pk-row" aria-label="Day and stats">
@@ -12198,7 +12244,7 @@ function coachScreen(d, st) {
     <section class="as-week" aria-labelledby="as-week-h">
       <p class="micro" id="as-week-h">This week</p>
       ${''}
-      <button type="button" class="as-week-l as-week-b" data-asweek aria-expanded="${st.asWeek}" aria-controls="as-cats"><b>${d.score.mine}–${d.score.theirs}–${d.score.ties}</b><span>Proj. ${esc(pr.record)}</span>${moreIco(st.asWeek ? 'up' : 'down')}</button>
+      <button type="button" class="as-week-l as-week-b" data-asweek aria-expanded="${st.asWeek}"${st.asWeek ? ' aria-controls="as-cats"' : ''}><b>${d.score.mine}–${d.score.theirs}–${d.score.ties}</b><span>Proj. ${esc(pr.record)}</span>${moreIco(st.asWeek ? 'up' : 'down')}</button>
       ${st.asWeek ? `<p class="rs-opp-n"><span class="micro">vs</span>${esc(d.opponent.name)}</p>
       <div class="rs-cats as-cats" id="as-cats" role="group" aria-label="Categories: tap one to ask how to improve it">${pr.rows.map((c) => `<button type="button" class="rs-cat ${c.state}${askedAll.has(`How can I improve ${c.k}?`) ? ' asked' : ''}" data-ask="${esc(`How can I improve ${c.k}?`)}" aria-label="${esc(`${catName(c.k)}, ${c.mineNow} against ${c.theirs}: how can I improve it?`)}"><i>${esc(c.k)}</i><span class="rs-vs"><b>${esc(c.mineNow)}</b><em>vs ${esc(c.theirs)}</em></span></button>`).join('')}</div>` : ''}
     </section>` : '';
