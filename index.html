@@ -4414,6 +4414,12 @@ html:root .cp-app .pk-t { margin: 0; }
 html:root .cp-app :is(.pk-lbl, .pk-rng, .pk-arr, .rh-arr, .rh-wk):focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
 html:root .cp-app.cp-app.cp-app .vt-side { border: 3px solid var(--apron-fill); }
 html:root .cp-app.cp-app.cp-app[data-team="neutral"] .vt-side { border-color: var(--pt-move); }
+html:root .cp-app.cp-app.cp-app .btn.pri.ta-open { align-items: center; justify-content: center; }
+html:root .cp-app.cp-app.cp-app .vt-ln { display: flex; flex-direction: column; align-items: inherit; gap: 2px; min-width: 0; width: 100%; }
+html:root .cp-app.cp-app.cp-app .vt-proj { white-space: normal; font-size: 17px; line-height: 21px; overflow-wrap: anywhere; }
+html:root .cp-app.cp-app.cp-app .vt-proj .vt-st { white-space: nowrap; }
+html:root .cp-app.cp-app.cp-app .vt-proj { overflow-wrap: normal; }
+html:root .cp-app.cp-app.cp-app .vt-proj i { font-style: normal; }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -5786,6 +5792,10 @@ const SAMPLE_POLLS = [
     { id: 'poll-c', asker: 'Theo', q: 'Who should I start at C this week?', a: 'O. Okongwu', b: 'D. Sharpe', votes: [1530, 402] },
     { id: 'poll-f', asker: 'Sam', q: 'Who should I start at F this week?', a: 'M. Porter Jr.', b: 'J. Johnson', votes: [2210, 2391] },
     { id: 'poll-ut', asker: 'Ilyes', q: 'Who should I start at UTIL tonight?', a: 'S. Curry', b: 'M. Bridges', votes: [3402, 689] },
+    { id: 'poll-g2', asker: 'Lina', q: 'Who should I start at PG this week?', a: 'D. Garland', b: 'A. Simons', votes: [1876, 1412] },
+    { id: 'poll-c2', asker: 'Marco', q: 'Who should I start at C this week?', a: 'M. Bagley III', b: 'C. Bassey', votes: [624, 811] },
+    { id: 'poll-f2', asker: 'Yanis', q: 'Who should I start at PF this week?', a: 'A. Gordon', b: 'C. Braun', votes: [1309, 1077] },
+    { id: 'poll-w2', asker: 'Ines', q: 'Who should I start at SF tonight?', a: 'M. Thybulle', b: 'J. Champagnie', votes: [455, 538] },
 ];
 const POLL_FULL_NAMES = {
     'D. Garland': 'Darius Garland',
@@ -7605,7 +7615,7 @@ function mount(root, opts = {}) {
             ${''}
             <div class="cp-clip-hd">
               <p class="pt-clipboard__line cp-clip-move">${esc(label)}</p>
-              <details class="cp-clip-i"><summary class="cp-clip-is" aria-label="How the move is sent" title="How the move is sent"><span class="cp-info" aria-hidden="true">i</span></summary>
+              <details class="cp-clip-i"><summary class="cp-clip-is" aria-label="How the move is sent" title="How the move is sent"><span class="cp-info" aria-hidden="true">${moreIco('down')}</span></summary>
                 <p class="sub">${esc(d.name)} will make the move on ${esc(d.league.platform)} for you. Nothing is sent until you confirm.</p>
               </details>
             </div>
@@ -8059,8 +8069,8 @@ function mount(root, opts = {}) {
         ${head.now}
       </div>
       ${head.l30}
-      ${recoWithPlan(oneRecoEach([call.html, dc.html]), pw).join('')}
       ${newsClip(r.name, st.tz)}
+      ${recoWithPlan(oneRecoEach([call.html, dc.html]), pw).join('')}
       <details class="pc-more">
         <summary><span class="micro">His week</span><span class="pc-more-n">${esc(gms(r.gp))} left</span>${moreIco('down')}</summary>
         <div class="recap">
@@ -9920,21 +9930,16 @@ function pollSide(d, short, k) {
     const g = left[0];
     const day = g ? (ymd(g.tip, ET) === TODAY ? 'Tonight' : weekday(ymd(g.tip, ET))) : '';
     const next = g ? `${day} ${g.home ? 'vs' : '@'} ${g.opp}` : 'No game left';
-    const pts = d.board === 'pace';
-    let proj, projLabel, projSay;
-    if (pts) {
-        const fp = p ? (p.fpts ?? fptsOf(p)) : numOf(r?.tag ?? '');
-        proj = fp.toFixed(1);
-        projLabel = 'Proj. FP / gm';
-        projSay = `${proj} fantasy points a game`;
-    }
-    else {
-        const l = r ? parseLine(r.line, r.tag) : { PTS: p.pts, REB: p.reb, AST: p.ast };
-        const n = (x) => String(Math.round(x ?? 0));
-        proj = `${n(l.PTS)}·${n(l.REB)}·${n(l.AST)}`;
-        projLabel = 'Proj. pts·reb·ast';
-        projSay = `${n(l.PTS)} points, ${n(l.REB)} rebounds, ${n(l.AST)} assists a game`;
-    }
+    const av = r && SAMPLE_LAST30[short] ? { ...SAMPLE_LAST30[short] }
+        : p ? { pts: p.pts, reb: p.reb, ast: p.ast, tpm: p.tpm, stl: p.stl, blk: p.blk } : {};
+    const NORM = { pts: 15, reb: 6, ast: 4, tpm: 1.8, stl: 1, blk: 0.6 };
+    const WORD = { pts: 'points', reb: 'rebounds', ast: 'assists', tpm: 'threes', stl: 'steals', blk: 'blocks' };
+    const top = Object.keys(NORM).filter((x) => Number.isFinite(av[x]))
+        .sort((x, y) => av[y] / NORM[y] - av[x] / NORM[x]).slice(0, 3)
+        .sort((x, y) => STAT_ORDER.indexOf(x) - STAT_ORDER.indexOf(y));
+    const proj = top.map((x) => `${av[x].toFixed(1)} ${STAT_LABEL[x]}`).join(' · ');
+    const projLabel = 'Averages';
+    const projSay = top.map((x) => `${av[x].toFixed(1)} ${WORD[x]}`).join(', ') + ' a game';
     return { k, short, full, pos, team, next, gp: left.length, proj, projLabel, projSay };
 }
 const pollIndex = (st) => Math.min(Math.max(0, st.pollIdx), SAMPLE_POLLS.length - 1);
@@ -9959,9 +9964,9 @@ function voteCard(d, st) {
     const num = (x) => x.toLocaleString('en-US');
     const side = (s) => `
         <button type="button" class="vt-side vt-${s.k}${mine === s.k ? ' on' : mine ? ' off' : ''}" data-vote="${s.k}" aria-pressed="${mine === s.k}"
-            aria-label="${esc(`Start ${s.full}. ${s.pos}, ${s.team}. Next: ${s.next}, ${games(s.gp)} left. Projected ${s.projSay}.`)}">
+            aria-label="${esc(`Start ${s.full}. ${s.pos}, ${s.team}. Next: ${s.next}, ${games(s.gp)} left. Averages ${s.projSay}.`)}">
           <span class="vt-nm">${esc(s.full)}</span>
-          <span class="vt-ln"><b class="vt-proj">${esc(s.proj)}</b><span class="vt-meta">${esc(s.pos)} · ${esc(s.team)}</span></span>
+          <span class="vt-ln"><b class="vt-proj">${s.proj.split(' · ').map((x) => `<span class="vt-st">${esc(x)}</span>`).join('<i aria-hidden="true"> · </i>')}</b><span class="vt-meta">${esc(s.pos)} · ${esc(s.team)}</span></span>
           ${''}
           ${mine === s.k ? `<span class="vt-stamp" aria-hidden="true">${CHECK}<span>Start ${esc(s.full)}</span></span>` : ''}
         </button>`;
@@ -9996,7 +10001,7 @@ function voteCard(d, st) {
     <section class="vt" aria-labelledby="vt-h" data-poll="${esc(p.id)}">
       <div class="sec-title"><h2 id="vt-h">Who’s your starter? <span class="slab panel news-tag">Sample poll</span></h2></div>
       <div class="vt-box">
-        <p class="vt-ask"><span class="vt-who"><b>${esc(p.asker)} asks</b><span class="vt-count"><span aria-hidden="true">${i + 1} / ${n}</span><span class="sr-only">, poll ${i + 1} of ${n}:</span></span></span><span class="vt-q">${esc(p.q)}</span></p>
+        ${''}<p class="vt-ask"><span class="vt-who"><span class="vt-count"><span aria-hidden="true">${i + 1} / ${n}</span><span class="sr-only">Poll ${i + 1} of ${n}</span></span></span></p>
         <div class="vt-card" data-vtcard role="group" aria-label="${esc(`${p.q} ${A.full} or ${B.full}`)}">
           ${side(A)}
           <span class="vt-or" aria-hidden="true">or</span>
@@ -10851,7 +10856,7 @@ function marketScreen(d, st) {
     const liveTip = tr ? tipHtml(st, 'watch', `<p><b>Watching your league around the clock.</b> Last check ${esc(ago(tr.checked, SAMPLE_NOW, st.tz))}.</p><p>You get an alert when a player on your Watchlist is dropped, put on waivers or claimed, and when a free agent who fits one of your needs${catsOfLeague(d).length ? ', a position or a category,' : ''} becomes available. Tap a player’s star to add him to your Watchlist; tap it again to stop his alerts.</p>${tr.alert ? '<div class="rs"><button type="button" class="btn sec" data-pushdemo>See what an alert looks like</button></div>' : ''}`) : '';
     const header = (FA_LEAGUE_LINE
         ? headQuiet(`${esc(d.league.platform)}${faPool(d) ? ` · Instant moves${live}` : ' waivers'} · ${movesLeftWord(nextMove(d, st).left)}`, 'Free agents', faLegend(d))
-        : headQuiet(tr ? `<span class="sr-only">Watching your league</span>${live}` : '', 'Free agents')) + liveTip;
+        : headQuiet('', 'Free agents'));
     const sp = d.specialist;
     const recos = recoChips(d);
     const sorting = !!faPool(d);
@@ -11630,7 +11635,7 @@ function faSheetHtml(d, st, name) {
     const onHome = mine?.own ? undefined : homePlans(d, st).find((x) => x.steps.some((s) => s.kind === 'add' && s.name === p.name));
     const reco = onHome ? { p: onHome, own: false } : mine;
     const clip = reco ? faClip(d, st, reco.p, reco.own, p.name) : '';
-    const board = `${clip}${newsClip(p.name, st.tz, faNote(d, st, p.name))}`;
+    const board = `${newsClip(p.name, st.tz, faNote(d, st, p.name))}${clip}`;
     const acts = cardActs(p.name, `<button type="button" class="btn pri move" data-swap="add" data-swapfor="${esc(p.name)}"${faClaimed(d, st, p.name) ? ' disabled' : ''} aria-label="${esc(`Add/Drop: add ${p.name}, pick who to drop`)}">Add/Drop</button>`, '<button type="button" class="btn pri" disabled aria-label="Move: he isn’t on your roster">Move</button>');
     return `
     <div class="fa-sh-h">
