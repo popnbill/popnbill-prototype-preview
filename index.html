@@ -4449,6 +4449,8 @@ html:root .cp-app .as-week-b:focus-visible { outline: 2px solid var(--pt-text); 
 html:root .cp-app .as-cats { margin-top: 8px; }
 html:root .cp-app.cp-app .as-cats .rs-cat { cursor: pointer; font: inherit; border: 0; }
 html:root .cp-app.cp-app .as-cats .rs-cat.asked { outline: 2px solid var(--pt-text); outline-offset: -2px; }
+html:root .cp-app .ap-sw li.gain > b:nth-of-type(2) { color: var(--pt-win); }
+html:root .cp-app .ap-sw li.cost > b:nth-of-type(2) { color: var(--pt-loss); }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -5939,7 +5941,7 @@ const GUIDE_HOW = [
     { name: 'Do it', text: 'Makes the move on your league’s platform for you, after you confirm it. In an instant-moves league it happens at once; with waivers, the claim goes in before the waiver run. You can undo it.' },
     { name: 'Save it', text: 'Keeps the move in your plan without making it. Your saved moves are on the Assistant page, under Saved moves, ready to do or undo.' },
     { name: 'Start active', text: 'Sets your lineups for this week and next: every player with a game starts, as far as your slots and positions allow, and players without a game sit. No adds or drops. Undo puts every day back.' },
-    { name: 'Apply recos', text: 'Does what Start active does, plus our sit calls: a player we would sit if the matchup is still close that day. Undo puts every day back.' },
+    { name: 'Apply recos', text: 'Does what Start active does, plus our sit calls: a player we would sit if the matchup is still close that day. First it shows every move and what it changes, the categories it wins and any it costs, then Do it. Undo puts every day back.' },
     { name: 'Today’s best', text: 'The best free agents who play today: by category in a category league, by position in a points league.' },
     { name: 'Category boxes (STL, 3PM, FG%…)', text: 'The categories worth chasing this week, the most useful first. Tap one to see the best free agent to add for it, and who he replaces.' },
     { name: 'My needs', text: 'Shows only the free agents who fill a position or a category you need. The pencil changes your needs.' },
@@ -10247,10 +10249,10 @@ function recoSheet(d, st) {
             const mine = numOf(c.mine) + add[c.k];
             const after = st3(c.dir * (mine - numOf(c.theirs)));
             return { c, before, after, mine };
-        }).filter((x) => RANK[x.after] > RANK[x.before]);
+        }).filter((x) => x.after !== x.before).sort((x, y) => (RANK[y.after] - RANK[y.before]) - (RANK[x.after] - RANK[x.before]));
         const WORD = { w: 'win', l: 'loss', t: 'tie' };
         effect = swings.length
-            ? `<ul class="ap-sw">${swings.map((x) => `<li><b>${esc(x.c.k)}</b> ${WORD[x.before]} → <b>${WORD[x.after]}</b> <span>(${esc(x.c.mine)} → ${x.mine.toFixed(0)} vs ${esc(x.c.theirs)})</span></li>`).join('')}</ul>`
+            ? `<ul class="ap-sw">${swings.map((x) => `<li class="${RANK[x.after] > RANK[x.before] ? 'gain' : 'cost'}"><b>${esc(x.c.k)}</b> ${WORD[x.before]} → <b>${WORD[x.after]}</b> <span>(${esc(x.c.mine)} → ${x.mine.toFixed(0)} vs ${esc(x.c.theirs)})</span></li>`).join('')}</ul>`
             : '<p class="ap-eff">No category swings, but more games in your lineup.</p>';
     }
     const dayLine = (x) => `<li><b>${x.date === TODAY ? 'Today' : esc(weekday(x.date))}</b> ${[x.starts.length ? `Start ${x.starts.map((n) => esc(surname(n))).join(', ')}` : '', x.sits.length ? `Sit ${x.sits.map((n) => esc(surname(n))).join(', ')}` : ''].filter(Boolean).join(' · ')}</li>`;
@@ -10259,7 +10261,7 @@ function recoSheet(d, st) {
       <h3>Apply recos</h3>
       <p class="sub">${esc(applyWord(starts, sits))}, this week. No adds or drops.</p>
       <ul class="ap-days">${days.map(dayLine).join('')}</ul>
-      <h4 class="gd-h">What it wins you</h4>
+      <h4 class="gd-h">What it changes</h4>
       ${effect}
       <div class="rs"><button type="button" class="btn pri move" data-rsapply>Do it</button></div>`;
 }
