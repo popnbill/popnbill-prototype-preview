@@ -2455,18 +2455,13 @@ html:root .cp-app .wk-d.past { opacity: .45; }
 
 
 html:root .cp-app .fa-key b { font-weight: 700; color: var(--pt-text-2); }
-
-
-
 html:root .cp-app .cp-sheet[data-kind="clip"] { background: var(--pt-ground); }
-
 html:root .cp-app .cp-sheet[data-kind="clip"] .cp-sheet-b { gap: 10px; padding-top: 18px; }
 html:root .cp-app .cp-sheet[data-kind="clip"] [data-save] {
   align-self: center; padding: 6px 12px; border-radius: 999px;
   background: var(--pt-panel); color: var(--pt-text); font-weight: 600;
 }
 html:root .cp-app .cp-clipboard { --ptc-clip: 120px; max-width: none; }
-
 html:root .cp-app .pt-clipboard__board {
   background:
     radial-gradient(120% 70% at 30% 0%, rgba(255, 255, 255, .14), transparent 60%),
@@ -2492,20 +2487,17 @@ html:root .cp-app[data-theme="dark"] .pt-clipboard__board {
     0 26px 34px -14px rgba(0, 0, 0, .45);
 }
 html:root .cp-app .cp-clipboard .pt-clipboard__board { padding: 12px 8px 8px; border-radius: 14px; }
-
 html:root .cp-app .cp-clipboard .pt-clipboard__sheet {
   display: flex; flex-direction: column; gap: 6px;
   padding: 24px 12px 8px; overflow: hidden;
   --pt-text: #17181D; --pt-text-2: #3A3D45; --pt-line: rgba(23, 24, 29, .14);
   color: var(--pt-text);
 }
-
 html:root .cp-app .cp-sheet .cp-clipboard .pt-clipboard__title {
   margin: 0 0 4px; align-self: flex-start;
   font: 400 24px/1.1 'Permanent Marker', 'Schibsted Grotesk', cursive;
   letter-spacing: .02em; text-transform: none; color: #17181D;
 }
-
 html:root .cp-app.cp-app .cp-sheet .cp-clipboard :is(.pn-h, .pn-hl, .pc-pw-for, .pc-pw-t) {
   font-family: 'Permanent Marker', 'Schibsted Grotesk', cursive; font-weight: 400; font-style: normal;
   letter-spacing: .01em; text-transform: none; color: var(--ptc-ink, #17181D);
@@ -2518,21 +2510,17 @@ html:root .cp-app .cp-clipboard .cp-clip-move { font-size: 18px; line-height: 1.
 html:root .cp-app .cp-clipboard .sub { font-size: 13px; line-height: 18px; color: #3A3D45; }
 html:root .cp-app .cp-clipboard .recap-r { padding: 6px 0; }
 html:root .cp-app .cp-clipboard .recap-r:last-child { border-bottom: 0; }
-
-
 @media (prefers-reduced-motion: no-preference) {
   html:root .cp-app .cp-sheet.on .cp-clipboard .pt-clipboard__rule path {
     animation: pt-clipboard-draw .45s ease-out .25s both;
   }
 }
-
-
 html:root .cp-app .cp-clipboard .cp-clip-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; }
 html:root .cp-app .cp-clipboard .cp-clip-move { font-size: 22px; }
-html:root .cp-app .cp-clipboard .cp-clip-i { display: contents; }
-html:root .cp-app .cp-clipboard .cp-clip-i > summary { list-style: none; cursor: pointer; flex: none; }
+html:root .cp-app .cp-clipboard .cp-clip-i { display: block; flex: 1 0 100%; text-align: center; }
+html:root .cp-app .cp-clipboard .cp-clip-i > summary { list-style: none; cursor: pointer; display: inline-grid; place-items: center; margin: 0 auto; }
 html:root .cp-app .cp-clipboard .cp-clip-i > summary::-webkit-details-marker { display: none; }
-html:root .cp-app .cp-clipboard .cp-clip-i > .sub { flex: 1 0 100%; margin: 6px 0 0; }
+html:root .cp-app .cp-clipboard .cp-clip-i > .sub { margin: 6px 0 0; text-align: left; }
 html:root .cp-app .cp-clipboard .recap-r { padding: 10px 0; }
 html:root .cp-app .cp-clipboard .recap-r .l { font-size: 15px; line-height: 20px; }
 html:root .cp-app .cp-clipboard .recap-r .v { font-size: 18px; line-height: 24px; font-weight: 600; }
@@ -2576,6 +2564,8 @@ html:root .cp-app.cp-app .as-stats .slab { background: #ECE8DE; color: #16181D; 
 html:root .cp-app.cp-app .as-pts, html:root .cp-app.cp-app .as-verdict { align-self: stretch; width: 100%; text-align: left; }
 html:root .cp-app.cp-app .as-acts { align-self: stretch; }
 html:root .cp-app.cp-app.cp-app .as-prompts { background: none; box-shadow: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html:root .cp-app .cp-clipboard .cp-clip-i > summary.cp-clip-is { width: 44px; height: 44px; }
+html:root .cp-app .cp-clipboard .cp-clip-is:focus-visible { outline: 2px solid #16181D; outline-offset: -2px; }
 html:root .cp-app {
   --rs-g: #6B45C9;
   --rs-f: #8F6408;
@@ -3692,6 +3682,7 @@ html:root .cp-app .sw-q input {
 html:root .cp-app .sw-q input::placeholder { color: var(--pt-text-2); opacity: 1; }
 html:root .cp-app .fa-tbl th .sw-th { min-height: 44px; width: 100%; justify-content: flex-end; }
 html:root .cp-app .cp-sheet[data-kind="swap"] .sw-cnt { flex-shrink: 0; margin-top: -4px; padding-bottom: 12px; }
+html:root .cp-app .fa-cnt .fa-q { flex: 1 1 auto; min-width: 0; }
 
 
 
@@ -4222,6 +4213,8 @@ html:root .cp-app .vt-stamp {
 html:root .cp-app .vt-stamp svg { flex: 0 0 auto; color: currentColor; }
 @keyframes vt-stamp { from { opacity: 0; transform: translateY(-50%) rotate(-5deg) scale(1.35); } to { opacity: 1; transform: translateY(-50%) rotate(-5deg) scale(1); } }
 @media (prefers-reduced-motion: reduce) { html:root .cp-app .vt-stamp { animation: none; } }
+html:root .cp-app .vt-stamp span { overflow-wrap: anywhere; }
+@media (max-width: 360px) { html:root .cp-app .vt-stamp { font-size: 12px; line-height: 14px; } }
 
 
 
@@ -4702,8 +4695,7 @@ const DATA = {
             { ...liveCat('BLK', 10, 8), state: 'w', dir: 1, lock: .88 },
             { k: 'TO', mine: '33', theirs: '33', gap: 'even', state: 't', dir: -1, lock: .50, play: {
                     stand: 'Turnovers are level at 33 and up for grabs. The side with fewer takes them, so every extra game is a risk.',
-                    start: ['Sit A. Simons on Sunday, the last night, if turnovers are still level.', 'Don’t add a player just for volume this week: one bad night loses them.'],
-                    sit: [{ name: 'A. Simons', day: 'Sun' }]
+                    start: ['Sit A. Simons on Sunday, the last night, if turnovers are still level and your threes are safe.', 'Don’t add a player just for volume this week: one bad night loses them.'],
                 } }
         ],
         read: {
@@ -4759,7 +4751,7 @@ const DATA = {
             headline: 'You need 3 more steals to lead: you are 2 back with 4 days left.',
             sub: 'That is one player, not a rebuild. Three candidates are available in your league right now.',
             options: [
-                { name: 'M. Thybulle', elig: ['SG', 'SF'], team: 'LAL', stat: '1.5 STL/g', mins: '26 mpg', gp: `${gamesLeft('LAL').length} GP left`, own: '31% rostered', cost: 'Top claim', why: 'Best steal rate per minute of anyone available, and he plays Thursday and Friday. Costs you .004 of FG%, and you lead field goals by .006, so your lead still holds.', best: true },
+                { name: 'M. Thybulle', elig: ['SG', 'SF'], team: 'LAL', stat: '1.5 STL/g', mins: '26 mpg', gp: `${gamesLeft('LAL').length} GP left`, own: '31% rostered', cost: 'Top claim', why: 'Best steal rate per minute of anyone available, and he plays Thursday and Friday. Costs you .004 of FG%: your .006 lead in field goals shrinks to .002, but holds.', best: true },
                 { name: 'K. Ellis', elig: ['SG'], team: 'BKN', stat: '1.4 STL/g', mins: '19 mpg', gp: `${gamesLeft('BKN').length} GP left`, own: '8% rostered', cost: 'Uncontested', why: 'Flips steals on paper too, and nobody else is after him. But he only gets spot-duty minutes in this sample. Take him if Thybulle is claimed ahead of you.' },
                 { name: 'K. Dunn', elig: ['SG', 'SF'], team: 'LAC', stat: '1.2 STL/g', mins: '31 mpg', gp: `${gamesLeft('LAC').length} GP left`, own: '44% rostered', cost: 'Contested', why: 'More minutes, but his 2.4 steals only draw you level. Two other managers are in on him too.' }
             ],
@@ -5943,6 +5935,7 @@ function initialState(opts) {
         faWatch: false,
         faFits: false,
         faAll: false,
+        faQ: '',
         taPos: null,
         faHi: null,
         stars: {},
@@ -6835,6 +6828,7 @@ function mount(root, opts = {}) {
             st.faWatch = false;
             st.faFits = false;
             st.faHi = null;
+            st.faQ = '';
             faRedraw('[data-fapos=""]');
             faSay();
             return;
@@ -7359,6 +7353,11 @@ function mount(root, opts = {}) {
             $('.tz-list').innerHTML = zoneRows(f.value);
         if (f && f.matches('[data-psq]'))
             refreshSearch(f.value);
+        if (f && f.matches('[data-faq]')) {
+            st.faQ = f.value;
+            st.faHi = null;
+            faQRedraw();
+        }
         if (f && f.matches('[data-swapq]') && swapView) {
             swapView.q = f.value;
             refreshSwap('[data-swapq]');
@@ -7409,7 +7408,7 @@ function mount(root, opts = {}) {
     document.addEventListener('keydown', onKey, { signal: ac.signal });
     let opener = null;
     let refocus = null;
-    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick'];
+    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick', 'data-topadds', 'data-faall', 'data-ask'];
     const twinOf = (el) => {
         const a = TWIN_ATTRS.find((n) => el.hasAttribute(n));
         return a ? `[${a}="${CSS.escape(el.getAttribute(a) || '')}"]` : '';
@@ -7492,7 +7491,7 @@ function mount(root, opts = {}) {
             ${''}
             <div class="cp-clip-hd">
               <p class="pt-clipboard__line cp-clip-move">${esc(label)}</p>
-              <details class="cp-clip-i"><summary class="cp-info" aria-label="How the move is sent" title="How the move is sent">i</summary>
+              <details class="cp-clip-i"><summary class="cp-clip-is" aria-label="How the move is sent" title="How the move is sent"><span class="cp-info" aria-hidden="true">i</span></summary>
                 <p class="sub">${esc(d.name)} will make the move on ${esc(d.league.platform)} for you. Nothing is sent until you confirm.</p>
               </details>
             </div>
@@ -7873,6 +7872,27 @@ function mount(root, opts = {}) {
             p.scrollLeft = px;
         sels.some(focusOn);
     }
+    function faQRedraw() {
+        const scr = root.querySelector('.cp-screen.on');
+        const flt = scr?.querySelector('.fa-flt');
+        if (!scr || !flt)
+            return;
+        const fresh = document.createElement('div');
+        fresh.innerHTML = faList(DATA[st.coach], st);
+        const parts = ':scope > .fa-wrap, :scope > .more-row, :scope > .fa-none';
+        const nf = fresh.querySelector(':scope > .fa-flt');
+        if (!nf)
+            return;
+        flt.parentElement.querySelectorAll(parts).forEach((el) => el.remove());
+        flt.after(...fresh.querySelectorAll(parts));
+        const live = flt.querySelector('.fa-count'), said = nf.querySelector('.fa-count');
+        if (live && said && live.textContent !== said.textContent)
+            live.textContent = said.textContent;
+        flt.querySelector('.fa-cnt .fa-clear')?.remove();
+        const clr = nf.querySelector('.fa-cnt .fa-clear');
+        if (clr)
+            flt.querySelector('.fa-cnt')?.append(clr);
+    }
     function faSortBy(k, focus) {
         const cur = faSortOf(DATA[st.coach], st).key;
         if (k === cur && k !== 'helps')
@@ -7954,15 +7974,11 @@ function mount(root, opts = {}) {
         const d = DATA[st.coach];
         const pre = `${d.id}:`;
         const undo = { seats: st.seats, tmrw: Object.fromEntries(Object.entries(st.tmrw).filter(([k]) => k.startsWith(pre))) };
-        const slots = slotsOf(d);
-        const on = (seats) => new Set(seats.filter((n, i) => !!n && isStartSlot(slots[i])));
-        const ins = (a, b) => { const was = on(a); return [...on(b)].filter((n) => !was.has(n)).length; };
-        void ins;
         const days = [];
         const sits = recoSits(d);
         const cur = seatsOf(d, st);
         const want = sitSeats(d, boardOf(d, st), TODAY, cur, sits.get(TODAY));
-        const cT = lineupChange(d, cur, want, sits.get(TODAY));
+        const cT = lineupChange(d, cur, want, sits.get(TODAY), TODAY);
         if (cT.n || cT.sits.length) {
             const syn = syncedSeats(d);
             st.seats = want.every((x, k) => x === syn[k]) ? null : want;
@@ -7971,7 +7987,7 @@ function mount(root, opts = {}) {
         for (const date of WEEK.filter((x) => x > TODAY)) {
             const before = daySeats(boardOf(d, st), date);
             const after = sitSeats(d, boardOf(d, st), date, before, sits.get(date));
-            const c = lineupChange(d, before, after, sits.get(date));
+            const c = lineupChange(d, before, after, sits.get(date), date);
             if (!c.n && !c.sits.length)
                 continue;
             setDay(d, date, after);
@@ -7979,10 +7995,11 @@ function mount(root, opts = {}) {
         }
         const starts = days.reduce((n, x) => n + x.n, 0), nSits = days.reduce((n, x) => n + x.sits.length, 0);
         const moves = starts + nSits;
-        st.rsDone = moves ? { league: st.coach, moves, days, undo } : null;
+        if (moves)
+            st.rsDone = { league: st.coach, moves, days, undo };
         st.moving = null;
         if (moves)
-            toast(`${applyWord(starts, nSits)} set`, days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${[x.n ? `+${x.n}` : '', ...x.sits.map((s) => `sit ${s}`)].filter(Boolean).join(', ')}`).join(' · '), ['Undo', 'data-rsundo']);
+            toast(`${applyWord(starts, nSits)} set`, days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${[x.n ? `+${x.n}` : '', ...x.sits.map((s) => `sit ${s}`)].filter(Boolean).join(', ')}`).join(' · ') + (nSits ? '. Sits are for if it is still close: undo them on the day if not.' : ''), ['Undo', 'data-rsundo']);
         else
             toast('Nothing to change.', 'Your lineups already follow every recommendation, every day left.');
     }
@@ -9929,7 +9946,15 @@ function sitSeats(d, b, date, seats, out) {
             want[i] = null;
             continue;
         }
-        const j = want.findIndex((x, k) => slots[k] === 'BN' && !!x && !out.has(x) && fits(d.roster.find((y) => y.name === x), slots[i]));
+        const held = dayHeld(b, date).names;
+        const okBN = (x, play) => {
+            const rr = x ? d.roster.find((y) => y.name === x) : undefined;
+            return !!rr && !out.has(rr.name) && !held.has(rr.name) && fits(rr, slots[i])
+                && (!play || (!/^(out|inj|o|il)$/i.test(rr.status) && playsOnDay(rr.team, date)));
+        };
+        let j = want.findIndex((x, k) => slots[k] === 'BN' && okBN(x, true));
+        if (j < 0)
+            j = want.findIndex((x, k) => slots[k] === 'BN' && okBN(x, false));
         if (j >= 0) {
             want[i] = want[j];
             want[j] = n;
@@ -9937,24 +9962,21 @@ function sitSeats(d, b, date, seats, out) {
     }
     return want;
 }
-function lineupChange(d, before, after, out) {
+function lineupChange(d, before, after, out, date) {
     const slots = slotsOf(d);
     const on = (seats) => new Set(seats.filter((n, i) => !!n && isStartSlot(slots[i])));
     const was = on(before), now = on(after);
-    return { n: [...now].filter((x) => !was.has(x)).length, sits: [...(out ?? [])].filter((x) => was.has(x) && !now.has(x)) };
+    const plays = (x) => { const rr = d.roster.find((y) => y.name === x); return !rr || playsOnDay(rr.team, date); };
+    return { n: [...now].filter((x) => !was.has(x) && plays(x)).length, sits: [...(out ?? [])].filter((x) => was.has(x) && !now.has(x)) };
 }
 const applyWord = (starts, sits) => [starts ? `${starts} start${starts === 1 ? '' : 's'}` : '', sits ? `${sits} sit${sits === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ');
 function activePreview(d, st) {
-    const slots = slotsOf(d);
-    const on = (seats) => new Set(seats.filter((n, i) => !!n && isStartSlot(slots[i])));
-    const ins = (a, b) => { const was = on(a); return [...on(b)].filter((n) => !was.has(n)).length; };
-    void ins;
     const sim = { ...st, tmrw: { ...st.tmrw } };
     const days = [];
     const sits = recoSits(d);
     const cur = seatsOf(d, sim);
     const want = sitSeats(d, boardOf(d, sim), TODAY, cur, sits.get(TODAY));
-    const cT = lineupChange(d, cur, want, sits.get(TODAY));
+    const cT = lineupChange(d, cur, want, sits.get(TODAY), TODAY);
     if (cT.n || cT.sits.length) {
         sim.seats = want;
         days.push({ date: TODAY, ...cT });
@@ -9962,7 +9984,7 @@ function activePreview(d, st) {
     for (const date of WEEK.filter((x) => x > TODAY)) {
         const before = daySeats(boardOf(d, sim), date);
         const after = sitSeats(d, boardOf(d, sim), date, before, sits.get(date));
-        const c = lineupChange(d, before, after, sits.get(date));
+        const c = lineupChange(d, before, after, sits.get(date), date);
         const n = c.n;
         if (!n && !c.sits.length)
             continue;
@@ -10913,10 +10935,12 @@ function faRows(d, st) {
     const kept = filterFreeAgents(pool, { pos: st.faPos ?? undefined, minGames: st.faMin || undefined })
         .filter((p) => !day || faPlaysOn(p, day))
         .filter((p) => !st.faWatch || isStarred(d, st, p.name))
-        .filter((p) => !fills || fills(p).length > 0);
+        .filter((p) => !fills || fills(p).length > 0)
+        .filter((p) => faHit(p, st.faQ));
     return sortFreeAgents(kept, key, faId(d), rev);
 }
-const faFiltered = (st) => !!(st.faPos || st.faMin || faDayOf(st) || st.faWatch || st.faFits);
+const faHit = (p, q) => { const s = q.trim().toLowerCase(); return !s || p.name.toLowerCase().includes(s) || p.full.toLowerCase().includes(s); };
+const faFiltered = (st) => !!(st.faPos || st.faMin || faDayOf(st) || st.faWatch || st.faFits || st.faQ.trim());
 const faOption = (d, name) => d.specialist.options.find((o) => o.name === name);
 const FA_LEAGUE_LINE = false;
 const faTop = (d) => d.specialist.options.find((o) => o.cost === 'Top claim')?.name;
@@ -10971,7 +10995,7 @@ function faDays(d, st) {
         ${dayWd(x)}${dayNumT(x)}<span class="rs-day-c" aria-hidden="true">${n} open</span>
       </button>`;
     };
-    const plays = day ? faRows(d, { ...st, faPos: null, faMin: 0, faWatch: false, faFits: false }).length : 0;
+    const plays = day ? faRows(d, { ...st, faPos: null, faMin: 0, faWatch: false, faFits: false, faQ: '' }).length : 0;
     return `
     <section class="rs-days fa-days" aria-label="Open slots by day">
       <div class="rs-days-list" role="group" aria-label="Days left in week ${SAMPLE_WEEK.n}">${DAYS.map(cell).join('')}</div>
@@ -11148,7 +11172,8 @@ function faList(d, st) {
       </tr>`;
     const count = rows.length === pool.length ? `${pool.length} free agents` : `${rows.length} of ${pool.length}`;
     const hiAt = st.faHi ? rows.findIndex((p) => p.name === st.faHi) : -1;
-    const shown = st.faAll || hiAt >= FA_FIRST ? rows : rows.slice(0, FA_FIRST);
+    const faOpen = st.faAll || hiAt >= FA_FIRST;
+    const shown = faOpen ? rows : rows.slice(0, FA_FIRST);
     return `${needs}
     <div class="fa-flt">
       <div class="fa-pills">
@@ -11163,7 +11188,7 @@ function faList(d, st) {
         </div>
       </div>
       <div class="fa-cnt">
-        ${FA_QBOX}
+        ${faQBox(st)}
         <span class="fa-count sr-only" aria-live="polite"${rows.length || off.length ? ' data-falive' : ''}>${count}${off.length ? ` · ${off.length} on a team` : ''}</span>
         ${faFiltered(st) ? '<button type="button" class="fa-clear" data-faclear aria-label="Clear the filters">Clear<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}
       </div>
@@ -11180,10 +11205,11 @@ function faList(d, st) {
         <tbody>${shown.map(row).join('')}${off.map(offRow).join('')}</tbody>
       </table>
     </div>
-    ${rows.length > FA_FIRST ? moreBtn(st.faAll, 'data-faall', st.faAll ? 'Show fewer free agents' : `Show all ${rows.length} free agents`) : ''}` : `
+    ${rows.length > FA_FIRST && hiAt < FA_FIRST ? moreBtn(faOpen, 'data-faall', faOpen ? 'Show fewer free agents' : `Show all ${rows.length} free agents`) : ''}` : `
     <div class="cp-band fa-none">
-      <p aria-live="polite" data-falive>No free agent fits these filters.</p>
+      <p aria-live="polite" data-falive>${st.faQ.trim() ? 'No free agent by that name.' : 'No free agent fits these filters.'}</p>
       <button type="button" class="btn link" data-faclear>Show everyone</button>
+      ${st.faQ.trim() ? '<button type="button" class="btn link" data-psearch>Search every player in the league</button>' : ''}
     </div>`}`;
 }
 const TA_CATS = [
@@ -11196,7 +11222,7 @@ const TA_POS = ['PG', 'SG', 'SF', 'PF', 'C'];
 const TA_N = 3;
 const taToday = (p) => gamesLeft(p.team).some((g) => ymd(g.tip, ET) === TODAY);
 function topAddsHtml(d, st) {
-    const pool = (faPool(d) ?? []).filter(taToday);
+    const pool = (faPool(d) ?? []).filter((p) => taToday(p) && p.status !== 'waivers' && !st.ran[`fa-${p.name}`]);
     const pts = d.board === 'pace';
     const fits = (p, pos) => p.elig.some((e) => (POS_GROUP[pos] ?? [pos]).includes(e));
     const val = (p, k) => (k === 'fpts' ? (p.fpts ?? fptsOf(p)) : Number(p[k]));
@@ -11208,7 +11234,7 @@ function topAddsHtml(d, st) {
         </button></li>`;
     const block = (title, list, k, h, said) => `
       <section class="ta-sec" aria-label="${esc(said)}">
-        <h3 class="ta-h">${esc(title)}</h3>
+        <h4 class="ta-h">${esc(title)}</h4>
         ${list.length ? `<ol class="ta-list">${list.map((p) => rowOf(p, k, h)).join('')}</ol>` : '<p class="ta-none">No free agent here plays today.</p>'}
       </section>`;
     let body;
@@ -11238,7 +11264,7 @@ function topAddsHtml(d, st) {
     </div>`;
 }
 const FA_FIRST = 25;
-const FA_QBOX = `<button type="button" class="fa-qbox" data-psearch aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search a player by name</span></button>`;
+const faQBox = (st) => `<label class="sw-q fa-q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="sr-only">Search free agents by name</span><input type="search" data-faq placeholder="Search a player by name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="${esc(st.faQ)}"></label>`;
 const moreIco = (dir) => `<svg class="more-ico more-${dir}" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="M9.5 9.5l4.5 4 4.5-4M9.5 14.5l4.5 4 4.5-4"/></svg>`;
 const moreBtn = (open, attr, said) => `<p class="more-row"><button type="button" class="more-btn" ${attr} aria-expanded="${open}" aria-label="${esc(said)}">${moreIco(open ? 'up' : 'down')}</button></p>`;
 const RECOS = new Map();
@@ -11365,7 +11391,7 @@ function swapHtml(d, st, v) {
     const pool = faPool(d) ?? [];
     const oursName = homePlans(d, st).flatMap((x) => x.steps).find((s) => s.kind === 'add' && s.drop === v.name)?.name;
     const ours = oursName ? pool.find((p) => p.name === oursName) : undefined;
-    const kept = faRows(d, { ...st, faPos: v.pos, faMin: v.min, faDay: null, faWatch: false, faFits: false, faSort: null, faRev: false });
+    const kept = faRows(d, { ...st, faPos: v.pos, faMin: v.min, faDay: null, faWatch: false, faFits: false, faSort: null, faRev: false, faQ: '' });
     const q = (v.q ?? '').trim().toLowerCase();
     const hit = (p) => !q || p.name.toLowerCase().includes(q) || p.full.toLowerCase().includes(q);
     const sorted = v.sort ? sortFreeAgents(kept, v.sort, id, !!v.rev) : kept;
@@ -11374,7 +11400,7 @@ function swapHtml(d, st, v) {
     const head = (c) => {
         const on = v.sort === c.k;
         const desc = faDesc(c.k, on && !!v.rev);
-        return `<th scope="col" class="fa-n${on ? ' on' : ''}"${on ? ` aria-sort="${desc ? 'descending' : 'ascending'}"` : ''}><button type="button" class="fa-th sw-th" data-swapsort="${c.k}" aria-label="${esc(`Sort by ${c.said.toLowerCase()}${on ? `, sorted ${desc ? 'high to low' : 'low to high'}` : ''}`)}">${esc(c.h)}<i aria-hidden="true"${on ? '' : ' class="fa-srt"'}>${on ? (desc ? '▼' : '▲') : '↕\uFE0E'}</i></button></th>`;
+        return `<th scope="col" class="fa-n${on ? ' on' : ''}"${on ? ` aria-sort="${desc ? 'descending' : 'ascending'}"` : ''}><button type="button" class="fa-th sw-th" data-swapsort="${c.k}" aria-label="${esc(`Sort by ${c.said.toLowerCase()}`)}">${esc(c.h)}<i aria-hidden="true"${on ? '' : ' class="fa-srt"'}>${on ? (desc ? '▼' : '▲') : '↕\uFE0E'}</i></button></th>`;
     };
     const seg = (attr, val, on, label, said = '') => `<button type="button" class="fa-seg2-b${on ? ' on' : ''}" ${attr}="${val}" aria-pressed="${on}"${said ? ` aria-label="${esc(said)}"` : ''}>${label}</button>`;
     const posSaid = (x) => (x === 'G' ? 'G, guards: PG or SG' : x === 'F' ? 'F, forwards: SF or PF' : '');
@@ -11648,7 +11674,6 @@ function coachScreen(d, st) {
         d.queue[0] ? 'What does that move cost me?' : 'Anything urgent today?',
     ];
     const asked = st.asked.filter((k) => k.startsWith(`${d.id}:`)).map((k) => k.slice(d.id.length + 1));
-    const open = prompts.filter((p) => !asked.includes(p));
     const talk = st.talk.filter((m) => m.k === d.id);
     const q = d.queue[0];
     const { left, next } = nextMove(d, st);
@@ -11672,25 +11697,24 @@ function coachScreen(d, st) {
                 line: esc(planLine(d, next.p)), actions: planActs(d, st, next.p),
             }) : '');
     };
+    const askedAll = new Set(asked);
     const pr = d.board === 'pace' ? null : project(d, st);
     const inPlay = (d.cats ?? []).filter((c) => c.play);
     const week = d.board === 'pace' && d.pace ? `
-    <section class="as-week" aria-label="This week">
-      <p class="micro">This week</p>
+    <section class="as-week" aria-labelledby="as-week-h">
+      <p class="micro" id="as-week-h">This week</p>
       <p class="as-week-l"><b>${esc(d.pace.mine)} – ${esc(d.pace.theirs)}</b><span>Proj. ${esc(d.pace.projMine)} – ${esc(d.pace.projTheirs)} (${esc(d.pace.proj)})</span></p>
     </section>` : pr ? `
-    <section class="as-week" aria-label="This week">
-      <p class="micro">This week</p>
+    <section class="as-week" aria-labelledby="as-week-h">
+      <p class="micro" id="as-week-h">This week</p>
       <p class="as-week-l"><b>${d.score.mine}–${d.score.theirs}–${d.score.ties}</b><span>Proj. ${esc(pr.record)}</span></p>
-      ${inPlay.length ? `<div class="as-chips" role="group" aria-label="Categories in play: ask about one">${inPlay.map((c) => `<button type="button" class="as-chip ${c.state}" data-ask="${esc(`Can I still win ${c.k}?`)}" aria-label="${esc(`${catName(c.k)}, ${c.mine} against ${c.theirs}: can I still win it?`)}"><b>${esc(c.k)}</b><span>${esc(c.gap)}</span></button>`).join('')}</div>` : ''}
+      ${inPlay.length ? `<div class="as-chips" role="group" aria-label="Categories in play: ask about one">${inPlay.map((c) => `<button type="button" class="as-chip ${c.state}${askedAll.has(`Can I still win ${c.k}?`) ? ' asked' : ''}" data-ask="${esc(`Can I still win ${c.k}?`)}" aria-label="${esc(`${catName(c.k)}, ${c.mine} against ${c.theirs}: can I still win it?`)}"><b>${esc(c.k)}</b><span>${esc(c.gap)}</span></button>`).join('')}</div>` : ''}
     </section>` : '';
-    const askedAll = new Set(asked);
     const quick = `
     <div class="as-prompts" role="group" aria-label="Quick questions">
       ${prompts.map((p) => `<button type="button" class="slab panel${askedAll.has(p) ? ' asked' : ''}" data-ask="${esc(p)}"${askedAll.has(p) ? ' aria-describedby="as-asked-h"' : ''}>${esc(p)}</button>`).join('')}
       <span class="sr-only" id="as-asked-h">Asked: shows its answer</span>
     </div>`;
-    void open;
     const p0 = firstPlan(d, st, next);
     const moveActs = next.kind === 'plan' ? planActs(d, st, next.p)
         : next.kind === 'hot' && q && !st.ran[q.id] ? `
@@ -11708,7 +11732,7 @@ function coachScreen(d, st) {
                 <p class="as-verdict">${esc(parts[0] ?? '')}</p>
                 ${chips.length ? `<p class="as-stats">${chips.map((c) => `<span class="slab panel">${esc(c)}</span>`).join('')}</p>` : ''}
                 ${parts.length > 1 ? `<ul class="as-pts">${parts.slice(1).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-                ${aboutMove(ask) ? `<div class="rs as-acts">${moveActs}</div>` : ''}
+                ${aboutMove(ask) ? `<div class="rs as-acts" role="group" aria-label="${esc(`The move: ${p0?.steps.find((s) => s.kind === 'add') ? forTitle(p0.steps.find((s) => s.kind === 'add').name, p0.steps.find((s) => s.kind === 'add').drop ?? '') : 'Hot move'}`)}">${moveActs}</div>` : ''}
               </div>
             </div>
           </figure>
@@ -11748,7 +11772,7 @@ function coachScreen(d, st) {
         ${r && !m.typed ? card(m.q, r) : r ? r.map((p, i) => `<div class="msg coach${i === 0 && !m.typed ? ' ans" tabindex="-1' : ''}${m.typed ? ' typed' : ''}"><div class="bub">${esc(p)}</div></div>`).join('')
             : '<div class="msg coach typed"><div class="bub" aria-label="The coach is answering">…</div></div>'}`;
     }).join('')}
-      ${!asked.length || linkInChat || moveActs ? '' : hotLink}
+      ${!asked.length || linkInChat || talk.some((m) => !m.typed && aboutMove(m.q)) ? '' : hotLink}
     </div>` : ''}`;
 }
 function askChips(d, st, ask) {
@@ -11789,7 +11813,8 @@ function askAnswer(d, st, ask) {
         const c = d.cats?.find((x) => x.k === cat);
         if (!c)
             return ['That category isn’t in this league.'];
-        return [c.play?.stand ?? `${catName(c.k)}: ${c.mine} against ${c.theirs}.`, ...(c.play?.start ?? [])];
+        const chip = d.specialist.chips.find((x) => x.k === c.k);
+        return [c.play?.stand ?? `${catName(c.k)}: ${c.mine} against ${c.theirs}${c.gap && c.gap !== 'even' ? ` (${c.gap})` : ''}.`, ...(c.play?.start ?? (chip ? [chip.verdict] : []))];
     }
     if (ask === 'How does the week finish?') {
         const mineAll = rosterGp(d, st), theirsAll = d.week.gpTheirsAll;
