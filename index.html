@@ -4451,6 +4451,8 @@ html:root .cp-app.cp-app .as-cats .rs-cat { cursor: pointer; font: inherit; bord
 html:root .cp-app.cp-app .as-cats .rs-cat.asked { outline: 2px solid var(--pt-text); outline-offset: -2px; }
 html:root .cp-app .ap-sw li.gain > b:nth-of-type(2) { color: var(--pt-win); }
 html:root .cp-app .ap-sw li.cost > b:nth-of-type(2) { color: var(--pt-loss); }
+html:root .cp-app .ap-mv li { display: flex; flex-direction: column; gap: 2px; }
+html:root .cp-app .ap-mv li span { font-size: 14px; color: var(--pt-text-2, inherit); }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -5941,7 +5943,7 @@ const GUIDE_HOW = [
     { name: 'Do it', text: 'Makes the move on your league’s platform for you, after you confirm it. In an instant-moves league it happens at once; with waivers, the claim goes in before the waiver run. You can undo it.' },
     { name: 'Save it', text: 'Keeps the move in your plan without making it. Your saved moves are on the Assistant page, under Saved moves, ready to do or undo.' },
     { name: 'Start active', text: 'Sets your lineups for this week and next: every player with a game starts, as far as your slots and positions allow, and players without a game sit. No adds or drops. Undo puts every day back.' },
-    { name: 'Apply recos', text: 'Does what Start active does, plus our sit calls: a player we would sit if the matchup is still close that day. First it shows every move and what it changes, the categories it wins and any it costs, then Do it. Undo puts every day back.' },
+    { name: 'Apply recos', text: 'Makes our recommended moves (adds and drops, as many as your moves left allow), then does what Start active does, plus our sit calls: a player we would sit if the matchup is still close that day. First it shows every move and what it changes, the categories it wins and any it costs, then Do it. Undo puts every day back.' },
     { name: 'Today’s best', text: 'The best free agents who play today: by category in a category league, by position in a points league.' },
     { name: 'Category boxes (STL, 3PM, FG%…)', text: 'The categories worth chasing this week, the most useful first. Tap one to see the best free agent to add for it, and who he replaces.' },
     { name: 'My needs', text: 'Shows only the free agents who fill a position or a category you need. The pencil changes your needs.' },
@@ -6829,8 +6831,19 @@ function mount(root, opts = {}) {
         }
         if (t.closest('[data-rsapply]')) {
             closeSheet();
+            const d0 = DATA[st.coach];
+            const ids = recoMoves(d0, st).map((p) => p.id);
+            let made = 0;
+            for (const id of ids) {
+                if (!findPlan(id))
+                    continue;
+                doRun(`pw:${id}`);
+                made++;
+            }
             startActive(true);
             render(true);
+            if (made)
+                toast(`${made} move${made === 1 ? '' : 's'} made, lineups set.`, 'Undo a move from its player’s card.');
             root.querySelector('.cp-screen.on [data-rsactive="reco"]')?.focus({ preventScroll: true });
             return;
         }
@@ -7487,25 +7500,7 @@ function mount(root, opts = {}) {
                     return;
                 }
             }
-            const before = keepState();
-            let waits;
-            if (id.startsWith('pw:')) {
-                const s0 = commitPlan(id.slice(3), true)?.steps[0];
-                if (s0?.status === 'saved')
-                    waits = s0;
-            }
-            else
-                st.ran[id] = true;
-            const first = DATA[st.coach].queue[0];
-            if (first && (id.startsWith('chat') || (first.fa && id === `fa-${first.fa}` && !overtaken(DATA[st.coach], st, first))))
-                st.ran[first.id] = true;
-            delete st.saved[id];
-            if (first && st.ran[first.id]) {
-                delete st.saved[first.id];
-                if (first.fa)
-                    delete st.saved[`fa-${first.fa}`];
-            }
-            const sw = instantSwap(id, before);
+            const { sw, waits } = doRun(id);
             if (sw && cardBack && (cardBack.name === sw.add || cardBack.name === sw.drop))
                 cardBack = null;
             if (!toCard())
@@ -8194,6 +8189,28 @@ function mount(root, opts = {}) {
                 delete st.tmrw[k];
         for (const t of placementsFor(boardOf(d, st), date, want))
             st.tmrw[`${d.id}:${date}:${t.name}`] = t;
+    }
+    function doRun(id) {
+        const before = keepState();
+        let waits;
+        if (id.startsWith('pw:')) {
+            const s0 = commitPlan(id.slice(3), true)?.steps[0];
+            if (s0?.status === 'saved')
+                waits = s0;
+        }
+        else
+            st.ran[id] = true;
+        const first = DATA[st.coach].queue[0];
+        if (first && (id.startsWith('chat') || (first.fa && id === `fa-${first.fa}` && !overtaken(DATA[st.coach], st, first))))
+            st.ran[first.id] = true;
+        delete st.saved[id];
+        if (first && st.ran[first.id]) {
+            delete st.saved[first.id];
+            if (first.fa)
+                delete st.saved[`fa-${first.fa}`];
+        }
+        const sw = instantSwap(id, before);
+        return { sw, waits };
     }
     function startActive(withSits = true) {
         const d = DATA[st.coach];
@@ -10136,7 +10153,7 @@ function hotKeyFor(d, st, name) {
         .map((p) => p.steps.find((s) => s.kind === 'add')).filter((s) => !!s).map((s) => `${s.name}|${s.drop}`);
     return keys.find((k) => k.split('|').includes(name)) ?? null;
 }
-const APPLY_ALL = 'Apply all recommendations';
+const APPLY_ALL = 'Apply recos';
 function recoSits(d) {
     const m = new Map();
     for (const c of d.cats ?? [])
@@ -10218,9 +10235,26 @@ function activePreview(d, st, withSits = true) {
     }
     return days;
 }
+function recoMoves(d, st) {
+    if (!faPool(d))
+        return [];
+    const used = new Set();
+    let left = nextMove(d, st).left;
+    const out = [];
+    for (const p of homePlans(d, st)) {
+        const names = p.steps.flatMap((x) => [x.name, x.drop ?? '']).filter(Boolean);
+        if (names.some((n) => used.has(n)) || p.moves > left)
+            continue;
+        names.forEach((n) => used.add(n));
+        left -= p.moves;
+        out.push(p);
+    }
+    return out;
+}
 function recoSheet(d, st) {
     const days = activePreview(d, st);
-    if (!days.length)
+    const mvs = recoMoves(d, st);
+    if (!days.length && !mvs.length)
         return `<h3>Apply recos</h3><p class="sub">Your lineups already follow every recommendation, every day left.</p>`;
     const KEY = { PTS: 'pts', REB: 'reb', AST: 'ast', '3PM': 'tpm', STL: 'stl', BLK: 'blk', TO: 'to' };
     const add = {};
@@ -10235,10 +10269,15 @@ function recoSheet(d, st) {
         x.starts.forEach((n) => count(n, 1));
         x.sits.forEach((n) => count(n, -1));
     }
+    for (const p of mvs)
+        for (const [k, v] of Object.entries(p.line))
+            if (k !== 'FP' && v)
+                add[k] = (add[k] ?? 0) + v;
+    const fpMoves = mvs.reduce((n, p) => n + (p.line.FP ?? 0), 0);
     let effect;
     if (d.board === 'pace') {
         const w = FPTS_WEIGHTS;
-        const pts = (add.PTS ?? 0) * w.pts + (add.REB ?? 0) * w.reb + (add.AST ?? 0) * w.ast + (add['3PM'] ?? 0) * w.tpm + (add.STL ?? 0) * w.stl + (add.BLK ?? 0) * w.blk - (add.TO ?? 0);
+        const pts = (add.PTS ?? 0) * w.pts + (add.REB ?? 0) * w.reb + (add.AST ?? 0) * w.ast + (add['3PM'] ?? 0) * w.tpm + (add.STL ?? 0) * w.stl + (add.BLK ?? 0) * w.blk - (add.TO ?? 0) + fpMoves;
         effect = `<p class="ap-eff"><b>${pts >= 0 ? '+' : ''}${pts.toFixed(1)}</b> fantasy points this week</p>`;
     }
     else {
@@ -10259,8 +10298,9 @@ function recoSheet(d, st) {
     const starts = days.reduce((n, x) => n + x.n, 0), sits = days.reduce((n, x) => n + x.sits.length, 0);
     return `
       <h3>Apply recos</h3>
-      <p class="sub">${esc(applyWord(starts, sits))}, this week. No adds or drops.</p>
-      <ul class="ap-days">${days.map(dayLine).join('')}</ul>
+      <p class="sub">${esc([mvs.length ? `${mvs.length} move${mvs.length === 1 ? '' : 's'}` : '', applyWord(starts, sits)].filter(Boolean).join(' · '))}, this week.</p>
+      ${mvs.length ? `<ul class="ap-days ap-mv">${mvs.map((p) => { const a = p.steps.find((x) => x.kind === 'add'); const t = a ? forTitle(a.name, a.drop ?? '') : planRun(d, p).title; const ln = planLine(d, p).replace(t, '').replace(/ · \d+ moves?\.?$/, '').split(' · ').slice(0, 2).join(' · ').trim(); return `<li><b>${esc(t)}</b><span>${esc(ln)}</span></li>`; }).join('')}</ul>` : ''}
+      ${days.length ? `<ul class="ap-days">${days.map(dayLine).join('')}</ul>` : ''}
       <h4 class="gd-h">What it changes</h4>
       ${effect}
       <div class="rs"><button type="button" class="btn pri move" data-rsapply>Do it</button></div>`;
@@ -10273,7 +10313,7 @@ function activeTop(d, st) {
     const say = n || k
         ? `${applyWord(n, k)} this week, no adds or drops: ${days.map((x) => `${x.date === TODAY ? 'Today' : weekday(x.date)} ${applyWord(x.n, x.sits.length)}`).join(', ')}`
         : 'your lineups already follow every recommendation';
-    return `<button type="button" class="btn pri move hg-active" data-rsactive aria-label="${esc(`${APPLY_ALL}: ${say}.`)}">${APPLY_ALL}</button>`;
+    return `<button type="button" class="btn pri move hg-active" data-rsactive="reco" aria-label="${esc(`${APPLY_ALL}: ${say}.`)}">${APPLY_ALL}</button>`;
 }
 function hotCards(d, st, next, movesLeft) {
     const cards = [];
