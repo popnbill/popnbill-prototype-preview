@@ -10703,7 +10703,6 @@ const starBtn = (on, name) => `
 const infoBtn = (st, id, label) => `<button type="button" class="cp-info" data-info="${id}" aria-expanded="${st.tip === id}" aria-controls="tip-${id}" aria-label="${esc(label)}" title="${esc(label)}">i</button>`;
 const tipBox = (st, id, text) => st.tip === id ? `<p class="cp-tip" id="tip-${id}" role="note">${esc(text)}</p>` : '';
 const tipHtml = (st, id, html) => st.tip === id ? `<div class="cp-tip" id="tip-${id}" role="note">${html}</div>` : '';
-const FA_MAIN = 'Your picks';
 const segBtn = (attr, on, icon, label, badge = '') => `
       <button type="button" class="fa-seg-b${on ? ' on' : ''}" ${attr} aria-pressed="${on}">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>
@@ -10758,70 +10757,51 @@ function marketScreen(d, st) {
             line: `${top.s.cat} ${sgn(top.s.delta)}${top.s.gain >= 1 ? `, wins ${catName(top.s.cat).toLowerCase()}` : top.s.gain > 0 ? `, ties ${catName(top.s.cat).toLowerCase()}` : ''}.`,
         } : null;
     const ptsPick = pointsPick(d, st);
-    const ptsFa = ptsPick ? faPool(d)?.find((x) => x.name === ptsPick.name) : undefined;
-    const ptsAdd = ptsPick?.p.steps.find((s) => s.kind === 'add');
-    const sim1 = ptsPick && ptsAdd ? {
-        name: ptsPick.name, drop: ptsAdd.drop,
-        strip: { was: String(pr.gp), now: String(pr.gp + ptsPick.p.games), unit: 'starts left', gain: `${sgn(ptsPick.p.games, 0)} GP`,
-            line: `Fills your open slots on ${ptsAdd.fills.map((f) => dayLabel(f.date)).join(' and ')}: about ${(ptsPick.p.line.FP ?? 0).toFixed(1)} fantasy points.` },
-        meta: [ptsFa && Number.isFinite(ptsFa.own) ? `${ptsFa.own}% rostered` : '', gamesShort(ptsFa?.team)].filter(Boolean).join(' · '),
-    }
-        : d.board === 'pace' && faPool(d) ? null
-            : top && strip ? { name: top.o.name, drop: faDropOf(d, st, top.o.name), strip, meta: `${FA_LEAGUE_LINE ? `${top.o.cost} · ` : ''}${top.o.own} · ${top.o.team ? gamesShort(top.o.team) : top.o.gp}` } : null;
-    const pickHead = sim1 ? (sim1.drop ? forTitle(sim1.name, sim1.drop) : `Add ${sim1.name}`) : '';
+    const catPick = d.board === 'pace' || !faPool(d) ? null : faCatPick(d, st, cat);
+    const pick = catPick ? catPick
+        : ptsPick && (() => {
+            const add = ptsPick.p.steps.find((s) => s.kind === 'add');
+            const fa = faPool(d)?.find((x) => x.name === ptsPick.name);
+            return add ? {
+                name: ptsPick.name, drop: add.drop, plan: ptsPick.p,
+                shift: `${sgn(ptsPick.p.games, 0)} GP`,
+                line: `Starts ${pr.gp} → ${pr.gp + ptsPick.p.games}: about ${(ptsPick.p.line.FP ?? 0).toFixed(1)} fantasy points.`,
+                why: [`Fills your open slots on ${add.fills.map((f) => dayLabel(f.date)).join(' and ')}.`],
+                meta: [fa && Number.isFinite(fa.own) ? `${fa.own}% rostered` : '', gamesShort(fa?.team)].filter(Boolean).join(' · '),
+            } : null;
+        })() || null;
+    const pickHead = pick ? (pick.drop ? forTitle(pick.name, pick.drop) : `Add ${pick.name}`) : '';
     const pickCta = (() => {
-        if (!sim1)
+        if (!pick)
             return '';
-        const name = sim1.name;
+        const name = pick.name;
         if (faClaimed(d, st, name))
             return '<span class="slab">Claimed</span>';
-        const reco = ptsPick?.name === name ? { p: ptsPick.p, own: false } : faReco(d, st, name);
+        const reco = pick.plan ? { p: pick.plan, own: false } : faReco(d, st, name);
         if (reco?.own)
             return '<span class="slab">In your plan</span>';
         const add = reco?.p.steps.find((s) => s.kind === 'add' && s.name === name);
-        if (reco && add?.drop && add.drop === sim1.drop && !(add.date <= TODAY && lockedOn(d, add.drop, TODAY))) {
-            const { label, meta, team } = planRun(d, reco.p);
-            return `<button type="button" class="btn pri move fa-sim-add" data-run="pw:${esc(reco.p.id)}" data-label="${esc(label)}" data-meta="${meta}" data-team="${esc(team || '')}" aria-label="${esc(`Add him: add ${name}, drop ${add.drop}`)}">Add him</button>
-          <button type="button" class="btn link fa-sim-save" data-pwsave="${esc(reco.p.id)}" aria-label="${esc(`Save it: add ${name}, drop ${add.drop}, for later`)}">Save it</button>`;
-        }
-        return `<button type="button" class="btn pri move fa-sim-add" data-swap="add" data-swapfor="${esc(name)}" aria-label="${esc(`Add him: add ${name}, pick who to drop`)}">Add him</button>`;
+        if (reco && add?.drop && !(add.date <= TODAY && lockedOn(d, add.drop, TODAY)))
+            return planActs(d, st, reco.p);
+        return `<button type="button" class="btn pri move" data-swap="add" data-swapfor="${esc(name)}" aria-label="${esc(`Run it: add ${name}, pick who to drop`)}">Run it</button>`;
     })();
     const verdict = ptsPick && chip?.k === 'GP'
-        ? `Buying games is the quickest gain this week: ${ptsPick.name}, above, is the best one.`
+        ? `Buying games is the quickest gain this week: ${ptsPick.name}, below, is the best one.`
         : chip?.verdict || sp.intro;
     const keyTip = tipHtml(st, 'fa-key', `<p>${esc(sp.compare)}</p>${d.board === 'pace' ? '' : '<p><b>+1 cat</b> the add wins you one more category this week. <b>Tie</b> it draws one level.</p>'}`);
     return `
     ${header}
 
-    ${faPool(d) ? `<p class="ta-open-row"><button type="button" class="btn pri ta-open" data-topadds aria-haspopup="dialog">Top adds<span>today</span></button></p>` : ''}
-
-    ${faPool(d) ? secTitle(FA_MAIN, '') : ''}
+    ${faPool(d) ? `<p class="ta-open-row"><button type="button" class="btn pri ta-open" data-topadds aria-haspopup="dialog">Today’s best</button></p>` : ''}
 
     ${''}
-    <section class="fa-sim fa-one" aria-label="${esc(sim1 ? pickHead : sorting ? RECO_WORD : d.board === 'pace' ? 'What to shop for' : RECO_WORD)}">
-      ${sim1 ? `
-      <div class="bug-h"><span>${esc(pickHead)}</span></div>
-      <div class="fa-sim-p fa-sim-cta">
-        <div class="fa-sim-c">
-          <div class="fa-sim-b">
-            <span class="was">${esc(sim1.strip.was)}</span>
-            <span class="arw" aria-hidden="true">→</span>
-            <span class="now">${esc(sim1.strip.now)}</span>
-            ${sim1.strip.unit ? `<span class="micro">${esc(sim1.strip.unit)}</span>` : ''}
-            ${sim1.strip.gain ? `<span class="slab">${esc(sim1.strip.gain)}</span>` : ''}
-            ${''}
-            ${infoBtn(st, 'fa-pick', 'Why this pick')}
-          </div>
-          ${tipHtml(st, 'fa-pick', `<p>${esc(sim1.strip.line)}</p><p>${esc(sim1.meta)}</p>`)}
-        </div>
-        ${pickCta ? `<div class="fa-sim-go">${pickCta}</div>` : ''}
-      </div>` : ''}
+    <section class="fa-sim fa-one fa-v9" aria-label="${esc(sorting ? RECO_WORD : d.board === 'pace' ? 'What to shop for' : RECO_WORD)}">
       <div class="fa-one-in">
         ${sorting ? `<p class="micro fa-one-k" id="fa-reco-k">${RECO_WORD}</p>` : d.board === 'pace' ? '' : `<p class="micro fa-one-k">${RECO_WORD}</p>`}
         <div class="fa-cats${sorting ? ' fa-reco' : ''}" role="group" ${sorting ? 'aria-labelledby="fa-reco-k"' : `aria-label="${d.board === 'pace' ? 'What to shop for' : `${RECO_WORD}: pick one to shop for`}"`}>
           ${(sorting ? recos : sp.chips).map((c) => {
         const on = pressed(c.k);
-        const said = sorting ? `${RECO_WORD}: ${c.k}, ${(FA_COLS[faId(d)].find((x) => x.k === spSort(d, c.k))?.said ?? catName(c.k)).toLowerCase()}, ${c.need}. ${on ? `Sorted ${faDesc(sortKey, st.faRev) ? 'high to low' : 'low to high'}. ` : ''}Sort the free agents by it` : '';
+        const said = sorting ? `${RECO_WORD}: ${c.k}, ${(FA_COLS[faId(d)].find((x) => x.k === spSort(d, c.k))?.said ?? catName(c.k)).toLowerCase()}, ${c.need}. ${on ? 'Shown. ' : ''}Show the best add for it` : '';
         return `
           <button type="button" class="fa-cat${on ? ' on' : ''}" data-sp="${esc(c.k)}" aria-pressed="${on}"${said ? ` aria-label="${esc(said)}"` : ''}>
             <b>${esc(c.k)}</b><span>${esc(c.need)}</span>
@@ -10833,6 +10813,13 @@ function marketScreen(d, st) {
           ${!shown.length ? '' : keyTip}
         </div>
       </div>
+      ${pick ? lowerThird({
+        cls: 'hot fa-pick', tag: catPick ? `Best add for ${esc(cat)}` : 'Best add', right: esc(pick.shift),
+        title: esc(pickHead), line: esc(pick.line),
+        info: infoBtn(st, 'fa-pick', 'Why this pick'),
+        tip: tipHtml(st, 'fa-pick', [...pick.why, pick.meta].filter(Boolean).map((w) => `<p>${esc(w)}</p>`).join('')),
+        actions: pickCta,
+    }) : ''}
     </section>
 
     ${faPool(d) ? faDays(d, st) + faList(d, st) : shown.length ? `
@@ -10878,6 +10865,65 @@ function spSort(d, k) {
         return null;
     const col = SP_COL[k];
     return col && FA_COLS[faId(d)].some((c) => c.k === col) ? col : null;
+}
+const PCT_KEY = { 'FG%': 'fgp', 'FT%': 'ftp' };
+const PCT_ATT = { 'FG%': (p) => p.pts / 2.4, 'FT%': (p) => p.pts / 6 };
+const PCT_TEAM = 240;
+function faCatPick(d, st, cat) {
+    const pool = faPool(d);
+    if (!pool)
+        return null;
+    const b = boardOf(d, st);
+    const row = b.cats.find((c) => c.k === cat);
+    if (!row)
+        return null;
+    const held = faHold(d, st);
+    const pctK = PCT_KEY[cat];
+    const cands = pool.filter((p) => p.status !== 'waivers' && !faClaimed(d, st, p.name) && !held(p.name) && !b.added.has(p.name))
+        .map((p) => {
+        const plan = faPlans(b, p.name, dayWord)[0];
+        if (!plan)
+            return null;
+        const add = plan.steps.find((s) => s.kind === 'add' && s.name === p.name);
+        if (!add?.drop)
+            return null;
+        const g = add.fills.length || plan.games;
+        let gain;
+        if (pctK) {
+            const v = p[pctK];
+            if (!Number.isFinite(v))
+                return null;
+            const a = PCT_ATT[cat](p) * g;
+            gain = (row.mine * PCT_TEAM + v * a) / (PCT_TEAM + a) - row.mine;
+        }
+        else
+            gain = (plan.line[cat] ?? 0);
+        return { p, plan, add, gain: row.dir < 0 ? -gain : gain };
+    })
+        .filter((x) => !!x && x.gain > 0)
+        .sort((x, y) => y.gain - x.gain || y.plan.value - x.plan.value);
+    const top = cands[0];
+    if (!top)
+        return null;
+    const now = row.mine + (row.dir < 0 ? -top.gain : top.gain);
+    const diff = row.dir > 0 ? now - row.theirs : row.theirs - now;
+    const close = row.pct ? Math.abs(diff) < 0.0005 : Math.abs(diff) < 0.5;
+    const after = close ? 't' : diff > 0 ? 'w' : 'l';
+    const fmt = (n) => (row.pct ? pct3(n) : String(Math.round(n * 10) / 10));
+    const word = catName(cat).toLowerCase();
+    const said = after === row.state ? (after === 'w' ? `keeps ${word}` : after === 't' ? `still level in ${word}` : `closes on ${word}`)
+        : after === 'w' ? `wins ${word}` : after === 't' ? `ties ${word}` : `closes on ${word}`;
+    const delta = row.pct ? `${now >= row.mine ? '+' : '−'}${pct3(Math.abs(now - row.mine))}` : sgn(Math.round((now - row.mine) * 10) / 10);
+    const rate = pctK ? pct3(top.p[pctK]) : ({ STL: top.p.stl, '3PM': top.p.tpm, BLK: top.p.blk, AST: top.p.ast, REB: top.p.reb, PTS: top.p.pts }[cat] ?? 0).toFixed(1);
+    return {
+        name: top.p.name, drop: top.add.drop, plan: top.plan,
+        shift: `${cat} ${delta}`,
+        line: `${cat} ${fmt(row.mine)} → ${fmt(now)} (they have ${fmt(row.theirs)}): ${said}.`,
+        why: [`${rate} ${cat}${pctK ? '' : ' a game'} over ${games(top.add.fills.length || top.plan.games)} for you, in open starts.`,
+            pctK ? `A percentage moves a little: his shots weighed in against your week's (about ${PCT_TEAM} attempts).` : '',
+            planLine(d, top.plan, true)].filter(Boolean),
+        meta: [`${top.p.own}% rostered`, gamesShort(top.p.team)].join(' · '),
+    };
 }
 function recoChips(d) {
     const sp = d.specialist;
@@ -11140,19 +11186,14 @@ function faList(d, st) {
     const watch = d.tracker ? `
         <div class="fa-pg" role="group" aria-label="Your watch">
           ${toggle('data-fawatch', st.faWatch, `${STAR_SM}<span>Watchlist</span>`, watchN, `Watchlist, ${plural(watchN, 'player')}`)}
-          ${toggle('data-fafits', st.faFits, '<span>Fits my needs</span>', fitsN, `Fits my needs, ${plural(fitsN, 'free agent')}`)}
-        </div>` : '';
+                  </div>` : '';
     const needList = d.tracker ? [...needsOf(d, st), ...needCatsOf(d, st)] : [];
-    const needs = !d.tracker ? '' : `
-    <section class="fa-needs" aria-labelledby="fa-needs-h">
-      <div class="sec-title fa-needs-t">
-        <h2 id="fa-needs-h">Your needs</h2>
-        <button type="button" class="btn sec fa-needs-e" data-needs${needList.length ? ' aria-label="Edit your needs"' : ''}>${needList.length ? 'Edit' : 'Add a need'}</button>
-      </div>
-      ${needList.length
-        ? `<button type="button" class="fa-needs-b" data-faneeds aria-label="${esc(`Your needs: ${needList.join(', ')}. Show the free agents who fit them`)}">${needList.map((n) => `<span class="slab">${esc(n)}</span>`).join('')}</button>`
-        : '<p class="fa-needs-none">None set. Add one to hear when a free agent who fills it comes free.</p>'}
-    </section>`;
+    const needs = !d.tracker ? '' : needList.length ? `
+        <div class="fa-pg fa-my" role="group" aria-label="My needs">
+          ${toggle('data-fafits', st.faFits, '<span>My needs</span>', fitsN, `My needs: ${needList.join(', ')}. ${plural(fitsN, 'free agent')} fit them`)}
+          <button type="button" class="fa-pill fa-my-e" data-needs aria-label="Edit my needs"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button>
+        </div>` : `
+        <button type="button" class="fa-pill" data-needs>Add my needs</button>`;
     const day = faDayOf(st);
     const want = st.faPos ? POS_GROUP[st.faPos] ?? [st.faPos] : null;
     const off = !st.faWatch ? [] : faOffTeam(d, st).filter((p) => (!want || p.elig.some((e) => want.includes(e)))
@@ -11174,9 +11215,15 @@ function faList(d, st) {
     const hiAt = st.faHi ? rows.findIndex((p) => p.name === st.faHi) : -1;
     const faOpen = st.faAll || hiAt >= FA_FIRST;
     const shown = faOpen ? rows : rows.slice(0, FA_FIRST);
-    return `${needs}
+    return `
     <div class="fa-flt">
+      <div class="fa-cnt">
+        ${faQBox(st)}
+        <span class="fa-count sr-only" aria-live="polite"${rows.length || off.length ? ' data-falive' : ''}>${count}${off.length ? ` · ${off.length} on a team` : ''}</span>
+        ${faFiltered(st) ? FA_CLEAR : ''}
+      </div>
       <div class="fa-pills">
+        ${needs}
         ${faSortPill(d, st)}
         ${watch}
         <div class="fa-seg2" role="group" aria-label="Position">
@@ -11186,11 +11233,6 @@ function faList(d, st) {
           <span class="fa-seg2-l" aria-hidden="true">Games</span>
           ${seg('data-famin', '0', !st.faMin, 'Any', 'Any number of games')}${[2, 3, 4].map((n) => seg('data-famin', String(n), st.faMin === n, n < 4 ? `${n}+` : String(n), n < 4 ? `${n} or more games` : `${n} games`)).join('')}
         </div>
-      </div>
-      <div class="fa-cnt">
-        ${faQBox(st)}
-        <span class="fa-count sr-only" aria-live="polite"${rows.length || off.length ? ' data-falive' : ''}>${count}${off.length ? ` · ${off.length} on a team` : ''}</span>
-        ${faFiltered(st) ? '<button type="button" class="fa-clear" data-faclear aria-label="Clear the filters">Clear<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}
       </div>
     </div>
     ${rows.length || off.length ? `
@@ -11258,12 +11300,13 @@ function topAddsHtml(d, st) {
     }
     return `
     <div class="ta">
-      <h3>Top adds today</h3>
+      <h3>Today’s best</h3>
       <p class="ta-sub">${pts ? 'The best free agents at each position, by fantasy points a game.' : 'The best free agents in each category.'} Only players who play today. <span class="slab panel">Sample</span></p>
       ${body}
     </div>`;
 }
 const FA_FIRST = 25;
+const FA_CLEAR = '<button type="button" class="fa-clear" data-faclear aria-label="Clear the filters">Clear<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 const faQBox = (st) => `<label class="sw-q fa-q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="sr-only">Search free agents by name</span><input type="search" data-faq placeholder="Search a player by name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="${esc(st.faQ)}"></label>`;
 const moreIco = (dir) => `<svg class="more-ico more-${dir}" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="M9.5 9.5l4.5 4 4.5-4M9.5 14.5l4.5 4 4.5-4"/></svg>`;
 const moreBtn = (open, attr, said) => `<p class="more-row"><button type="button" class="more-btn" ${attr} aria-expanded="${open}" aria-label="${esc(said)}">${moreIco(open ? 'up' : 'down')}</button></p>`;
