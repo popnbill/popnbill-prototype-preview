@@ -11429,7 +11429,14 @@ function spSort(d, k) {
 const PCT_KEY = { 'FG%': 'fgp', 'FT%': 'ftp' };
 const PCT_ATT = { 'FG%': (p) => p.pts / 2.4, 'FT%': (p) => p.pts / 6 };
 const PCT_TEAM = 240;
+let faPickMemo = null;
 function faCatPick(d, st, cat) {
+    const key = JSON.stringify([d.id, cat, d.roster.map((r) => [r.name, r.pos, r.status]), (FREE_AGENTS[faId(d)] ?? []).map((x) => x.name), (d.cats ?? []).map((c) => [c.mine, c.theirs]), st.ran, st.saved, st.paths, st.tmrw, st.seats, st.rsDone]);
+    if (faPickMemo?.key !== key)
+        faPickMemo = { key, v: faCatPickNow(d, st, cat) };
+    return faPickMemo.v;
+}
+function faCatPickNow(d, st, cat) {
     const pool = faPool(d);
     if (!pool)
         return null;
