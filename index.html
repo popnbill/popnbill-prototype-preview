@@ -6235,6 +6235,37 @@ function mount(root, opts = {}) {
         catch { }
     }
     let shown = null;
+    let hinted = false;
+    function hintStatScroll() {
+        if (hinted || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches))
+            return;
+        const el = root.querySelector('.cp-screen.on .rs-tk');
+        if (!el)
+            return;
+        const max = el.scrollWidth - el.clientWidth;
+        if (max < 8)
+            return;
+        hinted = true;
+        let stop = false;
+        const quit = () => { stop = true; };
+        for (const ev of ['pointerdown', 'wheel', 'touchstart'])
+            el.addEventListener(ev, quit, { once: true, passive: true });
+        const run = (from, to, ms, then) => {
+            const t0 = performance.now();
+            const step = (t) => {
+                if (stop || !el.isConnected)
+                    return;
+                const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+                el.scrollLeft = from + (to - from) * e;
+                if (k < 1)
+                    requestAnimationFrame(step);
+                else if (then)
+                    setTimeout(then, 700);
+            };
+            requestAnimationFrame(step);
+        };
+        setTimeout(() => run(0, max, Math.max(2500, max * 14), () => run(max, 0, 1400)), 700);
+    }
     function render(keep = false) {
         bindLeague();
         const d = DATA[st.coach];
@@ -6256,6 +6287,8 @@ function mount(root, opts = {}) {
         ].join('');
         root.querySelectorAll('[data-themetoggle]').forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')));
         $('.cp-tabs').innerHTML = tabs(st);
+        if (entering && st.screen === 'roster')
+            hintStatScroll();
         $('.cp-composer').style.display = st.screen === 'coach' ? 'flex' : 'none';
         $('.cp-top').style.display = st.screen === 'draft' ? '' : 'none';
         body().scrollTop = y;
