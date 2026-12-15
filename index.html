@@ -4461,6 +4461,9 @@ html:root .cp-app .rs-tk:focus-visible { outline: 2px solid var(--pt-text); outl
 html:root .cp-app:not([data-team="neutral"])[data-theme="light"] { --pt-move: var(--team-move-dark, var(--team-dark, #3D2170)); --pt-on-move: var(--team-on-dark, #F7F1EA); }
 html:root .cp-app:not([data-team="neutral"])[data-theme="dark"] { --pt-move: var(--team-move-night, var(--team-accent, #E8B64A)); --pt-on-move: var(--team-on-accent, #15161A); }
 html:root .cp-app .cp-logo-word b { color: var(--pt-brand, #2E9BFF); }
+html:root .cp-app .lt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+html:root .cp-app .lt-head > h2 { flex: 1 1 auto; min-width: 0; padding-right: 0; }
+html:root .cp-app.cp-app.cp-app .lt-head > .cp-info { flex: none; position: relative; top: auto; right: auto; margin: 0; }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -9205,8 +9208,7 @@ const lowerThird = (o) => `
   <section class="lt ${o.cls || ''}">
     <div class="lt-tag"><b>${o.tag}</b>${o.right ? `<span>${o.right}</span>` : ''}</div>
     <div class="lt-body${o.info ? ' has-info' : ''}">
-      ${o.info || ''}
-      <h2>${o.title}</h2>
+      ${o.info ? `<div class="lt-head"><h2>${o.title}</h2>${o.info}</div>` : `<h2>${o.title}</h2>`}
       ${o.body || ''}
       ${o.line ? `<p>${o.line}</p>` : ''}
       ${o.tip || ''}
