@@ -4502,6 +4502,22 @@ html:root .cp-app.cp-app.cp-app .lt-head > .cp-info { flex: none; position: rela
 
 html:root .cp-app.cp-app .rs-wk-pair { display: inline-flex; align-items: center; gap: 10px; padding: 0; background: none; color: inherit; }
 html:root .cp-app.cp-app.cp-app .rs-wk-pair .more-ico { flex: none; width: 28px; height: 28px; color: var(--pt-move); }
+
+html:root .cp-app .pts-n.up, html:root .cp-app .pts-m.up { color: var(--pt-win); }
+html:root .cp-app .pts-n.down, html:root .cp-app .pts-m.down { color: var(--pt-loss); }
+html:root .cp-app.cp-app.cp-app .rh .rs-wk-pts { display: inline-block; text-align: center; font: 400 clamp(22px, calc(8vw - 4px), 30px)/1.1 var(--type-display); color: var(--pt-text); white-space: nowrap; }
+html:root .cp-app.cp-app.cp-app .rh .rs-wk-pts b { font: inherit; }
+html:root .cp-app.cp-app.cp-app .rh .rs-wk-pts .pts-m { display: block; font-size: .7em; margin-top: 2px; }
+html:root .cp-app .as-pts .pts-m { font-size: .8em; }
+
+html:root .cp-app.cp-app.cp-app .fa-cols.fa-pts .fa-n { width: 32px; }
+html:root .cp-app.cp-app.cp-app .fa-cols.fa-pts td.fa-n { padding: 0 1px; }
+html:root .cp-app.cp-app.cp-app .fa-cols.fa-pts .fa-n:nth-child(4) { width: 50px; }
+html:root .cp-app.cp-app.cp-app .fa-cols.fa-pts .fa-n:nth-last-child(-n+2) { width: 40px; }
+html:root .cp-app.cp-app.cp-app .as-week-l .as-pts { display: inline; font: 400 28px/30px var(--type-display); color: var(--pt-text); white-space: nowrap; }
+html:root .cp-app.cp-app.cp-app .as-week-l .as-pts :is(b, span) { display: inline; font: inherit; }
+html:root .cp-app.cp-app.cp-app .as-week-l .as-pts .pts-m { font-size: 20px; }
+html:root .cp-app.cp-app.cp-app .as-week-l .as-pts .pts-n:not(.up):not(.down) { color: var(--pt-text); }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -10911,6 +10927,10 @@ function scoreCard(d, right, extra = '', state = true, proj = false, act = '') {
       ${extra ? `<div class="hg-score-x">${extra}</div>` : ''}
     </section>`;
 }
+function ptsScore(pace, gap, said, cls) {
+    const c = gap > 0 ? 'up' : gap < 0 ? 'down' : '';
+    return `<span class="${cls}" role="img" aria-label="${esc(said)}"><b class="pts-n ${c}">${esc(pace.mine)}</b> – <b class="pts-n">${esc(pace.theirs)}</b> <span class="pts-m ${c}">(${esc(pace.margin)})</span></span>`;
+}
 function weekChip(d, st) {
     const pace = d.board === 'pace' ? d.pace : undefined;
     const gap = pace ? numOf(pace.mine) - numOf(pace.theirs) : d.score.mine - d.score.theirs;
@@ -10918,7 +10938,7 @@ function weekChip(d, st) {
     const tone = gap > 0 ? 'won' : gap < 0 ? 'lost' : 'panel';
     if (pace) {
         const said = `This week: you ${pace.mine}, ${d.opponent.name} ${pace.theirs}, ${pace.margin}. ${state}.`;
-        return `<span class="slab rs-wk ${tone}" role="img" aria-label="${esc(said)}" title="${esc(said)}">${esc(`${pace.mine} – ${pace.theirs} (${pace.margin})`)}</span>`;
+        return ptsScore(pace, gap, said, 'rs-wk-pts');
     }
     const txt = `${d.score.mine}–${d.score.theirs}–${d.score.ties}`;
     const said = `This week against ${d.opponent.name}: ${d.score.mine} categories won, ${d.score.theirs} lost, ${d.score.ties} tied. ${state}. ${st.rsCats ? 'Hide' : 'Show'} the categories`;
@@ -11503,6 +11523,10 @@ function recoChips(d) {
 const FA_COLS = {
     pts: [
         { k: 'fpts', h: 'FPTS/G', said: 'Fantasy points a game' },
+        { k: 'pts', h: 'PTS', said: 'Points' }, { k: 'reb', h: 'REB', said: 'Rebounds' }, { k: 'ast', h: 'AST', said: 'Assists' },
+        { k: 'stl', h: 'STL', said: 'Steals' }, { k: 'blk', h: 'BLK', said: 'Blocks' }, { k: 'tpm', h: '3PM', said: 'Threes' },
+        { k: 'fgp', h: 'FG%', said: 'Field goal percentage' }, { k: 'ftp', h: 'FT%', said: 'Free throw percentage' },
+        { k: 'to', h: 'TO', said: 'Turnovers' },
         { k: 'gp', h: 'GP', said: 'Games this week' },
         { k: 'own', h: 'R%', said: 'Percent rostered' },
     ],
@@ -12444,7 +12468,7 @@ function coachScreen(d, st) {
     const week = d.board === 'pace' && d.pace ? `
     <section class="as-week" aria-labelledby="as-week-h">
       <p class="micro" id="as-week-h">This week</p>
-      <p class="as-week-l"><b>${esc(d.pace.mine)} – ${esc(d.pace.theirs)}</b><span>Proj. ${esc(d.pace.projMine)} – ${esc(d.pace.projTheirs)} (${esc(d.pace.proj)})</span></p>
+      <p class="as-week-l">${ptsScore(d.pace, numOf(d.pace.mine) - numOf(d.pace.theirs), `This week: you ${d.pace.mine}, ${d.opponent.name} ${d.pace.theirs}, ${d.pace.margin}.`, 'as-pts')}<span>Proj. ${esc(d.pace.projMine)} – ${esc(d.pace.projTheirs)} (${esc(d.pace.proj)})</span></p>
     </section>` : pr ? `
     <section class="as-week" aria-labelledby="as-week-h">
       <p class="micro" id="as-week-h">This week</p>
