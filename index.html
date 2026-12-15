@@ -4499,6 +4499,9 @@ html:root .cp-app .cp-logo-word b { color: var(--pt-brand, #2E9BFF); }
 html:root .cp-app .lt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 html:root .cp-app .lt-head > h2 { flex: 1 1 auto; min-width: 0; padding-right: 0; }
 html:root .cp-app.cp-app.cp-app .lt-head > .cp-info { flex: none; position: relative; top: auto; right: auto; margin: 0; }
+
+html:root .cp-app.cp-app .rs-wk-pair { display: inline-flex; align-items: center; gap: 10px; padding: 0; background: none; color: inherit; }
+html:root .cp-app.cp-app.cp-app .rs-wk-pair .more-ico { flex: none; width: 28px; height: 28px; color: var(--pt-move); }
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -10919,7 +10922,7 @@ function weekChip(d, st) {
     }
     const txt = `${d.score.mine}–${d.score.theirs}–${d.score.ties}`;
     const said = `This week against ${d.opponent.name}: ${d.score.mine} categories won, ${d.score.theirs} lost, ${d.score.ties} tied. ${state}. ${st.rsCats ? 'Hide' : 'Show'} the categories`;
-    return `<button type="button" class="slab rs-wk rs-wk-btn ${tone}" data-rscats aria-expanded="${st.rsCats}" aria-label="${esc(said)}">${esc(txt)} ${moreIco(st.rsCats ? 'up' : 'down')}</button>`;
+    return `<button type="button" class="rs-wk-btn rs-wk-pair" data-rscats aria-expanded="${st.rsCats}" aria-label="${esc(said)}"><span class="slab rs-wk ${tone}">${esc(txt)}</span>${moreIco(st.rsCats ? 'up' : 'down')}</button>`;
 }
 function startersOnDay(d, st, x) {
     const slots = slotsOf(d);
