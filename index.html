@@ -4580,6 +4580,7 @@ html:root .cp-app.cp-app.cp-app.cp-app .ta-open.ta-wide:has(> .more-ico) { flex-
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .fa-one .fa-cats.fa-reco { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .fa-one .fa-cats.fa-reco::-webkit-scrollbar { display: none; }
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .fa-one .fa-cats.fa-reco > .fa-cat { flex: 0 0 96px; scroll-snap-align: start; }
+
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .hm-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 0; position: relative; }
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .hm-cards::-webkit-scrollbar { display: none; }
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .hm-card { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
@@ -6522,6 +6523,8 @@ function mount(root, opts = {}) {
         openSheet(boardHtml(), 'alerts');
     }
     function redrawBoard(focusSel) {
+        const sh = $('.cp-sheet');
+        sh.style.minHeight = `${Math.max(sh.offsetHeight, parseFloat(sh.style.minHeight) || 0)}px`;
         $('.cp-sheet-b').innerHTML = boardHtml();
         const el = root.querySelector(`.cp-sheet ${focusSel}`);
         if (el) {
@@ -7965,6 +7968,7 @@ function mount(root, opts = {}) {
             opener = a && a !== document.body && root.contains(a) && !$('.cp-sheet').contains(a) ? a : lastTap;
         }
         $('.cp-sheet-b').innerHTML = html;
+        $('.cp-sheet').style.minHeight = '';
         $('.cp-sheet').dataset.kind = kind;
         $('.cp-sheet').scrollTop = 0;
         $('.cp-sheet-b').scrollTop = 0;
@@ -9473,7 +9477,7 @@ const headQuiet = (kicker, title, aside = '') => `
     <div class="hm-row"><div class="hm-kicker">${kicker}</div>${aside ? `<div class="slabs hm-aside">${aside}</div>` : ''}</div>
   </header>`;
 const secTitle = (h, p) => `<div class="sec-title"><h2>${h}</h2><p>${p}</p></div>`;
-const NEWS_WORD = 'News';
+const NEWS_WORD = 'Alerts';
 const RECO_WORD = 'Our reco';
 const NEWS_SAMPLE_TAG = `<span class="slab panel news-tag" title="Written by PopnBill from the real schedule and our sample numbers">Sample</span>`;
 const scorebug = (left, right, big, label) => `
