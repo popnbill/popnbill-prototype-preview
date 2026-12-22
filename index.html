@@ -557,6 +557,8 @@ html:root .cp-app .as-prompts .slab { flex: 0 0 auto; white-space: nowrap; box-s
   padding: 10px 10px 24px;
   background: var(--pt-ground); border-top: 1px solid var(--pt-line);
 }
+
+.cp-app .cp-tabs { order: 99; }
 .cp-app .cp-tab {
   flex: 1 1 0; min-width: 0; padding: 8px 0; text-align: center;
   font: 700 13px/16px var(--pt-cond); letter-spacing: .06em; text-transform: uppercase;
@@ -4371,28 +4373,39 @@ html:root .cp-app.cp-app.cp-app .fa-cols .fa-th {
 html:root .cp-app.cp-app.cp-app .fa-cols .fa-th i { width: auto; font-size: 12px; line-height: 12px; }
 html:root .cp-app.cp-app.cp-app .fa-cols td.fa-n.on { font-size: 14px; }
 html:root .cp-app.cp-app.cp-app .fa-cols.fa-pop td.fa-n { padding: 0 1px; }
+
 html:root .cp-app.cp-app.cp-app :is(.btn.pri, .btn.sec):not(.vt-btn) {
   font: 700 16px/20px var(--type-text); min-height: 48px; padding: 0 20px; border-radius: 0; text-transform: none; letter-spacing: 0;
 }
 html:root .cp-app.cp-app.cp-app .btn.pri.move { background: var(--pt-move); color: var(--pt-on-move); }
 html:root .cp-app.cp-app.cp-app :is(.btn.sec, .btn.pri.ta-open) { background: transparent; color: var(--pt-text); box-shadow: inset 0 0 0 2px var(--pt-text); border: 0; }
 html:root .cp-app.cp-app.cp-app .btn.pri.ta-open:hover { background: color-mix(in srgb, var(--pt-text) 8%, transparent); }
+
 html:root .cp-app.cp-app.cp-app .btn.pri.move.rs-active { padding: 8px 16px; }
 html:root .cp-app.cp-app.cp-app .btn.pri.move.rs-active :is(small, span) { font: 500 13px/17px var(--type-text); }
+
 html:root .cp-app.cp-app.cp-app :is(.vt-btn, .news-chip) { font: 600 14px/18px var(--type-text); min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; }
+
 html:root .cp-app.cp-app.cp-app :is(.btn.link, .hg-all) { font: 600 14px/20px var(--type-text); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+
 html:root .cp-app .hg-live-t .rs-stl { display: flex; min-width: 0; color: var(--pt-text-2); }
 html:root .cp-app.cp-app.cp-app .vt-btn { white-space: nowrap; padding: 0 12px; }
 @media (max-width: 359px) { html:root .cp-app.cp-app.cp-app .vt-btn { white-space: normal; padding: 0 8px; line-height: 16px; min-width: 0; flex: 1 1 0; } }
+
+
 html:root .cp-app.cp-app.cp-app :is(.rs-top, .as-week, .hg-live) { padding: 16px; }
 html:root .cp-app.cp-app.cp-app .cp-screen > :is(.fa-sim.fa-one, .more-row, .as-prompts, .chat) { margin-block: 0; }
 html:root .cp-app.cp-app.cp-app .cp-screen > :is(.ta-open-row, .as-week) { margin-block: 0; }
+
+
 html:root .cp-app.cp-app.cp-app .btn.pri.ta-open { background: var(--pt-slab); color: var(--pt-on-slab); box-shadow: none; }
 html:root .cp-app.cp-app.cp-app .btn.pri.ta-open:hover { background: var(--pt-slab); filter: brightness(1.08); }
 html:root .cp-app.cp-app.cp-app .slab.panel:is(.nh-tag, .news-tag, .rs-sample, .pn-tag, .ps-sample, .al-sample) { display: none; }
 html:root .cp-app.cp-app.cp-app .cp-info { width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--pt-move); font: inherit; }
 html:root .cp-app.cp-app.cp-app .cp-info[aria-expanded="true"] { background: transparent; color: var(--pt-move); }
 html:root .cp-app.cp-app.cp-app .cp-info .more-ico { width: 28px; height: 28px; color: inherit; }
+
+
 html:root .cp-app .rh { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: 8px; }
 html:root .cp-app .rh-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
 html:root .cp-app .rh-arr {
@@ -4404,6 +4417,7 @@ html:root .cp-app.cp-app.cp-app .rh .rs-wk { font: 400 44px/1 var(--type-head, A
 html:root .cp-app.cp-app.cp-app .rh .rs-wk .more-ico { width: 24px; height: 24px; }
 html:root .cp-app .rh-wk { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--pt-text); font: 700 16px/20px var(--type-text); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 html:root .cp-app .rh-wk span { font-weight: 400; color: var(--pt-dim, currentColor); }
+
 html:root .cp-app .pk-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 html:root .cp-app .pk-day { display: inline-flex; align-items: stretch; border: 2px solid var(--pt-text); background: var(--pt-panel); }
 html:root .cp-app .pk-arr { display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--pt-text); cursor: pointer; }
@@ -4412,37 +4426,54 @@ html:root .cp-app .pk-lbl { min-height: 44px; padding: 0 10px; border: 0; border
 html:root .cp-app .pk-rng { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 14px; border: 2px solid var(--pt-text); background: var(--pt-panel); color: var(--pt-text); font: 600 15px/20px var(--type-text); white-space: nowrap; cursor: pointer; }
 html:root .cp-app .pk-t { margin: 0; }
 html:root .cp-app :is(.pk-lbl, .pk-rng, .pk-arr, .rh-arr, .rh-wk):focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+
+
 html:root .cp-app.cp-app.cp-app .vt-side { border: 3px solid var(--apron-fill); }
 html:root .cp-app.cp-app.cp-app[data-team="neutral"] .vt-side { border-color: var(--pt-move); }
+
 html:root .cp-app.cp-app.cp-app .btn.pri.ta-open { align-items: center; justify-content: center; }
+
+
 html:root .cp-app.cp-app.cp-app .vt-ln { display: flex; flex-direction: column; align-items: inherit; gap: 2px; min-width: 0; width: 100%; }
 html:root .cp-app.cp-app.cp-app .vt-proj { white-space: normal; font-size: 17px; line-height: 21px; overflow-wrap: anywhere; }
 html:root .cp-app.cp-app.cp-app .vt-proj .vt-st { white-space: nowrap; }
 html:root .cp-app.cp-app.cp-app .vt-proj { overflow-wrap: normal; }
 html:root .cp-app.cp-app.cp-app .vt-proj i { font-style: normal; }
+
+
 html:root .cp-app .rs-acts { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 html:root .cp-app.cp-app.cp-app .btn.sec.rs-act { min-height: 40px; padding: 0 12px; font: 600 14px/18px var(--type-text); box-shadow: inset 0 0 0 1.5px var(--pt-text); }
+
+
 html:root .cp-app.cp-app .nw-row .al-row { min-height: 48px; padding-block: 10px; }
 html:root .cp-app.cp-app .nw-row .al-t { font: 600 16px/22px var(--type-text); }
 html:root .cp-app .cp-clipboard .nw-m { margin: 4px 0 8px; font: 400 14px/20px var(--type-text); color: var(--pt-text-2, inherit); }
 html:root .cp-app .cp-clipboard .nw-t { margin: 0 0 8px; font: 400 16px/23px var(--type-text); }
 html:root .cp-app .cp-clipboard .nw-k { margin: 0; font: 400 16px/23px var(--type-text); }
+
+
 html:root .cp-app.cp-app .gd-logo .cp-logo-mark { width: 26px; height: 25px; }
 html:root .cp-app.cp-app .gd-logo { color: var(--pt-text); }
 html:root .cp-app .gd-h { margin: 16px 0 8px; font: 400 22px/26px var(--type-display, Anton), Anton, sans-serif; text-transform: uppercase; }
 html:root .cp-app .gd-list { margin: 0; }
 html:root .cp-app .gd-list dt { margin-top: 12px; font: 700 16px/22px var(--type-text); }
 html:root .cp-app .gd-list dd { margin: 2px 0 0; font: 400 15px/22px var(--type-text); }
+
+
 html:root .cp-app :is(.ap-days, .ap-sw) { margin: 8px 0 0; padding: 0; list-style: none; }
 html:root .cp-app :is(.ap-days, .ap-sw) li { padding: 8px 0; border-bottom: 1px solid var(--pt-line); font: 400 16px/22px var(--type-text); }
 html:root .cp-app .ap-days li b { display: inline-block; min-width: 52px; }
 html:root .cp-app .ap-sw li span { color: var(--pt-text-2, inherit); font-size: 14px; }
 html:root .cp-app .ap-eff { margin: 8px 0 0; font: 400 16px/22px var(--type-text); }
 html:root .cp-app .ap-eff b { font-size: 22px; color: var(--pt-win); }
+
+
 html:root .cp-app.cp-app.cp-app .vt-nm { font-size: 19px; line-height: 22px; }
 html:root .cp-app.cp-app.cp-app .vt-proj { font: 600 13px/17px var(--type-text); }
 html:root .cp-app.cp-app.cp-app .vt-meta { font-size: 12px; line-height: 16px; }
 html:root .cp-app.cp-app.cp-app .vt-side { padding: 6px 10px; gap: 2px; }
+
+
 html:root .cp-app.cp-app .as-week-b { width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; align-items: center; }
 html:root .cp-app.cp-app .as-week-b .more-ico { margin-left: auto; width: 28px; height: 28px; }
 html:root .cp-app .as-week-b:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
@@ -4453,25 +4484,99 @@ html:root .cp-app .ap-sw li.gain > b:nth-of-type(2) { color: var(--pt-win); }
 html:root .cp-app .ap-sw li.cost > b:nth-of-type(2) { color: var(--pt-loss); }
 html:root .cp-app .ap-mv li { display: flex; flex-direction: column; gap: 2px; }
 html:root .cp-app .ap-mv li span { font-size: 14px; color: var(--pt-text-2, inherit); }
+
+
 html:root .cp-app.cp-app.cp-app .btn.sec.rs-act { min-height: 44px; }
 html:root .cp-app.cp-app.cp-app .cp-info { position: relative; }
 html:root .cp-app.cp-app.cp-app .cp-info::after { content: ''; position: absolute; inset: -8px; }
 html:root .cp-app .cp-clip-i[open] .cp-info .more-ico { transform: rotate(180deg); }
 html:root .cp-app .rs-tk:focus-visible { outline: 2px solid var(--pt-text); outline-offset: 2px; }
+
+
 html:root .cp-app:not([data-team="neutral"])[data-theme="light"] { --pt-move: var(--team-move-dark, var(--team-dark, #3D2170)); --pt-on-move: var(--team-on-move-dark, var(--team-on-dark, #F7F1EA)); }
 html:root .cp-app:not([data-team="neutral"])[data-theme="dark"] { --pt-move: var(--team-move-night, var(--team-accent, #E8B64A)); --pt-on-move: var(--team-on-move-night, var(--team-on-accent, #15161A)); }
+
 html:root .cp-app .cp-logo-word b { color: var(--pt-brand, #2E9BFF); }
+
+
+html:root .cp-app .mm-count { margin: 4px 0 14px; font: 400 16px/22px var(--type-text); }
+html:root .cp-app .mm-count b { font: 400 22px/1 var(--type-display, inherit); }
+html:root .cp-app .mm-res { color: var(--pt-move); font-weight: 600; }
+html:root .cp-app .mm-path { position: relative; margin: 0 0 14px; padding: 14px 16px 16px; border-radius: 14px; background: var(--pt-surface, var(--pt-ground)); box-shadow: inset 0 0 0 1px var(--pt-line); }
+html:root .cp-app .mm-path.on { box-shadow: inset 0 0 0 3px var(--pt-move); }
+html:root .cp-app .mm-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+html:root .cp-app .mm-top h3 { margin: 0; font: 400 24px/1.1 var(--type-display, inherit); text-transform: none; }
+html:root .cp-app .mm-chosen { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--pt-move); color: var(--pt-on-move); font: 600 13px/18px var(--type-text); vertical-align: middle; }
+html:root .cp-app .mm-n { font: 400 22px/1 var(--type-display, inherit); }
+html:root .cp-app .mm-n.over { color: var(--pt-loss, #C8323C); }
+html:root .cp-app .mm-gain { margin: 6px 0 8px; font: 400 16px/22px var(--type-text); }
+html:root .cp-app .mm-g.gain { color: var(--pt-win, #1C7A4A); font-weight: 700; }
+html:root .cp-app .mm-g.cost { color: var(--pt-loss, #C8323C); font-weight: 700; }
+html:root .cp-app .mm-mv { margin: 0; padding: 0; list-style: none; }
+html:root .cp-app .mm-mv li { padding: 8px 0; border-top: 1px solid var(--pt-line); font: 400 16px/22px var(--type-text); }
+html:root .cp-app .mm-mv li b { display: inline-block; min-width: 44px; }
+html:root .cp-app .mm-bk { display: block; padding-left: 44px; color: var(--pt-text-2, inherit); opacity: .8; font-size: 14px; line-height: 20px; }
+html:root .cp-app .mm-more { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 4px auto 0; padding: 0; border: 0; background: none; color: var(--pt-move); cursor: pointer; }
+html:root .cp-app .mm-detail { margin-top: 4px; }
+html:root .cp-app .mm-cats { margin: 6px 0 8px; }
+html:root .cp-app .mm-why { display: block; margin: 4px 0 0; font: 400 14px/20px var(--type-text); font-style: normal; opacity: .85; }
+html:root .cp-app .mm-path .rs { margin-top: 10px; }
+html:root .cp-app .mm-saved { margin: 0 0 24px; padding: 0; list-style: none; }
+html:root .cp-app .mm-sv { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--pt-line); font: 400 16px/22px var(--type-text); }
+html:root .cp-app .mm-sv em { font-style: normal; opacity: .8; }
+html:root .cp-app .mm-sv.out b { opacity: .7; }
+html:root .cp-app .mm-x { min-height: 44px; padding: 0 12px; border: 0; background: none; color: inherit; text-decoration: underline; font: 400 15px/1 var(--type-text); cursor: pointer; }
+html:root .cp-app .mm-empty { font: 400 16px/22px var(--type-text); }
+html:root .cp-app .mm-mv li.done { opacity: .75; }
+html:root .cp-app .mm-done { margin-left: 4px; padding: 1px 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px currentColor; font: 600 13px/18px var(--type-text); }
+html:root .cp-app.cp-app.cp-app .mm-do { display: block; min-height: 44px; margin: 8px 0 0 44px; padding: 0 16px; font-size: 15px; }
+
+html:root .cp-app .cp-tab { min-width: 0; }
+html:root .cp-app .cp-tab-l { white-space: nowrap; overflow: hidden; text-overflow: clip; max-width: 100%; }
+@media (max-width: 374px) { html:root .cp-app.cp-app.cp-app.cp-app .cp-tab .cp-tab-l { font-size: 11px; letter-spacing: -.02em; } }
+html:root .cp-app .mm-fixes { margin: 0 0 14px; padding: 0; list-style: none; }
+html:root .cp-app .mm-fixes li { padding: 10px 12px; margin-bottom: 8px; border-radius: 12px; box-shadow: inset 4px 0 0 var(--pt-move), inset 0 0 0 1px var(--pt-line); font: 400 15px/21px var(--type-text); }
+html:root .cp-app .mm-fixes b { display: block; font-weight: 700; }
+html:root .cp-app .mm-flag { margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: var(--pt-loss, #C8323C); color: #fff; font: 600 13px/18px var(--type-text); }
+html:root .cp-app .mm-due { margin: 10px 0; padding: 12px 14px; border-radius: 14px; box-shadow: inset 0 0 0 3px var(--pt-move); }
+html:root .cp-app .mm-due p { margin: 0 0 8px; font: 400 16px/22px var(--type-text); }
+html:root .cp-app .mm-due p b { display: block; font-size: 18px; }
+html:root .cp-app .mm-due .rs { display: flex; gap: 10px; flex-wrap: wrap; }
+html:root .cp-app .mm-bke { min-height: 44px; margin-left: 4px; padding: 0 6px; border: 0; background: none; color: var(--pt-move); text-decoration: underline; font: 600 14px/1 var(--type-text); cursor: pointer; }
+html:root .cp-app .mm-bkl { margin: 8px 0 12px; padding: 0; list-style: none; }
+html:root .cp-app .mm-bkb { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; margin-bottom: 6px; border: 0; border-radius: 12px; background: none; box-shadow: inset 0 0 0 1px var(--pt-line); color: inherit; font: 400 16px/22px var(--type-text); text-align: left; cursor: pointer; }
+html:root .cp-app .mm-bkb.on { box-shadow: inset 0 0 0 3px var(--pt-move); }
+html:root .cp-app .mm-bkb:disabled { opacity: .5; cursor: default; }
+html:root .cp-app .mm-bkb span { opacity: .8; font-size: 14px; }
+
+html:root .cp-app.cp-app.cp-app.cp-app .rh .rs-wk-pace { display: inline-flex; flex-direction: column; align-items: center; font-size: clamp(18px, calc(8vw - 6px), 32px); padding: 6px 8px; letter-spacing: 0; text-align: center; }
+html:root .cp-app.cp-app.cp-app.cp-app .rh .rs-wk-pace small { display: block; font-size: .8em; margin-top: 2px; }
+html:root .cp-app .mm-next { display: block; margin-top: 4px; font-size: 15px; }
+html:root .cp-app .mm-n small { display: block; margin-top: 2px; font: 600 12px/16px var(--type-text); text-align: right; }
+html:root .cp-app .mm-gn { white-space: nowrap; }
+html:root .cp-app.cp-app .mm-rcb { min-height: 44px; margin: 0 0 12px; padding: 0 16px; font-size: 15px; }
+html:root .cp-app .mm-rc-score { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0 16px; font: 600 16px/22px var(--type-text); }
+html:root .cp-app.cp-app.cp-app.cp-app .mm-rc-score .slab { padding: 6px 12px; font: 400 clamp(20px, 6.4vw, 26px)/1.1 var(--type-head, Anton), Anton, sans-serif; }
+html:root .cp-app .mm-rc-h { margin: 14px 0 6px; font: 700 16px/22px var(--type-text); text-transform: none; letter-spacing: 0; }
+html:root .cp-app .mm-rc { margin: 0 0 8px; padding: 0; list-style: none; }
+html:root .cp-app .mm-rc li { padding: 8px 0; border-bottom: 1px solid var(--pt-line); font: 400 15px/21px var(--type-text); }
+html:root .cp-app .mm-rc li b { display: block; font-size: 16px; }
+html:root .cp-app .mm-rc li span { opacity: .85; }
+
 html:root .cp-app .lt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 html:root .cp-app .lt-head > h2 { flex: 1 1 auto; min-width: 0; padding-right: 0; }
 html:root .cp-app.cp-app.cp-app .lt-head > .cp-info { flex: none; position: relative; top: auto; right: auto; margin: 0; }
+
 html:root .cp-app.cp-app .rs-wk-pair { display: inline-flex; align-items: center; gap: 10px; padding: 0; background: none; color: inherit; }
 html:root .cp-app.cp-app.cp-app .rs-wk-pair .more-ico { flex: none; width: 28px; height: 28px; color: var(--pt-move); }
+
 html:root .cp-app .pts-n.up, html:root .cp-app .pts-m.up { color: var(--pt-win); }
 html:root .cp-app .pts-n.down, html:root .cp-app .pts-m.down { color: var(--pt-loss); }
 html:root .cp-app.cp-app.cp-app .rh .rs-wk-pts { display: inline-block; text-align: center; font: 400 clamp(22px, calc(8vw - 4px), 30px)/1.1 var(--type-display); color: var(--pt-text); white-space: nowrap; }
 html:root .cp-app.cp-app.cp-app .rh .rs-wk-pts b { font: inherit; }
 html:root .cp-app.cp-app.cp-app .rh .rs-wk-pts .pts-m { display: block; font-size: .7em; margin-top: 2px; }
 html:root .cp-app .as-pts .pts-m { font-size: .8em; }
+
 html:root .cp-app.cp-app.cp-app .fa-cols.fa-pts .fa-n { width: 32px; }
 html:root .cp-app.cp-app.cp-app .fa-cols.fa-pts td.fa-n { padding: 0 1px; }
 html:root .cp-app.cp-app.cp-app .fa-cols.fa-pts .fa-n:nth-child(4) { width: 50px; }
@@ -4480,8 +4585,11 @@ html:root .cp-app.cp-app.cp-app .as-week-l .as-pts { display: inline; font: 400 
 html:root .cp-app.cp-app.cp-app .as-week-l .as-pts :is(b, span) { display: inline; font: inherit; }
 html:root .cp-app.cp-app.cp-app .as-week-l .as-pts .pts-m { font-size: 20px; }
 html:root .cp-app.cp-app.cp-app .as-week-l .as-pts .pts-n:not(.up):not(.down) { color: var(--pt-text); }
+
 html:root .cp-app.cp-app.cp-app .fa-tbl .fa-ps { display: block; margin-top: 1px; font: 500 11px/13px var(--type-text); letter-spacing: .02em; color: var(--pt-text-2); white-space: nowrap; }
+
 html:root .cp-app.cp-app.cp-app .fa-tbl .fa-ps { display: block; margin-top: 1px; font: 500 11px/13px var(--type-text); letter-spacing: .02em; color: var(--pt-text-2); white-space: nowrap; }
+
 html:root .cp-app.cp-app.cp-app .ta-open.ta-wide { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; min-height: 64px; padding: 8px 16px; }
 html:root .cp-app.cp-app.cp-app .ta-open.ta-wide .more-ico { width: 24px; height: 24px; opacity: 1; }
 html:root .cp-app.cp-app.cp-app .ta-open.ta-wide > span { font: inherit; opacity: 1; }
@@ -4491,10 +4599,13 @@ html:root .cp-app.cp-app.cp-app .fa-days .pk-faday { display: flex; align-items:
 html:root .cp-app.cp-app.cp-app .fa-days .pk-faday > span { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
 html:root .cp-app.cp-app.cp-app .fa-days .pk-faday small { font: 500 13px/17px var(--type-text); color: var(--pt-text-2); }
 html:root .cp-app.cp-app.cp-app.cp-app .ta-open.ta-wide .more-ico { color: currentColor; }
+
 html:root .cp-app.cp-app.cp-app.cp-app .fa-cols :is(th, td).fa-n { min-width: 36px; white-space: nowrap; }
+
 html:root .cp-app.cp-app.cp-app .as-plain { margin: 4px 0 8px; text-align: left; }
 html:root .cp-app.cp-app.cp-app .as-plain { padding: 14px 16px; background: var(--pt-panel); color: var(--pt-text); box-shadow: inset 0 0 0 1px var(--pt-line, rgba(0,0,0,.12)); }
 html:root .cp-app.cp-app.cp-app.cp-app .as-plain :is(.as-verdict, .as-pts, .as-pts li) { color: var(--pt-text); }
+
 html:root .cp-app.cp-app.cp-app .fa-my { position: relative; isolation: isolate; display: inline-flex; flex: none; gap: 0; }
 html:root .cp-app.cp-app.cp-app .fa-my::before { content: ''; position: absolute; inset: 5px 0; z-index: -1; border-radius: 999px; background: var(--pt-panel); box-shadow: inset 0 0 0 1px var(--pt-line); }
 html:root .cp-app.cp-app.cp-app .fa-my:has(.fa-pill.on)::before { background: var(--pt-slab); box-shadow: none; }
@@ -4502,6 +4613,7 @@ html:root .cp-app.cp-app.cp-app .fa-my .fa-pill::before { display: none; }
 html:root .cp-app.cp-app.cp-app .fa-my:has(.fa-pill.on) .fa-pill { color: var(--pt-on-slab); }
 html:root .cp-app.cp-app.cp-app .fa-my .fa-pill:first-child { padding-right: 6px; }
 html:root .cp-app.cp-app.cp-app .fa-my .fa-my-e { padding: 0 14px 0 6px; min-width: 40px; }
+
 html:root .cp-app.cp-app.cp-app .fa-nd { margin: 0 0 12px; }
 html:root .cp-app.cp-app.cp-app .fa-nd .nd-open small { font: 500 13px/17px var(--type-text); opacity: .85; text-align: center; }
 html:root .cp-app.cp-app.cp-app .fa-nd .nd-in { padding: 4px 0 0; }
@@ -4510,34 +4622,236 @@ html:root .cp-app.cp-app.cp-app .fa-nd .slabs { display: flex; flex-wrap: wrap; 
 html:root .cp-app.cp-app.cp-app .fa-nd .slabs .slab { min-height: 44px; min-width: 44px; cursor: pointer; border: 0; font: 600 14px/18px var(--type-text); }
 html:root .cp-app.cp-app.cp-app .fa-nd .slabs .slab.nd-day { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; padding: 4px 10px; }
 html:root .cp-app.cp-app.cp-app .fa-nd .slabs .slab.nd-day small { font: 500 11px/13px var(--type-text); opacity: .85; }
+
 html:root .cp-app.cp-app.cp-app .hm-apply { margin: 12px 0 0; }
 html:root .cp-app.cp-app.cp-app .hm-apply .hg-active { width: 100%; min-height: 48px; }
+
 html:root .cp-app.cp-app.cp-app .msg .bub { border-radius: 18px; }
 html:root .cp-app.cp-app.cp-app .msg.coach .bub, html:root .cp-app.cp-app.cp-app .as-plain { border-radius: 18px 18px 18px 4px; }
 html:root .cp-app.cp-app.cp-app .msg:not(.coach) .bub { border-radius: 18px 18px 4px 18px; }
 html:root .cp-app.cp-app.cp-app .as-prompts .slab { border-radius: 18px; }
 html:root .cp-app.cp-app.cp-app .as-week { border-radius: 16px; }
+
 html:root .cp-app.cp-app.cp-app .nd-static { margin: 0; cursor: default; font: inherit; font-weight: 700; }
 html:root .cp-app.cp-app.cp-app .nd-static:hover { filter: none; }
+
 html:root .cp-app.cp-app.cp-app.cp-app :is(.btn, .btn > span, .news-chip, .fa-pill, .ta-open.ta-wide, .ta-open.ta-wide > span) { font: 400 18px/22px Anton, Impact, "Arial Narrow", sans-serif; letter-spacing: .01em; text-transform: none; }
 html:root .cp-app.cp-app.cp-app.cp-app .vt-btn { padding-inline: 6px; }
 html:root .cp-app.cp-app.cp-app.cp-app .vt-nav { grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr) 36px; }
 html:root .cp-app.cp-app.cp-app.cp-app .vt-nav.vt-nav-end { grid-template-columns: 36px minmax(0, 1fr) 36px; }
 html:root .cp-app.cp-app.cp-app.cp-app .fa-pill { padding-inline: 10px; }
 @media (max-width: 380px) { html:root .cp-app.cp-app.cp-app.cp-app.cp-app.cp-app :is(.vt-btn, .vt-btn > span) { font-size: 16px; letter-spacing: 0; padding-inline: 4px; } }
+
 html:root .cp-app.cp-app.cp-app.cp-app .ta-open.ta-wide:has(> .more-ico) { flex-direction: row; gap: 10px; }
+
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .fa-one .fa-cats.fa-reco { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .fa-one .fa-cats.fa-reco::-webkit-scrollbar { display: none; }
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .fa-one .fa-cats.fa-reco > .fa-cat { flex: 0 0 96px; scroll-snap-align: start; }
+
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .hm-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 0; position: relative; }
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .hm-cards::-webkit-scrollbar { display: none; }
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .hm-card { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
 html:root .cp-app.cp-app.cp-app.cp-app .hm-best .hm-card > .lt { margin: 0; height: 100%; }
+
 html:root .cp-app.cp-app.cp-app.cp-app .news-split { position: relative; }
 html:root .cp-app.cp-app.cp-app.cp-app .news-split .news-chip { position: absolute; right: 30px; top: 50%; transform: translateY(-50%); margin: 0; min-height: 44px; padding: 0 12px; font-size: 16px; line-height: 20px; z-index: 1; }
 html:root .cp-app.cp-app.cp-app.cp-app .news-split:has(.news-chip) .al-tx { padding-right: 76px; }
 html:root .cp-app.cp-app.cp-app.cp-app .nw-row .al-tx { min-width: 0; }
 html:root .cp-app.cp-app.cp-app.cp-app .nw-row .al-t { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+
+@media (min-width: 1024px) and (min-height: 560px) and (hover: hover) and (pointer: fine) {
+
+  html:root .pt-stage { display: block; }
+  html:root .pt-stage-fit { width: 100%; height: 100%; }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app {
+    --dk-side: 248px;
+
+    --cp-hdr-h: 0px !important;
+    position: relative; transform: none;
+    width: 100%; height: 100%; border-radius: 0;
+    display: grid;
+    grid-template-columns: var(--dk-side) minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "logo demo     actions"
+      "tabs top      top"
+      "tabs body     body"
+      "tabs composer composer";
+  }
+
+
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-status { display: none; }
+
+
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-hdr,
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app.cp-bar-off .cp-hdr {
+    display: contents; transform: none; opacity: 1; pointer-events: auto;
+  }
+
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-brand { display: contents; }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app :is(.cp-brand > .cp-logo, .cp-brand-r, .cp-demo) {
+    background: var(--apron-img, none) center top / 216px 960px repeat;
+    background-color: var(--apron-fill); color: var(--apron-ink);
+    border-bottom: 2px solid var(--apron-line);
+  }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-brand > .cp-logo {
+    grid-area: logo; align-self: stretch; min-width: 0;
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 16px; border-right: 1px solid var(--pt-line);
+  }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-brand .cp-logo-word { font-size: 30px; }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-brand .cp-logo-mark { width: 34px; height: 33px; }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-brand-r {
+    grid-area: actions; align-self: stretch;
+    display: flex; align-items: center; gap: 24px; padding: 0 32px 0 16px;
+  }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-demo {
+    grid-area: demo; align-self: stretch;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 8px 32px; color: var(--apron-ink-2);
+  }
+
+
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-tabs {
+    grid-area: tabs; border-bottom: 0;
+    flex-direction: column; justify-content: flex-start; gap: 4px;
+    padding: 16px 12px; margin: 0;
+    border-top: 0; border-right: 1px solid var(--pt-line);
+    background: var(--pt-ground);
+    overflow-y: auto;
+  }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-tab {
+    flex: 0 0 auto; width: 100%; min-height: 48px;
+    display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px;
+    padding: 8px 8px; text-align: left; border-radius: 999px;
+  }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-tab .cp-tab-i { flex: 0 0 auto; display: inline-flex; }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-tab .cp-tab-l {
+    font-size: 16px; line-height: 20px; letter-spacing: .06em;
+  }
+
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-tab { color: var(--pt-text); }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-tab .cp-tab-l { color: var(--pt-text-2); }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-tab.on .cp-tab-l { color: var(--pt-text); }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-tab:not(.on):hover {
+    background: color-mix(in srgb, var(--pt-text) 6%, transparent);
+  }
+
+
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-top { grid-area: top; margin-top: 0; padding-inline: 32px; }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-body {
+    grid-area: body; min-height: 0;
+    padding: 24px 16px 24px;
+    scrollbar-width: thin;
+  }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-top:not([style*="none"]) ~ .cp-body { padding-top: 24px; }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-body::-webkit-scrollbar { display: block; width: 10px; }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-body::-webkit-scrollbar-thumb { background: var(--pt-line); }
+
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-screen.on {
+    width: 100%; max-width: 1040px; margin-inline: auto;
+  }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-screen.on:is([data-screen="market"], [data-s="market"], .s-market) {
+    max-width: 1040px;
+  }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-composer {
+    grid-area: composer;
+    padding-inline: max(16px, calc((100% - 1040px) / 2));
+  }
+
+
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-scrim {
+    background: color-mix(in srgb, #000 40%, transparent);
+  }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-sheet {
+    inset: 6vh 0 auto 0; margin: 0 auto;
+    width: min(560px, calc(100% - 64px)); height: auto; max-height: 88vh;
+    border: 1px solid var(--pt-line);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .28);
+    transform: translateY(16px); opacity: 0; visibility: hidden;
+    transition: transform .2s var(--pt-ease), opacity .2s, visibility 0s linear .2s;
+  }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-sheet.on {
+    transform: none; opacity: 1; visibility: visible;
+    transition: transform .2s var(--pt-ease), opacity .2s, visibility 0s;
+  }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-sheet.drag { transition: none; }
+
+
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-push {
+    left: auto; right: 24px; width: 400px; top: 72px;
+  }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-push-x { right: 24px; top: 72px; }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-push:not(.on) { transform: translateX(calc(100% + 48px)); }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-toast {
+    left: auto; right: 24px; bottom: 24px; width: 400px;
+  }
+
+
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .msg.me .bub { width: auto; max-width: min(520px, 75%); }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .msg.coach .bub { width: auto; max-width: min(640px, 80%); }
+
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app :is(.cp-sheet-b, .rs-tk) { scrollbar-width: thin; }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app :is(.cp-sheet-b, .rs-tk)::-webkit-scrollbar { display: block; height: 6px; width: 8px; }
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app :is(.cp-sheet-b, .rs-tk)::-webkit-scrollbar-thumb { background: var(--pt-line); }
+}
+
+@media (min-width: 1024px) and (min-height: 560px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  html:root .pt-stage-fit > .cp-app.cp-app.cp-app .cp-sheet { transition: none; transform: none; }
+}
+
+
+
+html:root body .pt-btn:not(.cp-app *) {
+  font: 400 18px/22px var(--type-display); letter-spacing: .01em; text-transform: none; font-style: normal;
+  min-height: 48px; padding: 0 22px; border-radius: 0;
+}
+html:root body .pt-btn--pri:not(.cp-app *) { background: var(--pt-move); color: #08152B; }
+html:root body .pt-btn--pri:not(.cp-app *):hover { background: var(--pt-move-hover); }
+html:root body .pt-btn--sec:not(.cp-app *) {
+  background: transparent; color: var(--pt-text); box-shadow: inset 0 0 0 2px var(--pt-text); padding: 0 22px;
+}
+html:root body .pt-btn--sec:not(.cp-app *):hover { background: color-mix(in srgb, var(--pt-text) 8%, transparent); }
+html:root body .pt-btn--nav:not(.cp-app *) { min-height: 44px; padding: 0 18px; font-size: 18px; line-height: 22px; }
+
+@media (max-width: 767px) {
+  html:root body .pt-btn--nav:not(.cp-app *), html:root body .pt-nav-invite:not(.cp-app *) { min-height: 40px; padding: 0 12px; font-size: 15px; line-height: 18px; }
+}
+@media (min-width: 1024px) {
+  html:root body .pt-btn:not(.cp-app *):not(.pt-btn--nav) { font-size: 20px; line-height: 24px; min-height: 52px; padding: 0 26px; }
+}
+
+html:root body .pt-link:not(.cp-app *) { font-family: var(--type-text); font-weight: 600; }
+
+
+
+html:root body .pt-logo-word:not(.cp-app *) {
+  font-family: 'Permanent Marker', 'Schibsted Grotesk', cursive; font-weight: 400; letter-spacing: .01em;
+  text-transform: none; font-style: normal;
+}
+html:root body .pt-logo-word:not(.cp-app *) b { font-weight: inherit; color: var(--pt-move); }
+
+
+.pt-inside-grid {
+  list-style: none; margin: 32px 0 0; padding: 0;
+  display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.pt-inside-card {
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+  padding: 20px; background: var(--pt-panel, #FBF7F2); border: 1px solid var(--pt-line);
+}
+.pt-inside-t {
+  margin: 4px 0 0; font: 400 26px/28px var(--type-display); letter-spacing: .01em; color: var(--pt-text);
+}
+.pt-inside-card .pt-body { margin: 0; }
+.pt-inside-names { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding-top: 6px; }
+.pt-inside-lead { font: 500 12px/16px var(--type-label); text-transform: uppercase; letter-spacing: .04em; color: var(--pt-text-2); padding: 4px 0; }
+
+.pt-inside-name {
+  font: 500 12px/16px var(--type-label); text-transform: uppercase; letter-spacing: .04em;
+  padding: 4px 8px; background: color-mix(in srgb, var(--pt-text) 7%, transparent); color: var(--pt-text);
+}
 html, body { margin: 0; height: 100%; background: #FFFFFF; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -6058,8 +6372,9 @@ const SEARCH_TWO = ['og', 'rj', 'tj', 'cj', 'pj', 'kj', 'aj', 'dj', 'jj', 'jt', 
 const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’'.]/g, '').replace(/\s+/g, ' ').trim();
 
 const GUIDE_HOW = [
-    { name: 'Do it', text: 'Makes the move on your league’s platform for you, after you confirm it. In an instant-moves league it happens at once; with waivers, the claim goes in before the waiver run. You can undo it.' },
-    { name: 'Save it', text: 'Keeps the move in your plan without making it. It shows Saved on its card, where you can do it or undo it.' },
+    { name: 'Do it', text: 'Gets the move ready and takes you to it on your league’s platform, where you confirm it. In an instant-moves league it counts as soon as you confirm; with waivers, put the claim in before the waiver run. You can undo it.' },
+    { name: 'Save it', text: 'Keeps the move without making it: it shows Saved on its card, and it joins your saved moves in My Moves. You can save more moves than you have left; My Moves then shows the best pathways through them.' },
+    { name: 'My Moves', text: 'Your saved moves, and up to 3 pathways through them (A, B, C): each a set that fits your moves left, with its days, what it gains (the categories it swings, or points) and 3 backups per add in case he is taken or hurt. The double arrow shows the effect on every category. Choose a pathway to plan its moves: they count as planned (−X) until their day.' },
     { name: 'Start active', text: 'Sets your lineups for this week and the next two (Weeks 13 and 14 are on the Roster, with ‹ ›): every player with a game starts, as far as your slots and positions allow, and players without a game sit. No adds or drops. Undo puts every day back.' },
     { name: 'Apply recos', text: 'Makes our recommended moves (adds and drops, as many as your moves left allow), then does what Start active does, plus our sit calls: a player we would sit if the matchup is still close that day. First it shows every move and what it changes, the categories it wins and any it costs, then Do it. Undo, right after, puts your roster and every day back.' },
     { name: 'Today’s best', text: 'The best free agents who play today: by category in a category league, by position in a points league.' },
@@ -6090,6 +6405,1307 @@ const GUIDE_TERMS = [
     { name: 'Waivers', text: 'A dropped player waits a set time before anyone can add him; the claim goes to the team first in line.' },
     { name: 'X for Y', text: 'Add X, drop Y. The player who comes in is always named first.' },
 ];
+
+const MV_WEIGHT = { PTS: 1, REB: 1.2, AST: 1.5, STL: 3, BLK: 3, '3PM': 0.5, TO: -1 };
+const mvState = (c, mine) => {
+    const g = c.dir * (mine - c.theirs);
+    return Math.abs(g) < 0.05 ? 0 : g > 0 ? 1 : -1;
+};
+function mvCombos(cs, left, end = '9999', nextLeft = 0) {
+    const out = [];
+    const walk = (i, cur, used) => {
+        if (cur.length)
+            out.push(cur);
+        const now = cur.filter((c) => c.day <= end).length, later = cur.length - now;
+        if (now >= left && later >= nextLeft)
+            return;
+        for (let j = i; j < cs.length; j++) {
+            const c = cs[j];
+            if (used.has(c.add) || used.has(c.drop))
+                continue;
+            if (c.day <= end ? now >= left : later >= nextLeft)
+                continue;
+            walk(j + 1, [...cur, c], new Set([...used, c.add, c.drop]));
+        }
+    };
+    walk(0, [], new Set());
+    return out;
+}
+function mvScore(inp, all) {
+    const end = inp.week_end ?? '9999';
+    const combo = all.filter((c) => c.day <= end), nx = all.filter((c) => c.day > end);
+    const next = nx.length ? { moves: nx.length, games: nx.reduce((n, c) => n + c.games, 0), ...(inp.format === 'points' ? { points: Math.round(nx.reduce((n, c) => n + (c.line.FP ?? 0), 0) * 10) / 10 } : {}) } : undefined;
+    const nval = nx.reduce((n, c) => n + Object.entries(c.line).reduce((m, [k, v]) => m + v * (inp.format === 'points' ? (k === 'FP' ? 1 : 0) : MV_WEIGHT[k] ?? 0), 0), 0) * 0.5;
+    const r = mvScoreNow(inp, combo);
+    return { gain: { ...r.gain, ...(next ? { next } : {}) }, score: r.score + nval };
+}
+function mvScoreNow(inp, combo) {
+    const sum = {};
+    for (const c of combo)
+        for (const [k, v] of Object.entries(c.line))
+            sum[k] = (sum[k] ?? 0) + v;
+    const games = combo.reduce((n, c) => n + c.games, 0);
+    if (inp.format === 'points') {
+        const points = Math.round((sum.FP ?? 0) * 10) / 10;
+        return { gain: { points, games }, score: points };
+    }
+    const flips = [], costs = [];
+    let swing = 0;
+    for (const c of inp.cats) {
+        const v = sum[c.k];
+        if (!v)
+            continue;
+        const a = mvState(c, c.mine), b = mvState(c, c.mine + v);
+        if (b > a)
+            flips.push(c.k);
+        else if (b < a)
+            costs.push(c.k);
+        swing += b - a;
+    }
+    const value = Object.entries(sum).reduce((n, [k, v]) => n + v * (MV_WEIGHT[k] ?? 0), 0);
+    const cats = {};
+    for (const [k, v] of Object.entries(sum))
+        if (k !== 'FP' && Math.abs(v) >= 0.05)
+            cats[k] = Math.round(v * 10) / 10;
+    return { gain: { cats, flips, costs, games }, score: swing * 100 + value };
+}
+const mvReason = (g) => (g.points !== undefined
+    ? `${g.points >= 0 ? '+' : ''}${g.points} fantasy points, ${g.games} games.`
+    : g.flips?.length ? `Flips ${g.flips.join(' and ')}${g.costs?.length ? `, costs ${g.costs.join(' and ')}` : ''}.`
+        : `${g.games} more games in your lineup.`)
+    + (g.next ? ` Next week: ${g.next.moves} move${g.next.moves === 1 ? '' : 's'} after the reset, ${g.next.games} games${g.next.points !== undefined ? ` (+${g.next.points} points)` : ''}.` : '');
+function mvPlan(inp) {
+    const left = Math.max(0, inp.moves_left);
+    if (!left && !inp.next_moves_left)
+        return { pathways: [], infeasible: inp.candidates.map((c) => ({ candidate_id: c.id, why: 'No moves left this week.' })) };
+    const ranked = mvCombos(inp.candidates, left, inp.week_end, inp.next_moves_left ?? 0).map((combo) => ({ combo, ...mvScore(inp, combo) }))
+        .sort((a, b) => b.score - a.score || b.combo.length - a.combo.length);
+    const best = ranked[0]?.score ?? 0;
+    const keep = [];
+    for (const r of ranked) {
+        if (keep.length >= 3)
+            break;
+        const sub = keep.some((k) => r.combo.every((c) => k.combo.includes(c)));
+        if (sub || (keep.length && r.score < best * 0.6))
+            continue;
+        keep.push(r);
+    }
+    const used = new Set(keep.flatMap((k) => k.combo.map((c) => c.id)));
+    return {
+        pathways: keep.map((k, i) => ({
+            id: String.fromCharCode(65 + i),
+            moves: [...k.combo].sort((a, b) => a.day.localeCompare(b.day)).map((c) => ({ candidate_id: c.id, day: c.day, add: c.add, drop: c.drop, backups: c.backups.filter((n) => !k.combo.some((x) => x.add === n)) })),
+            moves_used: k.combo.length, moves_limit: inp.moves_limit,
+            gain: k.gain, p_win: Math.round(100 / (1 + Math.exp(-(k.score - best / 2) / 100))) / 100,
+            reason: mvReason(k.gain),
+        })),
+        infeasible: inp.candidates.filter((c) => !used.has(c.id)).map((c) => ({
+            candidate_id: c.id,
+            why: keep.some((k) => k.combo.some((x) => x.drop === c.drop || x.add === c.add)) ? 'Uses a player a better pathway uses.' : 'Gains less than the pathways above.',
+        })),
+    };
+}
+function mvRescore(inp, moves) {
+    const combo = moves.map((m) => inp.candidates.find((c) => c.id === m.candidate_id)).filter((c) => !!c);
+    const { gain } = mvScore(inp, combo);
+    return { gain, reason: mvReason(gain), warnings: [] };
+}
+function mvRepair(p, broken, gone) {
+    const m = p.moves.find((x) => x.candidate_id === broken);
+    if (!m)
+        return { applied: null, suggestion: null };
+    const b = m.backups.find((x) => !gone.has(x));
+    return { applied: b ? { ...m, add: b, backups: m.backups.filter((x) => x !== b) } : null, suggestion: null };
+}
+
+const svCountCats = ["PTS", "REB", "AST", "STL", "BLK", "3PM", "TO"];
+const svCats = ["PTS", "REB", "AST", "STL", "BLK", "3PM", "TO", "FG%", "FT%"];
+const svStats = ["PTS", "REB", "AST", "STL", "BLK", "3PM", "TO", "FGM", "FGA", "FTM", "FTA"];
+const svTO = 6;
+const svFGM = 7;
+const svFGA = 8;
+const svFTM = 9;
+const svFTA = 10;
+const svDirectStats = [0, 1, 2, 3, 4, 5, 6, 8, 10];
+const svDisp = 1.3;
+const svSlotElig = new Map([
+    ["PG", ["PG"]], ["SG", ["SG"]], ["G", ["PG", "SG"]], ["SF", ["SF"]], ["PF", ["PF"]],
+    ["F", ["SF", "PF"]], ["C", ["C"]], ["UTIL", ["PG", "SG", "SF", "PF", "C"]],
+]);
+const svHorizonW = [1.0, 0.6, 0.4];
+const svMarginW = 0.1;
+const svSupersetMin = 0.01;
+const svWindowDays = 9;
+const svAltGap = 0.15;
+const svLambda = new Map([["redraft", 0.02], ["keeper", 0.05], ["dynasty", 0.0]]);
+const svDynastyCore = new Map([[12, 8], [14, 10]]);
+const svDefaultPoints = { PTS: 1.0, REB: 1.2, AST: 1.5, STL: 3.0, BLK: 3.0, TO: -1.0, "3PM": 0.5 };
+function svSum(xs, from = 0) {
+    let f = 0.0;
+    let c = 0.0;
+    for (let i = from; i < xs.length; i++) {
+        const x = xs[i];
+        const t = f + x;
+        if (Math.abs(f) >= Math.abs(x)) {
+            c += (f - t) + x;
+        }
+        else {
+            c += (x - t) + f;
+        }
+        f = t;
+    }
+    if (c !== 0 && Number.isFinite(c)) {
+        f += c;
+    }
+    return f;
+}
+function svOr(x, d) {
+    return x !== 0 ? x : d;
+}
+function svRound(x, n) {
+    if (!Number.isFinite(x) || x === 0) {
+        return x;
+    }
+    const neg = x < 0;
+    const a = Math.abs(x);
+    let s = a.toFixed(n);
+    const exact = a.toFixed(100);
+    const dot = exact.indexOf(".");
+    const tail = exact.slice(dot + 1 + n);
+    if (tail.length > 0 && tail[0] === "5" && /^50*$/.test(tail)) {
+        const down = exact.slice(0, n > 0 ? dot + 1 + n : dot);
+        const last = down.charCodeAt(down.length - 1) - 48;
+        if (last % 2 === 0) {
+            s = down;
+        }
+    }
+    const r = Number(s);
+    return neg ? -r : r;
+}
+function svFmtSigned0(x) {
+    const r = svRound(x, 0);
+    const negative = r < 0 || Object.is(r, -0);
+    return (negative ? "-" : "+") + String(Math.abs(r));
+}
+function svFmtSignedInt(n) {
+    return n >= 0 ? "+" + String(n) : String(n);
+}
+const svErfView = new DataView(new ArrayBuffer(8));
+function svErf(x0) {
+    const erx = 8.45062911510467529297e-01;
+    const efx = 1.28379167095512586316e-01;
+    const efx8 = 1.02703333676410069053e+00;
+    const pp0 = 1.28379167095512558561e-01;
+    const pp1 = -3.25042107247001499370e-01;
+    const pp2 = -2.84817495755985104766e-02;
+    const pp3 = -5.77027029648944159157e-03;
+    const pp4 = -2.37630166566501626084e-05;
+    const qq1 = 3.97917223959155352819e-01;
+    const qq2 = 6.50222499887672944485e-02;
+    const qq3 = 5.08130628187576562776e-03;
+    const qq4 = 1.32494738004321644526e-04;
+    const qq5 = -3.96022827877536812320e-06;
+    const pa0 = -2.36211856075265944077e-03;
+    const pa1 = 4.14856118683748331666e-01;
+    const pa2 = -3.72207876035701323847e-01;
+    const pa3 = 3.18346619901161753674e-01;
+    const pa4 = -1.10894694282396677476e-01;
+    const pa5 = 3.54783043256182359371e-02;
+    const pa6 = -2.16637559486879084300e-03;
+    const qa1 = 1.06420880400844228286e-01;
+    const qa2 = 5.40397917702171048937e-01;
+    const qa3 = 7.18286544141962662868e-02;
+    const qa4 = 1.26171219808761642112e-01;
+    const qa5 = 1.36370839120290507362e-02;
+    const qa6 = 1.19844998467991074170e-02;
+    const ra0 = -9.86494403484714822705e-03;
+    const ra1 = -6.93858572707181764372e-01;
+    const ra2 = -1.05586262253232909814e+01;
+    const ra3 = -6.23753324503260060396e+01;
+    const ra4 = -1.62396669462573470355e+02;
+    const ra5 = -1.84605092906711035994e+02;
+    const ra6 = -8.12874355063065934246e+01;
+    const ra7 = -9.81432934416914548592e+00;
+    const sa1 = 1.96512716674392571292e+01;
+    const sa2 = 1.37657754143519042600e+02;
+    const sa3 = 4.34565877475229228821e+02;
+    const sa4 = 6.45387271733267880336e+02;
+    const sa5 = 4.29008140027567833386e+02;
+    const sa6 = 1.08635005541779435134e+02;
+    const sa7 = 6.57024977031928170135e+00;
+    const sa8 = -6.04244152148580987438e-02;
+    const rb0 = -9.86494292470009928597e-03;
+    const rb1 = -7.99283237680523006574e-01;
+    const rb2 = -1.77579549177547519889e+01;
+    const rb3 = -1.60636384855821916062e+02;
+    const rb4 = -6.37566443368389627722e+02;
+    const rb5 = -1.02509513161107724954e+03;
+    const rb6 = -4.83519191608651397019e+02;
+    const sb1 = 3.03380607434824582924e+01;
+    const sb2 = 3.25792512996573918826e+02;
+    const sb3 = 1.53672958608443695994e+03;
+    const sb4 = 3.19985821950859553908e+03;
+    const sb5 = 2.55305040643316442583e+03;
+    const sb6 = 4.74528541206955367215e+02;
+    const sb7 = -2.24409524465858183362e+01;
+    const veryTiny = 2.848094538889218e-306;
+    const small = 1.0 / (1 << 28);
+    if (Number.isNaN(x0)) {
+        return NaN;
+    }
+    if (x0 === Infinity) {
+        return 1;
+    }
+    if (x0 === -Infinity) {
+        return -1;
+    }
+    let x = x0;
+    let sign = false;
+    if (x < 0) {
+        x = -x;
+        sign = true;
+    }
+    if (x < 0.84375) {
+        let temp;
+        if (x < small) {
+            temp = x < veryTiny ? 0.125 * (8.0 * x + efx8 * x) : x + efx * x;
+        }
+        else {
+            const z = x * x;
+            const r = pp0 + z * (pp1 + z * (pp2 + z * (pp3 + z * pp4)));
+            const s = 1 + z * (qq1 + z * (qq2 + z * (qq3 + z * (qq4 + z * qq5))));
+            const y = r / s;
+            temp = x + x * y;
+        }
+        return sign ? -temp : temp;
+    }
+    if (x < 1.25) {
+        const s = x - 1;
+        const p = pa0 + s * (pa1 + s * (pa2 + s * (pa3 + s * (pa4 + s * (pa5 + s * pa6)))));
+        const q = 1 + s * (qa1 + s * (qa2 + s * (qa3 + s * (qa4 + s * (qa5 + s * qa6)))));
+        return sign ? -erx - p / q : erx + p / q;
+    }
+    if (x >= 6) {
+        return sign ? -1 : 1;
+    }
+    const s = 1 / (x * x);
+    let rr;
+    let ss;
+    if (x < 1 / 0.35) {
+        rr = ra0 + s * (ra1 + s * (ra2 + s * (ra3 + s * (ra4 + s * (ra5 + s * (ra6 + s * ra7))))));
+        ss = 1 + s * (sa1 + s * (sa2 + s * (sa3 + s * (sa4 + s * (sa5 + s * (sa6 + s * (sa7 + s * sa8)))))));
+    }
+    else {
+        rr = rb0 + s * (rb1 + s * (rb2 + s * (rb3 + s * (rb4 + s * (rb5 + s * rb6)))));
+        ss = 1 + s * (sb1 + s * (sb2 + s * (sb3 + s * (sb4 + s * (sb5 + s * (sb6 + s * sb7))))));
+    }
+    svErfView.setFloat64(0, x);
+    svErfView.setUint32(4, 0);
+    const z = svErfView.getFloat64(0);
+    const r = Math.exp(-z * z - 0.5625) * Math.exp((z - x) * (z + x) + rr / ss);
+    return sign ? r / x - 1 : 1 - r / x;
+}
+function svPhi(z) {
+    return 0.5 * (1.0 + svErf(z / Math.sqrt(2.0)));
+}
+function svSortByKey(xs, key) {
+    const keyed = xs.map((x, i) => ({ x, k: key(x), i }));
+    keyed.sort((a, b) => (a.k < b.k ? -1 : b.k < a.k ? 1 : a.i - b.i));
+    return keyed.map((e) => e.x);
+}
+function svWeights(league) {
+    const w = league.scoring && Object.keys(league.scoring).length > 0 ? league.scoring : svDefaultPoints;
+    const out = new Float64Array(svStats.length);
+    for (let k = 0; k < svStats.length; k++) {
+        const x = w[svStats[k]];
+        out[k] = x === undefined ? 0 : x;
+    }
+    return out;
+}
+function svGameValue(g, isPoints, w) {
+    if (isPoints) {
+        const xs = new Float64Array(svStats.length);
+        for (let k = 0; k < svStats.length; k++) {
+            xs[k] = w[k] * g[k];
+        }
+        return svSum(xs);
+    }
+    return (g[0] / 15 + g[1] / 6 + g[2] / 4 + g[3] / 1.2 + g[4] / 1.0 + g[5] / 1.8
+        - g[6] / 2.5 + (g[svFGM] - 0.47 * g[svFGA]) / 2 + (g[svFTM] - 0.78 * g[svFTA]) / 1.5);
+}
+class SvCtx {
+    league;
+    isPoints;
+    weights;
+    P;
+    roster;
+    today;
+    windowEnd;
+    lag;
+    slotList;
+    periods;
+    current;
+    played;
+    opp;
+    base;
+    lineups;
+    weeks;
+    constructor(req) {
+        this.league = req.league;
+        this.isPoints = this.league.format === "points";
+        this.weights = svWeights(this.league);
+        this.lineups = new Map();
+        this.weeks = new Map();
+        this.P = new Map();
+        for (const p of req.players) {
+            this.P.set(p.id, svPlayerState(p));
+        }
+        for (const p of this.P.values()) {
+            p.v = svGameValue(p.pg, this.isPoints, this.weights);
+        }
+        this.roster = req.roster.slice();
+        this.today = req.today === undefined ? 0 : req.today;
+        this.windowEnd = Math.min(this.today + svWindowDays - 1, 20);
+        this.lag = this.league.add_effective === "next_day" ? 1 : 0;
+        this.slotList = [];
+        for (const s of Object.keys(this.league.slots)) {
+            if (svSlotElig.has(s)) {
+                for (let k = 0; k < this.league.slots[s]; k++) {
+                    this.slotList.push(s);
+                }
+            }
+        }
+        let per = this.league.periods;
+        if (!per || per.length === 0) {
+            const lim = this.league.moves_limit;
+            const used0 = this.league.moves_used === undefined ? 0 : this.league.moves_used;
+            per = [0, 1, 2].map((w) => ({ start: 7 * w, end: 7 * w + 6, limit: lim, used: w === 0 ? used0 : 0 }));
+        }
+        const last = this.lastMoveDay();
+        this.periods = svSortByKey(per, (p) => p.start)
+            .filter((p) => p.start <= last && p.end >= this.today)
+            .map((p) => {
+            if (typeof p.used !== "number") {
+                throw new Error(`period ${p.start}-${p.end} has no "used"`);
+            }
+            return { start: p.start, end: p.end, limit: p.limit, used: p.used };
+        });
+        if (this.periods.length === 0) {
+            this.periods = [{ start: this.today, end: this.windowEnd, limit: 0, used: 0 }];
+        }
+        const cur = this.periods.find((p) => p.start <= this.today && this.today <= p.end);
+        this.current = cur === undefined ? this.periods[0] : cur;
+        this.played = req.played ? req.played : {};
+        this.opp = [this.withPlayed(svWeekTotals(this, req.opponent, [], 0, this.today), "opponent")];
+        const avg = req.avg_rosters && req.avg_rosters.length > 0 ? req.avg_rosters : [req.opponent];
+        for (const w of [1, 2]) {
+            const ts = avg.map((r) => svWeekTotals(this, r, [], w, 0));
+            this.opp.push(svAverageTotals(ts));
+        }
+        this.base = this.score([]);
+    }
+    lineup(roster, day) {
+        const key = day + "\u0000" + Array.from(roster).join("\u0000");
+        let l = this.lineups.get(key);
+        if (l === undefined) {
+            l = svDayLineup(this, roster, day);
+            this.lineups.set(key, l);
+        }
+        return l;
+    }
+    player(pid) {
+        const p = this.P.get(pid);
+        if (p === undefined) {
+            throw new Error(`unknown player ${pid}`);
+        }
+        return p;
+    }
+    withPlayed(t, side) {
+        const done = this.played[side];
+        if (done && Object.keys(done).length > 0) {
+            const mean = new Float64Array(svStats.length);
+            for (let k = 0; k < svStats.length; k++) {
+                const x = done[svStats[k]];
+                mean[k] = t.mean[k] + (x === undefined ? 0.0 : x);
+            }
+            return { mean, vr: t.vr, cov: t.cov, games: t.games };
+        }
+        return t;
+    }
+    seasonValue(pid) {
+        const p = this.player(pid).src;
+        const ros = p.ros_value === undefined ? 0.0 : p.ros_value;
+        if (this.league.type === "dynasty") {
+            return p.dynasty_value === undefined ? ros : p.dynasty_value;
+        }
+        return ros;
+    }
+    lambda() {
+        const t = this.league.type === undefined ? "redraft" : this.league.type;
+        const l = svLambda.get(t);
+        return l === undefined ? 0.02 : l;
+    }
+    weekTerm(moves, w) {
+        const lo = w === 0 ? Math.max(0, this.today) : 7 * w;
+        const hi = 7 * w + 6;
+        let key = String(w);
+        for (const m of svSortByKey(moves, (x) => x.day)) {
+            const eff = m.day + this.lag;
+            if (eff <= hi) {
+                key += "\u0001" + Math.max(eff, lo) + "\u0000" + m.add + "\u0000" + m.drop;
+            }
+        }
+        const hit = this.weeks.get(key);
+        if (hit !== undefined) {
+            return hit;
+        }
+        const wk = this.weekTermUncached(moves, w);
+        this.weeks.set(key, wk);
+        return wk;
+    }
+    weekTermUncached(moves, w) {
+        let A = svWeekTotals(this, this.roster, moves, w, w === 0 ? this.today : 0);
+        if (w === 0) {
+            A = this.withPlayed(A, "mine");
+        }
+        const wp = svWinProb(this, A, this.opp[w]);
+        return { A, p_win: wp.p, cat_p: wp.catP, z: wp.z };
+    }
+    score(moves) {
+        const weeks = [];
+        let total = 0.0;
+        for (let w = 0; w < 3; w++) {
+            const wk = this.weekTerm(moves, w);
+            weeks.push(wk);
+            total += svHorizonW[w] * (wk.p_win + svMarginW * Math.tanh(wk.z / 4));
+        }
+        const dv = svSum(moves.map((m) => this.seasonValue(m.add) - this.seasonValue(m.drop)));
+        total += this.lambda() * dv;
+        return { score: total + this.tiebreak(moves), weeks, season_delta: dv };
+    }
+    tiebreak(moves) {
+        const xs = [];
+        for (let d = this.today; d <= this.windowEnd; d++) {
+            for (const i of this.lineup(svRosterOn(this, this.roster, moves, d), d)) {
+                xs.push(this.player(i).v);
+            }
+        }
+        return 1e-4 * svSum(xs);
+    }
+    windowScore(moves) {
+        let total = 0.0;
+        const nw = Math.floor(this.windowEnd / 7) + 1;
+        for (let w = 0; w < nw; w++) {
+            const wk = this.weekTerm(moves, w);
+            total += svHorizonW[w] * (wk.p_win + svMarginW * Math.tanh(wk.z / 4));
+        }
+        return total + this.tiebreak(moves);
+    }
+    room() {
+        let n = 0;
+        for (const p of this.periods) {
+            n += Math.max(0, p.limit - p.used);
+        }
+        return n;
+    }
+    withinLimits(moves) {
+        const ahead = moves.filter((m) => m.day >= this.today);
+        for (const m of ahead) {
+            if (!this.periods.some((p) => p.start <= m.day && m.day <= p.end)) {
+                return false;
+            }
+        }
+        for (const p of this.periods) {
+            let n = 0;
+            for (const m of ahead) {
+                if (p.start <= m.day && m.day <= p.end) {
+                    n++;
+                }
+            }
+            if (p.used + n > p.limit) {
+                return false;
+            }
+        }
+        return true;
+    }
+    takesEffect(m) {
+        return m.day + this.lag;
+    }
+    protectedDrop(pid) {
+        if (this.league.type !== "dynasty") {
+            return null;
+        }
+        const st = this.player(pid);
+        const p = st.src;
+        const age = p.age ? p.age : 99;
+        if (p.keep && (p.rookie || age < 20)) {
+            return `${st.name} is a young player you're keeping`;
+        }
+        const teams = this.league.teams === undefined || this.league.teams === null ? 12 : this.league.teams;
+        const coreN = svDynastyCore.get(teams);
+        const n = coreN === undefined ? (teams <= 12 ? 8 : 10) : coreN;
+        const core = svSortByKey(this.roster, (i) => -this.seasonValue(i)).slice(0, n);
+        if (core.includes(pid)) {
+            return `${st.name} is one of your top ${n} players`;
+        }
+        return null;
+    }
+    firstAddDay(pid) {
+        return Math.max(this.today, this.player(pid).waivers);
+    }
+    lastMoveDay() {
+        return this.windowEnd - this.lag;
+    }
+}
+function svPlayerState(p) {
+    const pg = new Float64Array(svStats.length);
+    for (let k = 0; k < svStats.length; k++) {
+        const x = p.pg[svStats[k]];
+        if (typeof x !== "number") {
+            throw new Error(`player ${p.id} has no ${svStats[k]}`);
+        }
+        pg[k] = x;
+    }
+    const fits = new Set();
+    for (const [slot, elig] of svSlotElig) {
+        if (elig.some((x) => p.pos.includes(x))) {
+            fits.add(slot);
+        }
+    }
+    return {
+        id: p.id, name: p.name, src: p, pos: p.pos, fits, games: new Set(p.games), pg, v: 0,
+        taken: !!p.taken, out: p.injury === "out", fa: !!p.fa, waivers: p.waivers_until ? p.waivers_until : 0,
+    };
+}
+function svDayLineup(ctx, roster, day) {
+    const playing = [];
+    for (const i of roster) {
+        const p = ctx.player(i);
+        if (p.games.has(day) && !p.out) {
+            playing.push(p);
+        }
+    }
+    const order = svSortByKey(playing, (p) => -p.v);
+    const open = ctx.slotList.slice();
+    const started = [];
+    for (const p of order) {
+        let best = -1;
+        let bestLen = Infinity;
+        for (let k = 0; k < open.length; k++) {
+            if (p.fits.has(open[k])) {
+                const len = svSlotElig.get(open[k]).length;
+                if (len < bestLen) {
+                    best = k;
+                    bestLen = len;
+                }
+            }
+        }
+        if (best < 0) {
+            continue;
+        }
+        open.splice(best, 1);
+        started.push(p.id);
+    }
+    return started;
+}
+function svRosterOn(ctx, base, moves, day) {
+    const r = new Set(base);
+    for (const m of svSortByKey(moves, (x) => x.day)) {
+        if (day >= m.day + ctx.lag) {
+            r.delete(m.drop);
+            r.add(m.add);
+        }
+    }
+    return r;
+}
+function svWeekTotals(ctx, base, moves, week, fromDay) {
+    const mean = new Float64Array(svStats.length);
+    const vr = new Float64Array(svStats.length);
+    const cov = new Float64Array(2);
+    let games = 0;
+    for (let day = Math.max(7 * week, fromDay); day < 7 * week + 7; day++) {
+        for (const i of ctx.lineup(svRosterOn(ctx, base, moves, day), day)) {
+            const g = ctx.player(i).pg;
+            games += 1;
+            for (const s of svDirectStats) {
+                mean[s] += g[s];
+                vr[s] += svDisp * g[s];
+            }
+            for (let k = 0; k < 2; k++) {
+                const mk = k === 0 ? svFGM : svFTM;
+                const at = k === 0 ? svFGA : svFTA;
+                const pct = g[at] ? g[mk] / g[at] : 0.0;
+                const va = svDisp * g[at];
+                mean[mk] += g[mk];
+                vr[mk] += pct * pct * va + g[at] * pct * (1 - pct);
+                cov[k] += pct * va;
+            }
+        }
+    }
+    return { mean, vr, cov, games };
+}
+function svAverageTotals(ts) {
+    const n = ts.length;
+    const avg = (get, len) => {
+        const out = new Float64Array(len);
+        for (let k = 0; k < len; k++) {
+            out[k] = svSum(ts.map((t) => get(t)[k])) / n;
+        }
+        return out;
+    };
+    let g = 0;
+    for (const t of ts) {
+        g += t.games;
+    }
+    return { mean: avg((t) => t.mean, svStats.length), vr: avg((t) => t.vr, svStats.length),
+        cov: avg((t) => t.cov, 2), games: g / n };
+}
+function svPctStats(t, k) {
+    const mk = k === 0 ? svFGM : svFTM;
+    const at = k === 0 ? svFGA : svFTA;
+    const m = t.mean[mk];
+    const a = t.mean[at];
+    if (a <= 0) {
+        return [0.0, 1e-6];
+    }
+    const pct = m / a;
+    const v = (t.vr[mk] + pct * pct * t.vr[at] - 2 * pct * t.cov[k]) / (a * a);
+    return [pct, Math.max(v, 1e-9)];
+}
+function svCatProbs(A, B) {
+    const out = new Float64Array(svCats.length);
+    for (let c = 0; c < svCountCats.length; c++) {
+        const d = A.mean[c] - B.mean[c];
+        const sd = svOr(Math.sqrt(A.vr[c] + B.vr[c]), 1e-9);
+        const p = svPhi(d / sd);
+        out[c] = c === svTO ? 1 - p : p;
+    }
+    for (let k = 0; k < 2; k++) {
+        const [pa, va] = svPctStats(A, k);
+        const [pb, vb] = svPctStats(B, k);
+        out[svCountCats.length + k] = svPhi((pa - pb) / Math.sqrt(va + vb));
+    }
+    return out;
+}
+function svWinProb(ctx, A, B) {
+    if (ctx.isPoints) {
+        const w = ctx.weights;
+        const ds = new Float64Array(svStats.length);
+        const vs = new Float64Array(svStats.length);
+        for (let s = 0; s < svStats.length; s++) {
+            ds[s] = w[s] * (A.mean[s] - B.mean[s]);
+            vs[s] = w[s] * w[s] * (A.vr[s] + B.vr[s]);
+        }
+        const d = svSum(ds);
+        const v = svSum(vs);
+        const z = d / Math.sqrt(svOr(v, 1e-9));
+        return { p: svPhi(z), catP: null, z };
+    }
+    const probs = svCatProbs(A, B);
+    let dist = [1.0];
+    for (let c = 0; c < svCats.length; c++) {
+        const p = probs[c];
+        const nxt = new Array(dist.length + 1).fill(0.0);
+        for (let k = 0; k < dist.length; k++) {
+            const q = dist[k];
+            nxt[k] += q * (1 - p);
+            nxt[k + 1] += q * p;
+        }
+        dist = nxt;
+    }
+    const e = svSum(probs);
+    const pq = new Float64Array(svCats.length);
+    for (let c = 0; c < svCats.length; c++) {
+        pq[c] = probs[c] * (1 - probs[c]);
+    }
+    const z = (e - 4.5) / Math.sqrt(svOr(svSum(pq), 1e-9));
+    return { p: svSum(dist, 5), catP: probs, z };
+}
+function svPointsOf(ctx, t) {
+    const xs = new Float64Array(svStats.length);
+    for (let s = 0; s < svStats.length; s++) {
+        xs[s] = ctx.weights[s] * t.mean[s];
+    }
+    return svSum(xs);
+}
+function svCheckCandidates(ctx, cands) {
+    const ok = [];
+    const bad = [];
+    for (const c of cands) {
+        const a = ctx.P.get(c.add);
+        const d = ctx.P.get(c.drop);
+        if (a === undefined || d === undefined) {
+            bad.push({ candidate_id: c.id, why: "unknown player" });
+        }
+        else if (!ctx.roster.includes(c.drop)) {
+            bad.push({ candidate_id: c.id, why: `${d.name} is not on your roster` });
+        }
+        else if (ctx.roster.includes(c.add)) {
+            bad.push({ candidate_id: c.id, why: `${a.name} is already on your roster` });
+        }
+        else if (a.taken) {
+            bad.push({ candidate_id: c.id, why: `${a.name} is no longer a free agent` });
+        }
+        else if (a.out) {
+            bad.push({ candidate_id: c.id, why: `${a.name} is out injured` });
+        }
+        else if (ctx.protectedDrop(c.drop)) {
+            bad.push({ candidate_id: c.id, why: ctx.protectedDrop(c.drop) });
+        }
+        else if (ctx.firstAddDay(c.add) > ctx.lastMoveDay()) {
+            bad.push({ candidate_id: c.id, why: `${a.name} won't clear waivers in time` });
+        }
+        else {
+            ok.push(c);
+        }
+    }
+    return [ok, bad];
+}
+function svCompatible(cs) {
+    const adds = new Set(cs.map((c) => c.add));
+    const drops = new Set(cs.map((c) => c.drop));
+    if (adds.size !== cs.length || drops.size !== cs.length) {
+        return false;
+    }
+    for (const a of adds) {
+        if (drops.has(a)) {
+            return false;
+        }
+    }
+    return true;
+}
+function svBestDays(ctx, cs, fixed, firstDay) {
+    const last = ctx.lastMoveDay();
+    const moves = [];
+    for (const c of cs) {
+        let placed = false;
+        for (let d = Math.max(firstDay, ctx.firstAddDay(c.add)); d <= last; d++) {
+            const m = { candidate_id: c.id, add: c.add, drop: c.drop, day: d };
+            if (ctx.withinLimits(fixed.concat(moves, [m]))) {
+                moves.push(m);
+                placed = true;
+                break;
+            }
+        }
+        if (!placed) {
+            return null;
+        }
+    }
+    const all = fixed.concat(moves);
+    let cur = ctx.windowScore(all);
+    for (let it = 0; it < 2; it++) {
+        let changed = false;
+        for (const m of moves) {
+            let bestD = m.day;
+            let bestV = cur;
+            const old = m.day;
+            for (let d = Math.max(firstDay, ctx.firstAddDay(m.add)); d <= last; d++) {
+                if (d === old) {
+                    continue;
+                }
+                m.day = d;
+                if (ctx.withinLimits(all)) {
+                    const v = ctx.windowScore(all);
+                    if (v > bestV + 1e-12) {
+                        bestD = d;
+                        bestV = v;
+                    }
+                }
+                m.day = old;
+            }
+            if (bestD !== old) {
+                m.day = bestD;
+                cur = bestV;
+                changed = true;
+            }
+        }
+        if (!changed) {
+            break;
+        }
+    }
+    return moves;
+}
+function svCombinations(n, k) {
+    const out = [];
+    if (k > n) {
+        return out;
+    }
+    const idx = [];
+    for (let i = 0; i < k; i++) {
+        idx.push(i);
+    }
+    for (;;) {
+        out.push(idx.slice());
+        let i = k - 1;
+        while (i >= 0 && idx[i] === i + n - k) {
+            i--;
+        }
+        if (i < 0) {
+            return out;
+        }
+        idx[i]++;
+        for (let j = i + 1; j < k; j++) {
+            idx[j] = idx[j - 1] + 1;
+        }
+    }
+}
+function svKeyOf(moves) {
+    const ids = new Set(moves.map((m) => m.candidate_id));
+    return { ids, str: Array.from(ids).sort().join("\u0001") };
+}
+function svSubset(a, b) {
+    if (a.size > b.size) {
+        return false;
+    }
+    for (const x of a) {
+        if (!b.has(x)) {
+            return false;
+        }
+    }
+    return true;
+}
+function svSearch(ctx, cands, fixedIn = [], firstDayIn = null, top = 3, maxMoves = null) {
+    const fixed = fixedIn.slice();
+    const firstDay = firstDayIn === null ? ctx.today : firstDayIn;
+    let room = ctx.room() - fixed.filter((m) => m.day >= ctx.today).length;
+    if (maxMoves !== null) {
+        room = Math.min(room, maxMoves);
+    }
+    const fixedAD = fixed.map((m) => ({ add: m.add, drop: m.drop }));
+    const found = [];
+    for (let k = 1; k <= Math.max(room, 0); k++) {
+        for (const ix of svCombinations(cands.length, k)) {
+            const cs = ix.map((i) => cands[i]);
+            if (!svCompatible(cs.concat(fixedAD))) {
+                continue;
+            }
+            const moves = svBestDays(ctx, cs, fixed, firstDay);
+            if (moves === null) {
+                continue;
+            }
+            const s = ctx.score(fixed.concat(moves));
+            found.push({ sc: s.score, moves, s });
+        }
+    }
+    const sorted = svSortByKey(found, (f) => -f.sc);
+    const best = new Map();
+    for (const f of sorted) {
+        const key = svKeyOf(f.moves);
+        const e = best.get(key.str);
+        best.set(key.str, { ids: key.ids, sc: Math.max(f.sc, e === undefined ? -1e9 : e.sc) });
+    }
+    const out = [];
+    const seen = new Set();
+    const kept = [];
+    for (const f of sorted) {
+        if (f.sc <= ctx.base.score + 1e-9) {
+            break;
+        }
+        const key = svKeyOf(f.moves);
+        if (seen.has(key.str)) {
+            continue;
+        }
+        seen.add(key.str);
+        let dominated = false;
+        for (const e of best.values()) {
+            if (e.ids.size < key.ids.size && svSubset(e.ids, key.ids) && f.sc - e.sc < svSupersetMin) {
+                dominated = true;
+                break;
+            }
+        }
+        if (dominated) {
+            continue;
+        }
+        if (out.length > 0) {
+            if (f.sc < out[0][1].score - svAltGap) {
+                break;
+            }
+            if (kept.some((k) => svSubset(key.ids, k) || svSubset(k, key.ids))) {
+                continue;
+            }
+        }
+        kept.push(key.ids);
+        out.push([f.moves, f.s]);
+        if (out.length === top) {
+            break;
+        }
+    }
+    return [out, found.length];
+}
+function svBackupsFor(ctx, moves, idx, n = 3, poolCap = 15) {
+    const m = moves[idx];
+    const drop = ctx.player(m.drop);
+    const target = ctx.player(m.add);
+    const used = new Set(ctx.roster);
+    for (const x of moves) {
+        used.add(x.add);
+    }
+    const fam = new Set(drop.pos.concat(target.pos));
+    const pool = [];
+    for (const p of ctx.P.values()) {
+        if (!used.has(p.id) && p.fa && !p.taken && !p.out && p.pos.some((x) => fam.has(x))
+            && ctx.firstAddDay(p.id) <= m.day) {
+            pool.push(p);
+        }
+    }
+    const ranked = svSortByKey(pool, (p) => {
+        let cnt = 0;
+        for (const d of p.games) {
+            if (m.day <= d && d < 21) {
+                cnt++;
+            }
+        }
+        return -(p.v * cnt);
+    });
+    const scored = [];
+    for (const p of ranked.slice(0, poolCap)) {
+        const alt = moves.map((x) => ({ candidate_id: x.candidate_id, day: x.day, add: x.add, drop: x.drop }));
+        alt[idx].add = p.id;
+        scored.push({ sc: ctx.score(alt).score, id: p.id });
+    }
+    return svSortByKey(scored, (x) => -x.sc).slice(0, n).map((x) => x.id);
+}
+function svGainOf(ctx, s, w = 0) {
+    const A = s.weeks[w].A;
+    const B = ctx.base.weeks[w].A;
+    if (ctx.isPoints) {
+        return [{ points: svRound(svPointsOf(ctx, A) - svPointsOf(ctx, B), 1) }, A.games - B.games];
+    }
+    const cats = {};
+    for (let c = 0; c < svCountCats.length; c++) {
+        cats[svCountCats[c]] = svRound(A.mean[c] - B.mean[c], 1);
+    }
+    for (let k = 0; k < 2; k++) {
+        cats[svCats[svCountCats.length + k]] = svRound(100 * (svPctStats(A, k)[0] - svPctStats(B, k)[0]), 2);
+    }
+    const bp = ctx.base.weeks[w].cat_p;
+    const sp = s.weeks[w].cat_p;
+    const flips = svCats.filter((_, c) => bp[c] < 0.5 && 0.5 <= sp[c]);
+    const lost = svCats.filter((_, c) => sp[c] < 0.5 && 0.5 <= bp[c]);
+    return [{ cats, flips, gives_up: lost }, A.games - B.games];
+}
+function svLiftPhrase(ctx, gain, w, when) {
+    if ("points" in gain) {
+        return Math.abs(gain.points) >= 0.5 ? `${svFmtSigned0(gain.points)} projected points ${when}` : null;
+    }
+    if (gain.flips.length > 0) {
+        return "swings " + gain.flips.join(" and ") + ` your way ${when}`;
+    }
+    let bestC = "";
+    let bestL = -Infinity;
+    for (let c = 0; c < svCountCats.length; c++) {
+        const cat = svCountCats[c];
+        const lift = (cat === "TO" ? -1 : 1) * gain.cats[cat] / Math.max(1.0, Math.abs(ctx.base.weeks[w].A.mean[c]));
+        if (c === 0 || lift > bestL) {
+            bestC = cat;
+            bestL = lift;
+        }
+    }
+    return bestL > 0 ? `biggest lift in ${bestC} ${when}` : null;
+}
+function svReason(ctx, gain, games, s, nMoves, nextWeekIn = false, gainNext = null) {
+    let nextWeek = nextWeekIn;
+    const bits = [];
+    let head = svLiftPhrase(ctx, gain, 0, "this week");
+    if (head === null && gainNext !== null) {
+        head = svLiftPhrase(ctx, gainNext, 1, "next week");
+        nextWeek = false;
+    }
+    if (head) {
+        bits.push(head);
+    }
+    if (games) {
+        bits.push(`${svFmtSignedInt(games)} game${Math.abs(games) !== 1 ? "s" : ""} played`);
+    }
+    if (ctx.league.type !== "dynasty" && s.season_delta < -0.5) {
+        bits.push("costs some season value");
+    }
+    if (nextWeek) {
+        bits.push("sets up next week");
+    }
+    const text = bits.length > 0 ? bits.join(", ") : "no change you can count on yet";
+    return text[0].toUpperCase() + text.slice(1) + ` with ${nMoves} move${nMoves > 1 ? "s" : ""}.`;
+}
+function svByPeriod(ctx, moves) {
+    return ctx.periods.map((p) => ({
+        start: p.start, end: p.end, limit: p.limit, used_before: p.used,
+        in_pathway: moves.filter((m) => ctx.today <= m.day && p.start <= m.day && m.day <= p.end).length,
+    }));
+}
+function svPeriodCount(ctx, moves) {
+    const p = ctx.current;
+    const n = moves.filter((m) => ctx.today <= m.day && p.start <= m.day && m.day <= p.end).length;
+    return [p.used + n, p.limit];
+}
+function svDescribe(ctx, moves, s, id) {
+    const [gain, games] = svGainOf(ctx, s);
+    const nxt = moves.some((m) => ctx.takesEffect(m) >= 7);
+    const [used, limit] = svPeriodCount(ctx, moves);
+    const out = {
+        id,
+        moves: moves.map((m, i) => ({ candidate_id: m.candidate_id, day: m.day, add: m.add, drop: m.drop,
+            backups: svBackupsFor(ctx, moves, i) })),
+        moves_used: used, moves_limit: limit,
+        by_period: svByPeriod(ctx, moves),
+        gain, games_delta: games,
+        p_win: svRound(s.weeks[0].p_win, 3),
+        p_win_next: s.weeks.slice(1).map((w) => svRound(w.p_win, 3)),
+        reason: "",
+    };
+    if (nxt) {
+        [out.gain_next, out.games_next] = svGainOf(ctx, s, 1);
+    }
+    out.reason = svReason(ctx, gain, games, s, moves.length, nxt, out.gain_next === undefined ? null : out.gain_next);
+    return out;
+}
+function planPathways(input) {
+    const ctx = new SvCtx(input);
+    const [ok, bad] = svCheckCandidates(ctx, input.candidates);
+    const [found, n] = svSearch(ctx, ok);
+    const paths = found.map(([moves, s], i) => svDescribe(ctx, moves, s, "ABC"[i]));
+    return { pathways: paths, infeasible: bad, searched: n, baseline_p_win: svRound(ctx.base.weeks[0].p_win, 3) };
+}
+function rescorePathway(input) {
+    const ctx = new SvCtx(input);
+    const moves = input.pathway.moves;
+    const warnings = [];
+    if (!ctx.withinLimits(moves)) {
+        for (const p of svByPeriod(ctx, moves)) {
+            if (p.used_before + p.in_pathway > p.limit) {
+                const left = Math.max(0, p.limit - p.used_before);
+                warnings.push(`${p.in_pathway} moves between day ${p.start} and day ${p.end} is over the ${left} left`);
+            }
+        }
+    }
+    if (!svCompatible(moves)) {
+        warnings.push("two moves add or drop the same player");
+    }
+    for (const m of moves) {
+        const a = ctx.player(m.add);
+        if (!(ctx.today <= m.day && m.day <= ctx.lastMoveDay())) {
+            warnings.push(`the move for ${a.name} is outside the ${svWindowDays}-day plan`);
+        }
+        else if (!ctx.periods.some((p) => p.start <= m.day && m.day <= p.end)) {
+            warnings.push(`no moves are left for the day of the move for ${a.name}`);
+        }
+        if (ctx.firstAddDay(m.add) > m.day) {
+            warnings.push(`${a.name} won't have cleared waivers by then`);
+        }
+        const why = ctx.protectedDrop(m.drop);
+        if (why) {
+            warnings.push(`dropping ${ctx.player(m.drop).name}: ${why}`);
+        }
+        const eff = ctx.takesEffect(m);
+        let has = false;
+        for (const d of a.games) {
+            if (eff <= d && d <= 7 * Math.floor(eff / 7) + 6) {
+                has = true;
+                break;
+            }
+        }
+        if (!has) {
+            warnings.push(`${a.name} has no game that week after that day`);
+        }
+    }
+    const s = ctx.score(moves);
+    const [gain, games] = svGainOf(ctx, s);
+    const nxt = moves.some((m) => ctx.takesEffect(m) >= 7);
+    const [used, limit] = svPeriodCount(ctx, moves);
+    const out = {
+        gain, games_delta: games, p_win: svRound(s.weeks[0].p_win, 3),
+        moves_used: used, moves_limit: limit, by_period: svByPeriod(ctx, moves), warnings, reason: "",
+    };
+    if (nxt) {
+        [out.gain_next, out.games_next] = svGainOf(ctx, s, 1);
+    }
+    out.reason = svReason(ctx, gain, games, s, moves.length, nxt, out.gain_next === undefined ? null : out.gain_next);
+    return out;
+}
+function repairPathway(input) {
+    const ctx = new SvCtx(input);
+    const moves = input.pathway.moves.map((m) => ({ ...m }));
+    const i = input.broken;
+    const bi = i < 0 ? moves.length + i : i;
+    if (bi < 0 || bi >= moves.length) {
+        throw new Error(`broken move ${i} is not in the pathway`);
+    }
+    const gone = new Set(input.unavailable === undefined ? [] : input.unavailable);
+    for (const pid of gone) {
+        const p = ctx.P.get(pid);
+        if (p !== undefined) {
+            p.taken = true;
+        }
+    }
+    const usable = (b, m) => {
+        const p = ctx.P.get(b);
+        return p !== undefined && !gone.has(b) && !p.taken && !p.out && ctx.firstAddDay(b) <= m.day;
+    };
+    let applied = null;
+    for (const b of moves[bi].backups === undefined ? [] : moves[bi].backups) {
+        if (usable(b, moves[bi])) {
+            applied = b;
+            break;
+        }
+    }
+    if (applied === null) {
+        return { applied: null, alert: "no backup left for this move", suggestion: null };
+    }
+    moves[bi].candidate_id = `${moves[bi].candidate_id}~${applied}`;
+    moves[bi].add = applied;
+    const sApplied = ctx.score(moves);
+    const fixed = moves.filter((m) => m.day < ctx.today);
+    const rest = moves.filter((m) => m.day >= ctx.today);
+    const opts = rest.map((m) => {
+        const o = usable(m.add, m) ? [m.add] : [];
+        for (const b of m.backups === undefined ? [] : m.backups) {
+            if (b !== m.add && usable(b, m)) {
+                o.push(b);
+            }
+        }
+        o.push(null);
+        return o;
+    });
+    const appliedOk = rest.every((m) => usable(m.add, m));
+    let bestS = appliedOk ? sApplied.score + 0.02 : -1e9;
+    let bestMv = null;
+    const pick = rest.map(() => 0);
+    for (;;) {
+        const mv = [];
+        for (let k = 0; k < rest.length; k++) {
+            const a = opts[k][pick[k]];
+            if (a !== null) {
+                const m = rest[k];
+                mv.push({ ...m, add: a,
+                    candidate_id: a === m.add ? m.candidate_id : `${m.candidate_id.split("~")[0]}~${a}` });
+            }
+        }
+        if (mv.length > 0 && svCompatible(fixed.concat(mv))) {
+            const sc = ctx.score(fixed.concat(mv));
+            if (sc.score > bestS) {
+                bestS = sc.score;
+                bestMv = { mv, s: sc };
+            }
+        }
+        let k = rest.length - 1;
+        while (k >= 0 && pick[k] === opts[k].length - 1) {
+            pick[k] = 0;
+            k--;
+        }
+        if (k < 0) {
+            break;
+        }
+        pick[k]++;
+    }
+    let suggestion = null;
+    if (bestMv !== null) {
+        suggestion = {
+            moves: fixed.concat(bestMv.mv).map((m) => ({ candidate_id: m.candidate_id, day: m.day, add: m.add, drop: m.drop })),
+            p_win: svRound(bestMv.s.weeks[0].p_win, 3),
+        };
+    }
+    return { applied: { move: i, add: applied, p_win: svRound(sApplied.weeks[0].p_win, 3) }, suggestion };
+}
+function svRng(seed) {
+    let a = seed >>> 0;
+    return () => {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+function svGauss(rand) {
+    let spare = null;
+    return (mu, sigma) => {
+        let z;
+        if (spare !== null) {
+            z = spare;
+            spare = null;
+        }
+        else {
+            const u1 = 1 - rand();
+            const u2 = rand();
+            const r = Math.sqrt(-2 * Math.log(u1));
+            z = r * Math.cos(2 * Math.PI * u2);
+            spare = r * Math.sin(2 * Math.PI * u2);
+        }
+        return mu + sigma * z;
+    };
+}
+function simulatePathway(input, moves, n = 2000, seed = 7) {
+    const ctx = new SvCtx(input);
+    const gauss = svGauss(svRng(seed));
+    const lineups = (roster, mv) => {
+        const out = [];
+        for (let d = ctx.today; d < 7; d++) {
+            for (const i of svDayLineup(ctx, svRosterOn(ctx, roster, mv, d), d)) {
+                out.push(i);
+            }
+        }
+        return out;
+    };
+    const mine = lineups(ctx.roster, moves);
+    const theirs = lineups(input.opponent, []);
+    const draw = (ids) => {
+        const t = new Float64Array(svStats.length);
+        for (const i of ids) {
+            const g = ctx.player(i).pg;
+            for (let s = 0; s < 7; s++) {
+                t[s] += Math.max(0.0, gauss(g[s], Math.sqrt(svDisp * g[s])));
+            }
+            for (let k = 0; k < 2; k++) {
+                const mk = k === 0 ? svFGM : svFTM;
+                const at = k === 0 ? svFGA : svFTA;
+                const a = Math.max(0.0, gauss(g[at], Math.sqrt(svDisp * g[at])));
+                const pct = g[at] ? g[mk] / g[at] : 0;
+                t[at] += a;
+                t[mk] += Math.min(a, Math.max(0.0, gauss(a * pct, Math.sqrt(a * pct * (1 - pct) + 1e-9))));
+            }
+        }
+        return t;
+    };
+    const doneOf = (side) => {
+        const d = ctx.played[side];
+        return d ? d : {};
+    };
+    const done = [doneOf("mine"), doneOf("opponent")];
+    const w = ctx.weights;
+    let wins = 0;
+    for (let it = 0; it < n; it++) {
+        const A = draw(mine);
+        const B = draw(theirs);
+        const sides = [A, B];
+        for (let j = 0; j < 2; j++) {
+            for (const key of Object.keys(done[j])) {
+                const s = svStats.indexOf(key);
+                if (s >= 0) {
+                    sides[j][s] += done[j][key];
+                }
+            }
+        }
+        if (ctx.isPoints) {
+            let a = 0;
+            let b = 0;
+            for (let s = 0; s < svStats.length; s++) {
+                a += w[s] * A[s];
+                b += w[s] * B[s];
+            }
+            wins += a > b ? 1 : 0;
+            continue;
+        }
+        let won = 0;
+        for (let c = 0; c < svCountCats.length; c++) {
+            won += (c === svTO ? A[c] < B[c] : A[c] > B[c]) ? 1 : 0;
+        }
+        won += A[svFGM] / Math.max(A[svFGA], 1e-9) > B[svFGM] / Math.max(B[svFGA], 1e-9) ? 1 : 0;
+        won += A[svFTM] / Math.max(A[svFTA], 1e-9) > B[svFTM] / Math.max(B[svFTA], 1e-9) ? 1 : 0;
+        wins += won >= 5 ? 1 : 0;
+    }
+    return wins / n;
+}
+
+
 
 
 
@@ -6234,6 +7850,13 @@ function initialState(opts) {
         rsCats: false,
         rsRange: 'tdt',
         aheadDay: null,
+        mmSaved: {},
+        mmPick: {},
+        mmOpen: null,
+        mmSkip: {},
+        mmBk: null,
+        mmFix: {},
+        mmPath: {},
         asWeek: false,
         tip: null,
         weekView: 'total',
@@ -6353,7 +7976,8 @@ function mount(root, opts = {}) {
             screen('roster', rosterScreen(d, st)),
             WEEK_TAB ? screen('week', weekScreen(d, st)) : '',
             screen('market', marketScreen(d, st)),
-            screen('coach', coachScreen(d, st))
+            screen('coach', coachScreen(d, st)),
+            screen('moves', movesScreen(d, st))
         ].join('');
         root.querySelectorAll('[data-themetoggle]').forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')));
         $('.cp-tabs').innerHTML = tabs(st);
@@ -6990,7 +8614,17 @@ function mount(root, opts = {}) {
             const inSheet = !!rd.closest('.cp-sheet');
             if (inSheet)
                 closeSheet();
+            const fixed = mmRepair(DATA[st.coach], st, x);
             render(true);
+            if (fixed.length)
+                mmAlert(fixed);
+            else if (x === SAMPLE_WEEK.end)
+                toast(`Week ${SAMPLE_WEEK.n} ends today.`, 'Your recap: the score, your moves and what each one brought.', ['See it', 'data-mmrecap']);
+            else {
+                const due = mmChosen(DATA[st.coach], st).find((m) => m.day === x && !mmDone(DATA[st.coach], m) && st.mmSkip[m.candidate_id] !== x && st.mmSkip[m.candidate_id] !== 'set');
+                if (due)
+                    toast(`Planned for ${x === TODAY ? 'today' : weekday(x)}: ${forTitle(due.add, due.drop)}`, `Pathway ${st.mmPick[st.coach] ?? ''}. Do it now, or leave it for later.`, ['Do it', `data-mmdo="${esc(due.candidate_id)}"`]);
+            }
             if (inSheet) {
                 root.querySelector('.cp-screen.on [data-daypick]')?.focus({ preventScroll: true });
                 return;
@@ -7000,6 +8634,124 @@ function mount(root, opts = {}) {
         }
         if (t.closest('[data-rsactive="reco"]')) {
             openSheet(recoSheet(DATA[st.coach], st), 'weeks');
+            return;
+        }
+        const mo = t.closest('[data-mmopen]');
+        if (mo) {
+            st.mmOpen = st.mmOpen === mo.dataset.mmopen ? null : mo.dataset.mmopen;
+            render(true);
+            root.querySelector(`.cp-screen.on [data-mmopen="${mo.dataset.mmopen}"]`)?.focus({ preventScroll: true });
+            return;
+        }
+        const mp = t.closest('[data-mmpick]');
+        if (mp) {
+            const id = mp.dataset.mmpick || null;
+            const pw = id ? mmShown(DATA[st.coach], st).find((p) => p.id === id) : undefined;
+            st.mmPath[st.coach] = pw ? JSON.parse(JSON.stringify(pw)) : null;
+            const snap = st.mmPath[st.coach];
+            if (snap)
+                snap.move_gains = Object.fromEntries(snap.moves.map((x) => [x.candidate_id, mmMoveGain(DATA[st.coach], st, x) ?? '']));
+            st.mmPick[st.coach] = pw ? id : null;
+            render(true);
+            toast(id ? `Pathway ${id} chosen.` : 'No pathway chosen.', id ? 'Its moves are planned: they show as −planned on every moves count. Each one reminds you on its day.' : 'Your saved moves stay here.');
+            root.querySelector(`.cp-screen.on [data-mmpick="${id ? '' : ''}"], .cp-screen.on [data-mmpick]`)?.focus({ preventScroll: true });
+            return;
+        }
+        const md = t.closest('[data-mmdo]');
+        if (md) {
+            const d0 = DATA[st.coach];
+            const id = md.dataset.mmdo;
+            const c = mmCands(d0, st).find((x) => x.id === id);
+            applyUndo = { league: st.coach, state: keepState(), roster: d0.roster.map((r) => ({ ...r })), fas: [...(FREE_AGENTS[faId(d0)] ?? [])] };
+            const p = findPlan(id) ?? (c ? homePlans(d0, st).concat(faPlans(boardOf(d0, st), c.add, dayWord)).find((x) => x.steps.some((y) => y.kind === 'add' && y.name === c.add && y.drop === c.drop)) : undefined);
+            if (!p || !c) {
+                toast('This move can’t be made any more.', 'Its player is no longer free, or the drop is gone.');
+                return;
+            }
+            const day = mmChosen(d0, st).find((x) => x.candidate_id === id)?.day;
+            const r = doRun(`pw:${p.id}`, day);
+            if (r.waits)
+                st.mmSkip[id] = 'set';
+            const lu = startActive(true, true);
+            render(true);
+            toast(r.waits ? `${forTitle(c.add, c.drop)}: set for its day.` : `${c.add} is on your roster.`, [lu, 'You can undo it all.'].filter(Boolean).join(' · '), ['Undo', 'data-applyundo']);
+            $('.cp-toast .cp-toast-act')?.focus({ preventScroll: true });
+            return;
+        }
+        if (t.closest('[data-mmunfix]')) {
+            const d = DATA[st.coach];
+            const fx = [...(st.mmFix[d.id] ?? [])].reverse().find((x) => !x.undone && x.to);
+            hideToast();
+            if (fx) {
+                const c = mmCands(d, st).find((x) => x.id === fx.cand);
+                if (c)
+                    Object.assign(c, fx.old);
+                const sm = st.mmPath[d.id]?.moves.find((x) => x.candidate_id === fx.cand);
+                if (sm && fx.oldMove)
+                    Object.assign(sm, fx.oldMove);
+                fx.undone = true;
+                render(true);
+                toast('Change undone.', `${fx.from} is back in your plan, though ${fx.why.replace(/^[A-Z]\. \S+ /, 'he ')}.`);
+            }
+            return;
+        }
+        if (t.closest('[data-mmrecap]')) {
+            hideToast();
+            openSheet(mmRecap(DATA[st.coach], st), 'mmrecap');
+            return;
+        }
+        const sk = t.closest('[data-mmskip]');
+        if (sk) {
+            st.mmSkip[sk.dataset.mmskip] = sk.dataset.mmskipday;
+            render(true);
+            toast('Not today.', 'It stays in your plan; My Moves keeps it.');
+            return;
+        }
+        const bk = t.closest('[data-mmbk]');
+        if (bk) {
+            st.mmBk = bk.dataset.mmbk;
+            {
+                const d0 = DATA[st.coach];
+                const c = mmCands(d0, st).find((x) => x.id === st.mmBk);
+                const shown = mmShown(d0, st).flatMap((p) => p.moves).find((x) => x.candidate_id === st.mmBk);
+                if (c && shown && !c.custom)
+                    c.backups = [...shown.backups];
+            }
+            openSheet(mmBackupSheet(DATA[st.coach], st), 'mmbk');
+            return;
+        }
+        const bp = t.closest('[data-mmbkpick]');
+        if (bp && st.mmBk) {
+            const c = mmCands(DATA[st.coach], st).find((x) => x.id === st.mmBk);
+            if (c) {
+                const n = bp.dataset.mmbkpick;
+                c.backups = c.backups.includes(n) ? c.backups.filter((x) => x !== n) : c.backups.length < 3 ? [...c.backups, n] : c.backups;
+                c.custom = true;
+                const sm = st.mmPath[st.coach]?.moves.find((x) => x.candidate_id === c.id);
+                if (sm)
+                    sm.backups = [...c.backups];
+                $('.cp-sheet-b').innerHTML = mmBackupSheet(DATA[st.coach], st);
+                $('.cp-sheet-b').querySelector(`[data-mmbkpick="${CSS.escape(n)}"]`)?.focus({ preventScroll: true });
+            }
+            return;
+        }
+        if (t.closest('[data-mmbkdone]')) {
+            closeSheet();
+            st.mmBk = null;
+            render(true);
+            toast('Backups saved.');
+            return;
+        }
+        const mx = t.closest('[data-mmdrop]');
+        if (mx) {
+            const d = DATA[st.coach];
+            st.mmSaved[d.id] = mmCands(d, st).filter((c) => c.id !== mx.dataset.mmdrop);
+            if (st.mmPath[d.id]?.moves.some((x) => x.candidate_id === mx.dataset.mmdrop)) {
+                st.mmPick[d.id] = null;
+                st.mmPath[d.id] = null;
+            }
+            render(true);
+            toast('Removed from your saved moves.');
             return;
         }
         const ad = t.closest('[data-aheadday]');
@@ -7050,6 +8802,7 @@ function mount(root, opts = {}) {
                 st.tmrw = o.tmrw;
                 st.seats = o.seats;
                 st.rsDone = o.rsDone;
+                st.mmSkip = o.mmSkip ?? {};
                 applyUndo = null;
                 swapped = null;
                 RECOS.clear();
@@ -7119,9 +8872,11 @@ function mount(root, opts = {}) {
         const pws = t.closest('[data-pwsave], [data-pwrun]');
         if (pws) {
             const run = !!pws.dataset.pwrun;
+            if (!run)
+                mmKeep(pws.dataset.pwsave);
             const p = commitPlan((pws.dataset.pwrun ?? pws.dataset.pwsave), run);
             if (p)
-                toast(run ? 'Done.' : 'Saved to your plan.', run ? 'The first step is set; the rest wait for their days.' : 'Each step waits for its day. Undo it from his card.');
+                toast(run ? 'Done.' : 'Saved to My Moves.', run ? 'The first step is set; the rest wait for their days.' : 'Each step waits for its day in My Moves. Undo it from his card.');
             const hot = !!pws.closest('.hm-hot');
             const inFa = !!pws.closest('.cp-sheet') && $('.cp-sheet').dataset.kind === 'fa';
             st.tip = null;
@@ -7590,20 +9345,24 @@ function mount(root, opts = {}) {
             const first = DATA[st.coach].queue[0];
             if (id.startsWith('chat') && first)
                 id = first.id;
-            if (id.startsWith('pw:'))
+            if (id.startsWith('pw:')) {
+                mmKeep(id.slice(3));
                 commitPlan(id.slice(3), false);
-            else
+            }
+            else {
                 st.saved[id] = true;
+                mmKeepQueue(id);
+            }
             if (save.closest('.cp-sheet') && $('.cp-sheet').dataset.kind === 'fa') {
                 render(true);
                 refreshFa();
                 $('.cp-sheet-b').querySelector(`[data-unsave="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
-                toast('Saved to your plan.', SAVED_LINE());
+                toast('Saved to My Moves.', SAVED_LINE());
                 return;
             }
             if (!toCard())
                 closeSheet();
-            toast('Saved to your plan.', SAVED_LINE());
+            toast('Saved to My Moves.', SAVED_LINE());
             refreshPlayer();
             render(true);
             if (save.closest('.hm-hot'))
@@ -7896,7 +9655,7 @@ function mount(root, opts = {}) {
     document.addEventListener('keydown', onKey, { signal: ac.signal });
     let opener = null;
     let refocus = null;
-    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick', 'data-topadds', 'data-faall', 'data-ask', 'data-daypick', 'data-rngpick', 'data-fadaypick', 'data-newsopen', 'data-guide', 'data-rsapply', 'data-asweek', 'data-applyundo', 'data-aheadday'];
+    const TWIN_ATTRS = ['data-pnews', 'data-pollask', 'data-pollshow', 'data-pollgo', 'data-vote', 'data-alerts', 'data-alert', 'data-run', 'data-player', 'data-fa', 'data-fasort', 'data-fasortopen', 'data-fapos', 'data-famin', 'data-faday', 'data-fawatch', 'data-fafits', 'data-faneeds', 'data-psearch', 'data-save', 'data-settings', 'data-teampick', 'data-coachpick', 'data-rscats', 'data-zones', 'data-star', 'data-sp', 'data-needs', 'data-info', 'data-wkpick', 'data-topadds', 'data-faall', 'data-ask', 'data-daypick', 'data-rngpick', 'data-fadaypick', 'data-newsopen', 'data-guide', 'data-rsapply', 'data-asweek', 'data-applyundo', 'data-aheadday', 'data-mmopen', 'data-mmpick', 'data-mmdrop', 'data-mmdo', 'data-mmunfix', 'data-mmskip', 'data-mmbk', 'data-mmbkpick', 'data-mmbkdone', 'data-mmrecap'];
     const twinOf = (el) => {
         const a = TWIN_ATTRS.find((n) => el.hasAttribute(n));
         return a ? `[${a}="${CSS.escape(el.getAttribute(a) || '')}"]` : '';
@@ -7981,7 +9740,7 @@ function mount(root, opts = {}) {
             <div class="cp-clip-hd">
               <p class="pt-clipboard__line cp-clip-move">${esc(label)}</p>
               <details class="cp-clip-i"><summary class="cp-clip-is" aria-label="How the move is sent" title="How the move is sent"><span class="cp-info" aria-hidden="true">${moreIco('down')}</span></summary>
-                <p class="sub">${esc(d.name)} will make the move on ${esc(d.league.platform)} for you. Nothing is sent until you confirm.</p>
+                <p class="sub">${esc(d.name)} gets the move ready and takes you to it on ${esc(d.league.platform)}, where you confirm it.</p>
               </details>
             </div>
             <div class="recap">
@@ -8497,11 +10256,11 @@ function mount(root, opts = {}) {
         for (const t of placementsFor(boardOf(d, st), date, want))
             st.tmrw[`${d.id}:${date}:${t.name}`] = t;
     }
-    function doRun(id) {
+    function doRun(id, day) {
         const before = keepState();
         let waits;
         if (id.startsWith('pw:')) {
-            const s0 = commitPlan(id.slice(3), true)?.steps[0];
+            const s0 = commitPlan(id.slice(3), true, day)?.steps[0];
             if (s0?.status === 'saved')
                 waits = s0;
         }
@@ -8556,6 +10315,29 @@ function mount(root, opts = {}) {
             toast('Nothing to change.', withSits ? 'Your lineups already follow every recommendation, every day left.' : 'Every player with a game already starts, every day left.');
         return '';
     }
+    function mmAlert(fixed) {
+        const f = fixed[0];
+        toast(f.to ? `Plan changed: ${f.from} → ${f.to}` : `Plan broken: ${f.from}`, f.to ? `Because ${f.why}. His backup takes the move; nothing is made until its day.` : `Because ${f.why}, and all 3 backups are gone. Pick another pathway in My Moves.`, f.to ? ['Undo', 'data-mmunfix'] : undefined);
+    }
+    function mmKeep(planId) {
+        const d = DATA[st.coach];
+        const p = findPlan(planId);
+        const a = p?.steps.find((x) => x.kind === 'add');
+        if (!p || !a?.drop)
+            return;
+        const list = mmCands(d, st);
+        if (!list.some((c) => c.add === a.name && c.drop === a.drop))
+            list.push(mmCandidate(d, p));
+    }
+    function mmKeepQueue(id) {
+        const d = DATA[st.coach];
+        const q = d.queue.find((x) => x.id === id);
+        if (!q?.fa)
+            return;
+        const p = homePlans(d, st).find((x) => x.steps.some((y) => y.kind === 'add' && y.name === q.fa));
+        if (p)
+            mmKeep(p.id);
+    }
     function findPlan(id) {
         const d = DATA[st.coach];
         const b = boardOf(d, st);
@@ -8563,12 +10345,13 @@ function mount(root, opts = {}) {
         return pathways(b, id.split('|')[0], dayWord).find((x) => x.id === id)
             ?? (fa ? faPlans(b, fa, dayWord).find((x) => x.id === id) : undefined);
     }
-    function commitPlan(id, run) {
+    function commitPlan(id, run, day) {
         const d = DATA[st.coach];
         const spot = id.split('|')[0];
-        const p = findPlan(id);
-        if (!p)
+        const p0 = findPlan(id);
+        if (!p0)
             return null;
+        const p = day ? { ...p0, steps: p0.steps.map((x) => (x.kind === 'add' ? { ...x, date: day } : { ...x })) } : p0;
         p.steps.forEach((s, i) => { s.status = run && i === 0 && (s.kind !== 'add' || (!s.waiver && s.date <= TOMORROW && !lockedOn(d, s.drop, TODAY))) ? 'done' : 'saved'; });
         for (const k of Object.keys(st.tmrw))
             if (k.startsWith(`${d.id}:`) && st.tmrw[k].name === spot)
@@ -8586,7 +10369,7 @@ function mount(root, opts = {}) {
         }
         return p;
     }
-    const keepState = () => JSON.stringify({ ran: st.ran, saved: st.saved, paths: st.paths, tmrw: st.tmrw, seats: st.seats, rsDone: st.rsDone });
+    const keepState = () => JSON.stringify({ ran: st.ran, saved: st.saved, paths: st.paths, tmrw: st.tmrw, seats: st.seats, rsDone: st.rsDone, mmSkip: st.mmSkip });
     let swapped = null;
     function runDrop(id) {
         const d = DATA[st.coach];
@@ -8692,6 +10475,7 @@ function mount(root, opts = {}) {
         st.tmrw = o.tmrw;
         st.seats = o.seats;
         st.rsDone = o.rsDone;
+        st.mmSkip = o.mmSkip ?? {};
         swapped = null;
         RECOS.clear();
         render(true);
@@ -9362,6 +11146,7 @@ const shell = () => `
   <div class="cp-brand">${BRAND}<span class="cp-brand-r"><button type="button" class="cp-bell" data-alerts aria-label="${NEWS_WORD}" title="${NEWS_WORD}">${BELL}<i class="cp-bell-n" aria-hidden="true" hidden></i></button><button type="button" class="cp-ab" data-settings aria-label="Settings" title="Settings">${GEAR}</button></span></div>
   <div class="cp-demo" role="note">Sample league · real players, sample numbers</div>
   </div>
+  <nav class="cp-tabs" aria-label="Main"></nav>
   <div class="cp-top"></div>
   <div class="cp-body"></div>
   <form class="cp-composer" data-askform aria-label="Ask the coach" autocomplete="off">
@@ -9370,7 +11155,6 @@ const shell = () => `
     <button type="submit" class="cp-send" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
     <p class="sr-only" aria-live="polite" data-asklive></p>
   </form>
-  <div class="cp-tabs" role="tablist"></div>
   <div class="cp-scrim"></div>
   <div class="cp-sheet" role="dialog" aria-modal="true" aria-label="Confirm move" inert><button type="button" class="grab" data-closesheet tabindex="-1" aria-label="Close"></button><div class="cp-sheet-b"></div><p class="sr-only" aria-live="polite" data-cardlive></p></div>
   <div class="cp-toast" role="status" aria-live="polite"></div>
@@ -9394,19 +11178,21 @@ const topbar = (d) => `
     <button type="button" class="cp-icon-btn" data-alerts aria-label="${NEWS_WORD}"><span aria-hidden="true">${ICO.bell}</span></button>
   </div>`;
 const TAB_ICON = {
+    moves: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.8"/>',
     home: '<path d="M4.5 11.2 11 5.6a1.6 1.6 0 0 1 2 0l6.5 5.6"/><path d="M6.5 10v7.5a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5V10"/><path d="M10 19v-3.5a2 2 0 0 1 4 0V19"/>',
     roster: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.8" cy="9.6" r="2.4"/><path d="M15.8 14.1a4.5 4.5 0 0 1 4.7 4.9"/>',
     week: '<rect x="4" y="5.5" width="16" height="14" rx="4"/><path d="M8.5 3.5v3.5M15.5 3.5v3.5M4 10.5h16"/><circle cx="9" cy="14.8" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="14.8" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="14.8" r=".9" fill="currentColor" stroke="none"/>',
     market: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
     coach: '<g transform="translate(-.9 -1) scale(.09)" stroke-width="21.5312"><path stroke="var(--pt-brand, #2E9BFF)" d="M107.656 198.75H182.188C212 198.75 227.734 177.219 227.734 149.062V103.516"/><path stroke="var(--pt-brand, #2E9BFF)" d="M194.609 136.641L227.734 99.375L260.859 136.641"/><path stroke-linecap="butt" d="M107.656 198.75C107.656 221.618 89.118 240.156 66.25 240.156C43.382 240.156 24.8438 221.618 24.8438 198.75C24.8438 175.882 43.382 157.344 66.25 157.344C89.118 157.344 107.656 175.882 107.656 198.75Z"/><path d="M74.5312 49.6875L97.3047 72.4609M97.3047 72.4609L120.078 95.2344M97.3047 72.4609L120.078 49.6875M97.3047 72.4609L74.5312 95.2344"/></g>',
 };
-const TAB_SHORT = { home: 'Home', roster: 'Roster', week: 'My week', market: 'Free agents', coach: 'Assistant' };
+const TAB_SHORT = { home: 'Home', roster: 'Roster', week: 'My week', market: 'Free agents', coach: 'Assistant', moves: 'My Moves' };
 const tabs = (st) => {
     const items = [
         ['home', 'Home'], ['roster', 'Roster'], ['market', 'FA Market'], ['week', 'My Week'], ['coach', 'Assistant'],
+        ['moves', 'My Moves'],
     ];
     return items.filter(([k]) => k !== 'week' || WEEK_TAB).map(([k, l]) => `
-    <button type="button" role="tab" aria-selected="${st.screen === k}" class="cp-tab ${st.screen === k ? 'on' : ''}" data-go="${k}"><span class="cp-tab-i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TAB_ICON[k]}</svg></span><span class="cp-tab-l">${TAB_SHORT[k]}</span></button>`).join('');
+    <button type="button"${st.screen === k ? ' aria-current="page"' : ''} class="cp-tab ${st.screen === k ? 'on' : ''}" data-go="${k}"><span class="cp-tab-i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TAB_ICON[k]}</svg></span><span class="cp-tab-l">${TAB_SHORT[k]}</span></button>`).join('');
 };
 const GEAR = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>';
 const BELL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6.5-2.5 8-2.5 8h17S18 15.5 18 9Z"/><path d="M13.7 20.5a2 2 0 0 1-3.4 0"/></svg>';
@@ -9583,7 +11369,7 @@ function boardOf(d, st) {
 const UNLIMITED_MOVES = true;
 const movesOf = (d) => (UNLIMITED_MOVES ? Infinity : d.league.moves);
 const SAVED_LINE = () => (UNLIMITED_MOVES
-    ? 'It waits in your plan until you do it or undo it.'
+    ? 'It waits in My Moves until you do it or undo it.'
     : 'It counts as one of your moves until you do it or undo it.');
 function overtaken(d, st, q) {
     if (!q.fa || st.ran[q.id])
@@ -11232,6 +13018,402 @@ function otherWeek(d, n) {
     </section>
     <p class="guard wn-why">No moves yet: Week ${n} starts ${esc(dayLabel(dates[0]))}. Do it, Save it and the lineup open that day.</p>`;
 }
+function mmSeed(d, st) {
+    if (!faPool(d))
+        return [];
+    const b = boardOf(d, st);
+    const plans = [...homePlans(d, st)];
+    for (const fa of faPool(d) ?? []) {
+        if (plans.length >= 8)
+            break;
+        const p = faPlans(b, fa.name, dayWord)[0];
+        if (p)
+            plans.push(p);
+    }
+    const out = [];
+    for (const p of plans) {
+        const a = p.steps.find((x) => x.kind === 'add');
+        if (!a?.drop || out.some((c) => c.add === a.name || (c.add === a.name && c.drop === a.drop)))
+            continue;
+        out.push(mmCandidate(d, p));
+        if (out.length >= 5)
+            break;
+    }
+    const nx = mmNextWeek(d, out);
+    if (nx)
+        out.push(nx);
+    return out;
+}
+function mmNextWeek(d, out) {
+    const wk = AHEAD_WEEKS[0];
+    const drop = out[0]?.drop;
+    if (!wk || !drop)
+        return null;
+    const pool = (faPool(d) ?? []).filter((x) => !out.some((c) => c.add === x.name));
+    const val = (x) => (d.board === 'pace' ? fptsOf(x) : x.pts + 1.2 * x.reb + 1.5 * x.ast + 3 * x.stl + 3 * x.blk + 0.5 * x.tpm - x.to);
+    const fa = [...pool].sort((a, b) => val(b) - val(a))[0];
+    if (!fa)
+        return null;
+    const days = teamGames(fa.team).map((x) => ymd(x.tip, ET)).filter((x) => x >= wk.start && x <= wk.end).sort();
+    if (!days.length)
+        return null;
+    const g = days.length;
+    const line = d.board === 'pace'
+        ? { FP: Math.round(fptsOf(fa) * g * 10) / 10 }
+        : { PTS: fa.pts * g, REB: fa.reb * g, AST: fa.ast * g, STL: fa.stl * g, BLK: fa.blk * g, '3PM': fa.tpm * g, TO: fa.to * g };
+    for (const k of Object.keys(line))
+        line[k] = Math.round(line[k] * 10) / 10;
+    const backups = pool.filter((x) => x.name !== fa.name && x.elig.some((e) => fa.elig.includes(e))).sort((a, b) => val(b) - val(a)).slice(0, 3).map((x) => x.name);
+    return { id: `nx-${fa.name}`, add: fa.name, drop, day: days[0], line, games: g, backups };
+}
+function mmCandidate(d, p) {
+    const a = p.steps.find((x) => x.kind === 'add');
+    const pool = faPool(d) ?? [];
+    const me = pool.find((x) => x.name === a.name);
+    const val = (x) => (d.board === 'pace' ? fptsOf(x) : x.pts + 1.2 * x.reb + 1.5 * x.ast + 3 * x.stl + 3 * x.blk + 0.5 * x.tpm - x.to);
+    const backups = pool.filter((x) => x.name !== a.name && (!me || x.elig.some((e) => me.elig.includes(e))))
+        .sort((x, y) => val(y) - val(x)).slice(0, 3).map((x) => x.name);
+    const line = {};
+    for (const [k, v] of Object.entries(p.line))
+        if (v)
+            line[k] = v;
+    return { id: p.id, add: a.name, drop: a.drop, day: a.date, line, games: p.games, backups, waiver: a.waiver };
+}
+const mmCands = (d, st) => (st.mmSaved[d.id] ??= mmSeed(d, st));
+const MM_NEWS = [
+    { date: '2027-01-07', name: 'K. Dunn', kind: 'taken', why: 'K. Dunn was picked up by another team' },
+    { date: '2027-01-09', name: 'J. Champagnie', kind: 'out', why: 'J. Champagnie is out Sunday (ankle)', on: '2027-01-10' },
+];
+function mmRepair(d, st, upTo) {
+    const fixes = (st.mmFix[d.id] ??= []);
+    const made = [];
+    const chosen = mmChosen(d, st);
+    for (const n of MM_NEWS) {
+        if (n.date > upTo)
+            continue;
+        if (n.kind === 'taken') {
+            for (const c of mmCands(d, st))
+                c.backups = c.backups.filter((b) => b !== n.name);
+            for (const x of st.mmPath[d.id]?.moves ?? [])
+                x.backups = x.backups.filter((b) => b !== n.name);
+        }
+        const mv = chosen.find((x) => x.add === n.name && (n.on ? x.day === n.on : x.day >= n.date) && !mmDone(d, x));
+        if (!mv || fixes.some((f) => f.cand === mv.candidate_id && f.from === n.name))
+            continue;
+        const list = mmCands(d, st);
+        const c = list.find((x) => x.id === mv.candidate_id);
+        if (!c)
+            continue;
+        const used = new Set(chosen.map((x) => x.add));
+        const gone = new Set(MM_NEWS.filter((x) => x.date <= upTo && (x.kind === 'taken' || x.on === mv.day)).map((x) => x.name));
+        let to;
+        try {
+            const req = mmRequest(d, st);
+            if (!req)
+                throw new Error('no request');
+            const r = repairPathway({ ...req, pathway: { moves: chosen.map(mmSvMove) }, broken: chosen.indexOf(mv), unavailable: [...gone] });
+            to = r.applied?.add;
+        }
+        catch {
+            to = c.backups.find((b) => !used.has(b) && !gone.has(b) && !d.roster.some((r) => r.name === b));
+        }
+        const fix = { cand: c.id, from: c.add, to: to ?? '', why: n.why, date: n.date, old: { ...c, backups: [...c.backups] }, oldMove: { ...mv, backups: [...mv.backups] } };
+        if (to) {
+            Object.assign(mv, { add: to, backups: mv.backups.filter((b) => b !== to) });
+            const g = st.mmPath[d.id]?.move_gains;
+            if (g)
+                g[mv.candidate_id] = mmMoveGain(d, st, mv) ?? '';
+        }
+        if (to) {
+            const pool = faPool(d) ?? [];
+            const nw = pool.find((x) => x.name === to), od = pool.find((x) => x.name === c.add);
+            const K = [['PTS', 'pts'], ['REB', 'reb'], ['AST', 'ast'], ['STL', 'stl'], ['BLK', 'blk'], ['3PM', 'tpm']];
+            const line = { ...c.line };
+            if (nw && od) {
+                const g = c.games || 1;
+                for (const [k, f] of K)
+                    line[k] = Math.round(((line[k] ?? 0) + (nw[f] - od[f]) * g) * 10) / 10;
+                if (line.FP !== undefined)
+                    line.FP = Math.round((line.FP + (fptsOf(nw) - fptsOf(od)) * g) * 10) / 10;
+            }
+            Object.assign(c, { add: to, backups: c.backups.filter((b) => b !== to), line });
+        }
+        fixes.push(fix);
+        made.push(fix);
+    }
+    return made;
+}
+function mmMoves(d, st) {
+    const limit = d.league.moves;
+    const used = d.queue.filter((q) => q.fa && st.ran[q.id]).length + Object.values(st.paths).filter((p) => p.steps.some((x) => x.kind === 'add' && x.status === 'done')).length;
+    return { limit, used: Math.min(used, limit), left: Math.max(0, limit - used) };
+}
+function mmInput(d, st) {
+    const m = mmMoves(d, st);
+    return {
+        format: d.board === 'pace' ? 'points' : 'h2h_9cat',
+        moves_limit: m.limit, moves_left: m.left,
+        week_end: SAMPLE_WEEK.end, next_moves_left: m.limit,
+        cats: (d.cats ?? []).filter((c) => !isPct(c)).map((c) => ({ k: c.k, mine: numOf(c.mine), theirs: numOf(c.theirs), dir: c.dir })),
+        candidates: mmCands(d, st),
+    };
+}
+const mmDayN = (date) => Math.round((Date.parse(date) - Date.parse(SAMPLE_WEEK.start)) / 864e5);
+const mmDate = (n) => new Date(Date.parse(SAMPLE_WEEK.start) + n * 864e5).toISOString().slice(0, 10);
+function mmPg(x) {
+    const fga = x.pts / 2.2, fta = x.pts / 5.5;
+    const fgp = x.fgp && x.fgp < 1 ? x.fgp : x.fgp ? x.fgp / 100 : 0.47;
+    const ftp = x.ftp && x.ftp < 1 ? x.ftp : x.ftp ? x.ftp / 100 : 0.78;
+    return { PTS: x.pts, REB: x.reb, AST: x.ast, STL: x.stl, BLK: x.blk, '3PM': x.tpm, TO: x.to ?? Math.round((0.08 * x.pts + 0.3 * x.ast) * 10) / 10,
+        FGM: fga * fgp, FGA: fga, FTM: fta * ftp, FTA: fta };
+}
+const mmGames = (team) => [...new Set(teamGames(team).map((g) => mmDayN(ymd(g.tip, ET))))].filter((n) => n >= 0 && n <= 20).sort((a, b) => a - b);
+function mmRequest(d, st) {
+    const pool = faPool(d) ?? [];
+    const players = [];
+    const roster = [];
+    for (const r of d.roster) {
+        const l = SAMPLE_LAST30[r.name] ?? pool.find((x) => x.name === r.name);
+        if (!l)
+            continue;
+        players.push({ id: r.name, name: r.name, pos: (r.elig ?? [r.pos]).filter((p) => ['PG', 'SG', 'SF', 'PF', 'C'].includes(p)), team: r.team, games: mmGames(r.team), pg: mmPg(l), injury: r.status === 'out' ? 'out' : null });
+        roster.push(r.name);
+    }
+    for (const x of pool)
+        if (!roster.includes(x.name))
+            players.push({ id: x.name, name: x.name, pos: x.elig.filter((p) => ['PG', 'SG', 'SF', 'PF', 'C'].includes(p)), team: x.team, games: mmGames(x.team), pg: mmPg(x), fa: true, injury: null, waivers_until: x.status === 'waivers' ? mmDayN(TODAY) + 1 : null });
+    const mineP = players.filter((p) => roster.includes(p.id));
+    const tot = (k) => mineP.reduce((n, p) => n + p.pg[k] * p.games.filter((g) => g < 7).length, 0) || 1;
+    const want = (k) => { const c = (d.cats ?? []).find((x) => x.k === k); return c ? numOf(c.theirs) / Math.max(numOf(c.mine), 1e-9) : d.board === 'pace' && d.pace ? numOf(d.pace.theirs) / Math.max(numOf(d.pace.mine), 1e-9) : 1; };
+    const scale = {};
+    for (const k of ['PTS', 'REB', 'AST', 'STL', 'BLK', '3PM', 'TO'])
+        scale[k] = want(k);
+    scale.FGM = scale.FGA = scale.PTS;
+    scale.FTM = scale.FTA = scale.PTS;
+    void tot;
+    const opponent = [];
+    mineP.forEach((p, i) => { const id = `opp${i}`; opponent.push(id); players.push({ ...p, id, name: `Opponent ${i + 1}`, fa: false, pg: Object.fromEntries(Object.entries(p.pg).map(([k, v]) => [k, v * (scale[k] ?? 1)])) }); });
+    const m = mmMoves(d, st);
+    const cands = mmCands(d, st).filter((c) => players.some((p) => p.id === c.add) && roster.includes(c.drop));
+    return {
+        league: { format: d.board === 'pace' ? 'points' : 'h2h_9cat', type: 'redraft', moves_limit: m.limit, moves_used: m.used, add_effective: 'same_day',
+            slots: { PG: 1, SG: 1, G: 1, SF: 1, PF: 1, F: 1, C: 1, UTIL: 1, BN: Math.max(0, roster.length - 8) } },
+        today: mmDayN(TODAY), players, roster, opponent,
+        candidates: cands.map((c) => ({ id: c.id, add: c.add, drop: c.drop })),
+    };
+}
+const mmSvMove = (x) => ({ candidate_id: x.candidate_id, day: mmDayN(x.day), add: x.add, drop: x.drop, backups: [...x.backups] });
+function mmMoveGain(d, st, x) {
+    try {
+        const req = mmRequest(d, st);
+        if (!req)
+            return null;
+        const r = rescorePathway({ ...req, pathway: { moves: [mmSvMove(x)] } });
+        const g = r.gain;
+        const games = r.games_delta ? ` · ${r.games_delta > 0 ? '+' : '−'}${Math.abs(r.games_delta)} game${Math.abs(r.games_delta) === 1 ? '' : 's'}` : '';
+        if ('points' in g)
+            return `${g.points >= 0 ? '+' : '−'}${Math.abs(g.points).toFixed(1)} points${games}`;
+        const top = Object.entries(g.cats).filter(([k, v]) => !k.includes('%') && Math.abs(v) >= 0.05).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3)
+            .map(([k, v]) => `${v >= 0 ? '+' : '−'}${Math.abs(v) >= 10 ? Math.abs(v).toFixed(0) : Math.abs(v).toFixed(1)} ${k}`);
+        return (top.length ? top.join(', ') : 'Little change') + games;
+    }
+    catch {
+        return null;
+    }
+}
+let mmCache = null;
+function mmPlan(d, st) {
+    const req = mmRequest(d, st);
+    if (!req)
+        return mvPlan(mmInput(d, st));
+    const key = JSON.stringify([req.candidates, req.roster, req.league.moves_used, req.today, d.id, mmCands(d, st).filter((c) => c.custom).map((c) => [c.id, c.backups])]);
+    if (mmCache?.key === key)
+        return mmCache.out;
+    let out;
+    try {
+        const p = planPathways(req);
+        const cands = mmCands(d, st);
+        out = {
+            pathways: p.pathways.map((x) => {
+                const nx = x.by_period.find((b) => b.start >= 7);
+                const g = x.gain;
+                const gn = x.gain_next;
+                return {
+                    id: x.id, moves_used: x.moves_used, moves_limit: x.moves_limit, p_win: x.p_win, reason: x.reason,
+                    moves: x.moves.map((mv) => { const c = cands.find((y) => y.id === mv.candidate_id); return { candidate_id: mv.candidate_id, day: mmDate(mv.day), add: mv.add, drop: mv.drop, backups: c?.custom ? c.backups : mv.backups }; }),
+                    gain: {
+                        ...('points' in g ? { points: g.points } : { cats: g.cats, flips: g.flips, costs: g.gives_up }), games: x.games_delta,
+                        ...(nx && nx.in_pathway ? { next: { moves: nx.in_pathway, games: x.games_next ?? 0, ...(gn && 'points' in gn ? { points: gn.points } : {}) } } : {}),
+                    },
+                };
+            }),
+            infeasible: p.infeasible,
+        };
+        const used = new Set(out.pathways.flatMap((x) => x.moves.map((y) => y.candidate_id)));
+        for (const c of cands)
+            if (!used.has(c.id) && !out.infeasible.some((y) => y.candidate_id === c.id))
+                out.infeasible.push({ candidate_id: c.id, why: 'Gains less than the pathways above.' });
+    }
+    catch {
+        out = mvPlan(mmInput(d, st));
+    }
+    mmCache = { key, out };
+    return out;
+}
+function mmPlanned(d, st) {
+    return mmChosen(d, st).filter((x) => x.day <= SAMPLE_WEEK.end && !mmDone(d, x)).length;
+}
+const mmDay = (x) => (x > SAMPLE_WEEK.end ? `${weekday(x)} ${Number(x.slice(8))}` : weekday(x));
+const mmChosen = (d, st) => (st.mmPick[d.id] ? st.mmPath[d.id]?.moves ?? [] : []);
+function mmShown(d, st) {
+    const plan = mmPlan(d, st).pathways;
+    const snap = st.mmPick[d.id] ? st.mmPath[d.id] : null;
+    if (!snap)
+        return plan;
+    const key = (p) => p.moves.map((m) => m.candidate_id).sort().join('|');
+    const others = plan.filter((p) => key(p) !== key(snap) && p.id !== snap.id).slice(0, 2);
+    const free = 'ABC'.split('').filter((x) => x !== snap.id);
+    return [snap, ...others.map((p, i) => ({ ...p, id: free[i] }))];
+}
+const mmDone = (d, x) => d.roster.some((r) => r.name === x.add) && !d.roster.some((r) => r.name === x.drop);
+function mmGainLine(d, p) {
+    const nx = p.gain.next;
+    const tail = nx ? ` <span class="mm-gn">· next week ${nx.points !== undefined ? `+${nx.points.toFixed(1)} points` : `+${nx.games} games`}</span>` : '';
+    return mmGainNow(d, p) + tail;
+}
+function mmGainNow(d, p) {
+    const g = p.gain;
+    if (g.points !== undefined)
+        return Math.abs(g.points) < 0.05 ? `<span class="mm-g">Little change this week</span>` : `<b>${g.points >= 0 ? '+' : '−'}${Math.abs(g.points).toFixed(1)}</b> fantasy points`;
+    const cats = g.cats ?? {};
+    const keys = [...(g.flips ?? []), ...(g.costs ?? []), ...Object.keys(cats).filter((k) => !(g.flips ?? []).includes(k) && !(g.costs ?? []).includes(k))
+            .filter((k) => Math.abs(cats[k]) >= 0.05).sort((a, b) => Math.abs(cats[b]) - Math.abs(cats[a]))].slice(0, 3);
+    if (!keys.length)
+        return `<span class="mm-g">Little change this week${g.games ? `, ${g.games > 0 ? "+" : "−"}${Math.abs(g.games)} game${Math.abs(g.games) === 1 ? "" : "s"}` : ""}</span>`;
+    return keys.map((k) => { const v = cats[k] ?? 0; const cls = (g.flips ?? []).includes(k) ? 'gain' : (g.costs ?? []).includes(k) ? 'cost' : ''; return `<span class="mm-g ${cls}">${v >= 0 ? '+' : '−'}${Math.abs(v) >= 10 ? Math.abs(v).toFixed(0) : Math.abs(v).toFixed(1)} ${esc(k)}</span>`; }).join(', ');
+}
+function mmCatsAfter(d, p) {
+    if (p.gain.points !== undefined || !d.cats)
+        return '';
+    const cats = p.gain.cats ?? {};
+    return `<div class="rs-cats mm-cats" role="list" aria-label="Every category after Pathway ${esc(p.id)}">${d.cats.map((c) => {
+        const add = isPct(c) ? 0 : cats[c.k] ?? 0;
+        const mine = numOf(c.mine) + add;
+        const g = c.dir * (mine - numOf(c.theirs));
+        const state = isPct(c) ? c.state : Math.abs(g) < 0.05 ? 't' : g > 0 ? 'w' : 'l';
+        const shown = isPct(c) ? c.mine : String(Math.round(mine * 10) / 10);
+        return `<span class="rs-cat ${state}${add ? ' moved' : ''}" role="listitem"><i>${esc(c.k)}</i><span class="rs-vs"><b>${esc(shown)}</b><em>vs ${esc(c.theirs)}</em></span></span>`;
+    }).join('')}</div>`;
+}
+function mmBackupSheet(d, st) {
+    const c = mmCands(d, st).find((x) => x.id === st.mmBk);
+    if (!c)
+        return '<h3>Backups</h3>';
+    const pool = faPool(d) ?? [];
+    const me = pool.find((x) => x.name === c.add);
+    const fits = pool.filter((x) => x.name !== c.add && (!me || x.elig.some((e) => me.elig.includes(e))));
+    const val = (x) => (d.board === 'pace' ? fptsOf(x) : x.pts + 1.2 * x.reb + 1.5 * x.ast + 3 * x.stl + 3 * x.blk + 0.5 * x.tpm - x.to);
+    const list = [...fits].sort((a, b) => Number(c.backups.includes(b.name)) - Number(c.backups.includes(a.name)) || val(b) - val(a)).slice(0, 10);
+    return `
+    <h3>Backups for ${esc(c.add)}</h3>
+    <p class="sub">If he is taken or out, the first one free takes the move (${c.backups.length}/3 picked).</p>
+    <ul class="mm-bkl">${list.map((x) => { const on = c.backups.includes(x.name); return `<li><button type="button" class="mm-bkb${on ? ' on' : ''}" data-mmbkpick="${esc(x.name)}" aria-pressed="${on}"${!on && c.backups.length >= 3 ? ' disabled' : ''}><b>${esc(x.name)}</b><span>${esc(x.elig.join('/'))} · ${esc(x.team)}${on ? ` · #${c.backups.indexOf(x.name) + 1}` : ''}</span></button></li>`; }).join('')}</ul>
+    <div class="rs"><button type="button" class="btn pri move" data-mmbkdone>Done</button></div>`;
+}
+function mmDueBanner(d, st, date) {
+    const due = mmChosen(d, st).filter((x) => x.day === date && !mmDone(d, x) && st.mmSkip[x.candidate_id] !== date && st.mmSkip[x.candidate_id] !== 'set');
+    if (!due.length)
+        return '';
+    return due.map((x) => `
+    <section class="mm-due" aria-label="Planned move for ${esc(dayLabel(date))}">
+      <p><span class="micro">${date === TODAY ? 'Today' : esc(weekday(date))} · Pathway ${esc(st.mmPick[d.id] ?? '')}</span><b>${esc(forTitle(x.add, x.drop))}</b></p>
+      <div class="rs"><button type="button" class="btn pri move" data-mmdo="${esc(x.candidate_id)}">Do it</button><button type="button" class="btn sec" data-mmskip="${esc(x.candidate_id)}" data-mmskipday="${date}">Not today</button></div>
+    </section>`).join('');
+}
+function mmRecap(d, st) {
+    const m = mmMoves(d, st);
+    const pathMoves = mmChosen(d, st).filter((x) => x.day <= SAMPLE_WEEK.end);
+    const cands = mmCands(d, st);
+    const pace = d.board === 'pace' ? d.pace : undefined;
+    const score = pace ? `${pace.mine} – ${pace.theirs} (${pace.margin})` : `${d.score.mine}–${d.score.theirs}–${d.score.ties}`;
+    const lead = pace ? numOf(pace.mine) - numOf(pace.theirs) : d.score.mine - d.score.theirs;
+    const brought = (id) => {
+        const sm = pathMoves.find((x) => x.candidate_id === id);
+        const sv = st.mmPath[d.id]?.move_gains?.[id] || (sm && !mmDone(d, sm) ? mmMoveGain(d, st, sm) : null);
+        if (sv)
+            return sv;
+        const c = cands.find((x) => x.id === id);
+        if (!c)
+            return '';
+        if (c.line.FP !== undefined)
+            return `+${c.line.FP.toFixed(1)} points · ${c.games} games`;
+        return Object.entries(c.line).filter(([k]) => k !== 'TO').sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `+${v >= 10 ? v.toFixed(0) : v.toFixed(1)} ${k}`).join(', ') + ` · ${c.games} games`;
+    };
+    const now = st.rsDay ?? TODAY;
+    const state = (x) => (mmDone(d, x) ? 'Made' : st.mmSkip[x.candidate_id] === 'set' ? (x.day < now ? 'Made' : 'Set for its day') : x.day < now ? 'Not made' : 'Planned');
+    const usedN = Math.min(m.limit, m.used + pathMoves.filter((x) => mmDone(d, x) || st.mmSkip[x.candidate_id] === 'set').length);
+    const fixes = (st.mmFix[d.id] ?? []).filter((x) => !x.undone);
+    const ended = st.rsDay === SAMPLE_WEEK.end;
+    return `
+    <h3>Week ${SAMPLE_WEEK.n} recap</h3>
+    <p class="sub">${esc(dayLabel(SAMPLE_WEEK.start))} – ${esc(dayLabel(SAMPLE_WEEK.end))} · vs ${esc(d.opponent.name)}${ended ? '' : ' · projected until Sunday’s games end'}</p>
+    <p class="mm-rc-score"><span class="slab rs-wk ${lead > 0 ? 'won' : lead < 0 ? 'lost' : 'panel'}">${esc(score)}</span> <span>${lead > 0 ? (ended ? 'Won' : 'Winning') : lead < 0 ? (ended ? 'Lost' : 'Losing') : 'Level'}</span></p>
+    <h4 class="mm-rc-h">Your moves · ${usedN} of ${m.limit} used</h4>
+    ${pathMoves.length ? `<ul class="mm-rc">${pathMoves.map((x) => `<li><b>${esc(forTitle(x.add, x.drop))}</b><span>${esc(mmDay(x.day))} · ${state(x)} · ${esc(brought(x.candidate_id))}</span></li>`).join('')}</ul>` : '<p class="mm-empty">No pathway chosen this week.</p>'}
+    ${fixes.length ? `<h4 class="mm-rc-h">Plan changes</h4><ul class="mm-rc">${fixes.map((x) => `<li><b>${esc(x.to ? `${x.from} → ${x.to}` : x.from)}</b><span>${esc(x.why)}.</span></li>`).join('')}</ul>` : ''}
+    <div class="rs"><button type="button" class="btn sec" data-closesheet>Close</button></div>`;
+}
+function movesScreen(d, st) {
+    const head = headQuiet(`${esc(d.league.platform)} · ${esc(d.league.name)}`, 'My Moves') + `<button type="button" class="btn sec mm-rcb" data-mmrecap aria-haspopup="dialog">Week ${SAMPLE_WEEK.n} recap</button>`;
+    if (!faPool(d))
+        return `${head}<p class="guard">My Moves needs a league with free agents.</p>`;
+    const cands = mmCands(d, st);
+    const m = mmMoves(d, st);
+    const plan = mmPlan(d, st);
+    const pick = st.mmPick[d.id] ?? null;
+    const shown = mmShown(d, st);
+    const planned = mmPlanned(d, st);
+    const byId = new Map(cands.map((c) => [c.id, c]));
+    const made = m.used + mmChosen(d, st).filter((x) => mmDone(d, x)).length;
+    const counter = `<p class="mm-count"><b>${Math.max(0, m.limit - made - planned)}</b> of ${m.limit} moves left this week${planned ? ` <span class="mm-res">(−${planned} planned)</span>` : ''}${made ? ` · ${made} made` : ''}${(() => { const n = mmChosen(d, st).filter((x) => x.day > SAMPLE_WEEK.end).length; return n ? `<span class="mm-next">Next week (after Monday’s reset): ${m.limit - n} of ${m.limit} left <span class="mm-res">(−${n} planned)</span></span>` : ''; })()}</p>`;
+    if (!cands.length)
+        return `${head}${counter}
+    <p class="mm-empty">Save it on any move to keep it here. With more saved moves than you have left, My Moves shows the best pathways through them.</p>
+    <div class="rs"><button type="button" class="btn pri move" data-go="home">See today’s moves</button></div>`;
+    const card = (p) => {
+        const open = st.mmOpen === p.id;
+        const on = pick === p.id;
+        const nx = p.gain.next?.moves ?? 0, now = p.moves_used - nx;
+        const over = now > p.moves_limit;
+        return `
+    <section class="mm-path${on ? ' on' : ''}" aria-labelledby="mm-h-${esc(p.id)}">
+      <div class="mm-top">
+        <h3 id="mm-h-${esc(p.id)}">Pathway ${esc(p.id)}${on ? ' <span class="mm-chosen">Chosen</span>' : ''}</h3>
+        <span class="mm-n${over ? ' over' : ''}" aria-label="${now} of ${p.moves_limit} moves this week${nx ? `, ${nx} next week` : ''}">${now}/${p.moves_limit}${nx ? `<small>+${nx} next wk</small>` : ''}</span>
+      </div>
+      <p class="mm-gain">${mmGainLine(d, p)}</p>
+      <ol class="mm-mv">${p.moves.map((x) => { const done = d.roster.some((r) => r.name === x.add) && !d.roster.some((r) => r.name === x.drop); return `<li${done ? ' class="done"' : ''}><b>${esc(mmDay(x.day))}</b> ${esc(forTitle(x.add, x.drop))}${done ? ' <span class="mm-done">Done</span>' : ''}${!done && (st.mmFix[d.id] ?? []).some((f) => f.undone && f.from === x.add) ? ` <span class="mm-flag">${esc((st.mmFix[d.id] ?? []).find((f) => f.undone && f.from === x.add).why.includes('out') ? 'Out' : 'Taken')}</span>` : ''}${!done ? `<span class="mm-bk">${x.backups.length ? `Backups: ${x.backups.map((n) => esc(n)).join(', ')}` : 'No backups'} <button type="button" class="mm-bke" data-mmbk="${esc(x.candidate_id)}" aria-label="${esc(`Change the backups for ${x.add}`)}">Change</button></span>` : ''}${on && !done && st.mmSkip[x.candidate_id] === 'set' ? ' <span class="mm-done">Set for its day</span>' : ''}${on && !done && x.day > SAMPLE_WEEK.end ? ' <span class="mm-done">After Monday’s reset</span>' : ''}${on && !done && x.day <= SAMPLE_WEEK.end && st.mmSkip[x.candidate_id] !== 'set' ? `<button type="button" class="btn sec mm-do" data-mmdo="${esc(x.candidate_id)}">${x.day <= TODAY ? 'Do it' : 'Do it now'}</button>` : ''}</li>`; }).join('')}</ol>
+      <button type="button" class="mm-more" data-mmopen="${esc(p.id)}" aria-expanded="${open}" aria-label="${open ? 'Hide' : 'Show'} the effect on every category">${moreIco(open ? 'up' : 'down')}</button>
+      ${open ? `<div class="mm-detail">${p.gain.points !== undefined ? `<p class="mm-why">${esc(p.reason)}</p>` : `${mmCatsAfter(d, p)}<p class="mm-why">${esc(p.reason)}</p>`}</div>` : ''}
+      <div class="rs">${on
+            ? '<button type="button" class="btn sec" data-mmpick="">Unchoose</button>'
+            : `<button type="button" class="btn pri move" data-mmpick="${esc(p.id)}">Choose Pathway ${esc(p.id)}</button>`}</div>
+    </section>`;
+    };
+    const saved = cands.map((c) => {
+        const bad = plan.infeasible.find((x) => x.candidate_id === c.id);
+        return `<li class="mm-sv${bad ? ' out' : ''}"><span><b>${esc(forTitle(c.add, c.drop))}</b> <em>${esc(mmDay(c.day))}</em>${bad ? `<i class="mm-why">${esc(bad.why)}</i>` : ''}</span>
+      <button type="button" class="mm-x" data-mmdrop="${esc(c.id)}" aria-label="${esc(`Remove ${forTitle(c.add, c.drop)} from your saved moves`)}">Remove</button></li>`;
+    }).join('');
+    const fixes = (st.mmFix[d.id] ?? []).filter((x) => !x.undone);
+    const banner = fixes.length ? `<ul class="mm-fixes" aria-label="Plan changes">${fixes.map((x) => `<li><b>${x.to ? `Plan changed: ${esc(x.from)} → ${esc(x.to)}` : `Plan broken: ${esc(x.from)}`}</b><span>${esc(x.why)}.</span></li>`).join('')}</ul>` : '';
+    return `${head}
+    ${counter}
+    ${banner}
+    ${shown.length ? shown.map(card).join('') : '<p class="mm-empty">No pathway fits: no moves left this week.</p>'}
+    ${secTitle('Saved moves', `${cands.length} saved`)}
+    <ul class="mm-saved">${saved}</ul>`;
+}
 function aheadWeek(d, st, w) {
     const f = seasonOf(d).next.find((x) => x.n === w.n);
     const dates = weekDates(w.n);
@@ -11387,6 +13569,7 @@ function rosterScreen(d, st) {
     ${pace ? '' : rosterTop}
 
     ${dayCtl(d, st)}
+    ${mmDueBanner(d, st, date)}
 
     ${pace ? rosterTop : ''}
 
@@ -12908,7 +15091,7 @@ function askAnswer(d, st, ask) {
 (function () {
   var q = new URLSearchParams(location.search);
   var theme = 'light';
-  var screens = ['home', 'roster', 'week', 'market', 'coach'];
+  var screens = ['home', 'roster', 'week', 'market', 'coach', 'moves'];
   var screen = screens.indexOf(q.get('screen')) >= 0 ? q.get('screen') : 'home';
   var stage = document.querySelector('.pt-stage');
   var fit = document.querySelector('.pt-stage-fit');
